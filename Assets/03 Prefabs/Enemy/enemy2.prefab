@@ -177,7 +177,7 @@ MonoBehaviour:
   StructureLayerMask:
     serializedVersion: 2
     m_Bits: 64
-  TargetDist: 0
+  SearchType: 3
 --- !u!195 &7380422303505727834
 NavMeshAgent:
   m_ObjectHideFlags: 0
