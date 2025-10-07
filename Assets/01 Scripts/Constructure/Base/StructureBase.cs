@@ -189,9 +189,9 @@ public abstract class StructureBase : CharacterStats
         }
 
         int requiredCost = statData.levelProgressionData[structureData.CurrentLevel - 1].upgradeCost;
-        // if (GameManager.Instance.Gold < requiredCost) return;
 
-        ConfirmUpgrade();
+        if (StageManager.Instance.ConsumeGold(requiredCost))
+            ConfirmUpgrade();
     }
 
     // 업그레이드 수락 메서드
@@ -199,8 +199,6 @@ public abstract class StructureBase : CharacterStats
     {
         // todo : 레벨 업 테이블 SO 만들어서 그거 로드해서 사용하는걸로 수정 필요
         int requiredCost = statData.levelProgressionData[structureData.CurrentLevel - 1].upgradeCost;
-
-        // GameManager.Instance.Gold -= requiredCost; (골드 게임매니저에 있을거면)
 
         var upgrade = statData.upgradeData;
         if (upgrade == null) return;
