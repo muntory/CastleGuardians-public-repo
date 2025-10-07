@@ -15,18 +15,15 @@ public abstract class StructureBase : CharacterStats
     private GameObject currentModelInstance; // 현재 생성된 건물 오브젝트를 기억(레벨)
                                              //    public int CurrentLevel { get; private set; }
 
-    private Renderer meshRender;
+    private ConstructureModel meshRender;
     public bool isAlive = true;
 
-    private Color materialColor;
 
     protected override void Awake()
     {
         base.Awake();
-        structureCollider = GetComponentInChildren<Collider>();
+        structureCollider = GetComponent<Collider>();
         obstacle = GetComponent<NavMeshObstacle>();
-        meshRender = GetComponentInChildren<Renderer>();
-        materialColor = meshRender.material.color;
     }
 
 
@@ -101,11 +98,13 @@ public abstract class StructureBase : CharacterStats
 
     }
 
+
+
     protected override void Death()
     {
         base.Death();
         structureCollider.enabled = false;
-        meshRender.material.color = Color.red;
+        meshRender?.SetDeActive();
         obstacle.enabled = false;
         tag = "IsDead";
         isAlive = false;
@@ -118,7 +117,7 @@ public abstract class StructureBase : CharacterStats
     {
         base.Revive();
         structureCollider.enabled = true;
-        meshRender.material.color = materialColor;
+        meshRender?.SetActive();
         isAlive = true;
         obstacle.enabled = true;
         tag = "IsAlive";
@@ -232,12 +231,18 @@ public abstract class StructureBase : CharacterStats
         Debug.Log(statData);
         string modelKey = statData.levelProgressionData[structureData.CurrentLevel - 1].modelAddressableKey;
 
-        //if (!string.IsNullOrEmpty(modelKey))
-        //{
-        //    //currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, transform);
-        //    //currentModelInstance.transform.localPosition = Vector3.zero;
-        //    //currentModelInstance.transform.localRotation = Quaternion.identity;
-        //}
+
+        if (!string.IsNullOrEmpty(modelKey))
+        {
+            currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, transform);
+            currentModelInstance.transform.localPosition = Vector3.zero;
+            currentModelInstance.transform.localRotation = Quaternion.identity;
+
+            meshRender = currentModelInstance.GetComponent<ConstructureModel>();
+            meshRender.Initialize();
+            gaugebarUI.offset.y = meshRender.modelY;
+        }
+
     }
 
     protected virtual void OnReturnToPool() { }
