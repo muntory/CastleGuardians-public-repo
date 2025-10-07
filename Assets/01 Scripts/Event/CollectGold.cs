@@ -50,7 +50,7 @@ public class CollectGold : MonoBehaviour
         {
             // Todo: 플레이어에게 코인 추가, 이펙트 추가
             // 오브젝트 풀 키 설정 필요
-            ObjectPoolManager.Instance.ResivePool(name, gameObject);
+            ObjectPoolManager.Instance.ResivePool(name, gameObject, StageManager.Instance.Stage.ObjDropTrans);
         }
     }
 }

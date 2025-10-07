@@ -23,7 +23,7 @@ public class EnemyIndicator : MonoBehaviour
         ObjectPoolManager.Instance.CreatePool("Pref_000000", monsterArrowBox);
     }
 
-    private void LateUpdate()
+    private void FixedUpdate()
     {
         if (transform.childCount > 0 && !indicatorStart)
         {
