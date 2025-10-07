@@ -1,0 +1,46 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ConstructureModel : MonoBehaviour
+{
+    private Renderer model;
+    public float modelY;
+    public float modelZ;
+
+    [SerializeField] Vector3 modelScale;
+
+    private Color[] materialColors;
+
+    public void Initialize()
+    {
+        modelScale = Vector3.Max(modelScale, Vector3.one);
+        transform.localScale = modelScale;
+        model = GetComponentInChildren<Renderer>();
+        var bounds = model.bounds;
+        modelZ = bounds.size.z;
+        modelY = bounds.size.y;
+
+        materialColors = new Color[model.materials.Length];
+        for(int i = 0; i <  model.materials.Length; i++)
+        {
+            materialColors[i] = model.materials[i].color;
+        }
+    }
+
+    public void SetActive()
+    {
+        for (int i = 0; i < model.materials.Length; i++)
+        {
+            model.materials[i].color = materialColors[i];
+        }
+    }
+
+    public void SetDeActive()
+    {
+        for (int i = 0; i < model.materials.Length; i++)
+        {
+            model.materials[i].color = Color.red;
+        }
+    }
+}

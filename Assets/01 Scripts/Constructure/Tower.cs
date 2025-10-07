@@ -21,7 +21,7 @@ public class Tower : StructureBase
     public override void SetDataSO(StructureSO statData)
     {
         // 기존 정보 파괴
-        DestroyEffect();
+        RemoveCurrWeapon();
 
         // 새로운 정보 설정
         base.SetDataSO(statData);
@@ -73,6 +73,16 @@ public class Tower : StructureBase
             }
         }
     }
+
+
+    private void RemoveCurrWeapon()
+    {
+        if(currentWeapon != null)
+        {
+            Destroy(currentWeapon);
+        }
+    }
+
     public override void UpgradeApplyConcreteStructure()
     {
     }
