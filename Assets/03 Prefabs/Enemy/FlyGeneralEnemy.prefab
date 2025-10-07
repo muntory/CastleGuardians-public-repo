@@ -128,8 +128,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   SearchType: 0
+  searchCount: 0
   weapon: {fileID: 0}
   agent: {fileID: 0}
+  flyDist: 5
 --- !u!143 &2908227222125576037
 CharacterController:
   m_ObjectHideFlags: 0

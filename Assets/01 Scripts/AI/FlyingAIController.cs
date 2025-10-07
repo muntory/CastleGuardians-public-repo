@@ -5,6 +5,7 @@ using UnityEngine;
 public class FlyingAIController : AIControllerBase
 {
     CharacterController characterController;
+    [SerializeField] private float flyDist = 5f;
     RaycastHit groundHit = new();
 
     protected override void ChaseTarget()
@@ -49,7 +50,7 @@ public class FlyingAIController : AIControllerBase
 
         // Terrain이면 사용 가능 Mesh면 사용 불가능 이건 맵 결정되고 봐야할듯
         var h = Terrain.activeTerrain.SampleHeight(transform.position);
-        transform.position = new Vector3(transform.position.x, h + 3f, transform.position.z);
+        transform.position = new Vector3(transform.position.x, h + flyDist, transform.position.z);
         /*
         Physics.Raycast(transform.position, Vector3.down, out groundHit, 10f, LayerMask.GetMask("Ground"));
         if (groundHit.collider)
