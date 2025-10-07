@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using UnityEngine;
 using UnityEngine.AI;
@@ -54,9 +55,6 @@ public abstract class StructureBase : CharacterStats
             interactionZone.OnInteract += TryStartUpgrade;
         }
 
-        if (originData != null)
-            BuildEffect();
-
         StageManager.Instance.OnStageClear -= Revive;
         StageManager.Instance.OnStageClear += Revive;
         StageManager.Instance.OnStageFail -= Revive;
@@ -70,9 +68,6 @@ public abstract class StructureBase : CharacterStats
             interactionZone.OnInteract -= TryStartUpgrade;
         }
 
-        if (originData != null)
-            DestroyEffect();
-        
     }
 
     protected virtual void Update()
@@ -88,7 +83,17 @@ public abstract class StructureBase : CharacterStats
 
     protected virtual void DestroyEffect()
     {
+        Sequence sequence = DOTween.Sequence();
 
+        sequence.Join(transform.DOMoveY(transform.position.y - 6f, 1f).SetEase(Ease.InOutQuad));
+
+        sequence.Join(transform.DOShakePosition(
+            duration: 1f,
+            strength: new Vector3(0.5f, 0f, 0f),
+            vibrato: 10,
+            randomness: 90f,
+            fadeOut: true
+            ));
     }
 
     protected virtual void UpdateEffect()
@@ -104,6 +109,7 @@ public abstract class StructureBase : CharacterStats
         obstacle.enabled = false;
         tag = "IsDead";
         isAlive = false;
+        DestroyEffect();
 //        ObjectPoolManager.Instance.ResivePool(gameObject.name, gameObject, StageManager.Instance.Stage.StructureTrans);
         
     }
