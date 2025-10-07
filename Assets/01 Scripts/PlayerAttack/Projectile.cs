@@ -175,7 +175,6 @@ public class Projectile : MonoBehaviour
     // 살아있는 타겟 공격시 발동
     private void OnTriggerEnter(Collider collision)
     {
-
         string name = gameObject.name;
         name = name.Replace("(Clone)", "");
 
