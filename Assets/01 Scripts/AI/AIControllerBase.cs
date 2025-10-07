@@ -46,7 +46,6 @@ public abstract class AIControllerBase : MonoBehaviour
     protected virtual void OnEnable()
     {
         playerChaseElapseTime = 0f;
-
     }
 
     private void Start()

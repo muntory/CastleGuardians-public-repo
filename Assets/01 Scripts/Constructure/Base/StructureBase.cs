@@ -237,10 +237,13 @@ public abstract class StructureBase : CharacterStats
             currentModelInstance.transform.localRotation = Quaternion.identity;
 
             meshRender = currentModelInstance.GetComponent<ConstructureModel>();
-            meshRender.Initialize();
-            gaugebarUI.offset.y = meshRender.modelY;
-            structureCollider.size = meshRender.modelScale;
-            obstacle.size = meshRender.modelScale;
+            if(meshRender != null)
+            {
+                meshRender.Initialize();
+                gaugebarUI.offset.y = meshRender.modelY;
+                structureCollider.size = meshRender.modelScale;
+                obstacle.size = meshRender.modelScale;
+            }
         }
 
     }

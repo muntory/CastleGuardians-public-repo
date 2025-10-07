@@ -70,8 +70,12 @@ public class FlyingAIController : AIControllerBase
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
         int count = Physics.OverlapSphereNonAlloc(groundPosition, AttackRange, overlaps, targetLayer);
         if (count == 0) return false;
-
-        return true;
+        for (int i = 0; i < count; i++)
+        {
+            if (overlaps[i].transform == Target)
+                return true;
+        }
+        return false;
 
     }
 
@@ -80,7 +84,7 @@ public class FlyingAIController : AIControllerBase
     {
         if (attackCoolDown > 0f) return;
 
-        Vector3 groundPosition = transform.position;
+/*        Vector3 groundPosition = transform.position;
         groundPosition.y = 0;
 
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
@@ -88,7 +92,7 @@ public class FlyingAIController : AIControllerBase
         int count = Physics.OverlapSphereNonAlloc(groundPosition, AttackRange, overlaps, targetLayer);
 
         if (count < 1) return;
-
+*/
         if (weapon != null)
         {
             weapon.Attack(Target);
