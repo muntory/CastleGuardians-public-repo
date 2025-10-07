@@ -45,12 +45,18 @@ public class FlyingAIController : AIControllerBase
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
+
+
+        // Terrain이면 사용 가능 Mesh면 사용 불가능 이건 맵 결정되고 봐야할듯
+        var h = Terrain.activeTerrain.SampleHeight(transform.position);
+        transform.position = new Vector3(transform.position.x, h + 3f, transform.position.z);
+        /*
         Physics.Raycast(transform.position, Vector3.down, out groundHit, 10f, LayerMask.GetMask("Ground"));
         if (groundHit.collider)
         {
             Debug.Log(groundHit.point.y);
             transform.position = new Vector3(transform.position.x, groundHit.point.y + 3f, transform.position.z);
-        }
+        }*/
     }
 
     protected override bool IsAttackable()
