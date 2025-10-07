@@ -22,7 +22,7 @@ public class StageManager : Singleton<StageManager>
     private void Awake()
     {
         data = new GameData();
-        data.CurrentStage = 1;
+        data.CurrentStage = 3;
         state = StageState.Ready;
         OnStageClear += ClearCallback;
         OnStageFail += FailCallback;
