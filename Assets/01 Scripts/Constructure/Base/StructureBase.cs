@@ -9,7 +9,7 @@ public abstract class StructureBase : CharacterStats
     [SerializeField] private StructureData structureData;
     [SerializeField] protected StructureSO statData; // 정진규: BaseStatusSO 에서 StructureSO로 변경
     [SerializeField] protected InteractionZone interactionZone; // 정진규: 건물도 업그레이드 하려면 필요
-    [SerializeField] Collider structureCollider;
+    [SerializeField] BoxCollider structureCollider;
     [SerializeField] private NavMeshObstacle obstacle;
 
     private GameObject currentModelInstance; // 현재 생성된 건물 오브젝트를 기억(레벨)
@@ -22,7 +22,7 @@ public abstract class StructureBase : CharacterStats
     protected override void Awake()
     {
         base.Awake();
-        structureCollider = GetComponent<Collider>();
+        structureCollider = GetComponent<BoxCollider>();
         obstacle = GetComponent<NavMeshObstacle>();
     }
 
@@ -239,6 +239,8 @@ public abstract class StructureBase : CharacterStats
             meshRender = currentModelInstance.GetComponent<ConstructureModel>();
             meshRender.Initialize();
             gaugebarUI.offset.y = meshRender.modelY;
+            structureCollider.size = meshRender.modelScale;
+            obstacle.size = meshRender.modelScale;
         }
 
     }

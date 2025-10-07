@@ -8,7 +8,7 @@ public class ConstructureModel : MonoBehaviour
     public float modelY;
     public float modelZ;
 
-    [SerializeField] Vector3 modelScale;
+    [SerializeField] public Vector3 modelScale;
 
     private Color[] materialColors;
 
