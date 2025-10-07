@@ -46,6 +46,7 @@ public class ItemDropper : MonoBehaviour
             var go = ObjectPoolManager.Instance.GetPool(dropData.ItemAddress, StageManager.Instance.Stage.ObjDropTrans);
             go.transform.position = transform.position;
             go.transform.rotation = transform.rotation;
+            // 여기에 추가 드롭 만들기
         }
         stats.OnDeath -= DropItem;
     }
