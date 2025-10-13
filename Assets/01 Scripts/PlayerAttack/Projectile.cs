@@ -44,7 +44,7 @@ public class Projectile : MonoBehaviour
         }
     }
 
-    public void Initialize(Transform start, Transform target, RangedWeaponSO weaponData, Transform instigator, Transform weaponTransform, string key)
+    public void Initialize(Transform start, Transform target, RangedWeaponSO weaponData, Transform instigator, string key)
     {
         this.transform.position = start.position;
         this.startPosition = start.position;
@@ -59,7 +59,7 @@ public class Projectile : MonoBehaviour
         this.lastPosition = transform.position;
 
         this.Instigator = instigator;
-        this.weaponTransform = weaponTransform;
+        //this.weaponTransform = weaponTransform; // 활 위치는 몰라도 됨
 
         if (Instigator.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
@@ -197,7 +197,7 @@ public class Projectile : MonoBehaviour
         if (isBeingReturned) return; // 이미 회수 절차를 진행했다면
 
         isBeingReturned = true;
-        ObjectPoolManager.Instance.ResivePool(this.poolKey, gameObject, weaponTransform);
+        ObjectPoolManager.Instance.ResivePool(this.poolKey, gameObject, null);
     }
 
 
