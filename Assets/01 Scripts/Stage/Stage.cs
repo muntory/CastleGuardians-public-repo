@@ -14,6 +14,8 @@ public class Stage : MonoBehaviour
 
     private Coroutine meshBuildCoroutine;
 
+    private List<Wall> activateWallObjs;
+
     private void Awake()
     {
         StageManager.Instance.Stage = this;
@@ -23,6 +25,23 @@ public class Stage : MonoBehaviour
         ObjectPoolManager.Instance.CreatePool("Wall", StructureTrans);
         ObjectPoolManager.Instance.CreatePool("Barrack", StructureTrans);
     }
+
+    public void WallEnable(Wall wall)
+    {
+        if (!activateWallObjs.Contains(wall))
+        {
+            activateWallObjs.Add(wall);
+        }
+    }
+
+    public void WallDisable(Wall wall)
+    {
+        if (activateWallObjs.Contains(wall))
+        {
+            activateWallObjs.Remove(wall);
+        }
+    }
+
     public void BuildingUpdate(GameObject building)
     {
         if (meshBuildCoroutine != null)
