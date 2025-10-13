@@ -159,8 +159,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   SearchType: 1
+  searchCount: 0
   weapon: {fileID: 0}
   agent: {fileID: 0}
+  flyDist: 5
 --- !u!143 &7477180213593603851
 CharacterController:
   m_ObjectHideFlags: 0
@@ -204,6 +206,7 @@ MonoBehaviour:
     currentHealth: 0
     maxHealth: 0
     moveSpeed: 0
+  model: {fileID: 0}
   gaugebarUI: {fileID: 0}
   body: {fileID: 0}
   weaponTrans: {fileID: 5874395628720873708}

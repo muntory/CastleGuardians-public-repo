@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using DG.Tweening;
 
 public class Barrack : StructureBase
 {
@@ -27,13 +28,7 @@ public class Barrack : StructureBase
         // 데이터 변경 전 풀링 삭제
         ObjectPoolManager.Instance.ClearPool(barrackData.spawnUnitKey, transform);
 
-        /*
-        for (int i = 0; i < spawnUnits.Count; i++)
-        {
-            BarrackUnitStatus unit = spawnUnits[i].GetComponent<BarrackUnitStatus>();
-            spawnUnits[i].transform.position = unit.unitPosition.position;
-        }*/
-
+        
         base.SetDataSO(data);
         // 기존 소환된 애들 삭제 처리
         Clear();
@@ -66,6 +61,7 @@ public class Barrack : StructureBase
     protected override void DestroyEffect()
     {
         base.DestroyEffect();
+
     }
 
     protected override void UpdateEffect()
@@ -162,6 +158,19 @@ public class Barrack : StructureBase
         ObjectPoolManager.Instance.ResivePool(unit.gameObject.name, unit.gameObject, transform);
     }
 
+    protected override void Revive()
+    {
+        base.Revive();
+        for (int i = 0; i < spawnUnits.Count; i++)
+        {
+            var unit = spawnUnits[i].GetComponent<BarrackUnitStatus>();
+            var AI = spawnUnits[i].GetComponent<AIControllerBase>();
+            AI.agent.Warp(savePosition[unit.spawnIndex]);
+            AI.SetTargetNull();
+            unit.OnStageEnd();
+        }
+
+    }
     private void SavePositions()
     {
         //유닛 생성

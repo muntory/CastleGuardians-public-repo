@@ -11,15 +11,26 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Transform modelTrans;
     [SerializeField] private float rotationSpeed = 10f;
 
+    [SerializeField] private PlayerController controller;
+
     public bool isAttacking { get; private set; }
     private void Start()
     {
         // 게임 시작 시, 현재 무기의 데이터에 맞춰 스캐너 범위 설정
         ApplyWeaponScanRange();
+
+        if(controller == null)
+        {
+            controller = GetComponent<PlayerController>();
+        }
     }
 
     private void FixedUpdate()
     {
+        if (controller.isDeath)
+        {
+            return;
+        }
         if (isAttacking && scanner.nearestTarget != null)
         {
             Vector3 dir = scanner.nearestTarget.position - transform.position;
@@ -35,6 +46,10 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
+        if (controller.isDeath)
+        {
+            return;
+        }
         // 무기가 연결되어 있는지 확인하고, 연결되어 있다면 공격 명령
         if (scanner != null && scanner.nearestTarget != null)
         {
@@ -78,6 +93,4 @@ public class PlayerAttack : MonoBehaviour
         currentWeapon.InstigatorTrans = transform;
         ApplyWeaponScanRange();
     }
-
-
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerStatus : CharacterStats
 {
     [SerializeField] private PlayerStatusSO statusData;
+    [SerializeField] private PlayerController controller;
     
     protected override void OnEnable()
     {
@@ -36,7 +37,6 @@ public class PlayerStatus : CharacterStats
     protected override void Awake()
     {
         base.Awake();
-
     }
 
     public void Update()
@@ -47,7 +47,12 @@ public class PlayerStatus : CharacterStats
     protected override void Death()
     {
         base.Death();
-        
+
+        if(controller != null)
+        {
+            controller.OnDeath();
+        }
+
         StageManager.Instance.FailStage();
     }
 

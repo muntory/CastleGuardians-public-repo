@@ -5,6 +5,7 @@ using UnityEngine;
 public class FlyingAIController : AIControllerBase
 {
     CharacterController characterController;
+    [SerializeField] private float flyDist = 5f;
     RaycastHit groundHit = new();
 
     protected override void ChaseTarget()
@@ -45,12 +46,18 @@ public class FlyingAIController : AIControllerBase
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
+
+
+        // Terrain이면 사용 가능 Mesh면 사용 불가능 이건 맵 결정되고 봐야할듯
+        var h = Terrain.activeTerrain.SampleHeight(transform.position);
+        transform.position = new Vector3(transform.position.x, h + flyDist, transform.position.z);
+        /*
         Physics.Raycast(transform.position, Vector3.down, out groundHit, 10f, LayerMask.GetMask("Ground"));
         if (groundHit.collider)
         {
             Debug.Log(groundHit.point.y);
             transform.position = new Vector3(transform.position.x, groundHit.point.y + 3f, transform.position.z);
-        }
+        }*/
     }
 
     protected override bool IsAttackable()
@@ -63,8 +70,12 @@ public class FlyingAIController : AIControllerBase
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
         int count = Physics.OverlapSphereNonAlloc(groundPosition, AttackRange, overlaps, targetLayer);
         if (count == 0) return false;
-
-        return true;
+        for (int i = 0; i < count; i++)
+        {
+            if (overlaps[i].transform == Target)
+                return true;
+        }
+        return false;
 
     }
 
@@ -73,7 +84,7 @@ public class FlyingAIController : AIControllerBase
     {
         if (attackCoolDown > 0f) return;
 
-        Vector3 groundPosition = transform.position;
+/*        Vector3 groundPosition = transform.position;
         groundPosition.y = 0;
 
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
@@ -81,7 +92,7 @@ public class FlyingAIController : AIControllerBase
         int count = Physics.OverlapSphereNonAlloc(groundPosition, AttackRange, overlaps, targetLayer);
 
         if (count < 1) return;
-
+*/
         if (weapon != null)
         {
             weapon.Attack(Target);
