@@ -50,6 +50,7 @@ public class CardDrawUI : PopupUIBase
     {
         titleText.DOColor(new Color(Random.value, Random.value, Random.value), colorTime)
                  .SetEase(Ease.Linear);
+       
     }
 
 }
