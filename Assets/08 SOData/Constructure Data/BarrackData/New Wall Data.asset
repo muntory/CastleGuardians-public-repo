@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: New Wall Data
   m_EditorClassIdentifier: 
   currentHealth: 0
-  maxHealth: 0
+  maxHealth: 100
   moveSpeed: 0
-  prefabKey: 
+  prefabKey: Pref_240000
   levelProgressionData:
   - upgradeCost: 0
-    modelAddressableKey: Wall
+    modelAddressableKey: Pref_240000
   - upgradeCost: 0
-    modelAddressableKey: Wall
+    modelAddressableKey: Pref_240000
   - upgradeCost: 100
-    modelAddressableKey: Wall
+    modelAddressableKey: Pref_240000
   upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}

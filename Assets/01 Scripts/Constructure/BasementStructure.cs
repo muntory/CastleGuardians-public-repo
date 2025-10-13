@@ -7,6 +7,10 @@ public class BasementStructure : StructureBase
     protected override void Awake()
     {
         base.Awake();
+    }
+
+    private void Start()
+    {
         SetDataSO(originData as StructureSO);
     }
 

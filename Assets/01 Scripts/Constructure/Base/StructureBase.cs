@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System;
+using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,7 +11,8 @@ public abstract class StructureBase : CharacterStats
     [SerializeField] protected StructureSO statData; // 정진규: BaseStatusSO 에서 StructureSO로 변경
     [SerializeField] protected InteractionZone interactionZone; // 정진규: 건물도 업그레이드 하려면 필요
     [SerializeField] BoxCollider structureCollider;
-    [SerializeField] private NavMeshObstacle obstacle;
+    //    [SerializeField] private NavMeshObstacle obstacle;
+    [SerializeField] NavMeshModifierVolume[] navMeshModifiers;
 
     private GameObject currentModelInstance; // 현재 생성된 건물 오브젝트를 기억(레벨)
                                              //    public int CurrentLevel { get; private set; }
@@ -23,7 +25,7 @@ public abstract class StructureBase : CharacterStats
     {
         base.Awake();
         structureCollider = GetComponent<BoxCollider>();
-        obstacle = GetComponent<NavMeshObstacle>();
+//        obstacle = GetComponent<NavMeshObstacle>();
     }
 
 
@@ -36,9 +38,9 @@ public abstract class StructureBase : CharacterStats
         data.currentHealth = data.maxHealth;
         structureData.CurrentLevel = 1;
 
-        Revive();
         CopyStatusData(originData);
         UpdateModel();
+        Revive();
     }
 
     public abstract void CopyStatusData(BaseStatusSO statData);
@@ -105,12 +107,16 @@ public abstract class StructureBase : CharacterStats
         base.Death();
         structureCollider.enabled = false;
         meshRender?.SetDeActive();
-        obstacle.enabled = false;
+//        obstacle.enabled = false;
+        foreach(var modifier in navMeshModifiers)
+        {
+            modifier.enabled = false;   
+        }
         tag = "IsDead";
         isAlive = false;
         DestroyEffect();
-//        ObjectPoolManager.Instance.ResivePool(gameObject.name, gameObject, StageManager.Instance.Stage.StructureTrans);
-        
+
+        StageManager.Instance.Stage.BuildingUpdate(gameObject);
     }
 
     protected override void Revive()
@@ -119,8 +125,14 @@ public abstract class StructureBase : CharacterStats
         structureCollider.enabled = true;
         meshRender?.SetActive();
         isAlive = true;
-        obstacle.enabled = true;
+        //        obstacle.enabled = true;
+        foreach (var modifier in navMeshModifiers)
+        {
+            modifier.enabled = true;
+        }
         tag = "IsAlive";
+
+        StageManager.Instance.Stage.BuildingUpdate(gameObject);
     }
 
     // 업그레이드 시도 메서드
@@ -242,10 +254,10 @@ public abstract class StructureBase : CharacterStats
                 meshRender.Initialize();
                 gaugebarUI.offset.y = meshRender.modelY;
                 structureCollider.size = meshRender.modelScale;
-                obstacle.size = meshRender.modelScale;
+                //                obstacle.size = meshRender.modelScale;
+                navMeshModifiers = meshRender.GetComponentsInChildren<NavMeshModifierVolume>();
             }
         }
-
     }
 
     protected virtual void OnReturnToPool() { }
