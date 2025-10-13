@@ -146,5 +146,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b6216007c01136488f61a9ca5f5dd37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  flyingSpeed: 15
+  flyingSpeed: 30
   poolKey: GoldCoin
