@@ -12,13 +12,17 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform horseTrans;
     [SerializeField] private Transform modelTrans;
     [SerializeField] private float MoveSpeed = 5f;
-    private bool isDash = false;
 
     PlayerAttack playerAttack;
+
+    [SerializeField] private Collider playerCollider;
+
+    public bool isDeath { get; private set; }
 
     private void Awake()
     {
         playerAttack = GetComponent<PlayerAttack>();
+        playerCollider = GetComponent<Collider>();
     }
 
     private void Start()
@@ -26,28 +30,29 @@ public class PlayerController : MonoBehaviour
         MoveSpeed = GetComponent<CharacterStats>().data.moveSpeed;
     }
 
+    private void OnEnable()
+    {
+        StageManager.Instance.OnStageFail += OnRevive;
+    }
+
+    private void OnDisable()
+    {
+        StageManager.Instance.OnStageFail -= OnRevive;
+    }
+
     public void OnMove(InputAction.CallbackContext context)
     {
         TargetVelocity = context.ReadValue<Vector2>();
     }
 
-    public void OnDash(InputAction.CallbackContext context)
-    {
-        if(context.phase == InputActionPhase.Started || context.phase == InputActionPhase.Performed)
-        {
-            isDash = true;
-        }
-        else if(context.phase == InputActionPhase.Canceled || context.phase == InputActionPhase.Disabled)
-        {
-            isDash = false;
-        }
-    }
 
     private void FixedUpdate()
     {
+        if (isDeath) return;
+
         Vector2 movDelta = TargetVelocity;
 
-        movDelta *= (isDash ? 2 : 1) * Time.fixedDeltaTime * MoveSpeed;
+        movDelta *= Time.fixedDeltaTime * MoveSpeed;
 
         transform.position += new Vector3(movDelta.x, 0, movDelta.y);
         
@@ -65,4 +70,15 @@ public class PlayerController : MonoBehaviour
         }
     }
     
+    public void OnDeath()
+    {
+        isDeath = true;
+        playerCollider.enabled = false;
+    }
+
+    private void OnRevive()
+    {
+        isDeath = false;
+        playerCollider.enabled = true;
+    }
 }
