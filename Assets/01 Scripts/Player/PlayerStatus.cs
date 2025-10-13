@@ -47,7 +47,7 @@ public class PlayerStatus : CharacterStats
     protected override void Death()
     {
         base.Death();
-        
+
         StageManager.Instance.FailStage();
     }
 

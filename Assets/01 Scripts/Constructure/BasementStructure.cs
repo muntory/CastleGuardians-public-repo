@@ -4,6 +4,12 @@ using UnityEngine;
 
 public class BasementStructure : StructureBase
 {
+    protected override void Awake()
+    {
+        base.Awake();
+        SetDataSO(originData as StructureSO);
+    }
+
     public override void CopyStatusData(BaseStatusSO statData)
     {
 

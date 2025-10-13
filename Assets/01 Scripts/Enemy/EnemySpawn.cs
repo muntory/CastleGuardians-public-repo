@@ -1,25 +1,27 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
 using UnityEngine.AI;
 
 public class EnemySpawn : Singleton<EnemySpawn>
 {
-
+    
     [SerializeField] private List<StageWaveSO> stageDataSO;
-    [SerializeField] private Transform enemyTransform;
+    public Transform enemyTransform;
 
     private BoxCollider[] boxColliders;
 
     private Dictionary<string, List<MonsterSpawnInfo>> stageData = new Dictionary<string, List<MonsterSpawnInfo>>();
+    
 
     private Dictionary<int, List<GameObject>> waveSpawnDict = new();
-    [SerializeField] List<GameObject> waveList;
     private bool[] isActivateWave;
 
     //오브젝트의 크기값 비교해서 넣으면됨
     public float outRangeValue = 0.5f;
+
+    private int stageNum = 0;
+
 
     private void Awake()
     {
@@ -30,6 +32,8 @@ public class EnemySpawn : Singleton<EnemySpawn>
     {
         StageManager.Instance.OnStageFail += OnStageFail;
     }
+
+
 
     private void OnStageFail()
     {
@@ -132,7 +136,7 @@ public class EnemySpawn : Singleton<EnemySpawn>
         BoxCollider box = boxColliders[info.spawnPointIndex];
 
         waveSpawnDict[waveIndex] = new();
-//        waveList = waveSpawnDict[waveIndex];
+
         for (int wave = 0; wave < info.SpawnRepeatCount; wave++)
         {
             //랜덤으로 뿌려진 위치 기록용
@@ -242,6 +246,7 @@ public class EnemySpawn : Singleton<EnemySpawn>
     //스테이지 번호 찾아서 해당 몬스터 스테이지 생성
     public void StartStage(int stageNumber)
     {
+        stageNum = stageNumber;
         string key = $"SO_6{stageNumber:D5}";
 
         if (stageData.ContainsKey(key))
@@ -309,4 +314,7 @@ public class EnemySpawn : Singleton<EnemySpawn>
 
         return true;
     }
+
+
 }
+
