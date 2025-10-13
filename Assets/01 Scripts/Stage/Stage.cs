@@ -86,4 +86,9 @@ public class Stage : MonoBehaviour
 
         Debug.Log($"NavMesh updated for building: {building.name}");
     }
+
+    public List<Wall> GetWalls()
+    {
+        return activateWallObjs;
+    }
 }
