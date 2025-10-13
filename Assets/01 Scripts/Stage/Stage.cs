@@ -14,7 +14,7 @@ public class Stage : MonoBehaviour
 
     private Coroutine meshBuildCoroutine;
 
-    private List<Wall> activateWallObjs;
+    private List<Wall> activateWallObjs = new();
 
     private void Awake()
     {
