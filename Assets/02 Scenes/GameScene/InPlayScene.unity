@@ -1309,6 +1309,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1099405521770251478, guid: a92b1c6607e64fb43b8f81df88f957e2,
+        type: 3}
+      propertyPath: controller
+      value: 
+      objectReference: {fileID: 1424216972}
     - target: {fileID: 1590922642880823143, guid: a92b1c6607e64fb43b8f81df88f957e2,
         type: 3}
       propertyPath: m_Enabled
@@ -1339,6 +1344,11 @@ PrefabInstance:
       propertyPath: m_Center.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6867594606406851209, guid: a92b1c6607e64fb43b8f81df88f957e2,
+        type: 3}
+      propertyPath: controller
+      value: 
+      objectReference: {fileID: 1424216972}
     - target: {fileID: 7720645100845248674, guid: a92b1c6607e64fb43b8f81df88f957e2,
         type: 3}
       propertyPath: m_LocalPosition.z
@@ -2120,6 +2130,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a40dfe274bdb844cbeb9e71d77cb5f5, type: 3}
+--- !u!114 &1424216972 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8656223510760459864, guid: a92b1c6607e64fb43b8f81df88f957e2,
+    type: 3}
+  m_PrefabInstance: {fileID: 864053924}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eaddcb0c8441db46babd1d013811a7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1425667614
 GameObject:
   m_ObjectHideFlags: 0
