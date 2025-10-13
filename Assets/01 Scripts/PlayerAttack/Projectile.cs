@@ -7,64 +7,48 @@ using UnityEngine.InputSystem;
 /// 
 public class Projectile : MonoBehaviour
 {
-    public Transform Instigator;
-    private Transform weaponTransform;
-    private string poolKey; // 풀링 키
-
+    // 상태 변수
     [SerializeField] private Transform targetTransform;      // 현재 타겟의 위치
     private Vector3 startPosition;          // 발사체 시작 위치(플레이어 or 무기)
-
     private Vector3 lastKnownPosition;      // 타겟이 죽었을 때 예외 처리용 위치
-
-    private float speed;                    // 발사체 속도
-    private float arcHeight;
-    private float damage;
-
     private bool isBeingReturned = false; // 현재 오브젝트 풀에 회수 대기중인지
 
-    // 회전 계산 용 변수
-    private Vector3 lastPosition;
+    // 데이터 변수
+    private string poolKey; // 풀링 키
+    private float speed; 
+    private float arcHeight;
+    private float damage;
+    public Transform Instigator;
+    //private Transform weaponTransform;
 
-    // 시간 기반 궤적 계산
+    // 궤적 계산용 변수
     private float flightDuration;            // 전체 이동해야 할 거리
     private float timeElapsed;
+    private Vector3 lastPosition;
 
-    // 웨이브 종료 시 화살 처리 이벤트
-    private void OnEnable()
-    {
-        ProjectileManager.Instance.Register(this);
-
-    }
-
-    private void OnDisable()
-    {
-        if (ProjectileManager.IsCreatedInstance() && !ProjectileManager.Instance.IsClearing)
-        {
-            ProjectileManager.Instance.UnRegister(this);
-        }
-    }
 
     public void Initialize(Transform start, Transform target, RangedWeaponSO weaponData, Transform instigator, string key)
     {
+        // 상태 변수 초기화
         this.transform.position = start.position;
         this.startPosition = start.position;
         this.targetTransform = target;
 
+        // 데이터 변수 초기화
         this.poolKey = key;
         isBeingReturned = false;
-
         this.speed = weaponData.ProjectileSpeed;
         this.damage = weaponData.Damage;
-        //this.arcHeight = projectileArcHeight; // 동적 높이 계산으로 변경
-        this.lastPosition = transform.position;
-
         this.Instigator = instigator;
+
+        // 궤적 계산용 변수 초기화
+        this.lastPosition = transform.position;
         //this.weaponTransform = weaponTransform; // 활 위치는 몰라도 됨
 
-        if (Instigator.gameObject.layer == LayerMask.NameToLayer("Enemy"))
-        {
-            gameObject.layer = LayerMask.NameToLayer("EnemyAttack");
-        }
+        //if (Instigator.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        //{
+        //    gameObject.layer = LayerMask.NameToLayer("EnemyAttack");
+        //}
         if (targetTransform != null)
         {
             lastKnownPosition = targetTransform.position;
@@ -86,10 +70,19 @@ public class Projectile : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isBeingReturned) return;
+
+        timeElapsed += Time.fixedDeltaTime;
+        if (timeElapsed >= flightDuration)
+        {
+            // 시간이 다 되면, 목표가 있든 없든 무조건 회수됩니다.
+            ReturnToPool();
+            return; // 이후 로직을 실행하지 않고 종료
+        }
+
         UpdateTargetPosition();
         MovementToTarget();
         RotationToTarget();
-        CheckForArrival();
     }
 
     // 타겟이 죽었는지 확인, 살아있다면 마지막 위치를 갱신
@@ -99,13 +92,18 @@ public class Projectile : MonoBehaviour
         // 조건 2: 그 타겟이 현재 씬에서 활성 상태인가
         if (targetTransform != null && targetTransform.gameObject.activeInHierarchy)
         {
-            // 두 조건이 모두 참일 때만, 타겟을 계속 추적합니다.
-            lastKnownPosition = targetTransform.position;
+            if (targetTransform.TryGetComponent<CharacterStats>(out var status) && status.data.currentHealth > 0)
+            {
+                // 세 조건이 모두 참일 때만, 타겟을 '살아있다'고 판단하고 계속 추적합니다.
+                lastKnownPosition = targetTransform.position;
+            }
+            else
+            {
+                targetTransform = null; // 체력이 0 이하면 '죽었다'고 판단하고 추적을 포기합니다.
+            }
         }
         else
         {
-            // 둘 중 하나라도 거짓이라면 (타겟이 죽었거나 비활성화됐다면),
-            // "타겟을 잃었다"고 판단하고 참조를 스스로 끊어버립니다.
             targetTransform = null;
         }
     }
@@ -113,43 +111,14 @@ public class Projectile : MonoBehaviour
     // 발사체의 이동 로직 메서드
     private void MovementToTarget()
     {
-        /*
-        // 수평 이동 로직(몬스터 추적)
-        Vector3 nextHorizontalPos = Vector3.MoveTowards(
-            new Vector3(transform.position.x, 0, transform.position.z),
-            new Vector3(lastKnownPosition.x, 0, lastKnownPosition.z),
-            speed * Time.deltaTime
-        );
-
-        timeElapsed += Time.deltaTime;
-        float journeyFraction = timeElapsed / flightDuration;
-
-        // 높이 계산 추가 로직
-        // 비행 진행도에 따라 발사 높이에서 타겟 높이까지 부드럽게 변하도록 변경
-        float baseHeight = Mathf.Lerp(startPosition.y, lastKnownPosition.y, journeyFraction);
-
-        // 동적 journeyFraction 계산으로 수정
-        float yOffset = 0;
-        if (journeyFraction > 0)
-        {
-            journeyFraction = Mathf.Clamp01(journeyFraction); // 안전장치
-            yOffset = Mathf.Sin(journeyFraction * Mathf.PI) * arcHeight;
-        }
-
-        // 최종 위치 적용
-        transform.position = new Vector3(nextHorizontalPos.x, baseHeight + yOffset, nextHorizontalPos.z);
-        */
-
         // 시간 기반으로 전체 여정의 진행도(0.0 ~ 1.0)를 계산합니다.
-        timeElapsed += Time.fixedDeltaTime;
         float journeyFraction = timeElapsed / flightDuration;
-        journeyFraction = Mathf.Clamp01(journeyFraction); // 안전장치
 
         // Lerp를 사용해 시작점과 목표점을 잇는 직선상의 현재 위치를 계산합니다.
         Vector3 basePosition = Vector3.Lerp(startPosition, lastKnownPosition, journeyFraction);
 
         // Sin 함수를 이용해 포물선의 높이(Y축 오프셋)를 계산합니다.
-        float yOffset = Mathf.Sin(journeyFraction * Mathf.PI) * arcHeight;
+        float yOffset = Mathf.Sin(Mathf.Clamp01(journeyFraction) * Mathf.PI) * arcHeight;
 
         // 직선 위치에 포물선 높이를 더해 최종 위치를 결정합니다.
         transform.position = basePosition + new Vector3(0, yOffset, 0);
@@ -171,6 +140,7 @@ public class Projectile : MonoBehaviour
 
     // 타겟이 죽어서 마지막 위치에 도달했을 때
     // 화살이 연달아 두 발 날라갈 때, 한 발 먼저 맞고 죽으면 그 다음 화살이 그 자리에서 멈추는 버그?
+    // 아 화난다 시간, 거리 로직 그냥 뺍니다.
     private void CheckForArrival()
     {
         if (targetTransform != null) return; // 타겟이 살아있다면 OnCollisionEnter가 동작
@@ -182,7 +152,7 @@ public class Projectile : MonoBehaviour
         //Debug.Log("거리 or 시간 변수 측정중");
 
         // 0929: 거리로 확인 로직 + 시간이 지나면 삭제되도록 변경
-        if (horizontalDistance < 0.2f || timeElapsed >= flightDuration)
+        if (horizontalDistance < 0.5f || timeElapsed >= flightDuration)
         {
             //gameObject.SetActive(false);
             //Debug.Log("거리 or 시간 변수 조건 충족");
@@ -204,19 +174,18 @@ public class Projectile : MonoBehaviour
     // 살아있는 타겟 공격시 발동
     private void OnTriggerEnter(Collider collision)
     {
-        if (StageManager.Instance.state != StageState.InPlay) return; // '플레이 중' 상태가 아니면, 아무것도 하지 않고 즉시 종료
-
-        Debug.Log("부딪힌 Transform : " + collision.transform);
-        // 부딪힌 상대가 지정한 타겟이 맞는지 확인
-        if ((targetTransform != null && collision.transform == targetTransform))
+        // '플레이 중' 상태가 아니면, 아무것도 하지 않고 즉시 종료
+        if (isBeingReturned || StageManager.Instance.state == StageState.InPlay)
         {
-            // 타겟이 맞다면 데미지를 준다.
-            if (collision.gameObject.TryGetComponent<CharacterStats>(out var status))
+            // 부딪힌 상대가 지정한 타겟이 맞는지 확인
+            if ((targetTransform != null && collision.transform == targetTransform))
             {
-                status.TakeDamage(Instigator, damage);
-
-                Debug.Log("발사체 트리거 닿음");
-                ReturnToPool();
+                // 타겟이 맞다면 데미지를 준다.
+                if (collision.gameObject.TryGetComponent<CharacterStats>(out var status))
+                {
+                    status.TakeDamage(Instigator, damage);
+                    ReturnToPool();
+                }
             }
         }
     }

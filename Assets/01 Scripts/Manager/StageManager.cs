@@ -13,8 +13,6 @@ public class StageManager : Singleton<StageManager>
     public event Action OnStageFail;
     public event Action OnStageClear;
 
-    public event Action OnStageEnd_Immediate;
-
     public static GameData data;
 
     public StageState state = StageState.Ready;
@@ -42,14 +40,12 @@ public class StageManager : Singleton<StageManager>
 
     public void FailStage()
     {
-        OnStageEnd_Immediate?.Invoke();
         Debug.Log("스테이지 실패. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageFail, 3f));
     }
 
     public void StageClear()
     {
-        OnStageEnd_Immediate?.Invoke();
         Debug.Log("스테이지 클리어. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageClear, 3f));
     }
