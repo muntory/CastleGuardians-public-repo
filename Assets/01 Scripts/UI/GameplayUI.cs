@@ -14,11 +14,13 @@ public class GameplayUI : UIBase
     [SerializeField] private TextMeshProUGUI goldText;
     [SerializeField] private Button nextStageBtn;
     [SerializeField] private TMP_Text nextStageText;
+    [SerializeField] private Button cardButton;
 
     protected override void OnOpen()
     {
         base.OnOpen();
         pauseButton.onClick.AddListener(OnPauseButtonClicked);
+        cardButton.onClick.AddListener(DrawCardUIButtonClicked);
         OnStageEnd();
 
         StageManager.Instance.OnGoldChanged += UpdateGoldText;
@@ -83,5 +85,12 @@ public class GameplayUI : UIBase
     private void UpdateGoldText(int newGoldAmount)
     {
         goldText.text = newGoldAmount.ToString();
+    }
+
+    // ============ 카드 
+
+    private void DrawCardUIButtonClicked()
+    {
+        UIManager.Instance.OpenPopupUI<CardDrawUI>();
     }
 }
