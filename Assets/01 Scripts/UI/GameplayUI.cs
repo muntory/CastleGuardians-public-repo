@@ -14,6 +14,8 @@ public class GameplayUI : UIBase
     [SerializeField] private TextMeshProUGUI goldText;
     [SerializeField] private Button nextStageBtn;
     [SerializeField] private TMP_Text nextStageText;
+    [SerializeField] private TextMeshProUGUI speedText;
+    [SerializeField] private Button speedBtn;
 
     protected override void OnOpen()
     {
@@ -26,6 +28,13 @@ public class GameplayUI : UIBase
         StageManager.Instance.OnStageFail += OnStageEnd;
 
         UpdateGoldText(StageManager.data.Gold); // 처음 UI가 켜길 때, 한 번 업데이트
+
+        SpeedManager.Instance.OnSpeedChanged += UpdateSpeedText;
+        speedBtn.onClick.AddListener(OnSpeedButtonClicked);
+
+        OnStageEnd();
+        UpdateGoldText(StageManager.data.Gold);
+        UpdateSpeedText(1.0f); // 기본 배속 1.0f로 텍스트 초기화
     }
 
     protected override void OnClose()
@@ -36,6 +45,11 @@ public class GameplayUI : UIBase
         if (StageManager.IsCreatedInstance()) // StageManager가 파괴되었을 경우를 대비
         {
             StageManager.Instance.OnGoldChanged -= UpdateGoldText;
+        }
+
+        if (SpeedManager.IsCreatedInstance())
+        {
+            SpeedManager.Instance.OnSpeedChanged -= UpdateSpeedText;
         }
     }
 
@@ -76,6 +90,16 @@ public class GameplayUI : UIBase
         nextStageBtn.gameObject.SetActive(true);
         nextStageBtn.onClick.AddListener(OnNextStageButtonClicked);
         nextStageText.text = "NextStage";
+    }
+
+    private void OnSpeedButtonClicked()
+    {
+        SpeedManager.Instance.ToggleSpeed();
+    }
+
+    private void UpdateSpeedText(float newSpeed)
+    {
+        speedText.text = $"x {newSpeed.ToString("F1")}";
     }
 
     // ============ 골드 변경 이벤트
