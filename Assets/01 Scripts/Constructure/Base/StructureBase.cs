@@ -1,4 +1,6 @@
+using DG.Tweening;
 using System;
+using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,24 +10,22 @@ public abstract class StructureBase : CharacterStats
     [SerializeField] private StructureData structureData;
     [SerializeField] protected StructureSO statData; // 정진규: BaseStatusSO 에서 StructureSO로 변경
     [SerializeField] protected InteractionZone interactionZone; // 정진규: 건물도 업그레이드 하려면 필요
-    [SerializeField] Collider structureCollider;
-    [SerializeField] private NavMeshObstacle obstacle;
+    [SerializeField] BoxCollider structureCollider;
+    //    [SerializeField] private NavMeshObstacle obstacle;
+    [SerializeField] NavMeshModifierVolume[] navMeshModifiers;
 
     private GameObject currentModelInstance; // 현재 생성된 건물 오브젝트를 기억(레벨)
                                              //    public int CurrentLevel { get; private set; }
 
-    private Renderer meshRender;
+    private ConstructureModel meshRender;
     public bool isAlive = true;
 
-    private Color materialColor;
 
     protected override void Awake()
     {
         base.Awake();
-        structureCollider = GetComponentInChildren<Collider>();
-        obstacle = GetComponent<NavMeshObstacle>();
-        meshRender = GetComponentInChildren<Renderer>();
-        materialColor = meshRender.material.color;
+        structureCollider = GetComponent<BoxCollider>();
+//        obstacle = GetComponent<NavMeshObstacle>();
     }
 
 
@@ -38,9 +38,9 @@ public abstract class StructureBase : CharacterStats
         data.currentHealth = data.maxHealth;
         structureData.CurrentLevel = 1;
 
-        Revive();
         CopyStatusData(originData);
         UpdateModel();
+        Revive();
     }
 
     public abstract void CopyStatusData(BaseStatusSO statData);
@@ -53,9 +53,6 @@ public abstract class StructureBase : CharacterStats
             // interactionZone.OnInteract += UIManager.Instance.OpenPopupUI<UpgradePopupUI>;
             interactionZone.OnInteract += TryStartUpgrade;
         }
-
-        if (originData != null)
-            BuildEffect();
 
         StageManager.Instance.OnStageClear -= Revive;
         StageManager.Instance.OnStageClear += Revive;
@@ -70,9 +67,6 @@ public abstract class StructureBase : CharacterStats
             interactionZone.OnInteract -= TryStartUpgrade;
         }
 
-        if (originData != null)
-            DestroyEffect();
-        
     }
 
     protected virtual void Update()
@@ -88,7 +82,17 @@ public abstract class StructureBase : CharacterStats
 
     protected virtual void DestroyEffect()
     {
+        Sequence sequence = DOTween.Sequence();
 
+        sequence.Join(transform.DOMoveY(transform.position.y - 6f, 1f).SetEase(Ease.InOutQuad));
+
+        sequence.Join(transform.DOShakePosition(
+            duration: 1f,
+            strength: new Vector3(0.5f, 0f, 0f),
+            vibrato: 10,
+            randomness: 90f,
+            fadeOut: true
+            ));
     }
 
     protected virtual void UpdateEffect()
@@ -96,26 +100,39 @@ public abstract class StructureBase : CharacterStats
 
     }
 
+
+
     protected override void Death()
     {
         base.Death();
         structureCollider.enabled = false;
-        meshRender.material.color = Color.red;
-        obstacle.enabled = false;
+        meshRender?.SetDeActive();
+//        obstacle.enabled = false;
+        foreach(var modifier in navMeshModifiers)
+        {
+            modifier.enabled = false;   
+        }
         tag = "IsDead";
         isAlive = false;
-//        ObjectPoolManager.Instance.ResivePool(gameObject.name, gameObject, StageManager.Instance.Stage.StructureTrans);
-        
+        DestroyEffect();
+
+        StageManager.Instance.Stage.BuildingUpdate(gameObject);
     }
 
     protected override void Revive()
     {
         base.Revive();
         structureCollider.enabled = true;
-        meshRender.material.color = materialColor;
+        meshRender?.SetActive();
         isAlive = true;
-        obstacle.enabled = true;
+        //        obstacle.enabled = true;
+        foreach (var modifier in navMeshModifiers)
+        {
+            modifier.enabled = true;
+        }
         tag = "IsAlive";
+
+        StageManager.Instance.Stage.BuildingUpdate(gameObject);
     }
 
     // 업그레이드 시도 메서드
@@ -184,9 +201,9 @@ public abstract class StructureBase : CharacterStats
         }
 
         int requiredCost = statData.levelProgressionData[structureData.CurrentLevel - 1].upgradeCost;
-        // if (GameManager.Instance.Gold < requiredCost) return;
 
-        ConfirmUpgrade();
+        if (StageManager.Instance.ConsumeGold(requiredCost))
+            ConfirmUpgrade();
     }
 
     // 업그레이드 수락 메서드
@@ -194,8 +211,6 @@ public abstract class StructureBase : CharacterStats
     {
         // todo : 레벨 업 테이블 SO 만들어서 그거 로드해서 사용하는걸로 수정 필요
         int requiredCost = statData.levelProgressionData[structureData.CurrentLevel - 1].upgradeCost;
-
-        // GameManager.Instance.Gold -= requiredCost; (골드 게임매니저에 있을거면)
 
         var upgrade = statData.upgradeData;
         if (upgrade == null) return;
@@ -226,12 +241,23 @@ public abstract class StructureBase : CharacterStats
         Debug.Log(statData);
         string modelKey = statData.levelProgressionData[structureData.CurrentLevel - 1].modelAddressableKey;
 
-        //if (!string.IsNullOrEmpty(modelKey))
-        //{
-        //    //currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, transform);
-        //    //currentModelInstance.transform.localPosition = Vector3.zero;
-        //    //currentModelInstance.transform.localRotation = Quaternion.identity;
-        //}
+
+        if (!string.IsNullOrEmpty(modelKey))
+        {
+            currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, transform);
+            currentModelInstance.transform.localPosition = Vector3.zero;
+            currentModelInstance.transform.localRotation = Quaternion.identity;
+
+            meshRender = currentModelInstance.GetComponent<ConstructureModel>();
+            if(meshRender != null)
+            {
+                meshRender.Initialize();
+                gaugebarUI.offset.y = meshRender.modelY;
+                structureCollider.size = meshRender.modelScale;
+                //                obstacle.size = meshRender.modelScale;
+                navMeshModifiers = meshRender.GetComponentsInChildren<NavMeshModifierVolume>();
+            }
+        }
     }
 
     protected virtual void OnReturnToPool() { }

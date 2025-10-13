@@ -27,9 +27,11 @@ public abstract class AIControllerBase : MonoBehaviour
     public LayerMask StructureLayerMask;
 
     public AISearchType SearchType;
+    [SerializeField]
     protected ISearchStrategy searchStrategy;
 
     protected Collider[] overlaps = new Collider[10];
+    public int searchCount;
 
     public BaseWeapon weapon;
 
@@ -44,13 +46,18 @@ public abstract class AIControllerBase : MonoBehaviour
     protected virtual void OnEnable()
     {
         playerChaseElapseTime = 0f;
-
     }
 
     private void Start()
     {
         Target = searchStrategy.SearchTarget();
 
+
+    }
+
+    public void SetTargetNull()
+    {
+        Target = null;
     }
 
     protected virtual void Update()
@@ -74,7 +81,9 @@ public abstract class AIControllerBase : MonoBehaviour
         if (Target == null)
         {
             Target = searchStrategy.SearchTarget();
+
         }
+
 
         Vector3 dir = Target.position - transform.position;
         dir.y = 0f;
@@ -96,6 +105,7 @@ public abstract class AIControllerBase : MonoBehaviour
             shouldStop = false;
         }
     }
+    
 
     protected virtual void FixedUpdate()
     {
@@ -103,6 +113,46 @@ public abstract class AIControllerBase : MonoBehaviour
         ChaseTarget();
         
     }
+
+    void OnDrawGizmos()
+    {
+        if (agent == null)
+            agent = GetComponent<NavMeshAgent>();
+
+        if (agent == null || agent.path == null)
+            return;
+
+        // 경로가 유효한 경우에만 그림
+        if (agent.hasPath)
+        {
+            if (agent.pathStatus == NavMeshPathStatus.PathPartial)
+            {
+                Gizmos.color = Color.cyan;
+
+            }
+            else if (agent.pathStatus == NavMeshPathStatus.PathInvalid)
+            {
+                Gizmos.color = Color.red;
+            }
+            if (agent.pathStatus == NavMeshPathStatus.PathComplete && agent.pathStatus != NavMeshPathStatus.PathInvalid)
+            {
+                Gizmos.color = Color.green;
+
+            }
+            var path = agent.path;
+
+            // 경로의 각 코너를 순서대로 연결해서 선을 그림
+            Vector3 prevCorner = transform.position;
+            foreach (var corner in path.corners)
+            {
+                Gizmos.DrawLine(prevCorner, corner);
+                Gizmos.DrawSphere(corner, 0.1f); // 코너 포인트 표시
+                prevCorner = corner;
+            }
+        }
+    }
+
+
 
     public void OnHit(Transform instigator)
     {
@@ -136,21 +186,25 @@ public abstract class AIControllerBase : MonoBehaviour
 
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
         int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);
-
+        searchCount = count;
         if (count == 0) return false;
-
-        return true;
+        for(int i = 0; i < searchCount; i++)
+        {
+            if (overlaps[i].transform == Target)
+                return true;
+        }
+        return false;
     }
 
     protected virtual void TryAttack()
     {
         if (attackCoolDown > 0f) return;
-
+/*
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
         int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);
 
         if (count < 1) return;
-
+*/
         if(weapon != null)
         {
             weapon.Attack(Target);

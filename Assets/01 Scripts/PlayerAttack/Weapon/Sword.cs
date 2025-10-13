@@ -22,6 +22,7 @@ public class Sword : BaseWeapon
             attackHitbox = GetComponent<Collider>();
         }
 
+        attackHitbox.enabled = false;
         //attackHitbox.enabled = false; // 시작 시 반드시 꺼두기
         targetsHitThisSwing = new List<Collider>();
         // Todo: 플레이어 애니메이터를 가져오는 로직
