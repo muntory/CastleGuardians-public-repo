@@ -91,6 +91,6 @@ public class GameplayUI : UIBase
 
     private void DrawCardUIButtonClicked()
     {
-        UIManager.Instance.OpenPopupUI<CardDrawUI>();
+        UIManager.Instance.OpenPopupUI<CardMenuUI>();
     }
 }
