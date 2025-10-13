@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class GaugeBarUI : MonoBehaviour
 {
-    [SerializeField] Vector3 offset;
+    [SerializeField] public Vector3 offset;
     [SerializeField] Image fillFront;
     [SerializeField] Image fillBack;
     [SerializeField] Transform fillArea;

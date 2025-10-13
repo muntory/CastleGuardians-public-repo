@@ -27,9 +27,11 @@ public abstract class AIControllerBase : MonoBehaviour
     public LayerMask StructureLayerMask;
 
     public AISearchType SearchType;
+    [SerializeField]
     protected ISearchStrategy searchStrategy;
 
     protected Collider[] overlaps = new Collider[10];
+    public int searchCount;
 
     public BaseWeapon weapon;
 
@@ -44,13 +46,17 @@ public abstract class AIControllerBase : MonoBehaviour
     protected virtual void OnEnable()
     {
         playerChaseElapseTime = 0f;
-
     }
 
     private void Start()
     {
         Target = searchStrategy.SearchTarget();
 
+    }
+
+    public void SetTargetNull()
+    {
+        Target = null;
     }
 
     protected virtual void Update()
@@ -136,21 +142,25 @@ public abstract class AIControllerBase : MonoBehaviour
 
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
         int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);
-
+        searchCount = count;
         if (count == 0) return false;
-
-        return true;
+        for(int i = 0; i < searchCount; i++)
+        {
+            if (overlaps[i].transform == Target)
+                return true;
+        }
+        return false;
     }
 
     protected virtual void TryAttack()
     {
         if (attackCoolDown > 0f) return;
-
+/*
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
         int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);
 
         if (count < 1) return;
-
+*/
         if(weapon != null)
         {
             weapon.Attack(Target);

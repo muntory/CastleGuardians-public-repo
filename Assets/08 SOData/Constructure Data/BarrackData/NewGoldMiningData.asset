@@ -18,11 +18,11 @@ MonoBehaviour:
   prefabKey: 
   levelProgressionData:
   - upgradeCost: 0
-    modelAddressableKey: GoldMining
+    modelAddressableKey: Pref_210000
   - upgradeCost: 0
-    modelAddressableKey: GoldMining
+    modelAddressableKey: Pref_210000
   - upgradeCost: 100
-    modelAddressableKey: GoldMining
+    modelAddressableKey: Pref_210000
   upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}
   AddGoldDropRate: 0
   AddGoldGetRate: 0

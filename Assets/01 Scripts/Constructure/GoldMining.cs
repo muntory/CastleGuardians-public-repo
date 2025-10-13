@@ -17,8 +17,8 @@ public class GoldMining : StructureBase
 
     public override void SetDataSO(StructureSO statData)
     {
-        DestroyEffect();
-
+        //        DestroyEffect();
+        RemoveGoldStat();
         base.SetDataSO(statData);
         
         BuildEffect();
@@ -27,18 +27,35 @@ public class GoldMining : StructureBase
     protected override void BuildEffect()
     {
         base.BuildEffect();
-        
         // 골드 획득량 증가 처리
     }
 
     protected override void DestroyEffect()
     {
         base.DestroyEffect();
-
+        RemoveGoldStat();
         // 골드 획득량 감소 처리
     }
+
+    protected override void Revive()
+    {
+        base.Revive();
+        IncreaseGoldStat();
+    }
+
+    private void IncreaseGoldStat()
+    {
+
+    }
+
+    private void RemoveGoldStat()
+    {
+
+    }
+
     public override void UpgradeApplyConcreteStructure()
     {
+
     }
 }
 

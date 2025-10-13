@@ -29,6 +29,7 @@ public class InteractionZone : MonoBehaviour
         elapsedTime = 0;
         shouldInteract = false;
 
+        transform.rotation = Quaternion.identity;
     }
 
     private void Update()
