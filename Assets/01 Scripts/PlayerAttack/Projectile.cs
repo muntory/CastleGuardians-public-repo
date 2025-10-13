@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// 발사체 이동 로직
@@ -8,6 +9,7 @@ public class Projectile : MonoBehaviour
 {
     public Transform Instigator;
     private Transform weaponTransform;
+    private string poolKey; // 풀링 키
 
     [SerializeField] private Transform targetTransform;      // 현재 타겟의 위치
     private Vector3 startPosition;          // 발사체 시작 위치(플레이어 or 무기)
@@ -18,6 +20,8 @@ public class Projectile : MonoBehaviour
     private float arcHeight;
     private float damage;
 
+    private bool isBeingReturned = false; // 현재 오브젝트 풀에 회수 대기중인지
+
     // 회전 계산 용 변수
     private Vector3 lastPosition;
 
@@ -25,12 +29,29 @@ public class Projectile : MonoBehaviour
     private float flightDuration;            // 전체 이동해야 할 거리
     private float timeElapsed;
 
+    // 웨이브 종료 시 화살 처리 이벤트
+    private void OnEnable()
+    {
+        ProjectileManager.Instance.Register(this);
 
-    public void Initialize(Transform start, Transform target, RangedWeaponSO weaponData, Transform instigator, Transform weaponTransform)
+    }
+
+    private void OnDisable()
+    {
+        if (ProjectileManager.IsCreatedInstance() && !ProjectileManager.Instance.IsClearing)
+        {
+            ProjectileManager.Instance.UnRegister(this);
+        }
+    }
+
+    public void Initialize(Transform start, Transform target, RangedWeaponSO weaponData, Transform instigator, Transform weaponTransform, string key)
     {
         this.transform.position = start.position;
         this.startPosition = start.position;
         this.targetTransform = target;
+
+        this.poolKey = key;
+        isBeingReturned = false;
 
         this.speed = weaponData.ProjectileSpeed;
         this.damage = weaponData.Damage;
@@ -38,9 +59,9 @@ public class Projectile : MonoBehaviour
         this.lastPosition = transform.position;
 
         this.Instigator = instigator;
-        this.weaponTransform = weaponTransform;  
+        this.weaponTransform = weaponTransform;
 
-        if(Instigator.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        if (Instigator.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
             gameObject.layer = LayerMask.NameToLayer("EnemyAttack");
         }
@@ -57,6 +78,8 @@ public class Projectile : MonoBehaviour
             flightDuration = distance / (speed + 0.001f); // 시간 = 거리 / 속력인대 여기서 speed에 0.001f를 더하는 것은
                                                           //만약 speed가 0이 되어도 아주 작은 값을 더해 오류가 발생하는 것을 막음
             timeElapsed = 0f;
+
+            Debug.Log($"[Projectile Init] Speed: {speed}, Distance: {distance}, FlightDuration: {flightDuration}");
         }
     }
 
@@ -68,7 +91,7 @@ public class Projectile : MonoBehaviour
         RotationToTarget();
         CheckForArrival();
     }
-    
+
     // 타겟이 죽었는지 확인, 살아있다면 마지막 위치를 갱신
     private void UpdateTargetPosition()
     {
@@ -150,9 +173,6 @@ public class Projectile : MonoBehaviour
     // 화살이 연달아 두 발 날라갈 때, 한 발 먼저 맞고 죽으면 그 다음 화살이 그 자리에서 멈추는 버그?
     private void CheckForArrival()
     {
-        string name = gameObject.name;
-        name = name.Replace("(Clone)", "");
-
         if (targetTransform != null) return; // 타겟이 살아있다면 OnCollisionEnter가 동작
 
         float horizontalDistance = Vector3.Distance(
@@ -167,20 +187,28 @@ public class Projectile : MonoBehaviour
             //gameObject.SetActive(false);
             //Debug.Log("거리 or 시간 변수 조건 충족");
             //확인 필요 - SMC
-            ObjectPoolManager.Instance.ResivePool(name, gameObject, weaponTransform);
+            ReturnToPool();
         }
+    }
+
+    // 웨이브 종료 시 화살 처리 메서드
+    public void ReturnToPool()
+    {
+        if (isBeingReturned) return; // 이미 회수 절차를 진행했다면
+
+        isBeingReturned = true;
+        ObjectPoolManager.Instance.ResivePool(this.poolKey, gameObject, weaponTransform);
     }
 
 
     // 살아있는 타겟 공격시 발동
     private void OnTriggerEnter(Collider collision)
     {
-        string name = gameObject.name;
-        name = name.Replace("(Clone)", "");
+        if (StageManager.Instance.state != StageState.InPlay) return; // '플레이 중' 상태가 아니면, 아무것도 하지 않고 즉시 종료
 
         Debug.Log("부딪힌 Transform : " + collision.transform);
         // 부딪힌 상대가 지정한 타겟이 맞는지 확인
-        if ((targetTransform != null && collision.transform == targetTransform) )
+        if ((targetTransform != null && collision.transform == targetTransform))
         {
             // 타겟이 맞다면 데미지를 준다.
             if (collision.gameObject.TryGetComponent<CharacterStats>(out var status))
@@ -188,7 +216,7 @@ public class Projectile : MonoBehaviour
                 status.TakeDamage(Instigator, damage);
 
                 Debug.Log("발사체 트리거 닿음");
-                ObjectPoolManager.Instance.ResivePool(name,  gameObject, weaponTransform);
+                ReturnToPool();
             }
         }
     }
