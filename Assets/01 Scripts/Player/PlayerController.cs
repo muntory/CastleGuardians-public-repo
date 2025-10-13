@@ -74,11 +74,13 @@ public class PlayerController : MonoBehaviour
     {
         isDeath = true;
         playerCollider.enabled = false;
+        tag = "IsDead";
     }
 
     private void OnRevive()
     {
         isDeath = false;
         playerCollider.enabled = true;
+        tag = "Player";
     }
 }
