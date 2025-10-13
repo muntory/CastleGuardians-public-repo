@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7143962170385069361}
-  - component: {fileID: 2313937696779601695}
   - component: {fileID: 5700287948918507066}
   - component: {fileID: 5450158671443279334}
   m_Layer: 6
@@ -34,22 +33,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!208 &2313937696779601695
-NavMeshObstacle:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2526425128255999587}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Shape: 1
-  m_Extents: {x: 2, y: 0.5, z: 2}
-  m_MoveThreshold: 0.1
-  m_Carve: 1
-  m_CarveOnlyStationary: 1
-  m_Center: {x: 0, y: 0, z: 0.4}
-  m_TimeToStationary: 0.5
 --- !u!114 &5700287948918507066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74,7 +57,7 @@ MonoBehaviour:
   statData: {fileID: 11400000, guid: fb6d53f31b0850a4bad7061f98727a84, type: 2}
   interactionZone: {fileID: 0}
   structureCollider: {fileID: 0}
-  obstacle: {fileID: 0}
+  navMeshModifiers: []
   isAlive: 1
   currentSpawnCount: 0
   barrackData:

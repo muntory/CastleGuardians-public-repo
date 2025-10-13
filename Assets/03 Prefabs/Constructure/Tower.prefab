@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7143962170385069361}
   - component: {fileID: 5734643578374958214}
-  - component: {fileID: 776012579842471849}
   - component: {fileID: 7433247069215483799}
   m_Layer: 6
   m_Name: Tower
@@ -57,22 +56,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 2, z: 2}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!208 &776012579842471849
-NavMeshObstacle:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2526425128255999587}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Shape: 1
-  m_Extents: {x: 1, y: 1, z: 1}
-  m_MoveThreshold: 0.1
-  m_Carve: 1
-  m_CarveOnlyStationary: 1
-  m_Center: {x: 0, y: 0, z: 0}
-  m_TimeToStationary: 0.5
 --- !u!114 &7433247069215483799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -97,7 +80,7 @@ MonoBehaviour:
   statData: {fileID: 0}
   interactionZone: {fileID: 0}
   structureCollider: {fileID: 0}
-  obstacle: {fileID: 0}
+  navMeshModifiers: []
   isAlive: 1
   currentWeapon: {fileID: 0}
   scanner: {fileID: 0}
