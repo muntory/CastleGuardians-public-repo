@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class UpgradePopupUI : PopupUIBase
 {
     [SerializeField] TMP_Text typeName;
+    [SerializeField] TMP_Text structureLv;
 
     [SerializeField] Image cardImg;
     [SerializeField] TMP_Text cardName;
@@ -55,6 +56,7 @@ public class UpgradePopupUI : PopupUIBase
         if(targetSTructure != null)
         {
             targetSTructure.TryStartUpgrade();
+            UpdateUI(targetSTructure);
         }
     }
 
@@ -84,6 +86,7 @@ public class UpgradePopupUI : PopupUIBase
                 typeName.text = "성벽";
                 break;
         }
+        structureLv.text = $"Lv. {structure.structureData.CurrentLevel}";
 
         // 카드 이미지 로딩 후 적용해주기
 //        cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.GetSO().SpriteID);
@@ -95,19 +98,21 @@ public class UpgradePopupUI : PopupUIBase
         // 소모 골드 적용해주기
         consumeGoldText.text = $"{goldTable.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
 
+        
 
         ColorBlock colors = upgradeButton.colors;
-        if (StageManager.data.Gold < goldTable.GetUpgradeGold(structure.structureData.CurrentLevel))
-        {
-            colors.normalColor = Color.gray;
-            colors.highlightedColor = new Color(0.7f, 0.7f, 0.7f, 1f);
-        }
-        else 
+        if (targetSTructure.IsCanUpgrade())
         {
             colors.normalColor = Color.white;
             colors.highlightedColor = new Color(1f, 1f, 1f, 0.9f);
         }
+        else
+        {
+            colors.normalColor = Color.gray;
+            colors.highlightedColor = new Color(0.7f, 0.7f, 0.7f, 1f);
+        }
         upgradeButton.colors = colors;
+        UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
     }
 
 }
