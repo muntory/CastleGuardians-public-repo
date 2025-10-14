@@ -168,3 +168,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   progressValue: 0
   InteractionTime: 3
+  isVisble: 1
