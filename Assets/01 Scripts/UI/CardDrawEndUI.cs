@@ -17,15 +17,17 @@ public class CardDrawEndUI : PopupUIBase
     public List<GameObject> inventory = new List<GameObject>();
     public Image darkPanel;
 
-    public int drawPoint = 0;
+    public int drawPoint { get; private set; }
     private bool coinUse;
 
-    private void OnEnable()
+
+    public void CoinSetting(bool set,int coin)
     {
         darkPanel.DOFade(0f, 1f).From(1f);
 
-        //코인사용유무 가져오기
-        coinUse = UIManager.Instance.GetUI<CardDrawUI>().coinUse;
+        //코인사용유무 및 드로우 횟수 가져오기
+        coinUse = set;
+        drawPoint = coin;
 
         //카드깡 인벤토리 초기화
         inventory = new List<GameObject>();
@@ -33,7 +35,7 @@ public class CardDrawEndUI : PopupUIBase
         //카드 모두 반납
         foreach (Transform child in cardContentParent)
         {
-            ObjectPoolManager.Instance.ResivePool(child.name,child.gameObject,cardContentParent);
+            ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
         }
 
         Debug.Log("drawPoint : " + drawPoint);
@@ -42,6 +44,7 @@ public class CardDrawEndUI : PopupUIBase
 
         inventory = InventoryInCard();
     }
+
 
     protected override void OnOpen()
     {
