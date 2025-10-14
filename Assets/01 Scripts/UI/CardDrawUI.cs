@@ -14,7 +14,72 @@ public class CardDrawUI : PopupUIBase
     [Header("카드 스크롤 그룹")]
     public Transform cardContentParent; // 카드가 생성될 부모 Transform (Content 오브젝트)
 
-    public bool coinUse {get; set; }
+    public bool coinUse { get; private set; }
+
+    private bool firstCheck = false;
+
+    public void CoinSetting(bool set)
+    {
+        coinUse = set;
+
+        if (!firstCheck)
+        {
+            //카드 모두 가져오기
+            foreach (Transform child in cardContentParent)
+            {
+                ObjectPoolManager.Instance.GetPool(child.name, cardContentParent);
+            }
+
+
+            if (coinUse)
+            {
+                titleText.text = "<color=#98FFCA>코인 뽑기</color>";
+
+            }
+            else if (!coinUse)
+            {
+                titleText.text = "<color=#FFFF00>골드 뽑기</color>";
+
+                //골드만 사용시 L, H 등급 표시 X
+                foreach (Transform child in cardContentParent)
+                {
+                    if (child.name.StartsWith("L") || child.name.StartsWith("H"))
+                        ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
+                }
+            }
+            firstCheck = true;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (firstCheck)
+        {
+            //카드 모두 가져오기
+            foreach (Transform child in cardContentParent)
+            {
+                ObjectPoolManager.Instance.GetPool(child.name, cardContentParent);
+            }
+
+
+            if (coinUse)
+            {
+                titleText.text = "<color=#98FFCA>코인 뽑기</color>";
+
+            }
+            else if (!coinUse)
+            {
+                titleText.text = "<color=#FFFF00>골드 뽑기</color>";
+
+                //골드만 사용시 L, H 등급 표시 X
+                foreach (Transform child in cardContentParent)
+                {
+                    if (child.name.StartsWith("L") || child.name.StartsWith("H"))
+                        ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
+                }
+            }
+        }
+    }
 
     private void Awake()
     {
@@ -29,32 +94,9 @@ public class CardDrawUI : PopupUIBase
         CardSettings();
     }
 
-    private void OnEnable()
-    {
-        //카드 모두 가져오기
-        foreach (Transform child in cardContentParent)
-        {
-            ObjectPoolManager.Instance.GetPool(child.name, cardContentParent);
-        }
 
 
-        if (coinUse)
-        {
-            titleText.text = "<color=#98FFCA>코인 뽑기</color>";
-            
-        }
-        else if (!coinUse)
-        {
-            titleText.text = "<color=#FFFF00>골드 뽑기</color>";
 
-            //골드만 사용시 L, H 등급 표시 X
-            foreach (Transform child in cardContentParent)
-            {
-                if (child.name.StartsWith("L") || child.name.StartsWith("H"))
-                    ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
-            }
-        }
-    }
     private void OnDisable()
     {
         //카드 모두 반납
@@ -122,7 +164,7 @@ public class CardDrawUI : PopupUIBase
 
     private void OnButtonClicked(int set)
     {
-        UIManager.Instance.GetUI<CardDrawEndUI>().drawPoint = set;
+        UIManager.Instance.GetUI<CardDrawEndUI>().CoinSetting(coinUse,set);
         UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
     }
 
