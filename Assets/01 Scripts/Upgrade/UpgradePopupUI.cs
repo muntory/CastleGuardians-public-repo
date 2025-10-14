@@ -18,6 +18,12 @@ public class UpgradePopupUI : PopupUIBase
 
     private UpgradeableObject currentObject;
 
+    private StructureBase targetSTructure;
+    private StructureTableSO goldTable;
+
+    private Color[] enableColors;
+    private Color[] disableColors;
+
     public void Initialize(UpgradeableObject targetObject)
     {
         currentObject = targetObject;
@@ -25,8 +31,13 @@ public class UpgradePopupUI : PopupUIBase
 
     void Start()
     {
-        upgradeButton.onClick.AddListener(OnInteractionFinished);
-        closeButton.onClick.AddListener(OnInteractionFinished); 
+        closeButton.onClick.AddListener(OnInteractionFinished);
+        upgradeButton.onClick.AddListener(TryUpgrade);
+        enableColors = new Color[]
+        {
+            new Color(0xff, 0xff, 0xff)
+        };
+        disableColors = new Color[] { };
     }
 
     void OnInteractionFinished()
@@ -39,8 +50,64 @@ public class UpgradePopupUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    public void UpdateUI()
+    public void TryUpgrade()
     {
-
+        if(targetSTructure != null)
+        {
+            targetSTructure.TryStartUpgrade();
+        }
     }
+
+    public void UpdateUI(StructureBase structure)
+    {
+        targetSTructure = structure;
+        if(goldTable == null)
+        {
+            goldTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
+        }
+        var type = structure.GetType();
+        switch (type.Name)
+        {
+            case "Barrack":
+                typeName.text = "병영";
+                break;
+            case "BasementStructure":
+                typeName.text = "베이스";
+                break;
+            case "GoldMining":
+                typeName.text = "집";
+                break;
+            case "Tower":
+                typeName.text = "포탑";
+                break;
+            case "Wall":
+                typeName.text = "성벽";
+                break;
+        }
+
+        // 카드 이미지 로딩 후 적용해주기
+//        cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.GetSO().SpriteID);
+        // 카드 이름 적용해주기
+        cardName.text = structure.GetSO().CardName;
+        // 카드 설명 적용해주기
+        cardDescription.text = structure.GetSO().CardDesc;
+
+        // 소모 골드 적용해주기
+        consumeGoldText.text = $"{goldTable.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
+
+
+        ColorBlock colors = upgradeButton.colors;
+        if (StageManager.data.Gold < goldTable.GetUpgradeGold(structure.structureData.CurrentLevel))
+        {
+            colors.normalColor = Color.gray;
+            colors.highlightedColor = new Color(0.7f, 0.7f, 0.7f, 1f);
+        }
+        else 
+        {
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(1f, 1f, 1f, 0.9f);
+        }
+        upgradeButton.colors = colors;
+    }
+
 }
