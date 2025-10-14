@@ -53,8 +53,9 @@ public class CardMenuUI : PopupUIBase
 
     private void OnGCButtonClicked(bool set)
     {
-        UIManager.Instance.OpenPopupUI<CardDrawUI>();
         UIManager.Instance.GetUI<CardDrawUI>().coinUse = set;
+        UIManager.Instance.OpenPopupUI<CardDrawUI>();
+        
     }
 
     private void ColorChange()
