@@ -131,5 +131,7 @@ public class GameplayUI : UIBase
     {
         if (targetStructure == null) return;
         UIManager.Instance.OpenPopupUI<UpgradePopupUI>();
+        var ui = UIManager.Instance.GetUI<UpgradePopupUI>();
+        ui.UpdateUI(targetStructure);
     }
 }

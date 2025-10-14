@@ -7,7 +7,7 @@ using UnityEngine.AI;
 public abstract class StructureBase : CharacterStats
 {
 	[Header("Inspector 연결")]
-    [SerializeField] private StructureData structureData;
+    [SerializeField] public StructureData structureData;
     [SerializeField] protected StructureSO statData; // 정진규: BaseStatusSO 에서 StructureSO로 변경
     [SerializeField] protected InteractionZone interactionZone; // 정진규: 건물도 업그레이드 하려면 필요
     [SerializeField] BoxCollider structureCollider;
@@ -28,7 +28,10 @@ public abstract class StructureBase : CharacterStats
 //        obstacle = GetComponent<NavMeshObstacle>();
     }
 
-
+    public StructureSO GetSO()
+    {
+        return statData;
+    }
 
     public virtual void SetDataSO(StructureSO statData) // 정진규: BaseStatusSO 에서 StructureSO로 변경
     {
@@ -37,6 +40,9 @@ public abstract class StructureBase : CharacterStats
         data.maxHealth = statData.maxHealth;
         data.currentHealth = data.maxHealth;
         structureData.CurrentLevel = 1;
+
+        if(interactionZone == null)
+            interactionZone = GetComponentInChildren<InteractionZone>();
 
         CopyStatusData(originData);
         UpdateModel();
@@ -48,10 +54,12 @@ public abstract class StructureBase : CharacterStats
     protected override void OnEnable()
     {
         base.OnEnable();
-        interactionZone = GetComponentInChildren<InteractionZone>();
-        interactionZone.InteractionTime = 0.5f;
+        if (interactionZone == null)
+            interactionZone = GetComponentInChildren<InteractionZone>();
+
         if (interactionZone != null)
         {
+            interactionZone.InteractionTime = 0.5f;
             interactionZone.OnInteract += SetActiveteInteractUI;
             interactionZone.OnInteractionZoneExit += SetDeactiveInteractUI;
             //interactionZone.OnInteract += TryStartUpgrade;
@@ -85,7 +93,8 @@ public abstract class StructureBase : CharacterStats
     {
         if (interactionZone != null)
         {
-            interactionZone.OnInteract -= TryStartUpgrade;
+            interactionZone.OnInteract -= SetActiveteInteractUI;
+            interactionZone.OnInteractionZoneExit -= SetDeactiveInteractUI;
         }
 
     }
@@ -157,7 +166,7 @@ public abstract class StructureBase : CharacterStats
     }
 
     // 업그레이드 시도 메서드
-    private void TryStartUpgrade()
+    public void TryStartUpgrade()
     {
         //if (CurrentLevel >= statData.GetMaxLevel())
         //{
@@ -277,6 +286,9 @@ public abstract class StructureBase : CharacterStats
                 structureCollider.size = meshRender.modelScale;
                 //                obstacle.size = meshRender.modelScale;
                 navMeshModifiers = meshRender.GetComponentsInChildren<NavMeshModifierVolume>();
+            }
+            if(interactionZone != null)
+            {
                 interactionZone.transform.localScale = Vector3.one;
                 interactionZone.transform.rotation = Quaternion.identity;
             }
