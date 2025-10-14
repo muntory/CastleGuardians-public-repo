@@ -643,6 +643,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   typeName: {fileID: 6605179682749025640}
+  structureLv: {fileID: 2511217995419072848}
   cardImg: {fileID: 8039507653461832490}
   cardName: {fileID: 5980111821847330781}
   cardDescription: {fileID: 2128705168004608240}
@@ -783,7 +784,7 @@ GameObject:
   - component: {fileID: 3794191721082122069}
   - component: {fileID: 2511217995419072848}
   m_Layer: 5
-  m_Name: CardName (1)
+  m_Name: Level
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
