@@ -9,18 +9,34 @@ public class GameplayUI : UIBase
     [Header("HUD 그룹")]
     [SerializeField] private GameObject HUDGroup;
 
-    [Header("UI 요소 연결")]
-    [SerializeField] private Button pauseButton;
-    [SerializeField] private TextMeshProUGUI goldText;
-    [SerializeField] private Button nextStageBtn;
-    [SerializeField] private TMP_Text nextStageText;
-    [SerializeField] private TextMeshProUGUI speedText;
-    [SerializeField] private Button speedBtn;
+    [Header("버튼 연결")]
+    [SerializeField] private Button settingsBtn;        // A. 환경 설정
+    [SerializeField] private Button cardManagementBtn;  // B. 카드 관리
+    [SerializeField] private Button reincarnationBtn;   // C. 환생 버튼
+    [SerializeField] private Button speedBtn;           // E. 배속 버튼
+
+    [SerializeField] private Button interactionBtn;     // F. 건물 상호작용
+    [SerializeField] private Button weaponCardBtn;      // G. 무기 카드 변경
+    [SerializeField] private Button commandBtn;         // H. 지휘 버튼(용병 명령)
+    [SerializeField] private Button nextStageBtn;       // I. 다음 스테이지 이동
+
+    [Header("텍스트 연결")]
+    [SerializeField] private TextMeshProUGUI goldText;          // 0. 재화 UI
+    [SerializeField] private TextMeshProUGUI currentStageText;  // D. 현재 스테이지
+    [SerializeField] private TextMeshProUGUI speedText;         // E. 배속 텍스트
+    [SerializeField] private TextMeshProUGUI nextStageText;     // H. 다음 스테이지로 버튼 텍스트
 
     protected override void OnOpen()
     {
         base.OnOpen();
-        pauseButton.onClick.AddListener(OnPauseButtonClicked);
+        settingsBtn.onClick.AddListener(OnSettingsButtonClicked);               // A
+        cardManagementBtn.onClick.AddListener(OnCardManagementButtonClicked);   // B
+        reincarnationBtn.onClick.AddListener(OnReincarnationButtonClicked);     // C
+        speedBtn.onClick.AddListener(OnSpeedButtonClicked);                     // E
+
+        interactionBtn.onClick.AddListener(OnInteractionButtonClicked);    // F
+        weaponCardBtn.onClick.AddListener(OnWeaponCardButtonClicked);        // G
+        commandBtn.onClick.AddListener(OnCommandButtonClicked);           // H
         OnStageEnd();
 
         StageManager.Instance.OnGoldChanged += UpdateGoldText;
@@ -30,7 +46,6 @@ public class GameplayUI : UIBase
         UpdateGoldText(StageManager.data.Gold); // 처음 UI가 켜길 때, 한 번 업데이트
 
         SpeedManager.Instance.OnSpeedChanged += UpdateSpeedText;
-        speedBtn.onClick.AddListener(OnSpeedButtonClicked);
 
         OnStageEnd();
         UpdateGoldText(StageManager.data.Gold);
@@ -40,7 +55,14 @@ public class GameplayUI : UIBase
     protected override void OnClose()
     {
         base.OnClose();
-        pauseButton.onClick.RemoveAllListeners();
+        settingsBtn.onClick.RemoveAllListeners();           // A
+        cardManagementBtn.onClick.RemoveAllListeners();     // B
+        reincarnationBtn.onClick.RemoveAllListeners();      // C
+        speedBtn.onClick.RemoveAllListeners();              // E
+
+        interactionBtn.onClick.RemoveAllListeners();        // F
+        weaponCardBtn.onClick.RemoveAllListeners();         // G
+        commandBtn.onClick.RemoveAllListeners();            // H
 
         if (StageManager.IsCreatedInstance()) // StageManager가 파괴되었을 경우를 대비
         {
@@ -72,11 +94,57 @@ public class GameplayUI : UIBase
         }
     }
 
+    // =============== 버튼 이벤트 ===============
+    
+    // 일시정지 (변경될 예정)
     private void OnPauseButtonClicked()
     {
         UIManager.Instance.OpenPopupUI<PauseUI>();
     }
 
+    // A. 환경 설정
+    private void OnSettingsButtonClicked()
+    {
+        UIManager.Instance.OpenPopupUI<SettingUI>();
+    }
+
+    // B. 카드 관리
+    private void OnCardManagementButtonClicked()
+    {
+        // Todo : 카드를 보관, 뽑기 등등 팝업 UI 활성화
+    }
+
+    // C. 환생
+    private void OnReincarnationButtonClicked()
+    {
+        // Todo : 환생에 대한 팝업 UI 열기 버튼
+    }
+
+    // E. 배속
+    private void OnSpeedButtonClicked()
+    {
+        SpeedManager.Instance.ToggleSpeed();
+    }
+
+    // F. 건물 상호작용
+    private void OnInteractionButtonClicked()
+    {
+        // Todo: 골드 업그레이드, 초기 카드 적용 등, 이동 시 원래 아이콘으로 돌아옴
+    }
+
+    // G. 무기 카드 변경
+    private void OnWeaponCardButtonClicked()
+    {
+        // Todo : 무기 카드 팝업 UI 열기
+    }
+
+    // H. 지휘 버튼(용병 명령)
+    private void OnCommandButtonClicked()
+    {
+        // Todo : 지휘 로직 - 활성화할 때 아이콘 형태 바뀜
+    }
+
+    // I. 다음 스테이지
     private void OnNextStageButtonClicked()
     {
         StageManager.Instance.NextStage();
@@ -92,17 +160,12 @@ public class GameplayUI : UIBase
         nextStageText.text = "NextStage";
     }
 
-    private void OnSpeedButtonClicked()
-    {
-        SpeedManager.Instance.ToggleSpeed();
-    }
+    // ================= 텍스트 변경 =================
 
     private void UpdateSpeedText(float newSpeed)
     {
         speedText.text = $"x {newSpeed.ToString("F1")}";
     }
-
-    // ============ 골드 변경 이벤트
 
     private void UpdateGoldText(int newGoldAmount)
     {
