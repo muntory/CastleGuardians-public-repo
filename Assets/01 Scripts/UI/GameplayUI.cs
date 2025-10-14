@@ -21,7 +21,6 @@ public class GameplayUI : UIBase
     [SerializeField] private Button nextStageBtn;       // I. 다음 스테이지 이동
 
     [Header("텍스트 연결")]
-    [SerializeField] private TextMeshProUGUI goldText;          // 0. 재화 UI
     [SerializeField] private TextMeshProUGUI currentStageText;  // D. 현재 스테이지
     [SerializeField] private TextMeshProUGUI speedText;         // E. 배속 텍스트
     [SerializeField] private TextMeshProUGUI nextStageText;     // H. 다음 스테이지로 버튼 텍스트
@@ -162,13 +161,15 @@ public class GameplayUI : UIBase
 
     // ================= 텍스트 변경 =================
 
+    // E. 배속 텍스트
     private void UpdateSpeedText(float newSpeed)
     {
         speedText.text = $"x {newSpeed.ToString("F1")}";
     }
 
+    // 재화 텍스트
     private void UpdateGoldText(int newGoldAmount)
     {
-        goldText.text = newGoldAmount.ToString();
+        //goldText.text = newGoldAmount.ToString();
     }
 }
