@@ -642,11 +642,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e8c60cd5ec72b46b0ba1cf57c60768, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  panel: {fileID: 3834538038433348490}
   typeName: {fileID: 6605179682749025640}
   structureLv: {fileID: 2511217995419072848}
-  cardImg: {fileID: 8039507653461832490}
-  cardName: {fileID: 5980111821847330781}
-  cardDescription: {fileID: 2128705168004608240}
   CardChangeBtn: {fileID: 3553253250592422458}
   upgradeButton: {fileID: 7579305585542132287}
   consumeGoldText: {fileID: 690493673977782360}
@@ -1460,6 +1458,7 @@ GameObject:
   - component: {fileID: 8041151055783145008}
   - component: {fileID: 7248982712342700802}
   - component: {fileID: 1163906616443596156}
+  - component: {fileID: 3834538038433348490}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -1533,6 +1532,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3834538038433348490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5825321087178796960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0283fc377fa224a4aa44079dc7ec91c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cardImg: {fileID: 8039507653461832490}
+  cardName: {fileID: 5980111821847330781}
+  cardDescription: {fileID: 2128705168004608240}
 --- !u!1 &6020666143213599056
 GameObject:
   m_ObjectHideFlags: 0

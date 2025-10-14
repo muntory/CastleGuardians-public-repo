@@ -1,16 +1,14 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UpgradePopupUI : PopupUIBase
 {
+    [SerializeField] private CardPanel panel;
+
     [SerializeField] TMP_Text typeName;
     [SerializeField] TMP_Text structureLv;
-
-    [SerializeField] Image cardImg;
-    [SerializeField] TMP_Text cardName;
-    [SerializeField] TMP_Text cardDescription;
-
 
     [SerializeField] private Button CardChangeBtn;
     [SerializeField] private Button upgradeButton;
@@ -22,8 +20,6 @@ public class UpgradePopupUI : PopupUIBase
     private StructureBase targetSTructure;
     private StructureTableSO goldTable;
 
-    private Color[] enableColors;
-    private Color[] disableColors;
 
     public void Initialize(UpgradeableObject targetObject)
     {
@@ -34,11 +30,7 @@ public class UpgradePopupUI : PopupUIBase
     {
         closeButton.onClick.AddListener(OnInteractionFinished);
         upgradeButton.onClick.AddListener(TryUpgrade);
-        enableColors = new Color[]
-        {
-            new Color(0xff, 0xff, 0xff)
-        };
-        disableColors = new Color[] { };
+        CardChangeBtn.onClick.AddListener(OnClickCardChange);
     }
 
     void OnInteractionFinished()
@@ -60,13 +52,15 @@ public class UpgradePopupUI : PopupUIBase
         }
     }
 
+    private void OnClickCardChange()
+    {
+        UIManager.Instance.OpenPopupUI<CardSelectUI>();
+        var ui = UIManager.Instance.GetUI<CardSelectUI>();
+        ui.UpdateUI(targetSTructure.GetSO());
+    }
+
     public void UpdateUI(StructureBase structure)
     {
-        targetSTructure = structure;
-        if(goldTable == null)
-        {
-            goldTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
-        }
         var type = structure.GetType();
         switch (type.Name)
         {
@@ -88,18 +82,17 @@ public class UpgradePopupUI : PopupUIBase
         }
         structureLv.text = $"Lv. {structure.structureData.CurrentLevel}";
 
-        // 카드 이미지 로딩 후 적용해주기
-//        cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.GetSO().SpriteID);
-        // 카드 이름 적용해주기
-        cardName.text = structure.GetSO().CardName;
-        // 카드 설명 적용해주기
-        cardDescription.text = structure.GetSO().CardDesc;
+        targetSTructure = structure;
+        if(goldTable == null)
+        {
+            goldTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
+        }
+        panel.UpdateUI(structure.GetSO());
 
         // 소모 골드 적용해주기
         consumeGoldText.text = $"{goldTable.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
 
         
-
         ColorBlock colors = upgradeButton.colors;
         if (targetSTructure.IsCanUpgrade())
         {
