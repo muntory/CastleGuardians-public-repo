@@ -1,5 +1,6 @@
 using ExcelDataReader;
 using Newtonsoft.Json;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -62,14 +63,21 @@ public class ExcelToJsonConverter : EditorWindow
                     var dict = new Dictionary<string, object>();
                     foreach (System.Data.DataColumn col in table.Columns)
                     {
-                        dict[col.ColumnName] = row[col]; // object로 보관
+                        object value = row[col];
+
+                        if (value is double d)
+                        {
+                            if (Math.Abs(d % 1) < double.Epsilon)
+                                value = (int)d;
+                        }
+                        dict[col.ColumnName] = value; // object로 보관
                     }
                     records.Add(dict);
                 }
 
                 // Newtonsoft로 직렬화 (편리하고 유연)
-                var wrapper = new { items = records };
-                string json = JsonConvert.SerializeObject(wrapper, Formatting.Indented);
+                //var wrapper = new { items = records };
+                string json = JsonConvert.SerializeObject(records, Formatting.Indented);
 
                 // 폴더 없으면 생성
                 if (!Directory.Exists(outputJsonPath)) Directory.CreateDirectory(outputJsonPath);
