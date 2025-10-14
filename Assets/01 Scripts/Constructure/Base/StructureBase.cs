@@ -48,16 +48,37 @@ public abstract class StructureBase : CharacterStats
     protected override void OnEnable()
     {
         base.OnEnable();
+        interactionZone = GetComponentInChildren<InteractionZone>();
+        interactionZone.InteractionTime = 0.5f;
         if (interactionZone != null)
         {
-            // interactionZone.OnInteract += UIManager.Instance.OpenPopupUI<UpgradePopupUI>;
-            interactionZone.OnInteract += TryStartUpgrade;
+            interactionZone.OnInteract += SetActiveteInteractUI;
+            interactionZone.OnInteractionZoneExit += SetDeactiveInteractUI;
+            //interactionZone.OnInteract += TryStartUpgrade;
         }
 
         StageManager.Instance.OnStageClear -= Revive;
         StageManager.Instance.OnStageClear += Revive;
         StageManager.Instance.OnStageFail -= Revive;
         StageManager.Instance.OnStageFail += Revive;
+    }
+
+    private void SetActiveteInteractUI()
+    {
+        var upgradePopup = UIManager.Instance.GetUI<GameplayUI>();
+        if (upgradePopup != null)
+        {
+            upgradePopup.ActivateStructureButton(this);
+        }
+    }
+
+    private void SetDeactiveInteractUI()
+    {
+        var upgradePopup = UIManager.Instance.GetUI<GameplayUI>();
+        if (upgradePopup != null)
+        {
+            upgradePopup.DeactiveStructureButton();
+        }
     }
 
     protected virtual void OnDisable()
@@ -256,6 +277,8 @@ public abstract class StructureBase : CharacterStats
                 structureCollider.size = meshRender.modelScale;
                 //                obstacle.size = meshRender.modelScale;
                 navMeshModifiers = meshRender.GetComponentsInChildren<NavMeshModifierVolume>();
+                interactionZone.transform.localScale = Vector3.one;
+                interactionZone.transform.rotation = Quaternion.identity;
             }
         }
     }
