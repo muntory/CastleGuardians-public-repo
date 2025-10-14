@@ -89,6 +89,7 @@ public class GameplayUI : UIBase
         nextStageBtn.gameObject.SetActive(false);
         nextStageText.text = "NextStage";
         nextStageBtn.onClick.RemoveAllListeners();
+        structureBtn.gameObject.SetActive(false);
     }
 
     private void OnStageEnd()
