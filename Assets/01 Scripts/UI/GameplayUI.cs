@@ -115,6 +115,7 @@ public class GameplayUI : UIBase
     {
         goldText.text = newGoldAmount.ToString();
     }
+  
 
     public void ActivateStructureButton(StructureBase structure)
     {

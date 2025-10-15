@@ -2137,8 +2137,8 @@ MonoBehaviour:
   StructureTrans: {fileID: 405843457}
   StructureSeedTrans: {fileID: 1425667615}
   ObjDropTrans: {fileID: 0}
-  playerSurface: {fileID: 533057687}
-  enemySurface: {fileID: 1718743273}
+  playerSurface: {fileID: 0}
+  enemySurface: {fileID: 0}
 --- !u!1 &1396399453
 GameObject:
   m_ObjectHideFlags: 0
