@@ -3,6 +3,7 @@ using System;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using static UnityEngine.Rendering.DebugUI;
 
 public abstract class StructureBase : CharacterStats
 {
@@ -20,6 +21,7 @@ public abstract class StructureBase : CharacterStats
     private ConstructureModel meshRender;
     public bool isAlive = true;
 
+    public StructureTableSO table;
 
     protected override void Awake()
     {
@@ -192,7 +194,7 @@ public abstract class StructureBase : CharacterStats
 
         // 복제된 SO 데이터의 스탯을 직접 수정합니다.
         data.maxHealth += upgrade.maxHealthIncrease;
-        data.currentHealth = statData.maxHealth;
+        data.currentHealth = data.maxHealth;
 
         Debug.Log($"{name.Replace("SO", "(Instance)")} 업그레이드! -> Lv.{structureData.CurrentLevel}");
 
@@ -245,10 +247,10 @@ public abstract class StructureBase : CharacterStats
             if (structureData.CurrentLevel >= StageManager.Instance.Basement.structureData.CurrentLevel)
                 return false;
         }
+        if(table == null)
+            table = DataManager.Instance.GetSOData<StructureTableSO>(399999);
 
-        var UpgradeTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
-
-        var requireGold = UpgradeTable.GetUpgradeGold(structureData.CurrentLevel);
+        var requireGold = table.GetUpgradeGold(structureData.CurrentLevel);
         if(StageManager.data.Gold >= requireGold)
         {
             return true;
