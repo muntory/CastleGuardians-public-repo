@@ -57,6 +57,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20857914b8a4c1c4eb65807660ea048c
+    m_Address: UI/Elements/CardSelectUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 23e031ca8aaa334419eee3abbfe14688
     m_Address: Pref_410001
     m_ReadOnly: 0
@@ -149,6 +154,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8561a66f4b3392d4ab59693f4f618f25
     m_Address: Pref_470000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e87d4a82bbd1fa40be3f6dc617d8f7a
+    m_Address: SO_399999
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
