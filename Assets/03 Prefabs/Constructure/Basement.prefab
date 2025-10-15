@@ -81,6 +81,7 @@ MonoBehaviour:
   structureCollider: {fileID: 5607322925584442562}
   navMeshModifiers: []
   isAlive: 1
+  table: {fileID: 0}
 --- !u!1001 &8434581744335060218
 PrefabInstance:
   m_ObjectHideFlags: 0
