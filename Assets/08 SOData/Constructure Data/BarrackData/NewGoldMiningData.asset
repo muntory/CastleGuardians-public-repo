@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c18ad6bc8e968948ac9864541cd6cf4, type: 3}
   m_Name: NewGoldMiningData
   m_EditorClassIdentifier: 
+  cardGrade: 3
   currentHealth: 30
   maxHealth: 30
   moveSpeed: 0
+  soNumber: 310000
   prefabKey: 
   SpriteID: 
   CardName: 

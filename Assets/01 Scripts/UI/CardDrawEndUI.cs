@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,14 +13,13 @@ public class CardDrawEndUI : PopupUIBase
     [SerializeField] private Button exitButton; // 나가기 버튼
 
     [Header("카드 스크롤 그룹")]
-    [SerializeField] private Transform cardContentParent; // 카드가 생성될 부모 Transform (Content 오브젝트)
+    [SerializeField] private Transform cardContentParent; // 카드가 생성될 부모 Transform 
 
     public List<GameObject> inventory = new List<GameObject>();
     public Image darkPanel;
 
     public int drawPoint { get; private set; }
     private bool coinUse;
-
 
     public void CoinSetting(bool set,int coin)
     {
@@ -94,11 +94,6 @@ public class CardDrawEndUI : PopupUIBase
             else if (child.name.StartsWith("E")) { he++; cardData["E"].Add(child.gameObject); }
             else if (child.name.StartsWith("R")) { re++; cardData["R"].Add(child.gameObject); }
             else if (child.name.StartsWith("C")) { no++; cardData["C"].Add(child.gameObject); }
-
-
-            CardData copyData = child.GetComponent<CardData>();
-            CardGrade grades = copyData.GetCardGrade();
-            Debug.Log(grades);
         }
 
         // 풀 없을시 생성 (카드 껍데기만)
@@ -114,9 +109,6 @@ public class CardDrawEndUI : PopupUIBase
         if (!ObjectPoolManager.Instance.ContainsPool("C_Card", cardContentParent))
             ObjectPoolManager.Instance.CreatePool("C_Card", cardContentParent);
 
-        //도트윈 시퀸스
-        Sequence drawSequence = DOTween.Sequence();
-
         for (int i = 0; i < set; i++)
         {
             //카드 확률
@@ -129,18 +121,27 @@ public class CardDrawEndUI : PopupUIBase
             int randomCardGradeValue = Random.Range(0, cardData[grade].Count);
 
             GameObject cardObj = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
-            
+
+            //카드 스케일 초기화
+            cardObj.transform.localScale = Vector3.one;
+
             CardData cardObjCardData = cardObj.GetComponent<CardData>();
             CardData copyData = cardData[grade][randomCardGradeValue].GetComponent<CardData>();
 
-
-
             cardObjCardData.cardScriptableObject = copyData.cardScriptableObject;
             cardObjCardData.soNumber = copyData.soNumber;
+         }
 
-            drawSequence.Append(cardObj.transform.DOScale(Vector3.one * 1.5f, 0.3f).SetEase(Ease.OutBack));
-            drawSequence.Append(cardObj.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.InBack));
-        }
+        /*
+        foreach (Transform dotweenObj in cardContentParent)
+        {
+            Transform current = dotweenObj;
+
+            current.DOScale(Vector3.one * 1.5f, 0.3f).SetEase(Ease.OutBack).OnComplete(() =>
+            {
+                current.DOScale(Vector3.one, 0.3f).SetEase(Ease.InBack).SetLink(current.gameObject);
+             });
+        }*/
     }
 
     private string CardGrades(float value, bool iscoins)
@@ -206,6 +207,5 @@ public class CardDrawEndUI : PopupUIBase
             }
         }
     }
-
 
 }

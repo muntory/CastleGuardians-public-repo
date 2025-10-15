@@ -22,12 +22,6 @@ public class CardDrawUI : PopupUIBase
 
     private void Awake()
     {
-        //카드 풀 생성
-        ObjectPoolManager.Instance.CreatePool("L_Card", cardContentParent);
-        ObjectPoolManager.Instance.CreatePool("E_Card", cardContentParent);
-        ObjectPoolManager.Instance.CreatePool("R_Card", cardContentParent);
-        ObjectPoolManager.Instance.CreatePool("C_Card", cardContentParent);
-
         //풀로 생성된 카드들 데이터 SO 적용
         CardSettings();
     }
@@ -48,7 +42,7 @@ public class CardDrawUI : PopupUIBase
                 {
                     Debug.Log($"게임오브젝트 액티브 : {child.gameObject.activeSelf} 게임오브젝트 스크립트 유무 : {child.gameObject.GetComponent<CardData>()}");
                     if (child.name.StartsWith("L") || child.name.StartsWith("E"))
-                        if (child.gameObject.GetComponent<CardData>() != null && !child.gameObject.activeSelf)
+                        //if (child.gameObject.GetComponent<CardData>() != null && !child.gameObject.activeSelf)
                             ObjectPoolManager.Instance.GetPool(child.name, cardContentParent);
                 }
 
@@ -80,9 +74,8 @@ public class CardDrawUI : PopupUIBase
 
                 foreach (Transform child in cardContentParent)
                 {
-                    Debug.Log($"게임오브젝트 액티브 : {child.gameObject.activeSelf} 게임오브젝트 스크립트 유무 : {child.gameObject.GetComponent<CardData>()}");
                     if (child.name.StartsWith("L") || child.name.StartsWith("E"))
-                        if(child.gameObject.GetComponent<CardData>() != null && !child.gameObject.activeSelf)
+                        //if(child.gameObject.GetComponent<CardData>() != null && !child.gameObject.activeSelf)
                             ObjectPoolManager.Instance.GetPool(child.name,cardContentParent);
                 }
             }
@@ -162,41 +155,56 @@ public class CardDrawUI : PopupUIBase
 
     private void CardSettings()
     {
-
         foreach (CardGrade grade in Enum.GetValues(typeof(CardGrade)))
         {
             switch (grade)
             {
                 case CardGrade.Legendary:
-                    InputSOData("L_Card", "WallSO", 340000, CardGrade.Legendary);
-                    InputSOData("L_Card", "BarrackSO", 330000, CardGrade.Legendary);
-                    InputSOData("L_Card", "TowerSO", 320000, CardGrade.Legendary);
-                    InputSOData("L_Card", "GoldMiningSO", 310000, CardGrade.Legendary);
+                    if(!ObjectPoolManager.Instance.ContainsPool("L_Card", cardContentParent))
+                        ObjectPoolManager.Instance.CreatePool("L_Card", cardContentParent);
+                    InputSODataStructure("L_Card", "WallSO", 340000, CardGrade.Legendary);
+                    InputSODataStructure("L_Card", "BarrackSO", 330000, CardGrade.Legendary);
+                    InputSODataStructure("L_Card", "TowerSO", 320000, CardGrade.Legendary);
+                    InputSODataStructure("L_Card", "GoldMiningSO", 310000, CardGrade.Legendary);
+                    InputSODataWeapon("L_Card", "Bow", 560001, CardGrade.Legendary);
+                    InputSODataWeapon("L_Card", "Sword", 550002, CardGrade.Legendary);
                     break;
                 case CardGrade.Epic:
-                    InputSOData("E_Card", "WallSO", 340000, CardGrade.Epic);
-                    InputSOData("E_Card", "BarrackSO", 330000, CardGrade.Epic);
-                    InputSOData("E_Card", "TowerSO", 320000, CardGrade.Epic);
-                    InputSOData("E_Card", "GoldMiningSO", 310000, CardGrade.Epic);
+                    if (!ObjectPoolManager.Instance.ContainsPool("E_Card", cardContentParent))
+                        ObjectPoolManager.Instance.CreatePool("E_Card", cardContentParent);
+                    InputSODataStructure("E_Card", "WallSO", 340000, CardGrade.Epic);
+                    InputSODataStructure("E_Card", "BarrackSO", 330000, CardGrade.Epic);
+                    InputSODataStructure("E_Card", "TowerSO", 320000, CardGrade.Epic);
+                    InputSODataStructure("E_Card", "GoldMiningSO", 310000, CardGrade.Epic);
+                    InputSODataWeapon("E_Card", "Bow", 560001, CardGrade.Epic);
+                    InputSODataWeapon("E_Card", "Sword", 550002, CardGrade.Epic);
                     break;
                 case CardGrade.Rare:
-                    InputSOData("R_Card", "WallSO", 340000, CardGrade.Rare);
-                    InputSOData("R_Card", "BarrackSO", 330000, CardGrade.Rare);
-                    InputSOData("R_Card", "TowerSO", 320000, CardGrade.Rare);
-                    InputSOData("R_Card", "GoldMiningSO", 310000, CardGrade.Rare);
+                    if (!ObjectPoolManager.Instance.ContainsPool("R_Card", cardContentParent))
+                        ObjectPoolManager.Instance.CreatePool("R_Card", cardContentParent);
+                    InputSODataStructure("R_Card", "WallSO", 340000, CardGrade.Rare);
+                    InputSODataStructure("R_Card", "BarrackSO", 330000, CardGrade.Rare);
+                    InputSODataStructure("R_Card", "TowerSO", 320000, CardGrade.Rare);
+                    InputSODataStructure("R_Card", "GoldMiningSO", 310000, CardGrade.Rare);
+                    InputSODataWeapon("R_Card", "Bow", 560001, CardGrade.Rare);
+                    InputSODataWeapon("R_Card", "Sword", 550002, CardGrade.Rare);
                     break;
                 case CardGrade.Common:
-                    InputSOData("C_Card", "WallSO", 340000, CardGrade.Common);
-                    InputSOData("C_Card", "BarrackSO", 330000, CardGrade.Common);
-                    InputSOData("C_Card", "TowerSO", 320000, CardGrade.Common);
-                    InputSOData("C_Card", "GoldMiningSO", 310000, CardGrade.Common);
+                    if (!ObjectPoolManager.Instance.ContainsPool("C_Card", cardContentParent))
+                        ObjectPoolManager.Instance.CreatePool("C_Card", cardContentParent);
+                    InputSODataStructure("C_Card", "WallSO", 340000, CardGrade.Common);
+                    InputSODataStructure("C_Card", "BarrackSO", 330000, CardGrade.Common);
+                    InputSODataStructure("C_Card", "TowerSO", 320000, CardGrade.Common);
+                    InputSODataStructure("C_Card", "GoldMiningSO", 310000, CardGrade.Common);
+                    InputSODataWeapon("C_Card", "Bow", 560001, CardGrade.Common);
+                    InputSODataWeapon("C_Card", "Sword", 550002, CardGrade.Common);
                     break;
             }
         }
     }
 
-    //카드 데이터 집어넣고 생성
-    private void InputSOData(string getpoolname,string classname,int sonumber,CardGrade cardgrade)
+    //카드 데이터 집어넣고 생성 건물쪽
+    private void InputSODataStructure(string getpoolname,string classname,int sonumber,CardGrade cardgrade)
     {
         StructureSO so = null;
         switch (classname)
@@ -228,10 +236,40 @@ public class CardDrawUI : PopupUIBase
         GameObject cardObj = ObjectPoolManager.Instance.GetPool(getpoolname, cardContentParent);
         CardData cardData = cardObj.GetComponent<CardData>();
 
-        cardData.soNumber = sonumber;
+        cardData.soNumber = so.soNumber;
         so.cardGrade = cardgrade;
         cardData.cardScriptableObject = so;
 
     }
 
+    private void InputSODataWeapon(string getpoolname, string classname, int sonumber, CardGrade cardgrade)
+    {
+        BaseWeaponSO so = null;
+        switch (classname)
+        {
+            //여러 무기 추가시 필요
+            case "Bow":
+                so = Instantiate(DataManager.Instance.GetSOData<RangedWeaponSO>(sonumber));
+                break;
+            case "Sword":
+                so = Instantiate(DataManager.Instance.GetSOData<MeleeWeaponSO>(sonumber));
+                break;
+            default:
+                return;
+        }
+
+        if (so == null)
+        {
+            Debug.LogError($"그거 못찾음 : {classname}, id: {sonumber}");
+            return;
+        }
+
+        GameObject cardObj = ObjectPoolManager.Instance.GetPool(getpoolname, cardContentParent);
+        CardData cardData = cardObj.GetComponent<CardData>();
+
+        cardData.soNumber = so.soNumber;
+        so.cardGrade = cardgrade;
+        cardData.cardScriptableObject = so;
+
+    }
 }
