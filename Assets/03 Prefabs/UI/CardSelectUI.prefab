@@ -136,6 +136,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1007871979530196959}
   - component: {fileID: 5139039183451354330}
+  - component: {fileID: 5472400812734781460}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -160,7 +161,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -0.000030517578, y: -0.000061035156}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -183, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5139039183451354330
 MonoBehaviour:
@@ -175,7 +176,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_HorizontalFit: 0
-  m_VerticalFit: 2
+  m_VerticalFit: 1
+--- !u!114 &5472400812734781460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253987651591189190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 50
+    m_Right: 0
+    m_Top: 10
+    m_Bottom: 10
+  m_ChildAlignment: 0
+  m_StartCorner: 0
+  m_StartAxis: 0
+  m_CellSize: {x: 100, y: 150}
+  m_Spacing: {x: 10, y: 10}
+  m_Constraint: 0
+  m_ConstraintCount: 2
 --- !u!1 &357542415480474657
 GameObject:
   m_ObjectHideFlags: 0
@@ -436,6 +461,8 @@ MonoBehaviour:
   closeBtn: {fileID: 2831311480002482952}
   applyBtn: {fileID: 8159689479570793009}
   invenTrans: {fileID: 1007871979530196959}
+  cardPrefID: UI_Card
+  cardCnt: 50
 --- !u!1 &1181381842885406079
 GameObject:
   m_ObjectHideFlags: 0
