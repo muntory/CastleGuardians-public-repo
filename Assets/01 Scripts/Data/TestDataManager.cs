@@ -17,6 +17,15 @@ public class TestDataManager : MonoBehaviour
             }
 
             await DataLoadManager.Instance.SaveJsonAsync<List<DataTest>>("test", dataTest);
+
+            DataLoadManager.Instance.RegisterTable<DataTest>(dataTest);
+
+            var data = DataLoadManager.Instance.GetData<DataTest>(123);
+            if (data != null)
+            {
+                Debug.Log("data is alive");
+                Debug.Log($"{data.ID}: {data.Name}");
+            }
         }
 
         
