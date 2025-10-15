@@ -373,7 +373,6 @@ GameObject:
   - component: {fileID: 7676927493473006895}
   - component: {fileID: 59926040265166864}
   - component: {fileID: 2559745312419826078}
-  - component: {fileID: 1082524285625176962}
   m_Layer: 5
   m_Name: Exit_Txt
   m_TagString: Untagged
@@ -498,18 +497,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &1082524285625176962
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1540345669260358041}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43421dfe5e1f0d5419d1e5cba3eb0883, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1720939787969056431
 GameObject:
   m_ObjectHideFlags: 0
@@ -1333,7 +1320,6 @@ GameObject:
   - component: {fileID: 7891309160193859768}
   - component: {fileID: 1379284680049322039}
   - component: {fileID: 2843733237421587942}
-  - component: {fileID: 1347419931323469964}
   m_Layer: 5
   m_Name: Setting_Txt
   m_TagString: Untagged
@@ -1458,18 +1444,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &1347419931323469964
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7763736177956859277}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43421dfe5e1f0d5419d1e5cba3eb0883, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &8263279216232951534
 GameObject:
   m_ObjectHideFlags: 0
@@ -1481,7 +1455,6 @@ GameObject:
   - component: {fileID: 2447472720444047040}
   - component: {fileID: 5275065753257722380}
   - component: {fileID: 4464493468489865447}
-  - component: {fileID: 7603722426711136634}
   m_Layer: 5
   m_Name: Retry_Txt
   m_TagString: Untagged
@@ -1606,15 +1579,3 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &7603722426711136634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8263279216232951534}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43421dfe5e1f0d5419d1e5cba3eb0883, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

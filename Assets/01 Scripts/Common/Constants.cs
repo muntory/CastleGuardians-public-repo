@@ -21,6 +21,14 @@ public enum AISearchType
     Enemy
 }
 
+public enum CardGrade
+{
+    Legendary,
+    Epic,
+    Rare,
+    Common
+}
+
 
 public static class Path
 {
