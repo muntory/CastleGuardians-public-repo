@@ -16,4 +16,7 @@ public class GameData
     public int ConsumeGolds;    // 사용한 총 골드
 
     public int getGoldCurrentStage;
+
+    public float AddGoldDropRate;
+    public float AddGoldGetRate;
 }
