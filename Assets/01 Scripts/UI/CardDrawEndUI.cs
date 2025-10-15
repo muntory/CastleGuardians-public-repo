@@ -130,7 +130,7 @@ public class CardDrawEndUI : PopupUIBase
 
             cardObjCardData.cardScriptableObject = copyData.cardScriptableObject;
             cardObjCardData.soNumber = copyData.soNumber;
-         }
+        }
 
         /*
         foreach (Transform dotweenObj in cardContentParent)

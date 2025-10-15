@@ -256,6 +256,7 @@ MonoBehaviour:
   oneButton: {fileID: 4802800016987453965}
   tenButton: {fileID: 4289059072039311909}
   cardContentParent: {fileID: 6705528809712924540}
+  scrollRect: {fileID: 2120328462953085697}
 --- !u!1 &533346019610639746
 GameObject:
   m_ObjectHideFlags: 0
