@@ -54,11 +54,11 @@ public class SettingUI : PopupUIBase
         bgmMuteBtn.onClick.AddListener(ToggleBgmMute);
         bgmSlider.onValueChanged.AddListener(OnBgmSliderChanged);
 
-        sfxMuteBtn.onClick.AddListener(ToggleSfxMute);
-        sfxSlider.onValueChanged.AddListener(OnSfxSliderChanged);
+        //sfxMuteBtn.onClick.AddListener(ToggleSfxMute);
+        //sfxSlider.onValueChanged.AddListener(OnSfxSliderChanged);
 
-        frameLeftBtn.onClick.AddListener(() => ChangeFrameRate(-1));
-        frameRightBtn.onClick.AddListener(() => ChangeFrameRate(1));
+        //frameLeftBtn.onClick.AddListener(() => ChangeFrameRate(-1));
+        //frameRightBtn.onClick.AddListener(() => ChangeFrameRate(1));
         
         backButton.onClick.AddListener(OnBackButtonClicked);
 
