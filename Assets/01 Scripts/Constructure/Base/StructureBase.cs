@@ -7,7 +7,7 @@ using UnityEngine.AI;
 public abstract class StructureBase : CharacterStats
 {
 	[Header("Inspector 연결")]
-    [SerializeField] public StructureData structureData;
+    [SerializeField] private StructureData structureData;
     [SerializeField] protected StructureSO statData; // 정진규: BaseStatusSO 에서 StructureSO로 변경
     [SerializeField] protected InteractionZone interactionZone; // 정진규: 건물도 업그레이드 하려면 필요
     [SerializeField] BoxCollider structureCollider;
@@ -28,10 +28,7 @@ public abstract class StructureBase : CharacterStats
 //        obstacle = GetComponent<NavMeshObstacle>();
     }
 
-    public StructureSO GetSO()
-    {
-        return statData;
-    }
+
 
     public virtual void SetDataSO(StructureSO statData) // 정진규: BaseStatusSO 에서 StructureSO로 변경
     {
@@ -40,9 +37,6 @@ public abstract class StructureBase : CharacterStats
         data.maxHealth = statData.maxHealth;
         data.currentHealth = data.maxHealth;
         structureData.CurrentLevel = 1;
-
-        if(interactionZone == null)
-            interactionZone = GetComponentInChildren<InteractionZone>();
 
         CopyStatusData(originData);
         UpdateModel();
@@ -54,15 +48,10 @@ public abstract class StructureBase : CharacterStats
     protected override void OnEnable()
     {
         base.OnEnable();
-        if (interactionZone == null)
-            interactionZone = GetComponentInChildren<InteractionZone>();
-
         if (interactionZone != null)
         {
-            interactionZone.InteractionTime = 0.5f;
-            interactionZone.OnInteract += SetActiveteInteractUI;
-            interactionZone.OnInteractionZoneExit += SetDeactiveInteractUI;
-            //interactionZone.OnInteract += TryStartUpgrade;
+            // interactionZone.OnInteract += UIManager.Instance.OpenPopupUI<UpgradePopupUI>;
+            interactionZone.OnInteract += TryStartUpgrade;
         }
 
         StageManager.Instance.OnStageClear -= Revive;
@@ -71,30 +60,11 @@ public abstract class StructureBase : CharacterStats
         StageManager.Instance.OnStageFail += Revive;
     }
 
-    private void SetActiveteInteractUI()
-    {
-        var upgradePopup = UIManager.Instance.GetUI<GameplayUI>();
-        if (upgradePopup != null)
-        {
-            upgradePopup.ActivateStructureButton(this);
-        }
-    }
-
-    private void SetDeactiveInteractUI()
-    {
-        var upgradePopup = UIManager.Instance.GetUI<GameplayUI>();
-        if (upgradePopup != null)
-        {
-            upgradePopup.DeactiveStructureButton();
-        }
-    }
-
     protected virtual void OnDisable()
     {
         if (interactionZone != null)
         {
-            interactionZone.OnInteract -= SetActiveteInteractUI;
-            interactionZone.OnInteractionZoneExit -= SetDeactiveInteractUI;
+            interactionZone.OnInteract -= TryStartUpgrade;
         }
 
     }
@@ -166,16 +136,74 @@ public abstract class StructureBase : CharacterStats
     }
 
     // 업그레이드 시도 메서드
-    public void TryStartUpgrade()
+    private void TryStartUpgrade()
     {
-        var UpgradeTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
-        var requireGold = UpgradeTable.GetUpgradeGold(structureData.CurrentLevel);
+        //if (CurrentLevel >= statData.GetMaxLevel())
+        //{
+        //    Debug.Log("최고 레벨입니다.");
+        //    return;
+        //}
 
-        if (IsCanUpgrade())
+        //int nextLevel = CurrentLevel + 1;
+
+        //if (nextLeve >= PlayerBaseManager.Instance.CurrentBaseLevel)
+        //{
+        //    Debug.Log("베이스 레벨이 낮아 업그레이드할 수 없습니다.");
+        //    return;
+        //}
+
+        //int requiredCost = statData.levelProgressionData[CurrentLevel - 1].upgradeCost;
+        //// if (GameManager.Instance.Gold < requiredCost) return;
+
+        //ConfirmUpgrade();
+
+        // --- 디버깅 코드 추가 ---
+        Debug.Log("===== 업그레이드 시도 시작 =====");
+
+        if (statData == null)
         {
-            StageManager.Instance.ConsumeGold(requireGold);
-            ConfirmUpgrade();
+            Debug.LogError("오류 원인: statData가 null입니다!");
+            return;
         }
+        else
+        {
+            Debug.Log($"성공: statData는 '{statData.name}' 입니다.");
+        }
+
+        if (PlayerBaseManager.Instance == null)
+        {
+            Debug.LogError("오류 원인: PlayerBaseManager.Instance가 null입니다! 씬에 없거나, 비활성화 상태이거나, 실행 순서가 늦습니다.");
+            return;
+        }
+        else
+        {
+            Debug.Log($"성공: PlayerBaseManager.Instance는 '{PlayerBaseManager.Instance.gameObject.name}' 오브젝트에 있습니다.");
+        }
+
+        Debug.Log("===== 모든 변수 확인 완료, 업그레이드 로직 실행 =====");
+        // --- 디버깅 코드 끝 ---
+
+
+        // 더 이상 다음 레벨 건물이 없을 때
+        if (structureData.CurrentLevel >= statData.GetMaxLevel())
+        {
+            Debug.Log("최고 레벨입니다.");
+            return;
+        }
+
+        int nextLevel = structureData.CurrentLevel + 1;
+
+        // 베이스 건물의 레벨이 부족할 때
+        if (nextLevel >= PlayerBaseManager.Instance.CurrentBaseLevel)
+        {
+            Debug.Log($"베이스 레벨이 부족합니다. (필요 베이스 레벨: {statData.GetMaxLevel()})"); // 여기를 GetMaxLevel()로 변경하는 것이 더 명확할 수 있습니다.
+            return;
+        }
+
+        int requiredCost = statData.levelProgressionData[structureData.CurrentLevel - 1].upgradeCost;
+
+        if (StageManager.Instance.ConsumeGold(requiredCost))
+            ConfirmUpgrade();
     }
 
     // 업그레이드 수락 메서드
@@ -226,35 +254,13 @@ public abstract class StructureBase : CharacterStats
                 meshRender.Initialize();
                 gaugebarUI.offset.y = meshRender.modelY;
                 structureCollider.size = meshRender.modelScale;
+                //                obstacle.size = meshRender.modelScale;
                 navMeshModifiers = meshRender.GetComponentsInChildren<NavMeshModifierVolume>();
-            }
-            if(interactionZone != null)
-            {
-                interactionZone.transform.localScale = Vector3.one;
-                interactionZone.transform.rotation = Quaternion.identity;
             }
         }
     }
 
     protected virtual void OnReturnToPool() { }
-
-    public bool IsCanUpgrade()
-    {
-        if(this is not BasementStructure)
-        {
-            if (structureData.CurrentLevel >= StageManager.Instance.Basement.structureData.CurrentLevel)
-                return false;
-        }
-
-        var UpgradeTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
-
-        var requireGold = UpgradeTable.GetUpgradeGold(structureData.CurrentLevel);
-        if(StageManager.data.Gold >= requireGold)
-        {
-            return true;
-        }
-        return false;
-    }
 }
 [Serializable]
 public struct StructureData

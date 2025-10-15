@@ -38,6 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
+  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571376, b: 0.3069224, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -153,9 +154,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StructureTrans: {fileID: 1410203836}
   StructureSeedTrans: {fileID: 1410203836}
-  ObjDropTrans: {fileID: 0}
-  playerSurface: {fileID: 0}
-  enemySurface: {fileID: 0}
 --- !u!4 &253199178
 Transform:
   m_ObjectHideFlags: 0
@@ -303,12 +301,12 @@ MonoBehaviour:
   m_RequiresColorTexture: 0
   m_Version: 2
   m_TaaSettings:
-    m_Quality: 3
-    m_FrameInfluence: 0.1
-    m_JitterScale: 1
-    m_MipBias: 0
-    m_VarianceClampScale: 0.9
-    m_ContrastAdaptiveSharpening: 0
+    quality: 3
+    frameInfluence: 0.1
+    jitterScale: 1
+    mipBias: 0
+    varianceClampScale: 0.9
+    contrastAdaptiveSharpening: 0
 --- !u!114 &330585550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1020,19 +1018,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   originData: {fileID: 0}
-  data:
+  structureData:
     currentHealth: 0
     maxHealth: 0
-    moveSpeed: 0
-  model: {fileID: 0}
-  gaugebarUI: {fileID: 0}
-  structureData:
     CurrentLevel: 0
   statData: {fileID: 0}
   interactionZone: {fileID: 0}
-  structureCollider: {fileID: 0}
-  navMeshModifiers: []
-  isAlive: 1
 --- !u!4 &1682616522 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 932154220346713607, guid: a92b1c6607e64fb43b8f81df88f957e2,
