@@ -10,6 +10,7 @@ public class EnemyController : CharacterStats
     [SerializeField] private Rigidbody body;
     [SerializeField] private Transform weaponTrans;
     private EnemyData enemyData;
+    private bool isDead = false;
     BaseWeapon weapon;
     Collider col;
 
@@ -27,6 +28,7 @@ public class EnemyController : CharacterStats
     [SerializeField] private int spawnWaveIndex;
     public void Initialize(int spawnWaveIndex)
     {
+        isDead  = false;
         this.spawnWaveIndex = spawnWaveIndex;
         data.currentHealth = data.maxHealth;
         enemyData = originData as EnemyData;
@@ -58,6 +60,10 @@ public class EnemyController : CharacterStats
 
     protected override void Death()
     {
+        if (isDead) return;
+        isDead = true;
+        col.enabled = false;
+        
         base.Death();
 
         float downTiem = 0.5f;
@@ -74,9 +80,5 @@ public class EnemyController : CharacterStats
 
             OnDeathStageHandler?.Invoke(spawnWaveIndex, gameObject);
         });
-
-
     }
-
-
 }
