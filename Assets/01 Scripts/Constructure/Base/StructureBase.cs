@@ -209,7 +209,6 @@ public abstract class StructureBase : CharacterStats
         {
             Destroy(currentModelInstance); // 오브젝트 풀로 교체 필요?
         }
-        Debug.Log(statData);
         string modelKey = statData.levelProgressionData[structureData.CurrentLevel - 1].modelAddressableKey;
 
 
