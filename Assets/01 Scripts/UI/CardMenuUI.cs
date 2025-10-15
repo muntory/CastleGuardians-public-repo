@@ -12,13 +12,6 @@ public class CardMenuUI : PopupUIBase
     [SerializeField] private Button coinButton; // 코인
     [SerializeField] private Button exitButton; // 나가기 버튼
 
-    private float colorTime = 1f;
-
-    void OnEnable()
-    {
-        InvokeRepeating("ColorChange", 0f, 1f);
-        titleText.transform.DOScale(1.1f, 1f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine);
-    }
 
     void OnDisable()
     {
@@ -59,11 +52,5 @@ public class CardMenuUI : PopupUIBase
 
     }
 
-    private void ColorChange()
-    {
-        titleText.DOColor(new Color(Random.value, Random.value, Random.value), colorTime)
-                 .SetEase(Ease.Linear);
-       
-    }
 
 }

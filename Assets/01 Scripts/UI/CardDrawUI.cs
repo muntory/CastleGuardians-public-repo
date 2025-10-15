@@ -1,6 +1,6 @@
 using System;
+using System.Collections;
 using TMPro;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +15,7 @@ public class CardDrawUI : PopupUIBase
 
     [Header("카드 스크롤 그룹")]
     public Transform cardContentParent; // 카드가 생성될 부모 Transform (Content 오브젝트)
+    [SerializeField] private ScrollRect scrollRect;
 
     public bool coinUse { get; private set; }
 
@@ -23,7 +24,8 @@ public class CardDrawUI : PopupUIBase
     private void Awake()
     {
         //풀로 생성된 카드들 데이터 SO 적용
-        CardSettings();
+        CardSetting();
+
     }
 
     public void CoinSetting(bool set)
@@ -64,6 +66,7 @@ public class CardDrawUI : PopupUIBase
 
     private void OnEnable()
     {
+        scrollRect.normalizedPosition = new Vector2(0, 1);
         if (!firstCheck) return;
 
         if (firstCheck)
@@ -153,123 +156,86 @@ public class CardDrawUI : PopupUIBase
         UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
     }
 
-    private void CardSettings()
+    private void CardSetting()
+    {
+        StartCoroutine(InitializeCardPools());
+    }
+    
+    private IEnumerator InitializeCardPools()
     {
         foreach (CardGrade grade in Enum.GetValues(typeof(CardGrade)))
         {
-            switch (grade)
-            {
-                case CardGrade.Legendary:
-                    if(!ObjectPoolManager.Instance.ContainsPool("L_Card", cardContentParent))
-                        ObjectPoolManager.Instance.CreatePool("L_Card", cardContentParent);
-                    InputSODataStructure("L_Card", "WallSO", 340000, CardGrade.Legendary);
-                    InputSODataStructure("L_Card", "BarrackSO", 330000, CardGrade.Legendary);
-                    InputSODataStructure("L_Card", "TowerSO", 320000, CardGrade.Legendary);
-                    InputSODataStructure("L_Card", "GoldMiningSO", 310000, CardGrade.Legendary);
-                    InputSODataWeapon("L_Card", "Bow", 560001, CardGrade.Legendary);
-                    InputSODataWeapon("L_Card", "Sword", 550002, CardGrade.Legendary);
-                    break;
-                case CardGrade.Epic:
-                    if (!ObjectPoolManager.Instance.ContainsPool("E_Card", cardContentParent))
-                        ObjectPoolManager.Instance.CreatePool("E_Card", cardContentParent);
-                    InputSODataStructure("E_Card", "WallSO", 340000, CardGrade.Epic);
-                    InputSODataStructure("E_Card", "BarrackSO", 330000, CardGrade.Epic);
-                    InputSODataStructure("E_Card", "TowerSO", 320000, CardGrade.Epic);
-                    InputSODataStructure("E_Card", "GoldMiningSO", 310000, CardGrade.Epic);
-                    InputSODataWeapon("E_Card", "Bow", 560001, CardGrade.Epic);
-                    InputSODataWeapon("E_Card", "Sword", 550002, CardGrade.Epic);
-                    break;
-                case CardGrade.Rare:
-                    if (!ObjectPoolManager.Instance.ContainsPool("R_Card", cardContentParent))
-                        ObjectPoolManager.Instance.CreatePool("R_Card", cardContentParent);
-                    InputSODataStructure("R_Card", "WallSO", 340000, CardGrade.Rare);
-                    InputSODataStructure("R_Card", "BarrackSO", 330000, CardGrade.Rare);
-                    InputSODataStructure("R_Card", "TowerSO", 320000, CardGrade.Rare);
-                    InputSODataStructure("R_Card", "GoldMiningSO", 310000, CardGrade.Rare);
-                    InputSODataWeapon("R_Card", "Bow", 560001, CardGrade.Rare);
-                    InputSODataWeapon("R_Card", "Sword", 550002, CardGrade.Rare);
-                    break;
-                case CardGrade.Common:
-                    if (!ObjectPoolManager.Instance.ContainsPool("C_Card", cardContentParent))
-                        ObjectPoolManager.Instance.CreatePool("C_Card", cardContentParent);
-                    InputSODataStructure("C_Card", "WallSO", 340000, CardGrade.Common);
-                    InputSODataStructure("C_Card", "BarrackSO", 330000, CardGrade.Common);
-                    InputSODataStructure("C_Card", "TowerSO", 320000, CardGrade.Common);
-                    InputSODataStructure("C_Card", "GoldMiningSO", 310000, CardGrade.Common);
-                    InputSODataWeapon("C_Card", "Bow", 560001, CardGrade.Common);
-                    InputSODataWeapon("C_Card", "Sword", 550002, CardGrade.Common);
-                    break;
-            }
+            string cardName = $"{grade.ToString()[0]}_Card";
+
+            if (!ObjectPoolManager.Instance.ContainsPool(cardName, cardContentParent))
+                ObjectPoolManager.Instance.CreatePool(cardName, cardContentParent);
+
+            yield return null;
+
+            yield return InputSODataStructure(cardName, grade, "WallSO", 340000);
+            yield return InputSODataStructure(cardName, grade, "BarrackSO", 330000);
+            yield return InputSODataStructure(cardName, grade, "TowerSO", 320000);
+            yield return InputSODataStructure(cardName, grade, "GoldMiningSO", 310000);
+
+            // 무기
+            yield return InputSODataWeapon(cardName, grade, "Bow", 560001);
+            yield return InputSODataWeapon(cardName, grade, "Sword", 550002);
+
+            // 추가 대기 - 각 등급 처리 후 약간의 여유
+            yield return new WaitForSeconds(0.001f);
+            scrollRect.normalizedPosition = new Vector2(0, 1);
         }
     }
 
     //카드 데이터 집어넣고 생성 건물쪽
-    private void InputSODataStructure(string getpoolname,string classname,int sonumber,CardGrade cardgrade)
+    private IEnumerator InputSODataStructure(string getpoolname, CardGrade grade, string classname, int sonumber)
     {
-        StructureSO so = null;
-        switch (classname)
-
+        StructureSO so = classname switch
         {
-            //베이스 SO 추가 해야함
-            case "WallSO":
-                so = Instantiate(DataManager.Instance.GetSOData<WallSO>(sonumber));
-                break;
-            case "GoldMiningSO":
-                so = Instantiate(DataManager.Instance.GetSOData<GoldMiningSO>(sonumber));
-                break;
-            case "TowerSO":
-                so = Instantiate(DataManager.Instance.GetSOData<TowerSO>(sonumber));
-                break;
-            case "BarrackSO":
-                so = Instantiate(DataManager.Instance.GetSOData<BarrackSO>(sonumber));
-                break;
-            default: 
-                return;
-        }
+            "WallSO" => Instantiate(DataManager.Instance.GetSOData<WallSO>(sonumber)),
+            "GoldMiningSO" => Instantiate(DataManager.Instance.GetSOData<GoldMiningSO>(sonumber)),
+            "TowerSO" => Instantiate(DataManager.Instance.GetSOData<TowerSO>(sonumber)),
+            "BarrackSO" => Instantiate(DataManager.Instance.GetSOData<BarrackSO>(sonumber)),
+            _ => null
+        };
 
         if (so == null)
         {
             Debug.LogError($"그거 못찾음 : {classname}, id: {sonumber}");
-            return;
+            yield break;
         }
 
         GameObject cardObj = ObjectPoolManager.Instance.GetPool(getpoolname, cardContentParent);
         CardData cardData = cardObj.GetComponent<CardData>();
 
         cardData.soNumber = so.soNumber;
-        so.cardGrade = cardgrade;
+        so.cardGrade = grade;
         cardData.cardScriptableObject = so;
-
+        yield return null;
     }
 
-    private void InputSODataWeapon(string getpoolname, string classname, int sonumber, CardGrade cardgrade)
+    private IEnumerator InputSODataWeapon(string poolname, CardGrade grade, string weaponname, int sonumber)
     {
-        BaseWeaponSO so = null;
-        switch (classname)
+        BaseWeaponSO so = weaponname switch
         {
-            //여러 무기 추가시 필요
-            case "Bow":
-                so = Instantiate(DataManager.Instance.GetSOData<RangedWeaponSO>(sonumber));
-                break;
-            case "Sword":
-                so = Instantiate(DataManager.Instance.GetSOData<MeleeWeaponSO>(sonumber));
-                break;
-            default:
-                return;
-        }
+            "Bow" => Instantiate(DataManager.Instance.GetSOData<RangedWeaponSO>(sonumber)),
+            "Sword" => Instantiate(DataManager.Instance.GetSOData<MeleeWeaponSO>(sonumber)),
+            _ => null
+        };
 
         if (so == null)
         {
-            Debug.LogError($"그거 못찾음 : {classname}, id: {sonumber}");
-            return;
+            Debug.LogError($"그거 못찾음 : {weaponname}, id: {sonumber}");
+            yield break;
         }
 
-        GameObject cardObj = ObjectPoolManager.Instance.GetPool(getpoolname, cardContentParent);
+        GameObject cardObj = ObjectPoolManager.Instance.GetPool(poolname, cardContentParent);
         CardData cardData = cardObj.GetComponent<CardData>();
 
         cardData.soNumber = so.soNumber;
-        so.cardGrade = cardgrade;
+        so.cardGrade = grade;
         cardData.cardScriptableObject = so;
 
+        yield return null; 
     }
 }
