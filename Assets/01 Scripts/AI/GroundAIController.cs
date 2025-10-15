@@ -85,8 +85,8 @@ public class GroundAIController : AIControllerBase
                         targetIdx = i;
                     }
                 }
-
-                Target = overlaps[targetIdx].transform;
+                if(targetIdx != -1)
+                    Target = overlaps[targetIdx].transform;
             }
 
             targetPosition = Target.position + randomTargetOffset;

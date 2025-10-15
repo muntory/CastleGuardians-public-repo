@@ -11,6 +11,7 @@ public class InteractionZone : MonoBehaviour
     [SerializeField] private float progressValue;
 
     public float InteractionTime;
+    public bool isVisble = true;
 
     // 건물마다 인터랙션존 있어야 할 것 같으니 건물 스크립트에서 OnInteract에 함수 바인딩하기?
     // ex) interactionZone += UIManager.Instance.OpenPopupUI<StructureUpgradePopup>();
@@ -40,7 +41,8 @@ public class InteractionZone : MonoBehaviour
             {
                 elapsedTime += Time.deltaTime;
                 progressValue = Mathf.Clamp01(elapsedTime / InteractionTime);
-                progressImage.fillAmount = progressValue;
+                if(isVisble)
+                    progressImage.fillAmount = progressValue;
 
                 if (elapsedTime >= InteractionTime)
                 {
@@ -49,14 +51,16 @@ public class InteractionZone : MonoBehaviour
                     progressValue = 0f;
                     shouldInteract = false;
                 }
-                progressImage.fillAmount = progressValue;
+                if(isVisble)    
+                    progressImage.fillAmount = progressValue;
 
             }
         }
         else
         {
             elapsedTime = 0; 
-            progressImage.fillAmount = 0;
+            if(isVisble)    
+                progressImage.fillAmount = 0;
         }
     }
 
