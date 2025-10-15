@@ -10,7 +10,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class DataLoadManager : Singleton<DataLoadManager>
 {
-    private readonly Dictionary<Type, Dictionary<int, DataClassBase>> dataTables = new();
+    Dictionary<Type, Dictionary<int, DataClassBase>> dataTables = new();
     public string SerializeToJson<T>(T data)
     {
         return JsonConvert.SerializeObject(data, Formatting.Indented);
@@ -54,10 +54,26 @@ public class DataLoadManager : Singleton<DataLoadManager>
 
     public void RegisterTable<T>(List<T> list) where T : DataClassBase
     {
-        Dictionary<int, DataClassBase> dict = new Dictionary<int, DataClassBase>();
+        Dictionary<int, DataClassBase> dict;
+        if (!dataTables.ContainsKey(typeof(T)))
+        {
+            dict = new Dictionary<int, DataClassBase>();
+        }
+        else
+        {
+            dict = dataTables[typeof(T)];
+        }
+
         foreach (T data in list)
         {
-            dict[data.ID] = data;
+            if (!dict.ContainsKey(data.ID))
+            {
+                dict[data.ID] = data;
+            }
+            else if (dict[data.ID] != data) // 새로운 데이터로 덮어쓰기
+            {
+                dict[data.ID] = data;
+            }
         }
         dataTables[typeof(T)] = dict;
     }
