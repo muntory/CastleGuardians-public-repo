@@ -46,6 +46,10 @@ public abstract class AIControllerBase : MonoBehaviour
     protected virtual void OnEnable()
     {
         playerChaseElapseTime = 0f;
+        for(int i = 0; i < overlaps.Length; i++)
+        {
+            overlaps[i] = null;
+        }
     }
 
     private void Start()
