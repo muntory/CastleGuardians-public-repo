@@ -16,6 +16,9 @@ public class GameplayUI : UIBase
     [SerializeField] private TMP_Text nextStageText;
     [SerializeField] private TextMeshProUGUI speedText;
     [SerializeField] private Button speedBtn;
+    [SerializeField] private Button structureBtn;
+
+    private StructureBase targetStructure;
 
     protected override void OnOpen()
     {
@@ -31,6 +34,9 @@ public class GameplayUI : UIBase
 
         SpeedManager.Instance.OnSpeedChanged += UpdateSpeedText;
         speedBtn.onClick.AddListener(OnSpeedButtonClicked);
+
+        structureBtn.onClick.AddListener(OnClickStructureButton);
+        structureBtn.gameObject.SetActive(false);
 
         OnStageEnd();
         UpdateGoldText(StageManager.data.Gold);
@@ -83,6 +89,7 @@ public class GameplayUI : UIBase
         nextStageBtn.gameObject.SetActive(false);
         nextStageText.text = "NextStage";
         nextStageBtn.onClick.RemoveAllListeners();
+        structureBtn.gameObject.SetActive(false);
     }
 
     private void OnStageEnd()
@@ -107,5 +114,25 @@ public class GameplayUI : UIBase
     private void UpdateGoldText(int newGoldAmount)
     {
         goldText.text = newGoldAmount.ToString();
+    }
+
+    public void ActivateStructureButton(StructureBase structure)
+    {
+        targetStructure = structure;
+        structureBtn.gameObject.SetActive(true);
+    }
+
+    public void DeactiveStructureButton()
+    {
+        targetStructure = null;
+        structureBtn.gameObject.SetActive(false);
+    }
+
+    public void OnClickStructureButton()
+    {
+        if (targetStructure == null) return;
+        UIManager.Instance.OpenPopupUI<UpgradePopupUI>();
+        var ui = UIManager.Instance.GetUI<UpgradePopupUI>();
+        ui.UpdateUI(targetStructure);
     }
 }
