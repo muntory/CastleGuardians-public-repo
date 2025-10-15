@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class BaseWeaponSO : ScriptableObject
 {
+    [Header("카드 등급")]
+    public CardGrade cardGrade = CardGrade.Common;
+
+    [Header("SO Number")]
+    public int soNumber;
+
     [Header("Base Data")]
     public string Name;
     // 무기 설명
@@ -12,6 +18,11 @@ public class BaseWeaponSO : ScriptableObject
     public float ScanRange;         // 공격 범위(반지름)
     public float AttackCooldown;    // 공격 주기
     public WeaponType Type;
+
+    public CardGrade GetRank()
+    {
+        return cardGrade;
+    }
 }
 
 

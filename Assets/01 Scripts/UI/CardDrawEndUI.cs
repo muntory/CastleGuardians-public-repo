@@ -1,13 +1,13 @@
+using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using DG.Tweening;
 
 public class CardDrawEndUI : PopupUIBase
 {
     //플레이어 인벤토리 생각해야함
     //SO 데이터? 카드? 
-    
+
     [Header("버튼 그룹")]
     [SerializeField] private Button exitButton; // 나가기 버튼
 
@@ -29,9 +29,6 @@ public class CardDrawEndUI : PopupUIBase
         coinUse = set;
         drawPoint = coin;
 
-        //카드깡 인벤토리 초기화
-        inventory = new List<GameObject>();
-
         //카드 모두 반납
         foreach (Transform child in cardContentParent)
         {
@@ -42,7 +39,7 @@ public class CardDrawEndUI : PopupUIBase
 
         CardDraw(drawPoint);
 
-        inventory = InventoryInCard();
+        InventoryInCard();
     }
 
 
@@ -72,16 +69,16 @@ public class CardDrawEndUI : PopupUIBase
 
     private void CardDraw(int set)
     {
+        //뽑기 횟수없으면 리턴
         if (set < 1) return;
 
         //CardDrawUI Transform 가져오기
         Transform tr = UIManager.Instance.GetUI<CardDrawUI>().cardContentParent;
 
         Dictionary<string, List<GameObject>> cardData = new Dictionary<string, List<GameObject>>();
-        GameObject card = null;
-        float delays = 0f;
 
-        string[] keys = { "L", "H", "R", "N" };
+        //빈 키 생성
+        string[] keys = { "L", "E", "R", "C" };
 
         foreach (var key in keys)
         {
@@ -94,103 +91,121 @@ public class CardDrawEndUI : PopupUIBase
         foreach (Transform child in tr)
         {
             if (child.name.StartsWith("L")) { le++; cardData["L"].Add(child.gameObject); }
-            else if (child.name.StartsWith("H")) { he++; cardData["H"].Add(child.gameObject); }
+            else if (child.name.StartsWith("E")) { he++; cardData["E"].Add(child.gameObject); }
             else if (child.name.StartsWith("R")) { re++; cardData["R"].Add(child.gameObject); }
-            else if (child.name.StartsWith("N")) { no++; cardData["N"].Add(child.gameObject); }
+            else if (child.name.StartsWith("C")) { no++; cardData["C"].Add(child.gameObject); }
+
+
+            CardData copyData = child.GetComponent<CardData>();
+            CardGrade grades = copyData.GetCardGrade();
+            Debug.Log(grades);
         }
 
-        Debug.Log($"Le : {le} He : {he} Re : {re} No : {no}");
-
-        // 풀 생성
+        // 풀 없을시 생성 (카드 껍데기만)
         if (!ObjectPoolManager.Instance.ContainsPool("L_Card", cardContentParent))
             ObjectPoolManager.Instance.CreatePool("L_Card", cardContentParent);
 
-        if (!ObjectPoolManager.Instance.ContainsPool("H_Card", cardContentParent))
-            ObjectPoolManager.Instance.CreatePool("H_Card", cardContentParent);
+        if (!ObjectPoolManager.Instance.ContainsPool("E_Card", cardContentParent))
+            ObjectPoolManager.Instance.CreatePool("E_Card", cardContentParent);
 
         if (!ObjectPoolManager.Instance.ContainsPool("R_Card", cardContentParent))
             ObjectPoolManager.Instance.CreatePool("R_Card", cardContentParent);
 
-        if (!ObjectPoolManager.Instance.ContainsPool("N_Card", cardContentParent))
-            ObjectPoolManager.Instance.CreatePool("N_Card", cardContentParent);
+        if (!ObjectPoolManager.Instance.ContainsPool("C_Card", cardContentParent))
+            ObjectPoolManager.Instance.CreatePool("C_Card", cardContentParent);
+
+        //도트윈 시퀸스
+        Sequence drawSequence = DOTween.Sequence();
 
         for (int i = 0; i < set; i++)
         {
+            //카드 확률
             float randomValue = Random.Range(0.01f, 100f);
+
+            //카드 확률 등급 string 리턴
+            string grade = CardGrades(randomValue, coinUse);
+
+            //나온 카드 등급만큼 랜덤 수 찾기
+            int randomCardGradeValue = Random.Range(0, cardData[grade].Count);
+
+            GameObject cardObj = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
             
+            CardData cardObjCardData = cardObj.GetComponent<CardData>();
+            CardData copyData = cardData[grade][randomCardGradeValue].GetComponent<CardData>();
 
-            //확률 관련
-            if (coinUse)
-            {
-                if (randomValue <= 0.01f)
-                {
-                    int rands = Random.Range(0, cardData["L"].Count);
 
-                    //풀 생성할때 CardDraw에 있는 GameObject를 가져와서 하는방식이라
-                    //해당 게임오브젝트에서 어드레서블 키값을 가져와서 해결해야할듯
-                    //cardData["L"][rands] << 예시로 해당 오브젝트가 제대로된 카드 정보
-                    //지금은 임시로 적용
-                    card = ObjectPoolManager.Instance.GetPool("L_Card", cardContentParent);
-                    CardAnimation(card,delays);
-                }
-                else if (randomValue > 0.01f && randomValue <= 3.0f)
-                {
-                    int rands = Random.Range(0, cardData["H"].Count);
-                    card = ObjectPoolManager.Instance.GetPool("H_Card", cardContentParent);
-                    CardAnimation(card, delays);
-                }
-                else if (randomValue > 3.0f && randomValue <= 15.0f)
-                {
-                    int rands = Random.Range(0, cardData["R"].Count);
-                    card = ObjectPoolManager.Instance.GetPool("R_Card", cardContentParent);
-                    CardAnimation(card, delays);
-                }
-                else if (randomValue > 15.0f && randomValue <= 100f)
-                {
-                    int rands = Random.Range(0, cardData["N"].Count);
-                    card = ObjectPoolManager.Instance.GetPool("N_Card", cardContentParent);
-                    CardAnimation(card, delays);
-                }
-            }
-            else
-            {
-                if (randomValue <= 5.0f)
-                {
-                    int rands = Random.Range(0, cardData["R"].Count);
-                    card = ObjectPoolManager.Instance.GetPool("R_Card", cardContentParent);
-                    CardAnimation(card, delays);
-                }
-                else if (randomValue > 5.0f && randomValue <= 100.0f)
-                {
-                    int rands = Random.Range(0, cardData["N"].Count);
-                    card = ObjectPoolManager.Instance.GetPool("N_Card", cardContentParent);
-                    CardAnimation(card, delays);
-                }
-            }
-            delays += 0.5f;
-            drawPoint--;
+
+            cardObjCardData.cardScriptableObject = copyData.cardScriptableObject;
+            cardObjCardData.soNumber = copyData.soNumber;
+
+            drawSequence.Append(cardObj.transform.DOScale(Vector3.one * 1.5f, 0.3f).SetEase(Ease.OutBack));
+            drawSequence.Append(cardObj.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.InBack));
         }
     }
 
-    private void CardAnimation(GameObject caard,float delays,bool high = false)
+    private string CardGrades(float value, bool iscoins)
     {
-        Sequence cardAnimationSequence = DOTween.Sequence();
-
-        cardAnimationSequence.Append(caard.transform.DOScale(Vector3.one * 1.5f, 0.3f).SetEase(Ease.OutBack).SetDelay(delays));
-        cardAnimationSequence.Append(caard.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.InBack));
-    }
-
-    //활성화되어 있는 게임오브젝트 인벤토리에 넣기
-    private List<GameObject> InventoryInCard()
-    {
-        foreach (Transform transforms in cardContentParent)
+        if (iscoins)
         {
-            if (transform.gameObject.activeSelf)
+            if (value <= 0.01f) return "L";
+            else if (value <= 3f) return "E";
+            else if (value <= 15f) return "R";
+            else return "C";
+        }
+        else
+        {
+            if (value <= 5f) return "R";
+            else return "C";
+        }
+    }
+
+ 
+    //활성화되어 있는 게임오브젝트 인벤토리에 넣기
+    private void InventoryInCard()
+    {
+        inventory.Clear();
+
+        foreach (Transform childTransform in cardContentParent)
+        {
+            if (childTransform.gameObject.activeSelf)
             {
-                inventory.Add(transforms.gameObject);
+                CardData gameObject = childTransform.GetComponent<CardData>();
+                CardGrade grade = gameObject.GetCardGrade();
+
+                Debug.Log(grade);
+
+                switch (grade)
+                {
+                    case CardGrade.Legendary:
+                        GameManager.Instance.cardList["L"].Add(childTransform.gameObject);
+                        break;
+                    case CardGrade.Epic:
+                        GameManager.Instance.cardList["E"].Add(childTransform.gameObject);
+                        break;
+                    case CardGrade.Rare:
+                        GameManager.Instance.cardList["R"].Add(childTransform.gameObject);
+                        break;
+                    case CardGrade.Common:
+                        GameManager.Instance.cardList["C"].Add(childTransform.gameObject);
+                        break;
+                    default:
+                        break;
+                }
+
+                //SO 키 있는지 확인
+                if (GameManager.Instance.cardNumber.ContainsKey(gameObject.soNumber))
+                {
+                    GameManager.Instance.cardNumber[gameObject.soNumber]++;
+                }
+                else
+                {
+                    GameManager.Instance.cardNumber[gameObject.soNumber] = new();
+                    GameManager.Instance.cardNumber[gameObject.soNumber]++;
+                }
+               
             }
         }
-
-        return inventory;
     }
+
+
 }

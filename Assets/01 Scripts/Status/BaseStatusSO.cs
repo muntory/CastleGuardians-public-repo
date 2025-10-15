@@ -4,9 +4,17 @@ using UnityEngine;
 
 public class BaseStatusSO : ScriptableObject
 {
+    [Header("카드 등급")]
+    public CardGrade cardGrade = CardGrade.Common;
+
     [Header("기본 능력치")]
     public float currentHealth;
     public float maxHealth;
 
     public float moveSpeed;
+
+    public CardGrade GetRank()
+    {
+        return cardGrade;
+    }
 }
