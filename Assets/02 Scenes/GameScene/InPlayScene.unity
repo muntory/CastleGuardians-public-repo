@@ -1339,7 +1339,7 @@ PrefabInstance:
     - target: {fileID: 415231626051048190, guid: a92b1c6607e64fb43b8f81df88f957e2,
         type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
-      value: 0
+      value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 932154220346713607, guid: a92b1c6607e64fb43b8f81df88f957e2,
         type: 3}

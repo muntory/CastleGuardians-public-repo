@@ -126,7 +126,6 @@ public class EnemySpawn : Singleton<EnemySpawn>
                 }
             }
             // 웨이브 스폰 정보 생성
-            Debug.Log($"{info} {waveIndex}");
             StartCoroutine(SpawnMonsterCoroutine(info, waveIndex));
         }
             
@@ -274,7 +273,6 @@ public class EnemySpawn : Singleton<EnemySpawn>
             var spawnInfo = stageData[key][i];
             ObjectPoolManager.Instance.CreatePool(spawnInfo.keyName, enemyTransform);
             // 웨이브 스폰 정보 클리어
-            Debug.Log($"Wave Index : {i}");
             StartCoroutine(SpawnMonster(spawnInfo, i));
         }
     }
