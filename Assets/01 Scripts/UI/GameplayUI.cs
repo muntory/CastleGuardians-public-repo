@@ -14,13 +14,16 @@ public class GameplayUI : UIBase
     [SerializeField] private TextMeshProUGUI goldText;
     [SerializeField] private Button nextStageBtn;
     [SerializeField] private TMP_Text nextStageText;
-    [SerializeField] private Button cardButton;
+    [SerializeField] private TextMeshProUGUI speedText;
+    [SerializeField] private Button speedBtn;
+    [SerializeField] private Button structureBtn;
+
+    private StructureBase targetStructure;
 
     protected override void OnOpen()
     {
         base.OnOpen();
         pauseButton.onClick.AddListener(OnPauseButtonClicked);
-        cardButton.onClick.AddListener(DrawCardUIButtonClicked);
         OnStageEnd();
 
         StageManager.Instance.OnGoldChanged += UpdateGoldText;
@@ -28,6 +31,15 @@ public class GameplayUI : UIBase
         StageManager.Instance.OnStageFail += OnStageEnd;
 
         UpdateGoldText(StageManager.data.Gold); // 처음 UI가 켜길 때, 한 번 업데이트
+
+        SpeedManager.Instance.OnSpeedChanged += UpdateSpeedText;
+        speedBtn.onClick.AddListener(OnSpeedButtonClicked);
+
+        structureBtn.onClick.AddListener(OnClickStructureButton);
+        structureBtn.gameObject.SetActive(false);
+
+        UpdateGoldText(StageManager.data.Gold);
+        UpdateSpeedText(1.0f); // 기본 배속 1.0f로 텍스트 초기화
     }
 
     protected override void OnClose()
@@ -38,6 +50,11 @@ public class GameplayUI : UIBase
         if (StageManager.IsCreatedInstance()) // StageManager가 파괴되었을 경우를 대비
         {
             StageManager.Instance.OnGoldChanged -= UpdateGoldText;
+        }
+
+        if (SpeedManager.IsCreatedInstance())
+        {
+            SpeedManager.Instance.OnSpeedChanged -= UpdateSpeedText;
         }
     }
 
@@ -68,16 +85,28 @@ public class GameplayUI : UIBase
     private void OnNextStageButtonClicked()
     {
         StageManager.Instance.NextStage();
+        nextStageBtn.onClick.RemoveAllListeners();
         nextStageBtn.gameObject.SetActive(false);
         nextStageText.text = "NextStage";
-        nextStageBtn.onClick.RemoveAllListeners();
+        structureBtn.gameObject.SetActive(false);
     }
 
     private void OnStageEnd()
     {
         nextStageBtn.gameObject.SetActive(true);
+        nextStageBtn.onClick.RemoveAllListeners();
         nextStageBtn.onClick.AddListener(OnNextStageButtonClicked);
         nextStageText.text = "NextStage";
+    }
+
+    private void OnSpeedButtonClicked()
+    {
+        SpeedManager.Instance.ToggleSpeed();
+    }
+
+    private void UpdateSpeedText(float newSpeed)
+    {
+        speedText.text = $"x {newSpeed.ToString("F1")}";
     }
 
     // ============ 골드 변경 이벤트
@@ -87,10 +116,23 @@ public class GameplayUI : UIBase
         goldText.text = newGoldAmount.ToString();
     }
 
-    // ============ 카드 
-
-    private void DrawCardUIButtonClicked()
+    public void ActivateStructureButton(StructureBase structure)
     {
-        UIManager.Instance.OpenPopupUI<CardMenuUI>();
+        targetStructure = structure;
+        structureBtn.gameObject.SetActive(true);
+    }
+
+    public void DeactiveStructureButton()
+    {
+        targetStructure = null;
+        structureBtn.gameObject.SetActive(false);
+    }
+
+    public void OnClickStructureButton()
+    {
+        if (targetStructure == null) return;
+        UIManager.Instance.OpenPopupUI<UpgradePopupUI>();
+        var ui = UIManager.Instance.GetUI<UpgradePopupUI>();
+        ui.UpdateUI(targetStructure);
     }
 }

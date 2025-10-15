@@ -148,7 +148,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   SearchType: 0
+  searchCount: 0
   weapon: {fileID: 0}
+  agent: {fileID: 0}
 --- !u!136 &3806159758738529535
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -207,7 +209,7 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8218955026592575153}
   m_Enabled: 1
-  m_AgentTypeID: 0
+  m_AgentTypeID: -334000983
   m_Radius: 0.5
   m_Speed: 5
   m_Acceleration: 10
@@ -251,6 +253,7 @@ MonoBehaviour:
     currentHealth: 0
     maxHealth: 0
     moveSpeed: 0
+  model: {fileID: 0}
   gaugebarUI: {fileID: 0}
   body: {fileID: 0}
   weaponTrans: {fileID: 7151140925848155625}

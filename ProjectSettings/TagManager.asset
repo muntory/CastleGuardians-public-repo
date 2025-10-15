@@ -23,8 +23,8 @@ TagManager:
   - 'Interactable '
   - Ground
   - Unit
-  - 
-  - 
+  - EnemyOnlyObstacle
+  - NavMeshObstacle
   - 
   - 
   - 

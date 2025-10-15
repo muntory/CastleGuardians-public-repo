@@ -7,11 +7,21 @@ public class BasementStructure : StructureBase
     protected override void Awake()
     {
         base.Awake();
+    }
+
+    private void Start()
+    {
         SetDataSO(originData as StructureSO);
     }
 
     public override void CopyStatusData(BaseStatusSO statData)
     {
+
+    }
+
+    public override void SetDataSO(StructureSO statData)
+    {
+        base.SetDataSO(statData);
 
     }
 

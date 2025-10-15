@@ -157,6 +157,7 @@ MonoBehaviour:
     currentHealth: 0
     maxHealth: 0
     moveSpeed: 0
+  model: {fileID: 0}
   gaugebarUI: {fileID: 0}
   unitPosition: {fileID: 0}
   spawnBarrack: {fileID: 0}
@@ -187,7 +188,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   SearchType: 4
+  searchCount: 0
   weapon: {fileID: 1596385982016722005}
+  agent: {fileID: 0}
   weaponTypes: 0
 --- !u!195 &-8968621036011651683
 NavMeshAgent:
@@ -197,7 +200,7 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3488525418530341777}
   m_Enabled: 1
-  m_AgentTypeID: 0
+  m_AgentTypeID: 1479372276
   m_Radius: 0.5
   m_Speed: 5
   m_Acceleration: 10
