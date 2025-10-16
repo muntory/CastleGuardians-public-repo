@@ -57,11 +57,10 @@ public class CardSelectUI : PopupUIBase
     public void UpdateSelectCard(StructureSO before, StructureSO after = null)
     {
         beforeCard.UpdateUI(before);
-
-        if (after != null)
-        {
+        if (after == null)
+            afterCard.UpdateUI(null);
+        else
             afterCard.UpdateUI(after);
-        }
     }
 
     void OnInteractionFinished()
@@ -111,7 +110,8 @@ public class CardSelectUI : PopupUIBase
             var obj = ObjectPoolManager.Instance.GetPool(cardPrefID, transform);
             objs.Add(obj);
             obj.transform.SetParent(invenTrans, false);
-            obj.GetComponent<CardSlotUI>().SetCardData(card, cardDict[card], OnClickCardSlot);
+            var isMatch = currentData.soNumber / 10000 == card / 10000;
+            obj.GetComponent<CardSlotUI>().SetCardData(card, cardDict[card], isMatch, OnClickCardSlot);
         }
     }
 
