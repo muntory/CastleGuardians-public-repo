@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,13 +22,6 @@ public class CardDrawUI : PopupUIBase
 
     private bool firstCheck = false;
 
-    private void Awake()
-    {
-        //풀로 생성된 카드들 데이터 SO 적용
-        CardSetting();
-
-    }
-
     public void CoinSetting(bool set)
     {
         coinUse = set;
@@ -35,38 +29,14 @@ public class CardDrawUI : PopupUIBase
         //최초 1회만
         if (!firstCheck)
         {
-
-            if (coinUse)
-            {
-                titleText.text = "<color=#98FFCA>코인 뽑기</color>";
-
-                foreach (Transform child in cardContentParent)
-                {
-                    Debug.Log($"게임오브젝트 액티브 : {child.gameObject.activeSelf} 게임오브젝트 스크립트 유무 : {child.gameObject.GetComponent<CardData>()}");
-                    if (child.name.StartsWith("L") || child.name.StartsWith("E"))
-                        //if (child.gameObject.GetComponent<CardData>() != null && !child.gameObject.activeSelf)
-                            ObjectPoolManager.Instance.GetPool(child.name, cardContentParent);
-                }
-
-            }
-            else if (!coinUse)
-            {
-                titleText.text = "<color=#FFFF00>골드 뽑기</color>";
-
-                //골드만 사용시 L, H 등급 표시 X
-                foreach (Transform child in cardContentParent)
-                {
-                    if (child.name.StartsWith("L") || child.name.StartsWith("E"))
-                        ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
-                }
-            }
+            Invoke("CardSetting", 0.2f);
             firstCheck = true;
+            Invoke("OnEnable", 0.2f);
         }
     }
 
     private void OnEnable()
     {
-        scrollRect.normalizedPosition = new Vector2(0, 1);
         if (!firstCheck) return;
 
         if (firstCheck)
@@ -77,23 +47,24 @@ public class CardDrawUI : PopupUIBase
 
                 foreach (Transform child in cardContentParent)
                 {
-                    if (child.name.StartsWith("L") || child.name.StartsWith("E"))
-                        //if(child.gameObject.GetComponent<CardData>() != null && !child.gameObject.activeSelf)
-                            ObjectPoolManager.Instance.GetPool(child.name,cardContentParent);
+                    if (!child.gameObject.activeSelf)
+                        child.gameObject.SetActive(true);
                 }
             }
             else if (!coinUse)
             {
                 titleText.text = "<color=#FFFF00>골드 뽑기</color>";
 
+                Debug.Log("check");
                 //골드만 사용시 L, H 등급 표시 X
                 foreach (Transform child in cardContentParent)
                 {
                     if (child.name.StartsWith("L") || child.name.StartsWith("E"))
-                        ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
+                       child.gameObject.SetActive(false);
                 }
             }
         }
+        scrollRect.normalizedPosition = new Vector2(0, 1);
     }
 
     protected override void OnOpen()
@@ -172,23 +143,21 @@ public class CardDrawUI : PopupUIBase
 
             yield return null;
 
-            yield return InputSODataStructure(cardName, grade, "WallSO", 340000);
-            yield return InputSODataStructure(cardName, grade, "BarrackSO", 330000);
-            yield return InputSODataStructure(cardName, grade, "TowerSO", 320000);
-            yield return InputSODataStructure(cardName, grade, "GoldMiningSO", 310000);
+            InputSODataStructure(cardName, grade, "WallSO", 340000);
+            InputSODataStructure(cardName, grade, "BarrackSO", 330000);
+            InputSODataStructure(cardName, grade, "TowerSO", 320000);
+            InputSODataStructure(cardName, grade, "GoldMiningSO", 310000);
 
             // 무기
-            yield return InputSODataWeapon(cardName, grade, "Bow", 560001);
-            yield return InputSODataWeapon(cardName, grade, "Sword", 550002);
+            InputSODataWeapon(cardName, grade, "Bow", 560001);
+            InputSODataWeapon(cardName, grade, "Sword", 550002);
 
-            // 추가 대기 - 각 등급 처리 후 약간의 여유
-            yield return new WaitForSeconds(0.001f);
             scrollRect.normalizedPosition = new Vector2(0, 1);
         }
     }
 
     //카드 데이터 집어넣고 생성 건물쪽
-    private IEnumerator InputSODataStructure(string getpoolname, CardGrade grade, string classname, int sonumber)
+    private void InputSODataStructure(string getpoolname, CardGrade grade, string classname, int sonumber)
     {
         StructureSO so = classname switch
         {
@@ -199,22 +168,15 @@ public class CardDrawUI : PopupUIBase
             _ => null
         };
 
-        if (so == null)
-        {
-            Debug.LogError($"그거 못찾음 : {classname}, id: {sonumber}");
-            yield break;
-        }
-
         GameObject cardObj = ObjectPoolManager.Instance.GetPool(getpoolname, cardContentParent);
         CardData cardData = cardObj.GetComponent<CardData>();
 
         cardData.soNumber = so.soNumber;
         so.cardGrade = grade;
         cardData.cardScriptableObject = so;
-        yield return null;
     }
 
-    private IEnumerator InputSODataWeapon(string poolname, CardGrade grade, string weaponname, int sonumber)
+    private void InputSODataWeapon(string poolname, CardGrade grade, string weaponname, int sonumber)
     {
         BaseWeaponSO so = weaponname switch
         {
@@ -223,12 +185,6 @@ public class CardDrawUI : PopupUIBase
             _ => null
         };
 
-        if (so == null)
-        {
-            Debug.LogError($"그거 못찾음 : {weaponname}, id: {sonumber}");
-            yield break;
-        }
-
         GameObject cardObj = ObjectPoolManager.Instance.GetPool(poolname, cardContentParent);
         CardData cardData = cardObj.GetComponent<CardData>();
 
@@ -236,6 +192,5 @@ public class CardDrawUI : PopupUIBase
         so.cardGrade = grade;
         cardData.cardScriptableObject = so;
 
-        yield return null; 
     }
 }
