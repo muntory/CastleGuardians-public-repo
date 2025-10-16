@@ -133,6 +133,8 @@ public class CardSelectUI : PopupUIBase
         {
             targetStructure.SetDataSO(selectData);
             UpdateSelectCard(selectData, null);
+            currentData = selectData;
+            selectData = null;
         }
     }
 }

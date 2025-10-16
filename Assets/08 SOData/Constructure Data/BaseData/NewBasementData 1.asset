@@ -16,7 +16,7 @@ MonoBehaviour:
   currentHealth: 0
   maxHealth: 1000
   moveSpeed: 0
-  soNumber: 300000
+  soNumber: 301000
   prefabKey: 
   SpriteID: 
   CardName: 
