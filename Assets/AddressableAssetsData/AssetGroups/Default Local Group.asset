@@ -157,6 +157,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6e780aa14751f12488af0d4ab9aca614
+    m_Address: StageWaveData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 745e04b9ddd46a245a3402bd33286564
     m_Address: Pref_230000
     m_ReadOnly: 0
