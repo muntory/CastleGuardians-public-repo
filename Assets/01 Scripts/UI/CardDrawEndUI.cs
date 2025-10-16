@@ -2,6 +2,7 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class CardDrawEndUI : PopupUIBase
@@ -18,10 +19,12 @@ public class CardDrawEndUI : PopupUIBase
     public List<GameObject> inventory = new List<GameObject>();
     public Image darkPanel;
 
+    private Dictionary<string, List<GameObject>> cardData = new ();
+
     public int drawPoint { get; private set; }
     private bool coinUse;
     private bool clickCheck;
-    
+
 
     public void CoinSetting(bool set,int coin)
     {
@@ -32,15 +35,8 @@ public class CardDrawEndUI : PopupUIBase
         coinUse = set;
         drawPoint = coin;
 
-        //카드 모두 반납
-        foreach (Transform child in cardContentParent)
-        {
-            ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
-        }
-
         Invoke("CardSettings", 0.3f);
     }
-
 
     protected override void OnOpen()
     {
@@ -79,21 +75,29 @@ public class CardDrawEndUI : PopupUIBase
         //뽑기 횟수없으면 리턴
         if (set < 1) yield break;
 
+        //기존 카드 모두 반납
+        foreach (Transform child in cardContentParent)
+        {
+            string childName = child.gameObject.name;
+            int index = childName.LastIndexOf("_");
+            if (index >= 0)
+            {
+                child.name = childName.Substring(0, index);
+            }
+            ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
+        }
+
         //CardDrawUI Transform 가져오기
         Transform tr = UIManager.Instance.GetUI<CardDrawUI>().cardContentParent;
 
-        Dictionary<string, List<GameObject>> cardData = new Dictionary<string, List<GameObject>>();
+        //딕셔너리 초기화
+        cardData = new ();
 
         //빈 키 생성
         string[] keys = { "L", "E", "R", "C" };
 
         foreach (var key in keys)
         {
-            // 풀 없을시 생성
-            string cardS = key + "_Card";
-            if(!ObjectPoolManager.Instance.ContainsPool(cardS, cardContentParent))
-                ObjectPoolManager.Instance.CreatePool(cardS, cardContentParent);
-
             // 키 생성
             cardData[key] = new List<GameObject>();
         }
@@ -109,6 +113,8 @@ public class CardDrawEndUI : PopupUIBase
             else if (child.name.StartsWith("C")) { no++; cardData["C"].Add(child.gameObject); }
         }
 
+        List<GameObject> aabbxx = new ();
+
         for (int i = 0; i < set; i++)
         {
             yield return new WaitForSeconds(0.02f);
@@ -121,7 +127,13 @@ public class CardDrawEndUI : PopupUIBase
             //나온 카드 등급만큼 랜덤 수 찾기
             int randomCardGradeValue = Random.Range(0, cardData[grade].Count);
 
+            // 풀 없을시 생성
+            if (!ObjectPoolManager.Instance.ContainsPool($"{grade}_Card", cardContentParent))
+                ObjectPoolManager.Instance.CreatePool($"{grade}_Card", cardContentParent);
+
             GameObject cardObj = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
+            cardObj.name = $"{grade}_Card_{i}";
+            aabbxx.Add(cardObj);
 
             //카드 스케일 초기화
             cardObj.transform.localScale = Vector3.one;
@@ -131,12 +143,12 @@ public class CardDrawEndUI : PopupUIBase
 
             cardObjCardData.cardScriptableObject = copyData.cardScriptableObject;
             cardObjCardData.soNumber = copyData.soNumber;
-
-            Debug.Log(cardObj);
-            Debug.Log(cardObjCardData.cardScriptableObject.name);
         }
 
-        
+        foreach (GameObject cardObj in aabbxx)
+        {
+            Debug.Log($"이름 : {cardObj.name}, 스크립터블 오브젝트 : {cardObj.GetComponent<CardData>().cardScriptableObject}, 위치 : {cardObj.transform.position}/{cardObj.transform.parent}");
+        }
 
         yield return null;
         InventoryInCard();
@@ -169,6 +181,13 @@ public class CardDrawEndUI : PopupUIBase
         {
             if (childTransform.gameObject.activeSelf)
             {
+                string childName = childTransform.gameObject.name;
+                int index = childName.LastIndexOf("_");
+                if (index >= 0)
+                {
+                    childTransform.name = childName.Substring(0, index);
+                }
+
                 CardData gameObject = childTransform.GetComponent<CardData>();
                 CardGrade grade = gameObject.GetCardGrade();
 
