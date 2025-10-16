@@ -14,7 +14,7 @@ public class Stage : MonoBehaviour
 
     private Coroutine meshBuildCoroutine;
 
-    private List<Wall> activateWallObjs;
+    private List<Wall> activateWallObjs = new();
 
     private void Awake()
     {
@@ -85,5 +85,10 @@ public class Stage : MonoBehaviour
         }
 
         Debug.Log($"NavMesh updated for building: {building.name}");
+    }
+
+    public List<Wall> GetWalls()
+    {
+        return activateWallObjs;
     }
 }

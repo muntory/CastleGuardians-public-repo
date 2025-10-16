@@ -16,13 +16,13 @@ MonoBehaviour:
   maxHealth: 30
   moveSpeed: 0
   prefabKey: 
+  SpriteID: 
+  CardName: 
+  CardDesc: 
   levelProgressionData:
-  - upgradeCost: 0
-    modelAddressableKey: Pref_210000
-  - upgradeCost: 0
-    modelAddressableKey: Pref_210000
-  - upgradeCost: 100
-    modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_210000
   upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}
-  AddGoldDropRate: 0
+  AddGoldDropRate: 0.05
   AddGoldGetRate: 0
