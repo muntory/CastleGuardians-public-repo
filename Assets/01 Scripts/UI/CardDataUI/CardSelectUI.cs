@@ -77,18 +77,33 @@ public class CardSelectUI : PopupUIBase
 
         cards.Sort((a, b) =>
         {
-            // 카드 유형이 맞으면
-            if(currentData.soNumber / 10000 == b / 10000)
+            int currentType = currentData.soNumber / 10000;
+            int typeA = a / 10000;
+            int typeB = b / 10000;
+
+            // currentData와 같은 유형 우선
+            bool aSameType = (typeA == currentType);
+            bool bSameType = (typeB == currentType);
+
+            if (aSameType && !bSameType) return -1;
+            if (!aSameType && bSameType) return 1;
+
+            // 유형이 같으면 등급 비교
+            if (typeA == typeB)
             {
-                // 등급이 같으면
-                if(currentData.soNumber / 1000 == b / 1000)
-                {
-                    return a - b;
-                }
-                // 등급이 다르면 등급 순으로
-                return b - a;
+                int gradeA = (a / 1000) % 10;
+                int gradeB = (b / 1000) % 10;
+
+                // 등급 높은 순 (내림차순)
+                if (gradeA != gradeB)
+                    return gradeB.CompareTo(gradeA);
+
+                // 3 등급도 같으면 번호 오름차순
+                return a.CompareTo(b);
             }
-            return -1;
+
+            // 유형이 다르면 그냥 오름차순 정렬
+            return a.CompareTo(b);
         });
 
         foreach (var card in cards)
