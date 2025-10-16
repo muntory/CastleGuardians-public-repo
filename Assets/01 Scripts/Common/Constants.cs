@@ -9,7 +9,9 @@ public enum SceneType
 public enum WeaponTypes
 {
     Sword,
-    Bow
+    Bow,
+    ChainLightning,
+
 }
 
 public enum AISearchType
@@ -28,6 +30,9 @@ public static class Path
     public const string UI = "UI/";
     public const string Character = Prefab + "Character/";
     public const string Map = Prefab + "Map/";
+    public const string Data = "10 Data/";
+    public const string Excel = Data + "Excel/";
+    public const string Json = Data + "Json/";
 }
     
 public static class Prefab

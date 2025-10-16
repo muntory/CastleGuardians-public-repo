@@ -25,6 +25,11 @@ public class GameplayUI : UIBase
     [SerializeField] private TextMeshProUGUI speedText;         // E. 배속 텍스트
     [SerializeField] private TextMeshProUGUI nextStageText;     // H. 다음 스테이지로 버튼 텍스트
 
+    [SerializeField] private Button structureBtn;
+
+    private StructureBase targetStructure;
+
+
     protected override void OnOpen()
     {
         base.OnOpen();
@@ -46,7 +51,9 @@ public class GameplayUI : UIBase
 
         SpeedManager.Instance.OnSpeedChanged += UpdateSpeedText;
 
-        OnStageEnd();
+        structureBtn.onClick.AddListener(OnClickStructureButton);
+        structureBtn.gameObject.SetActive(false);
+
         UpdateGoldText(StageManager.data.Gold);
         UpdateSpeedText(1.0f); // 기본 배속 1.0f로 텍스트 초기화
     }
@@ -147,14 +154,16 @@ public class GameplayUI : UIBase
     private void OnNextStageButtonClicked()
     {
         StageManager.Instance.NextStage();
+        nextStageBtn.onClick.RemoveAllListeners();
         nextStageBtn.gameObject.SetActive(false);
         nextStageText.text = "NextStage";
-        nextStageBtn.onClick.RemoveAllListeners();
+        structureBtn.gameObject.SetActive(false);
     }
 
     private void OnStageEnd()
     {
         nextStageBtn.gameObject.SetActive(true);
+        nextStageBtn.onClick.RemoveAllListeners();
         nextStageBtn.onClick.AddListener(OnNextStageButtonClicked);
         nextStageText.text = "NextStage";
     }
@@ -171,5 +180,25 @@ public class GameplayUI : UIBase
     private void UpdateGoldText(int newGoldAmount)
     {
         //goldText.text = newGoldAmount.ToString();
+    }
+
+    public void ActivateStructureButton(StructureBase structure)
+    {
+        targetStructure = structure;
+        structureBtn.gameObject.SetActive(true);
+    }
+
+    public void DeactiveStructureButton()
+    {
+        targetStructure = null;
+        structureBtn.gameObject.SetActive(false);
+    }
+
+    public void OnClickStructureButton()
+    {
+        if (targetStructure == null) return;
+        UIManager.Instance.OpenPopupUI<UpgradePopupUI>();
+        var ui = UIManager.Instance.GetUI<UpgradePopupUI>();
+        ui.UpdateUI(targetStructure);
     }
 }

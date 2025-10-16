@@ -8,6 +8,7 @@ public class GroundAIController : AIControllerBase
 
     NavMeshPath path;
     NavMeshHit navHit;
+    NavMeshQueryFilter filter;
     protected override void Awake()
     {
         base.Awake();
@@ -15,7 +16,8 @@ public class GroundAIController : AIControllerBase
         randomTargetOffset = Random.insideUnitSphere;
 
         path = new NavMeshPath();
-        
+        filter.agentTypeID = agent.agentTypeID;
+        filter.areaMask = agent.areaMask;
     }
     protected override void OnEnable()
     {
@@ -41,10 +43,8 @@ public class GroundAIController : AIControllerBase
         {
             agent.isStopped = false;
             targetPosition = Target.position + randomTargetOffset;
-
-            bool hasPath = NavMesh.CalculatePath(transform.position, GetNearestNavMeshPosition(targetPosition), NavMesh.AllAreas, path);
-
-            if (hasPath && path.status == NavMeshPathStatus.PathPartial)
+            NavMesh.CalculatePath(transform.position, GetNearestNavMeshPosition(targetPosition), filter, path);
+            if(path.status == NavMeshPathStatus.PathPartial)
             {
                 Vector3 position = path.corners[path.corners.Length - 1];
                 int count = Physics.OverlapSphereNonAlloc(position, 5f, overlaps, StructureLayerMask);
@@ -54,13 +54,12 @@ public class GroundAIController : AIControllerBase
                     Debug.Log("구조물 제외한 무언가가 막고 있음");
                     return;
                 }
-
                 float minDist = 12345;
                 int targetIdx = -1;
-
-                for (int i = 0; i < count; ++i)
+                var walls = StageManager.Instance.Stage.GetWalls();
+                for (int i = 0; i < walls.Count; ++i)
                 {
-                    float dist = Vector3.Distance(position, overlaps[i].transform.position);
+                    float dist = Vector3.Distance(transform.position, walls[i].transform.position);
                     if (dist < minDist)
                     {
                         minDist = dist;
@@ -70,6 +69,25 @@ public class GroundAIController : AIControllerBase
 
                 Target = overlaps[targetIdx].transform;
             }
+            
+            else if (path.status == NavMeshPathStatus.PathInvalid)
+            {
+                float minDist = 12345;
+                int targetIdx = -1;
+                var walls = StageManager.Instance.Stage.GetWalls();
+                for (int i = 0; i < walls.Count; ++i)
+                {
+                    float dist = Vector3.Distance(transform.position, walls[i].transform.position);
+                    if (dist < minDist)
+                    {
+                        minDist = dist;
+                        targetIdx = i;
+                    }
+                }
+                if(targetIdx != -1)
+                    Target = walls[targetIdx].transform;
+            }
+
             targetPosition = Target.position + randomTargetOffset;
             agent.SetPath(path);
             //agent.SetDestination(targetPosition);
@@ -79,7 +97,7 @@ public class GroundAIController : AIControllerBase
 
     Vector3 GetNearestNavMeshPosition(Vector3 position)
     {
-        if (NavMesh.SamplePosition(position, out navHit, 3f, NavMesh.AllAreas))
+        if (NavMesh.SamplePosition(position, out navHit, 3f, filter))
         {
             return navHit.position;
         }
