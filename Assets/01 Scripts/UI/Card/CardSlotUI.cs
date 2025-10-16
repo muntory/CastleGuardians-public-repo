@@ -22,7 +22,7 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
         OnclickAction?.Invoke(targetID, quentity);
     }
 
-    public void SetCardData(int id, int quentity, Action<int, int> onclick = null)
+    public void SetCardData(int id, int quentity, bool isMatch, Action<int, int> onclick = null)
     {
         var data = DataManager.Instance.GetSOData<StructureSO>(id);
 
@@ -41,5 +41,14 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
         }
 
         OnclickAction = onclick;
+
+        if (isMatch) 
+        {
+            img.color = Color.white;
+        }
+        else
+        {
+            img.color = Color.gray;
+        }
     }
 }
