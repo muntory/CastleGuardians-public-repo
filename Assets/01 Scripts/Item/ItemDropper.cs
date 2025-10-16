@@ -40,14 +40,23 @@ public class ItemDropper : MonoBehaviour
 
         for (int i = 0; i < dropData.dropCount; i++)
         {
-            // 적이 죽은 위치에 아이템 드롭
-            ObjectPoolManager.Instance.CreatePool(dropData.ItemAddress, StageManager.Instance.Stage.ObjDropTrans, 10);
-
-            var go = ObjectPoolManager.Instance.GetPool(dropData.ItemAddress, StageManager.Instance.Stage.ObjDropTrans);
-            go.transform.position = transform.position;
-            go.transform.rotation = transform.rotation;
+            CreateDropItem(dropData.ItemAddress);
             // 여기에 추가 드롭 만들기
+            float rand = Random.value;
+            if (rand <= StageManager.data.AddGoldDropRate)
+            {
+                CreateDropItem(dropData.ItemAddress);
+            }
         }
         stats.OnDeath -= DropItem;
+    }
+
+    private void CreateDropItem(string id)
+    {
+        ObjectPoolManager.Instance.CreatePool(id, StageManager.Instance.Stage.ObjDropTrans, 10);
+
+        var go = ObjectPoolManager.Instance.GetPool(id, StageManager.Instance.Stage.ObjDropTrans);
+        go.transform.position = transform.position;
+        go.transform.rotation = transform.rotation;
     }
 }
