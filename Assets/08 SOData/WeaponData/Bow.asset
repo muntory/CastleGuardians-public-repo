@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 450b621c108f8df48ad82248391c27e3, type: 3}
   m_Name: Bow
   m_EditorClassIdentifier: 
+  cardGrade: 3
+  soNumber: 560001
   Name: "\uD65C"
   Damage: 10
   ScanRange: 5

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,33 +17,52 @@ public class CardSelectUI : PopupUIBase
     [SerializeField] private string cardPrefID;
     private List<GameObject> objs = new();
     [SerializeField] private int cardCnt;
+
+    private StructureSO currentData;
+    private StructureSO selectData;
+
+    private StructureBase targetStructure;
+
     protected override void OnOpen()
     {
         base.OnOpen();
         closeBtn.onClick.AddListener(OnInteractionFinished);
-        SetCardDatas();
+        applyBtn.onClick.AddListener(OnClickConfirm);
     }
 
     protected override void OnClose()
     {
         base.OnClose();
         closeBtn.onClick.RemoveAllListeners();
-        
+        applyBtn.onClick.RemoveAllListeners();
+
+        var ui = UIManager.Instance.GetUI<UpgradePopupUI>();
+        ui.UpdateUI(targetStructure);
+
         foreach(var obj in objs)
         {
             ObjectPoolManager.Instance.ResivePool(cardPrefID, obj, transform);
         }
     }
 
-    public void UpdateUI(StructureSO before, StructureSO after = null)
+    public void UpdateUI(StructureBase targetStructure, StructureSO before, StructureSO after = null)
+    {
+        this.targetStructure = targetStructure;
+        currentData = before;
+        UpdateSelectCard(before, after);
+
+        SetCardDatas();
+    }
+
+    public void UpdateSelectCard(StructureSO before, StructureSO after = null)
     {
         beforeCard.UpdateUI(before);
-
-        if(after != null)
-        {
+        if (after == null)
+            afterCard.UpdateUI(null);
+        else
             afterCard.UpdateUI(after);
-        }
     }
+
     void OnInteractionFinished()
     {
         UIManager.Instance.ClosePopupUI();
@@ -51,14 +71,70 @@ public class CardSelectUI : PopupUIBase
     private void SetCardDatas()
     {
         ObjectPoolManager.Instance.CreatePool(cardPrefID, transform);
-        for(int i = 0; i < cardCnt; i++)
+        var cardDict = GameManager.Instance.cardNumber;
+        var cards = cardDict.Keys.ToList();
+
+        cards.Sort((a, b) =>
+        {
+            int currentType = currentData.soNumber / 10000;
+            int typeA = a / 10000;
+            int typeB = b / 10000;
+
+            // currentData와 같은 유형 우선
+            bool aSameType = (typeA == currentType);
+            bool bSameType = (typeB == currentType);
+
+            if (aSameType && !bSameType) return -1;
+            if (!aSameType && bSameType) return 1;
+
+            // 유형이 같으면 등급 비교
+            if (typeA == typeB)
+            {
+                int gradeA = (a / 1000) % 10;
+                int gradeB = (b / 1000) % 10;
+
+                // 등급 높은 순 (내림차순)
+                if (gradeA != gradeB)
+                    return gradeB.CompareTo(gradeA);
+
+                // 3 등급도 같으면 번호 오름차순
+                return a.CompareTo(b);
+            }
+
+            // 유형이 다르면 그냥 오름차순 정렬
+            return a.CompareTo(b);
+        });
+
+        foreach (var card in cards)
         {
             var obj = ObjectPoolManager.Instance.GetPool(cardPrefID, transform);
             objs.Add(obj);
             obj.transform.SetParent(invenTrans, false);
+            var isMatch = currentData.soNumber / 10000 == card / 10000;
+            obj.GetComponent<CardSlotUI>().SetCardData(card, cardDict[card], isMatch, OnClickCardSlot);
+        }
+    }
 
-            // 카드 정보 초기화 추가
+    private void OnClickCardSlot(int id, int quentity)
+    {
+        if (currentData.soNumber == id) return;
 
+        if (currentData.soNumber / 10000 != id / 10000)
+            return;
+
+        var so = DataManager.Instance.GetSOData<StructureSO>(id);
+        selectData = so;
+        UpdateSelectCard(currentData, so);
+    }
+
+    public void OnClickConfirm()
+    {
+        if(selectData != null)
+        {
+            targetStructure.SetDataSO(selectData);
+            UpdateSelectCard(selectData, null);
+            currentData = selectData;
+            selectData = null;
         }
     }
 }

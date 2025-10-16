@@ -9,20 +9,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c18ad6bc8e968948ac9864541cd6cf4, type: 3}
-  m_Name: NewGoldMiningData
+  m_Script: {fileID: 11500000, guid: 0c72064007936d948925b52ed6b360d8, type: 3}
+  m_Name: NewBasementData 2
   m_EditorClassIdentifier: 
-  currentHealth: 30
-  maxHealth: 30
+  cardGrade: 1
+  currentHealth: 0
+  maxHealth: 1000
   moveSpeed: 0
+  soNumber: 302000
   prefabKey: 
   SpriteID: 
-  CardName: 
-  CardDesc: 
+  CardName: Epic
+  CardDesc: Epic
   levelProgressionData:
-  - modelAddressableKey: Pref_210000
-  - modelAddressableKey: Pref_210000
-  - modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_200000
+  - modelAddressableKey: Pref_200000
+  - modelAddressableKey: Pref_200000
   upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}
-  AddGoldDropRate: 0.05
-  AddGoldGetRate: 0
+  WeaponID: Pref_500000
