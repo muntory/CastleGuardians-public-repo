@@ -816,9 +816,10 @@ MonoBehaviour:
   weaponCardBtn: {fileID: 8561658304988321508}
   commandBtn: {fileID: 2931479356519892460}
   nextStageBtn: {fileID: 6395161158118789507}
-  currentStageText: {fileID: 0}
+  currentStageText: {fileID: 2168209412360424613}
   speedText: {fileID: 3138498559060606653}
   nextStageText: {fileID: 6538798668202242840}
+  structureBtn: {fileID: 0}
 --- !u!1 &2906577985373086000
 GameObject:
   m_ObjectHideFlags: 0

@@ -25,7 +25,7 @@ public class GameplayUI : UIBase
     [SerializeField] private TextMeshProUGUI speedText;         // E. 배속 텍스트
     [SerializeField] private TextMeshProUGUI nextStageText;     // H. 다음 스테이지로 버튼 텍스트
 
-    [SerializeField] private Button structureBtn;
+    //[SerializeField] private Button structureBtn;
 
     private StructureBase targetStructure;
 
@@ -38,7 +38,8 @@ public class GameplayUI : UIBase
         reincarnationBtn.onClick.AddListener(OnReincarnationButtonClicked);     // C
         speedBtn.onClick.AddListener(OnSpeedButtonClicked);                     // E
 
-        interactionBtn.onClick.AddListener(OnInteractionButtonClicked);    // F
+        interactionBtn.onClick.AddListener(OnClickStructureButton);    // F
+        interactionBtn.gameObject.SetActive(false);
         weaponCardBtn.onClick.AddListener(OnWeaponCardButtonClicked);        // G
         commandBtn.onClick.AddListener(OnCommandButtonClicked);           // H
         OnStageEnd();
@@ -51,8 +52,8 @@ public class GameplayUI : UIBase
 
         SpeedManager.Instance.OnSpeedChanged += UpdateSpeedText;
 
-        structureBtn.onClick.AddListener(OnClickStructureButton);
-        structureBtn.gameObject.SetActive(false);
+        //structureBtn.onClick.AddListener(OnClickStructureButton);
+        //structureBtn.gameObject.SetActive(false);
 
         UpdateGoldText(StageManager.data.Gold);
         UpdateSpeedText(1.0f); // 기본 배속 1.0f로 텍스트 초기화
@@ -157,7 +158,8 @@ public class GameplayUI : UIBase
         nextStageBtn.onClick.RemoveAllListeners();
         nextStageBtn.gameObject.SetActive(false);
         nextStageText.text = "NextStage";
-        structureBtn.gameObject.SetActive(false);
+        //structureBtn.gameObject.SetActive(false);
+        interactionBtn.gameObject.SetActive(false);
     }
 
     private void OnStageEnd()
@@ -185,13 +187,15 @@ public class GameplayUI : UIBase
     public void ActivateStructureButton(StructureBase structure)
     {
         targetStructure = structure;
-        structureBtn.gameObject.SetActive(true);
+        //structureBtn.gameObject.SetActive(true);
+        interactionBtn.gameObject.SetActive(true);
     }
 
     public void DeactiveStructureButton()
     {
         targetStructure = null;
-        structureBtn.gameObject.SetActive(false);
+        //structureBtn.gameObject.SetActive(false);
+        interactionBtn.gameObject.SetActive(false);
     }
 
     public void OnClickStructureButton()
