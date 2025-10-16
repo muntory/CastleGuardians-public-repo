@@ -9,7 +9,9 @@ public enum SceneType
 public enum WeaponTypes
 {
     Sword,
-    Bow
+    Bow,
+    ChainLightning,
+
 }
 
 public enum AISearchType
