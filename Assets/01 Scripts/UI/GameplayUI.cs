@@ -38,7 +38,6 @@ public class GameplayUI : UIBase
         structureBtn.onClick.AddListener(OnClickStructureButton);
         structureBtn.gameObject.SetActive(false);
 
-        OnStageEnd();
         UpdateGoldText(StageManager.data.Gold);
         UpdateSpeedText(1.0f); // 기본 배속 1.0f로 텍스트 초기화
     }
@@ -86,15 +85,16 @@ public class GameplayUI : UIBase
     private void OnNextStageButtonClicked()
     {
         StageManager.Instance.NextStage();
+        nextStageBtn.onClick.RemoveAllListeners();
         nextStageBtn.gameObject.SetActive(false);
         nextStageText.text = "NextStage";
-        nextStageBtn.onClick.RemoveAllListeners();
         structureBtn.gameObject.SetActive(false);
     }
 
     private void OnStageEnd()
     {
         nextStageBtn.gameObject.SetActive(true);
+        nextStageBtn.onClick.RemoveAllListeners();
         nextStageBtn.onClick.AddListener(OnNextStageButtonClicked);
         nextStageText.text = "NextStage";
     }

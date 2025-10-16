@@ -43,6 +43,15 @@ public class Projectile : MonoBehaviour
 
         // 궤적 계산용 변수 초기화
         this.lastPosition = transform.position;
+
+        if (instigator.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        {
+            gameObject.layer = LayerMask.NameToLayer("EnemyAttack");
+        }
+        else
+        {
+            gameObject.layer = LayerMask.NameToLayer("PlayerAttack");
+        }
         //this.weaponTransform = weaponTransform; // 활 위치는 몰라도 됨
 
         //if (Instigator.gameObject.layer == LayerMask.NameToLayer("Enemy"))

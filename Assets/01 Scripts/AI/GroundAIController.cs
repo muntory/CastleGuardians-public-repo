@@ -18,7 +18,6 @@ public class GroundAIController : AIControllerBase
         path = new NavMeshPath();
         filter.agentTypeID = agent.agentTypeID;
         filter.areaMask = agent.areaMask;
-        Debug.Log(agent.agentTypeID);
     }
     protected override void OnEnable()
     {
@@ -86,7 +85,7 @@ public class GroundAIController : AIControllerBase
                     }
                 }
                 if(targetIdx != -1)
-                    Target = overlaps[targetIdx].transform;
+                    Target = walls[targetIdx].transform;
             }
 
             targetPosition = Target.position + randomTargetOffset;
