@@ -1,0 +1,28 @@
+﻿[
+  {
+    "ID": 100001,
+    "keyName": "Pref_400001",
+    "prefabName": "Pref_400001",
+    "spawnEnemyCount": 1,
+    "spawnPointIndex": 0,
+    "SpawnRepeatCount": 2,
+    "delayBetweenSpawnRepeat": 1,
+    "delayBetweenWave": 0,
+    "delayType": 0,
+    "checkPrevWaveIndexes": []
+  },
+  {
+    "ID": 100002,
+    "keyName": "Pref_400004",
+    "prefabName": "Pref_400004",
+    "spawnEnemyCount": 4,
+    "spawnPointIndex": 0,
+    "SpawnRepeatCount": 2,
+    "delayBetweenSpawnRepeat": 2,
+    "delayBetweenWave": 4,
+    "delayType": 2,
+    "checkPrevWaveIndexes": [
+      0
+    ]
+  }
+]

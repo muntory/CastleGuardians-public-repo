@@ -8,23 +8,23 @@ public class TestDataManager : MonoBehaviour
     // Update is called once per frame
     async void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (Input.GetKeyDown(KeyCode.O))
         {
-            List<DataTest> dataTest = await DataLoadManager.Instance.LoadJsonAsync<List<DataTest>>("testXlsx");
-            if (dataTest != null)
-            {
-                Debug.Log($"{dataTest[0].Level} {dataTest[0].Name}");
-            }
+            List<MonsterSpawnInfo> dataTest = await DataLoadManager.Instance.LoadJsonAsync<List<MonsterSpawnInfo>>("StageWaveData");
 
-            await DataLoadManager.Instance.SaveJsonAsync<List<DataTest>>("test", dataTest);
+            DataLoadManager.Instance.RegisterTable<MonsterSpawnInfo>(dataTest);
 
-            DataLoadManager.Instance.RegisterTable<DataTest>(dataTest);
+            var data = DataLoadManager.Instance.GetData<MonsterSpawnInfo>(100002);
 
-            var data = DataLoadManager.Instance.GetData<DataTest>(123);
             if (data != null)
             {
-                Debug.Log("data is alive");
-                Debug.Log($"{data.ID}: {data.Name}");
+                Debug.Log($"ID:{data.ID}, {data.checkPrevWaveIndexes.Count}");
+            }
+            var data2 = DataLoadManager.Instance.GetData<MonsterSpawnInfo>(100001);
+
+            if (data2 != null)
+            {
+                Debug.Log($"ID:{data2.ID}, {data2.checkPrevWaveIndexes.Count}");
             }
         }
 
