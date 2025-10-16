@@ -17,8 +17,11 @@ public class PlayerChangeWeapon : MonoBehaviour
         //활
         ObjectPoolManager.Instance.CreatePool("Pref_510000", weaponPrefab.transform);
 
+        ObjectPoolManager.Instance.CreatePool("Pref_510001", weaponPrefab.transform);
+
+
         //테스트용
-        ChangeWeapon(WeaponTypes.Bow);
+        ChangeWeapon(WeaponTypes.ChainLightning);
     }
 
     public void Update()
@@ -37,7 +40,12 @@ public class PlayerChangeWeapon : MonoBehaviour
                 ObjectPoolManager.Instance.GetPool("Pref_500000", weaponPrefab.transform);
             ChangeWeapon(WeaponTypes.Sword);
         }
- 
+        else if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            if (!ObjectPoolManager.Instance.ContainsPool("Pref_510001", weaponPrefab.transform))
+                ObjectPoolManager.Instance.GetPool("Pref_510001", weaponPrefab.transform);
+            ChangeWeapon(WeaponTypes.ChainLightning);
+        }
     }
 
     public void ChangeWeapon(WeaponTypes name)
@@ -85,6 +93,8 @@ public class PlayerChangeWeapon : MonoBehaviour
                 return "Pref_500000";
             case WeaponTypes.Bow:
                 return "Pref_510000";
+            case WeaponTypes.ChainLightning:
+                return "Pref_510001";
         }    
         return keyValue;
     }
