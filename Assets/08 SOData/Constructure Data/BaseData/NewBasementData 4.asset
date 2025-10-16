@@ -10,21 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0c72064007936d948925b52ed6b360d8, type: 3}
-  m_Name: NewBasementData
+  m_Name: NewBasementData 4
   m_EditorClassIdentifier: 
+  cardGrade: 3
   currentHealth: 0
   maxHealth: 1000
   moveSpeed: 0
+  soNumber: 300001
   prefabKey: 
   SpriteID: 
-  CardName: 
-  CardDesc: 
+  CardName: bb
+  CardDesc: bb
   levelProgressionData:
-  - upgradeCost: 0
-    modelAddressableKey: Pref_200000
-  - upgradeCost: 0
-    modelAddressableKey: Pref_200000
-  - upgradeCost: 100
-    modelAddressableKey: Pref_200000
+  - modelAddressableKey: Pref_200000
+  - modelAddressableKey: Pref_200000
+  - modelAddressableKey: Pref_200000
   upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}
   WeaponID: Pref_500000

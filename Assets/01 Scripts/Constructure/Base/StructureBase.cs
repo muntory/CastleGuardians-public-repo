@@ -51,6 +51,7 @@ public abstract class StructureBase : CharacterStats
         Revive();
     }
 
+
     public abstract void CopyStatusData(BaseStatusSO statData);
 
     protected override void OnEnable()
@@ -238,13 +239,13 @@ public abstract class StructureBase : CharacterStats
 
     public bool IsCanUpgrade()
     {
-        if(this is not BasementStructure)
+        if (table == null)
+            table = DataManager.Instance.GetSOData<StructureTableSO>(399999);
+        if (this is not BasementStructure)
         {
             if (structureData.CurrentLevel >= StageManager.Instance.Basement.structureData.CurrentLevel)
                 return false;
         }
-        if(table == null)
-            table = DataManager.Instance.GetSOData<StructureTableSO>(399999);
 
         var requireGold = table.GetUpgradeGold(structureData.CurrentLevel);
         if(StageManager.data.Gold >= requireGold)
