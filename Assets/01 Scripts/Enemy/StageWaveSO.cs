@@ -10,7 +10,7 @@ public class StageWaveSO : ScriptableObject
 }
 
 [System.Serializable]
-public class MonsterSpawnInfo
+public class MonsterSpawnInfo : DataClassBase
 {
     [Header("소환 오브젝트 정보")]
     public string keyName; // 어드레서블 키
