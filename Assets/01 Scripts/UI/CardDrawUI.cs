@@ -144,12 +144,16 @@ public class CardDrawUI : PopupUIBase
 
             InputSODataStructure(cardName, grade, "WallSO", 340000);
             InputSODataStructure(cardName, grade, "BarrackSO", 330000);
+            InputSODataStructure(cardName, grade, "BarrackSO", 330001);
             InputSODataStructure(cardName, grade, "TowerSO", 320000);
             InputSODataStructure(cardName, grade, "GoldMiningSO", 310000);
+            InputSODataStructure(cardName, grade, "BasementSO", 300000);
+            InputSODataStructure(cardName, grade, "BasementSO", 300001);
+            InputSODataStructure(cardName, grade, "BasementSO", 300002);
 
             // 무기
-            InputSODataWeapon(cardName, grade, "Bow", 560001);
-            InputSODataWeapon(cardName, grade, "Sword", 550002);
+            //            InputSODataWeapon(cardName, grade, "Bow", 560001);
+            //            InputSODataWeapon(cardName, grade, "Sword", 550002);
 
             scrollRect.normalizedPosition = new Vector2(0, 1);
         }
@@ -164,6 +168,7 @@ public class CardDrawUI : PopupUIBase
             "GoldMiningSO" => Instantiate(DataManager.Instance.GetSOData<GoldMiningSO>(sonumber)),
             "TowerSO" => Instantiate(DataManager.Instance.GetSOData<TowerSO>(sonumber)),
             "BarrackSO" => Instantiate(DataManager.Instance.GetSOData<BarrackSO>(sonumber)),
+            "BasementSO" => Instantiate(DataManager.Instance.GetSOData<BasementSO>(sonumber)),
             _ => null
         };
 

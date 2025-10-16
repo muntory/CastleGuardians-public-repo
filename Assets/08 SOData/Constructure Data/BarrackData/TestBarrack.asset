@@ -19,8 +19,8 @@ MonoBehaviour:
   soNumber: 330000
   prefabKey: 
   SpriteID: 
-  CardName: 
-  CardDesc: 
+  CardName: qwer
+  CardDesc: qwer
   levelProgressionData:
   - modelAddressableKey: Pref_230000
   - modelAddressableKey: Pref_230000

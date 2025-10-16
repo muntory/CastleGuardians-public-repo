@@ -20,6 +20,13 @@ public class UpgradePopupUI : PopupUIBase
 
     private StructureBase targetSTructure;
 
+
+    protected override void OnClose()
+    {
+        base.OnClose();
+        targetSTructure = null;
+    }
+
     public void Initialize(UpgradeableObject targetObject)
     {
         currentObject = targetObject;
@@ -56,7 +63,7 @@ public class UpgradePopupUI : PopupUIBase
     {
         UIManager.Instance.OpenPopupUI<CardSelectUI>();
         var ui = UIManager.Instance.GetUI<CardSelectUI>();
-        ui.UpdateUI(targetSTructure.GetSO());
+        ui.UpdateUI(targetSTructure, targetSTructure.GetSO());
     }
 
     // ============ 카드 
