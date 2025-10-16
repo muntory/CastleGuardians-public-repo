@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96f86c9ef4f7dd346ad3d8971faec73f, type: 3}
   m_Name: TestBarrack
   m_EditorClassIdentifier: 
+  cardGrade: 3
   currentHealth: 0
   maxHealth: 50
   moveSpeed: 0
+  soNumber: 330000
   prefabKey: 
+  SpriteID: 
+  CardName: qwer
+  CardDesc: qwer
   levelProgressionData:
-  - upgradeCost: 0
-    modelAddressableKey: Pref_230000
-  - upgradeCost: 0
-    modelAddressableKey: Pref_230000
-  - upgradeCost: 100
-    modelAddressableKey: Pref_230000
-  - upgradeCost: 500
-    modelAddressableKey: Pref_230000
-  - upgradeCost: 1000
-    modelAddressableKey: Pref_230000
+  - modelAddressableKey: Pref_230000
+  - modelAddressableKey: Pref_230000
+  - modelAddressableKey: Pref_230000
+  - modelAddressableKey: Pref_230000
+  - modelAddressableKey: Pref_230000
   upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}
   spawnUnitKey: Pref_470000
   spawnCount: 4

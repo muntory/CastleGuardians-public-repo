@@ -12,17 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48584c447f4bbf145b8968fdaa50e3b1, type: 3}
   m_Name: NewTowerData
   m_EditorClassIdentifier: 
+  cardGrade: 3
   currentHealth: 50
   maxHealth: 50
   moveSpeed: 0
+  soNumber: 320000
   prefabKey: 
+  SpriteID: 
+  CardName: 
+  CardDesc: 
   levelProgressionData:
-  - upgradeCost: 0
-    modelAddressableKey: Pref_220000
-  - upgradeCost: 0
-    modelAddressableKey: Pref_220000
-  - upgradeCost: 100
-    modelAddressableKey: Pref_220000
+  - modelAddressableKey: Pref_220000
+  - modelAddressableKey: Pref_220000
+  - modelAddressableKey: Pref_220000
   upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}
   weaponData: {fileID: 11400000, guid: c667bc405ed0ef64f99f9b3564ddde11, type: 2}
   weaponDataID: 560001

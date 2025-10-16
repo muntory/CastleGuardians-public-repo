@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class CardPanel : MonoBehaviour
 {
+    [SerializeField] Image panel;
     [SerializeField] Image cardImg;
     [SerializeField] TMP_Text cardName;
     [SerializeField] TMP_Text cardDescription;
@@ -14,12 +15,26 @@ public class CardPanel : MonoBehaviour
 
     public void UpdateUI(StructureSO structure)
     {
-        // 카드 이미지 로딩 후 적용해주기
-        //        cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.SpriteID);
-        // 카드 이름 적용해주기
-        cardName.text = structure.CardName;
-        // 카드 설명 적용해주기
-        cardDescription.text = structure.CardDesc;
+        if(structure == null)
+        {
+            panel.color = Color.gray;
+            cardImg.sprite = null; // 기본 이미지 추가해서 변경해주기
+            cardImg.color = Color.gray;
+            cardName.text = "";
+            cardDescription.text = "";
+        }
+        else
+        {
+
+            panel.color = Color.white;
+            // 카드 이미지 로딩 후 적용해주기
+            //        cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.SpriteID);
+            cardImg.color = Color.white;
+            // 카드 이름 적용해주기
+            cardName.text = structure.CardName;
+            // 카드 설명 적용해주기
+            cardDescription.text = structure.CardDesc;
+        }
 
     }
 }

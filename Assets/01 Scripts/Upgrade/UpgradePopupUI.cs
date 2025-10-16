@@ -14,10 +14,18 @@ public class UpgradePopupUI : PopupUIBase
     [SerializeField] private Button upgradeButton;
     [SerializeField] private TMP_Text consumeGoldText;
     [SerializeField] private Button closeButton;
+    [SerializeField] private Button cardDrawButton;
 
     private UpgradeableObject currentObject;
 
     private StructureBase targetSTructure;
+
+
+    protected override void OnClose()
+    {
+        base.OnClose();
+        targetSTructure = null;
+    }
 
     public void Initialize(UpgradeableObject targetObject)
     {
@@ -26,6 +34,7 @@ public class UpgradePopupUI : PopupUIBase
 
     void Start()
     {
+        cardDrawButton.onClick.AddListener(DrawCardUIButtonClicked);
         closeButton.onClick.AddListener(OnInteractionFinished);
         upgradeButton.onClick.AddListener(TryUpgrade);
         CardChangeBtn.onClick.AddListener(OnClickCardChange);
@@ -54,7 +63,14 @@ public class UpgradePopupUI : PopupUIBase
     {
         UIManager.Instance.OpenPopupUI<CardSelectUI>();
         var ui = UIManager.Instance.GetUI<CardSelectUI>();
-        ui.UpdateUI(targetSTructure.GetSO());
+        ui.UpdateUI(targetSTructure, targetSTructure.GetSO());
+    }
+
+    // ============ 카드 
+
+    private void DrawCardUIButtonClicked()
+    {
+        UIManager.Instance.OpenPopupUI<CardMenuUI>();
     }
 
     public void UpdateUI(StructureBase structure)
