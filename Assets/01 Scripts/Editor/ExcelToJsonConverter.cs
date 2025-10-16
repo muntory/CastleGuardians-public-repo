@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
@@ -69,6 +70,13 @@ public class ExcelToJsonConverter : EditorWindow
                         {
                             if (Math.Abs(d % 1) < double.Epsilon)
                                 value = (int)d;
+                        }
+                        else if (value is string str)
+                        {
+                            if (str.StartsWith('[') && str.EndsWith(']'))
+                            {
+                                value = JsonConvert.DeserializeObject<List<int>>(str);
+                            }
                         }
                         dict[col.ColumnName] = value; // object로 보관
                     }

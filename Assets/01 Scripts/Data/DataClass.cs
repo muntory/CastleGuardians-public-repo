@@ -10,3 +10,4 @@ public class DataTest : DataClassBase
     public string Name;
     public string Test;
 }
+

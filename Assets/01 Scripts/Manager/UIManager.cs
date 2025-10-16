@@ -43,12 +43,12 @@ public class UIManager : Singleton<UIManager>
         ui?.OpenUI();
     }
 
-    public void OpenPopupUI<T>() where T : PopupUIBase
+    public void OpenPopupUI<T>(bool deactivePrevUI = true) where T : PopupUIBase
     {
         if (popupStack.Count > 0)
         {
             var prevUI = popupStack.Peek(); // 스택에서 제거하지 않고 확인만 함
-            prevUI.gameObject.SetActive(false);
+            prevUI.gameObject.SetActive(deactivePrevUI);
         }
 
         var ui = GetUI<T>();
