@@ -20,9 +20,12 @@ public class CardDrawEndUI : PopupUIBase
 
     public int drawPoint { get; private set; }
     private bool coinUse;
+    private bool clickCheck;
+    
 
     public void CoinSetting(bool set,int coin)
     {
+        clickCheck = false;
         darkPanel.DOFade(0f, 1f).From(1f);
 
         //코인사용유무 및 드로우 횟수 가져오기
@@ -35,11 +38,7 @@ public class CardDrawEndUI : PopupUIBase
             ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
         }
 
-        Debug.Log("drawPoint : " + drawPoint);
-
-        CardDraw(drawPoint);
-
-        InventoryInCard();
+        Invoke("CardSettings", 0.3f);
     }
 
 
@@ -54,23 +53,31 @@ public class CardDrawEndUI : PopupUIBase
 
     protected override void OnClose()
     {
-        base.OnClose();
+        if (!clickCheck) return;
 
+        base.OnClose();
         // 버튼 리스너를 제거하여 메모리 누수 방지
             exitButton.onClick.RemoveAllListeners();
     }
 
     private void OnContinueButtonClicked()
     {
+        if (!clickCheck) return;
+
         // UIManager에게 팝업을 닫아달라고 요청
-            UIManager.Instance.ClosePopupUI();
+
+        UIManager.Instance.ClosePopupUI();
     }
 
+    private void CardSettings()
+    {
+        StartCoroutine(CardDraw(drawPoint));
+    }
 
-    private void CardDraw(int set)
+    private IEnumerator CardDraw(int set)
     {
         //뽑기 횟수없으면 리턴
-        if (set < 1) return;
+        if (set < 1) yield break;
 
         //CardDrawUI Transform 가져오기
         Transform tr = UIManager.Instance.GetUI<CardDrawUI>().cardContentParent;
@@ -82,6 +89,12 @@ public class CardDrawEndUI : PopupUIBase
 
         foreach (var key in keys)
         {
+            // 풀 없을시 생성
+            string cardS = key + "_Card";
+            if(!ObjectPoolManager.Instance.ContainsPool(cardS, cardContentParent))
+                ObjectPoolManager.Instance.CreatePool(cardS, cardContentParent);
+
+            // 키 생성
             cardData[key] = new List<GameObject>();
         }
 
@@ -96,21 +109,9 @@ public class CardDrawEndUI : PopupUIBase
             else if (child.name.StartsWith("C")) { no++; cardData["C"].Add(child.gameObject); }
         }
 
-        // 풀 없을시 생성 (카드 껍데기만)
-        if (!ObjectPoolManager.Instance.ContainsPool("L_Card", cardContentParent))
-            ObjectPoolManager.Instance.CreatePool("L_Card", cardContentParent);
-
-        if (!ObjectPoolManager.Instance.ContainsPool("E_Card", cardContentParent))
-            ObjectPoolManager.Instance.CreatePool("E_Card", cardContentParent);
-
-        if (!ObjectPoolManager.Instance.ContainsPool("R_Card", cardContentParent))
-            ObjectPoolManager.Instance.CreatePool("R_Card", cardContentParent);
-
-        if (!ObjectPoolManager.Instance.ContainsPool("C_Card", cardContentParent))
-            ObjectPoolManager.Instance.CreatePool("C_Card", cardContentParent);
-
         for (int i = 0; i < set; i++)
         {
+            yield return new WaitForSeconds(0.02f);
             //카드 확률
             float randomValue = Random.Range(0.01f, 100f);
 
@@ -130,18 +131,16 @@ public class CardDrawEndUI : PopupUIBase
 
             cardObjCardData.cardScriptableObject = copyData.cardScriptableObject;
             cardObjCardData.soNumber = copyData.soNumber;
+
+            Debug.Log(cardObj);
+            Debug.Log(cardObjCardData.cardScriptableObject.name);
         }
 
-        /*
-        foreach (Transform dotweenObj in cardContentParent)
-        {
-            Transform current = dotweenObj;
+        
 
-            current.DOScale(Vector3.one * 1.5f, 0.3f).SetEase(Ease.OutBack).OnComplete(() =>
-            {
-                current.DOScale(Vector3.one, 0.3f).SetEase(Ease.InBack).SetLink(current.gameObject);
-             });
-        }*/
+        yield return null;
+        InventoryInCard();
+        clickCheck = true;
     }
 
     private string CardGrades(float value, bool iscoins)
@@ -172,8 +171,6 @@ public class CardDrawEndUI : PopupUIBase
             {
                 CardData gameObject = childTransform.GetComponent<CardData>();
                 CardGrade grade = gameObject.GetCardGrade();
-
-                Debug.Log(grade);
 
                 switch (grade)
                 {

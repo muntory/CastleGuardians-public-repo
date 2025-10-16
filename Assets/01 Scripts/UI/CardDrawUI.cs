@@ -31,7 +31,7 @@ public class CardDrawUI : PopupUIBase
         {
             Invoke("CardSetting", 0.2f);
             firstCheck = true;
-            Invoke("OnEnable", 0.2f);
+            Invoke("OnEnable", 0.25f);
         }
     }
 
@@ -55,7 +55,6 @@ public class CardDrawUI : PopupUIBase
             {
                 titleText.text = "<color=#FFFF00>골드 뽑기</color>";
 
-                Debug.Log("check");
                 //골드만 사용시 L, H 등급 표시 X
                 foreach (Transform child in cardContentParent)
                 {
