@@ -19,8 +19,8 @@ MonoBehaviour:
   soNumber: 301000
   prefabKey: 
   SpriteID: 
-  CardName: 
-  CardDesc: 
+  CardName: Rare
+  CardDesc: Rare
   levelProgressionData:
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000

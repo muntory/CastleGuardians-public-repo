@@ -150,6 +150,9 @@ public class CardDrawUI : PopupUIBase
             InputSODataStructure(cardName, grade, "BasementSO", 300000);
             InputSODataStructure(cardName, grade, "BasementSO", 300001);
             InputSODataStructure(cardName, grade, "BasementSO", 300002);
+            InputSODataStructure(cardName, grade, "BasementSO", 301000);
+            InputSODataStructure(cardName, grade, "BasementSO", 302000);
+            InputSODataStructure(cardName, grade, "BasementSO", 303000);
 
             // 무기
             //            InputSODataWeapon(cardName, grade, "Bow", 560001);

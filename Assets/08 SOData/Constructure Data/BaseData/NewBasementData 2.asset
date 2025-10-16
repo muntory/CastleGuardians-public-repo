@@ -19,8 +19,8 @@ MonoBehaviour:
   soNumber: 302000
   prefabKey: 
   SpriteID: 
-  CardName: 
-  CardDesc: 
+  CardName: Epic
+  CardDesc: Epic
   levelProgressionData:
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000
