@@ -23,9 +23,12 @@ public class EnemySpawn : Singleton<EnemySpawn>
     private int stageNum = 0;
 
 
-    private void Awake()
+    private async void Awake()
     {
         boxColliders = transform.GetComponentsInChildren<BoxCollider>();
+        List<MonsterSpawnInfo> dataTest = await DataLoadManager.Instance.LoadJsonAsync<List<MonsterSpawnInfo>>("StageWaveData");
+
+        DataLoadManager.Instance.RegisterTable<MonsterSpawnInfo>(dataTest);
     }
 
     private void OnEnable()
@@ -248,7 +251,7 @@ public class EnemySpawn : Singleton<EnemySpawn>
     {
         stageNum = stageNumber;
         string key = $"SO_6{stageNumber:D5}";
-
+        int keya = 6000 + stageNum;
         if (stageData.ContainsKey(key))
         {
             //키가 있으면 스테이지를 가져오지 않고 바로 몬스터 생성
@@ -268,13 +271,26 @@ public class EnemySpawn : Singleton<EnemySpawn>
         StageManager.Instance.state = StageState.InPlay;
         // 웨이브별 소환 정보 담는 딕셔너리 초기화
         waveSpawnDict.Clear();
+
+//        var data = DataLoadManager.Instance.GetData<MonsterSpawnInfo>(keya);
+        
+        for(int i = 0; i < 100; i++)
+        {
+            int value = keya * 100;
+            value += i + 1;
+            var data = DataLoadManager.Instance.GetData<MonsterSpawnInfo>(value);
+            if (data == null) break;
+            ObjectPoolManager.Instance.CreatePool(data.keyName, enemyTransform);
+            StartCoroutine(SpawnMonster(data, i));
+        }
+/*
         for (int i = 0; i < stageData[key].Count; i++)
         {
             var spawnInfo = stageData[key][i];
             ObjectPoolManager.Instance.CreatePool(spawnInfo.keyName, enemyTransform);
             // 웨이브 스폰 정보 클리어
             StartCoroutine(SpawnMonster(spawnInfo, i));
-        }
+        }*/
     }
 
     public void OnWaveEnemyDeath(int waveIndex, GameObject go)
