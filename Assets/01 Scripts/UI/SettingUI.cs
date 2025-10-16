@@ -15,17 +15,17 @@ public class SettingUI : PopupUIBase
     [Header("배경음")]
     [SerializeField] private Button bgmMuteBtn;
     [SerializeField] private Slider bgmSlider;
-    private Image bgmMuteIcon;
+    [SerializeField] private Image bgmMuteIcon;
 
     [Header("효과음")]
     [SerializeField] private Button sfxMuteBtn;
     [SerializeField] private Slider sfxSlider;
-    private Image sfxMuteIcon;
+    [SerializeField] private Image sfxMuteIcon;
 
     [Header("진동")]
     [SerializeField] private Button hapticsMuteBtn;
     [SerializeField] private Slider hapticsSlider;
-    private Image hapticsMuteIcon;
+    [SerializeField] private Image hapticsMuteIcon;
 
     [Header("프레임 설정")]
     [SerializeField] private Button frameLeftBtn;
@@ -33,7 +33,14 @@ public class SettingUI : PopupUIBase
     [SerializeField] private TextMeshProUGUI frameText;
     private readonly int[] frameRates = { 30, 60 }; // 지원 프레임 목록
     private int currentFrameIndex = 1;
-     
+
+    [Header("게임 언어")]
+    [SerializeField] private Button languageLeftBtn;
+    [SerializeField] private Button languageRightBtn;
+    [SerializeField] private TextMeshProUGUI languageText;
+    private readonly string[] languages = { "한국어", "English" };
+    private int currentLanguageIndex = 0; // 기본 '한국어'
+
     [Header("기타 버튼")]
     [SerializeField] private Button backButton;
 
@@ -41,11 +48,6 @@ public class SettingUI : PopupUIBase
     protected override void OnOpen()
     {
         base.OnOpen();
-
-        // 버튼 이미지 찾기
-        bgmMuteIcon = bgmMuteBtn.GetComponent<Image>();
-        sfxMuteIcon = sfxMuteBtn.GetComponent<Image>();
-        hapticsMuteIcon = hapticsMuteBtn.GetComponent<Image>();
 
         // UI가 열릴 때, 토글의 상태를 기본값으로 초기화합니다.
         InitializeSettings();
@@ -62,6 +64,9 @@ public class SettingUI : PopupUIBase
 
         frameLeftBtn.onClick.AddListener(() => ChangeFrameRate(-1));
         frameRightBtn.onClick.AddListener(() => ChangeFrameRate(1));
+
+        languageLeftBtn.onClick.AddListener(() => ChangeLanguage(-1));
+        languageRightBtn.onClick.AddListener(() => ChangeLanguage(1));
 
         backButton.onClick.AddListener(OnBackButtonClicked);
     }
@@ -82,6 +87,9 @@ public class SettingUI : PopupUIBase
 
         frameLeftBtn.onClick.RemoveAllListeners();
         frameRightBtn.onClick.RemoveAllListeners();
+
+        languageLeftBtn.onClick.RemoveAllListeners();
+        languageRightBtn.onClick.RemoveAllListeners();
 
         backButton.onClick.RemoveAllListeners();
     }
@@ -149,7 +157,7 @@ public class SettingUI : PopupUIBase
     {
         currentFrameIndex += direction;
         if (currentFrameIndex < 0) currentFrameIndex = frameRates.Length - 1;
-        if(currentFrameIndex >= frameRates.Length) currentFrameIndex = 0;
+        if (currentFrameIndex >= frameRates.Length) currentFrameIndex = 0;
 
         UpdateFrameRateVisual();
     }
@@ -161,6 +169,19 @@ public class SettingUI : PopupUIBase
         frameText.text = targetFrame.ToString();
     }
 
+    // ----- 게임 언어 설정 -----
+    private void ChangeLanguage(int direction)
+    {
+        currentLanguageIndex = (currentLanguageIndex + direction + languages.Length) % languages.Length;
+        UpdateLanguageVisual();
+    }
+
+    private void UpdateLanguageVisual()
+    {
+        string targetLanguage = languages[currentLanguageIndex];
+        languageText.text = targetLanguage;
+        // Todo: 실제 게임 언어 변경 시스템 호출
+    }
 
     // ----- 뒤로가기 버튼 기능 -----
     private void OnBackButtonClicked()
