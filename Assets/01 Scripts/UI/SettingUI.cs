@@ -1,16 +1,47 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 
 public class SettingUI : PopupUIBase
 {
-    [Header("오디오")]
+    [Header("오디오 믹서")]
     [SerializeField] private AudioMixer mainMixer;
 
-    [Header("UI 요소 연결")]
-    [SerializeField] private SlidingToggle musicToggle;
-    [SerializeField] private SlidingToggle sfxToggle;
-    [SerializeField] private SlidingToggle hapticsToggle; // 진동 토글
+    [Header("아이콘 스프라이트")]
+    [SerializeField] private Sprite soundOnIcon;
+    [SerializeField] private Sprite soundOffIcon;
+
+    [Header("배경음")]
+    [SerializeField] private Button bgmMuteBtn;
+    [SerializeField] private Slider bgmSlider;
+    [SerializeField] private Image bgmMuteIcon;
+
+    [Header("효과음")]
+    [SerializeField] private Button sfxMuteBtn;
+    [SerializeField] private Slider sfxSlider;
+    [SerializeField] private Image sfxMuteIcon;
+
+    [Header("진동")]
+    [SerializeField] private Button hapticsMuteBtn;
+    [SerializeField] private Slider hapticsSlider;
+    [SerializeField] private Image hapticsMuteIcon;
+
+    [Header("프레임 설정")]
+    [SerializeField] private Button frameLeftBtn;
+    [SerializeField] private Button frameRightBtn;
+    [SerializeField] private TextMeshProUGUI frameText;
+    private readonly int[] frameRates = { 30, 60 }; // 지원 프레임 목록
+    private int currentFrameIndex = 1;
+
+    [Header("게임 언어")]
+    [SerializeField] private Button languageLeftBtn;
+    [SerializeField] private Button languageRightBtn;
+    [SerializeField] private TextMeshProUGUI languageText;
+    private readonly string[] languages = { "한국어", "English" };
+    private int currentLanguageIndex = 0; // 기본 '한국어'
+
+    [Header("기타 버튼")]
     [SerializeField] private Button backButton;
 
 
@@ -21,59 +52,138 @@ public class SettingUI : PopupUIBase
         // UI가 열릴 때, 토글의 상태를 기본값으로 초기화합니다.
         InitializeSettings();
 
-        // 토글의 상태가 변경될 때마다 호출될 함수를 연결합니다.
-        musicToggle.OnToggleChanged.AddListener(OnMusicToggleChanged);
-        sfxToggle.OnToggleChanged.AddListener(OnSFXToggleChanged);
-        hapticsToggle.OnToggleChanged.AddListener(OnHapticsToggleChanged);
+        // UI 리스너 연결
+        bgmMuteBtn.onClick.AddListener(ToggleBgmMute);
+        bgmSlider.onValueChanged.AddListener(OnBgmSliderChanged);
+
+        sfxMuteBtn.onClick.AddListener(ToggleSfxMute);
+        sfxSlider.onValueChanged.AddListener(OnSfxSliderChanged);
+
+        hapticsMuteBtn.onClick.AddListener(ToggleHapticsMute);
+        hapticsSlider.onValueChanged.AddListener(OnHapticsSliderChanged);
+
+        frameLeftBtn.onClick.AddListener(() => ChangeFrameRate(-1));
+        frameRightBtn.onClick.AddListener(() => ChangeFrameRate(1));
+
+        languageLeftBtn.onClick.AddListener(() => ChangeLanguage(-1));
+        languageRightBtn.onClick.AddListener(() => ChangeLanguage(1));
+
         backButton.onClick.AddListener(OnBackButtonClicked);
     }
 
     protected override void OnClose()
     {
         base.OnClose();
-        // 연결했던 함수들을 깨끗하게 제거합니다.
-        musicToggle.OnToggleChanged.RemoveAllListeners();
-        sfxToggle.OnToggleChanged.RemoveAllListeners();
-        hapticsToggle.OnToggleChanged.RemoveAllListeners();
+
+        // 리스너 제거
+        bgmMuteBtn.onClick.RemoveAllListeners();
+        bgmSlider.onValueChanged.RemoveAllListeners();
+
+        sfxMuteBtn.onClick.RemoveAllListeners();
+        sfxSlider.onValueChanged.RemoveAllListeners();
+
+        hapticsMuteBtn.onClick.RemoveAllListeners();
+        hapticsSlider.onValueChanged.RemoveAllListeners();
+
+        frameLeftBtn.onClick.RemoveAllListeners();
+        frameRightBtn.onClick.RemoveAllListeners();
+
+        languageLeftBtn.onClick.RemoveAllListeners();
+        languageRightBtn.onClick.RemoveAllListeners();
+
         backButton.onClick.RemoveAllListeners();
     }
 
     private void InitializeSettings()
     {
         // 일단 저장 기능이 없으니 계속 On 상태로 시작하도록 설정
-        musicToggle.SetState(true);
-        sfxToggle.SetState(true);
-        hapticsToggle.SetState(true);
+        bgmSlider.value = 10;
+        sfxSlider.value = 10;
+        hapticsSlider.value = 10;
+        currentFrameIndex = 1; // 60프레임
 
-        // 초기 상태에 맞춰 즉시 믹서 볼륨을 설정합니다.
-        OnMusicToggleChanged(true);
-        OnSFXToggleChanged(true);
-        OnHapticsToggleChanged(true);
+        UpdateBgmVisuals(false);
+        UpdateSfxVisuals(false);
+        UpdateHapticsVisuals(false);
+        UpdateFrameRateVisual();
     }
 
-
-    // =========== 슬라이더와 연결된 메서드들 ===========
-
-    public void OnMusicToggleChanged(bool isOn)
+    // ----- 배경음 -----
+    private void ToggleBgmMute() => UpdateBgmVisuals(true);
+    private void OnBgmSliderChanged(float value) => UpdateBgmVisuals(false);
+    private void UpdateBgmVisuals(bool isTogglingMute)
     {
-        // isOn 값(true/false)에 따라 믹서 볼륨을 0dB(ON) 또는 -80dB(OFF)로 설정합니다.
-        mainMixer.SetFloat("BGMVolume", isOn ? 0f : -80f);
-        //Debug.Log("음악 설정: " + (isOn ? "ON" : "OFF"));
+        if(isTogglingMute)
+        {
+            bgmSlider.value = (bgmSlider.value > 0) ? 0 : 10;
+        }
+
+        bgmMuteIcon.sprite = bgmSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        float volume = bgmSlider.value > 0 ? Mathf.Lerp(-40f, 0f, bgmSlider.value / 10f ) : -80f;
+        mainMixer.SetFloat("BGMVolume", volume);
     }
 
-    public void OnSFXToggleChanged(bool isOn)
+    // ----- 효과음 -----
+    private void ToggleSfxMute() => UpdateSfxVisuals(true);
+    private void OnSfxSliderChanged(float value) => UpdateSfxVisuals(false);
+    private void UpdateSfxVisuals(bool isTogglingMute)
     {
-        mainMixer.SetFloat("SFXVolume", isOn ? 0f : -80f);
-        //Debug.Log("효과음 설정: " + (isOn ? "ON" : "OFF"));
+        if (isTogglingMute)
+        {
+            sfxSlider.value = (sfxSlider.value > 0) ? 0 : 10;
+        }
+
+        sfxMuteIcon.sprite = sfxSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        float volume = sfxSlider.value > 0 ? Mathf.Lerp(-40f, 0f, sfxSlider.value / 10f) : -80f;
+        mainMixer.SetFloat("SFXVolume", volume);
     }
 
-    public void OnHapticsToggleChanged(bool isOn)
+    // ----- 진동 -----
+    private void ToggleHapticsMute() => UpdateHapticsVisuals(true);
+    private void OnHapticsSliderChanged(float value) => UpdateHapticsVisuals(false);
+    private void UpdateHapticsVisuals(bool isTogglingMute)
     {
-        // 진동 기능은 아직 구현하지 않았으므로, 상태 변경 로그만 남깁니다.
-        //Debug.Log("진동 설정: " + (isOn ? "ON" : "OFF") + " (기능 미구현)");
+        if (isTogglingMute)
+        {
+            hapticsSlider.value = (hapticsSlider.value > 0) ? 0 : 10;
+        }
+
+        hapticsMuteIcon.sprite = hapticsSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        // Todo: 햅틱 기능 구현
     }
 
-    // 뒤로가기 버튼 기능
+    // ----- 프레임 설정 -----
+    private void ChangeFrameRate(int direction)
+    {
+        currentFrameIndex += direction;
+        if (currentFrameIndex < 0) currentFrameIndex = frameRates.Length - 1;
+        if (currentFrameIndex >= frameRates.Length) currentFrameIndex = 0;
+
+        UpdateFrameRateVisual();
+    }
+
+    private void UpdateFrameRateVisual()
+    {
+        int targetFrame = frameRates[currentFrameIndex];
+        Application.targetFrameRate = targetFrame;
+        frameText.text = targetFrame.ToString();
+    }
+
+    // ----- 게임 언어 설정 -----
+    private void ChangeLanguage(int direction)
+    {
+        currentLanguageIndex = (currentLanguageIndex + direction + languages.Length) % languages.Length;
+        UpdateLanguageVisual();
+    }
+
+    private void UpdateLanguageVisual()
+    {
+        string targetLanguage = languages[currentLanguageIndex];
+        languageText.text = targetLanguage;
+        // Todo: 실제 게임 언어 변경 시스템 호출
+    }
+
+    // ----- 뒤로가기 버튼 기능 -----
     private void OnBackButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
