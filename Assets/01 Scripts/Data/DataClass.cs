@@ -1,8 +1,12 @@
+public abstract class DataClassBase
+{
+    public int ID;
+}
+
 [System.Serializable]
-public class DataTest
+public class DataTest : DataClassBase
 {
     public int Level;
-    public int ID;
     public string Name;
     public string Test;
 }

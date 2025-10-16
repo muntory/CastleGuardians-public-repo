@@ -10,3 +10,28 @@ public class StructureUpgradeSO : ScriptableObject
 
 
 }
+
+public class BarrackUpgradeSO : StructureUpgradeSO
+{
+
+}
+
+public class GoldminingUpgradeSO : StructureUpgradeSO
+{
+
+}
+
+public class TowerUpgradeSO : StructureUpgradeSO
+{
+
+}
+
+public class BaseUpgradeSO : StructureUpgradeSO
+{
+
+}
+
+public class WalUpgradeSO : StructureSO
+{
+
+}

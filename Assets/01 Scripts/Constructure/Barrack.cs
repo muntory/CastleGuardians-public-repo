@@ -24,14 +24,10 @@ public class Barrack : StructureBase
 
     public override void SetDataSO(StructureSO data)
     {
-        Debug.Log("SetData");
-        // 데이터 변경 전 풀링 삭제
-        ObjectPoolManager.Instance.ClearPool(barrackData.spawnUnitKey, transform);
-
-        
-        base.SetDataSO(data);
         // 기존 소환된 애들 삭제 처리
         Clear();
+
+        base.SetDataSO(data);
         activateSpawnIndex = new bool[barrackData.spawnCount];
 
         BuildEffect();
@@ -49,6 +45,7 @@ public class Barrack : StructureBase
     {
         base.BuildEffect();
         SavePositions();
+        ObjectPoolManager.Instance.ClearPool(barrackData.spawnUnitKey, transform);
         // 최초 설정 시 소환 유닛 개수만큼 소환
         currentSpawnCount = 0;
         for (int i = 0; i < barrackData.spawnCount; i++)
@@ -91,27 +88,6 @@ public class Barrack : StructureBase
                 }
 
             }
-            /*
-            if (Time.time - lastSpawnTime >= barrackData.spawnRate)
-            {
-                int spawnIndex = -1;
-                for(int i = 0; i <= barrackData.spawnCount; i++)
-                {
-                    if (!activateSpawnIndex[i])
-                    {
-                        spawnIndex = i;
-                        break;
-                    }
-                }
-
-                if(spawnIndex != -1)
-                {
-                    Spawn(spawnIndex);
-                    lastSpawnTime = Time.time;
-                }
-
-            }
-            */
         }
     }
 
@@ -141,14 +117,16 @@ public class Barrack : StructureBase
     {
         foreach (var obj in spawnUnits)
         {
-            ObjectPoolManager.Instance.ResivePool(barrackData.spawnUnitKey, obj);
+            ObjectPoolManager.Instance.ResivePool(barrackData.spawnUnitKey, obj, transform);
         }
-
+        ObjectPoolManager.Instance.ClearPool(barrackData.spawnUnitKey, transform);
         spawnUnits.Clear();
     }
 
     public override void UpgradeApplyConcreteStructure()
     {
+        Clear();
+        BuildEffect();
     }
 
     public void UnitDespawn(BarrackUnitStatus unit)

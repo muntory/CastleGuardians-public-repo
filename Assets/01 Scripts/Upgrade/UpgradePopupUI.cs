@@ -18,8 +18,6 @@ public class UpgradePopupUI : PopupUIBase
     private UpgradeableObject currentObject;
 
     private StructureBase targetSTructure;
-    private StructureTableSO goldTable;
-
 
     public void Initialize(UpgradeableObject targetObject)
     {
@@ -83,16 +81,11 @@ public class UpgradePopupUI : PopupUIBase
         structureLv.text = $"Lv. {structure.structureData.CurrentLevel}";
 
         targetSTructure = structure;
-        if(goldTable == null)
-        {
-            goldTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
-        }
+
         panel.UpdateUI(structure.GetSO());
 
         // 소모 골드 적용해주기
-        consumeGoldText.text = $"{goldTable.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
 
-        
         ColorBlock colors = upgradeButton.colors;
         if (targetSTructure.IsCanUpgrade())
         {
@@ -106,6 +99,9 @@ public class UpgradePopupUI : PopupUIBase
         }
         upgradeButton.colors = colors;
         UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+
+
+        consumeGoldText.text = $"{targetSTructure.table.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
     }
 
 }
