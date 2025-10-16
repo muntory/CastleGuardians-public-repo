@@ -75,10 +75,6 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
             obj.SetActive(false);
             obj.name = _addressableName;
 
-            //부모 위치 있는지 확인
-            //if (info.defaultTransform != null)
-            //    obj.transform.SetParent(info.defaultTransform, false);
-
             //stacks 에 생성한 오브젝트 집어넣기
             stacks.Push(obj);
         }
@@ -86,6 +82,11 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
         //오브젝트 활성화 및 반환 (새로 생성했으면 바로 반환)
         GameObject otherObj = stacks.Pop();
         otherObj.SetActive(true);
+
+        if (_defaultTransform != null)
+            otherObj.transform.SetParent(poolOther[addressableKey].defaultTransform);
+
+        Debug.Log($"부모 Transform : {poolOther[addressableKey].defaultTransform}");
         return otherObj;
     }
 
