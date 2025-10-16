@@ -866,6 +866,9 @@ MonoBehaviour:
   frameLeftBtn: {fileID: 9199163647570304089}
   frameRightBtn: {fileID: 9076601260694839135}
   frameText: {fileID: 2356911548224699550}
+  languageLeftBtn: {fileID: 1483845157479383724}
+  languageRightBtn: {fileID: 3422464442304002912}
+  languageText: {fileID: 6534305836684187033}
   backButton: {fileID: 3362986120328364974}
 --- !u!1 &1862900279669967988
 GameObject:
@@ -946,7 +949,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 1150827430457921810}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
@@ -3704,7 +3707,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 2201761166644493330}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
@@ -5874,7 +5877,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 4833529027928709591}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
