@@ -19,6 +19,12 @@ public class BasementStructure : StructureBase
 
     }
 
+    public override void SetDataSO(StructureSO statData)
+    {
+        base.SetDataSO(statData);
+
+    }
+
     protected override void OnEnable()
     {
         base.OnEnable();

@@ -7,7 +7,7 @@ public class GoldMining : StructureBase
 {
     //   private GoldMiningSO data;
     [SerializeField] private GoldMiningData goldMiningdata;
-
+    private bool isDestroy;
     public override void CopyStatusData(BaseStatusSO statData)
     {
         GoldMiningSO so = statData as GoldMiningSO;
@@ -27,30 +27,36 @@ public class GoldMining : StructureBase
     protected override void BuildEffect()
     {
         base.BuildEffect();
+        isDestroy = false;
         // 골드 획득량 증가 처리
+        IncreaseGoldStat();
     }
 
     protected override void DestroyEffect()
     {
         base.DestroyEffect();
         RemoveGoldStat();
+        isDestroy = true;
         // 골드 획득량 감소 처리
     }
 
     protected override void Revive()
     {
         base.Revive();
-        IncreaseGoldStat();
+        if(isDestroy)   
+            IncreaseGoldStat();
     }
 
     private void IncreaseGoldStat()
     {
-
+        StageManager.data.AddGoldDropRate += goldMiningdata.AddGoldDropRate;
+        StageManager.data.AddGoldGetRate += goldMiningdata.AddGoldGetRate;
     }
 
     private void RemoveGoldStat()
     {
-
+        StageManager.data.AddGoldDropRate -= goldMiningdata.AddGoldDropRate;
+        StageManager.data.AddGoldGetRate -= goldMiningdata.AddGoldGetRate;
     }
 
     public override void UpgradeApplyConcreteStructure()

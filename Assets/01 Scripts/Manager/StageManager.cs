@@ -70,11 +70,13 @@ public class StageManager : Singleton<StageManager>
 
     public void GetGold(int amount)
     {
-        data.Gold += amount;
-        data.CollectedGolds += amount;
+        int getGold = (int)(amount * (1 + data.AddGoldGetRate));
+        Debug.Log($"{data.AddGoldGetRate} {getGold}");
+        data.Gold += getGold;
+        data.CollectedGolds += getGold;
 
         OnGoldChanged?.Invoke(data.Gold);
-        data.getGoldCurrentStage += amount;
+        data.getGoldCurrentStage += getGold;
     }
 
     public bool ConsumeGold(int amount)

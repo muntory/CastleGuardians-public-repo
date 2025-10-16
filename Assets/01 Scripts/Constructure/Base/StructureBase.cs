@@ -113,7 +113,7 @@ public abstract class StructureBase : CharacterStats
     }
 
     protected virtual void DestroyEffect()
-    {
+    {/*
         Sequence sequence = DOTween.Sequence();
 
         sequence.Join(transform.DOMoveY(transform.position.y - 6f, 1f).SetEase(Ease.InOutQuad));
@@ -124,7 +124,7 @@ public abstract class StructureBase : CharacterStats
             vibrato: 10,
             randomness: 90f,
             fadeOut: true
-            ));
+            ));*/
     }
 
     protected virtual void UpdateEffect()
@@ -183,9 +183,6 @@ public abstract class StructureBase : CharacterStats
     // 업그레이드 수락 메서드
     public virtual void ConfirmUpgrade()
     {
-        // todo : 레벨 업 테이블 SO 만들어서 그거 로드해서 사용하는걸로 수정 필요
-        int requiredCost = statData.levelProgressionData[structureData.CurrentLevel - 1].upgradeCost;
-
         var upgrade = statData.upgradeData;
         if (upgrade == null) return;
 
@@ -212,7 +209,6 @@ public abstract class StructureBase : CharacterStats
         {
             Destroy(currentModelInstance); // 오브젝트 풀로 교체 필요?
         }
-        Debug.Log(statData);
         string modelKey = statData.levelProgressionData[structureData.CurrentLevel - 1].modelAddressableKey;
 
 
