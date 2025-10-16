@@ -12,6 +12,12 @@ public class CardMenuUI : PopupUIBase
     [SerializeField] private Button coinButton; // 코인
     [SerializeField] private Button exitButton; // 나가기 버튼
 
+    private void Awake()
+    {
+        UIManager.Instance.IsExistUI<CardDrawUI>();
+        UIManager.Instance.IsExistUI<CardDrawEndUI>();
+
+    }
 
     void OnDisable()
     {
@@ -48,9 +54,6 @@ public class CardMenuUI : PopupUIBase
     {
         UIManager.Instance.GetUI<CardDrawUI>().CoinSetting(set);
         UIManager.Instance.OpenPopupUI<CardDrawUI>();
-        
-
     }
-
 
 }
