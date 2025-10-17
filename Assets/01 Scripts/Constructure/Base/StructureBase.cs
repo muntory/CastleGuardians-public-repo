@@ -184,11 +184,13 @@ public abstract class StructureBase : CharacterStats
     // 업그레이드 수락 메서드
     public virtual void ConfirmUpgrade()
     {
-        var upgrade = statData.upgradeData;
-        if (upgrade == null) return;
-
         // 자신의 레벨 상태를 올립니다.
         structureData.CurrentLevel++;
+
+        //var upgrade = statData.upgradeData;
+        var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
+        if (upgrade == null) return;
+
 
         // 복제된 SO 데이터의 스탯을 직접 수정합니다.
         data.maxHealth += upgrade.maxHealthIncrease;
