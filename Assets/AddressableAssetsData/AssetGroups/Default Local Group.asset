@@ -48,7 +48,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 159eefb96fdd73b41bd2a2e95a5bc62f
-    m_Address: UI/Elements/UpgradePopupUI
+    m_Address: UI/Elements/CardFusionUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -149,6 +149,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 60ecbc5dc3501b141a21ef4efd0f8710
     m_Address: Pref_410002
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 642622ae9dadc1745a22395b379d2701
+    m_Address: UI/Elements/CardManagementUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

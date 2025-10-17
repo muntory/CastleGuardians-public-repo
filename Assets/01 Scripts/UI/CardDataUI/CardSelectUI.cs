@@ -36,7 +36,7 @@ public class CardSelectUI : PopupUIBase
         closeBtn.onClick.RemoveAllListeners();
         applyBtn.onClick.RemoveAllListeners();
 
-        var ui = UIManager.Instance.GetUI<UpgradePopupUI>();
+        var ui = UIManager.Instance.GetUI<CardManagementUI>();
         ui.UpdateUI(targetStructure);
 
         foreach(var obj in objs)

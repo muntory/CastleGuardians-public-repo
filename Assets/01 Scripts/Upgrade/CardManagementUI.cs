@@ -3,7 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UpgradePopupUI : PopupUIBase
+public class CardManagementUI : PopupUIBase
 {
     [SerializeField] private CardPanel panel;
 
@@ -14,7 +14,10 @@ public class UpgradePopupUI : PopupUIBase
     [SerializeField] private Button upgradeButton;
     [SerializeField] private TMP_Text consumeGoldText;
     [SerializeField] private Button closeButton;
-    [SerializeField] private Button cardDrawButton;
+
+    [Header("UI")]
+    [SerializeField] private Button CardFusionPanelButton;
+    [SerializeField] private Button CardDismantlePanelButton;
 
     private UpgradeableObject currentObject;
 
@@ -34,10 +37,12 @@ public class UpgradePopupUI : PopupUIBase
 
     void Start()
     {
-        cardDrawButton.onClick.AddListener(DrawCardUIButtonClicked);
         closeButton.onClick.AddListener(OnInteractionFinished);
         upgradeButton.onClick.AddListener(TryUpgrade);
         CardChangeBtn.onClick.AddListener(OnClickCardChange);
+
+        CardFusionPanelButton.onClick.AddListener(CardFusionUIButtonClicked);
+        CardDismantlePanelButton.onClick.AddListener(CardDismantleUIButtonClicked);
     }
 
     void OnInteractionFinished()
@@ -47,7 +52,7 @@ public class UpgradePopupUI : PopupUIBase
             currentObject.hasBeenInteractedWith = true;
         }
 
-        UIManager.Instance.ClosePopupUI();
+        UIManager.Instance.CloseAllPopupUI();
     }
 
     public void TryUpgrade()
@@ -66,11 +71,13 @@ public class UpgradePopupUI : PopupUIBase
         ui.UpdateUI(targetSTructure, targetSTructure.GetSO());
     }
 
-    // ============ 카드 
-
-    private void DrawCardUIButtonClicked()
+    private void CardFusionUIButtonClicked()
     {
-        UIManager.Instance.OpenPopupUI<CardMenuUI>();
+        UIManager.Instance.OpenPopupUI<CardFusionUI>();
+    }
+    private void CardDismantleUIButtonClicked()
+    {
+        UIManager.Instance.OpenPopupUI<CardDismantleUI>();
     }
 
     public void UpdateUI(StructureBase structure)
