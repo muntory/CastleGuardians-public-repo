@@ -48,7 +48,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 159eefb96fdd73b41bd2a2e95a5bc62f
-    m_Address: UI/Elements/UpgradePopupUI
+    m_Address: UI/Elements/CardFusionUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -102,6 +102,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3905bcdf17b9bda43b2ad51aa82e1d51
+    m_Address: SO_380000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 421f014b3bd0567429e1e1f8f5570be8
     m_Address: SO_600001
     m_ReadOnly: 0
@@ -152,8 +157,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 642622ae9dadc1745a22395b379d2701
+    m_Address: UI/Elements/CardManagementUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 643dd1672a5fef244bfaf0faf85004f1
     m_Address: Pref_480000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6dbeecd16fdc88c489ff111eef91b9fe
+    m_Address: SO_580000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -254,6 +269,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4f54f22e3ca83846837486da8a91248
     m_Address: Pref_410000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb4270f9ce1ad6847a810a4e8e3aef6f
+    m_Address: SO_350000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

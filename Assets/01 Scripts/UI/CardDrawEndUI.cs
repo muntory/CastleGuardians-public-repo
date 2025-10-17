@@ -119,7 +119,7 @@ public class CardDrawEndUI : PopupUIBase
         {
             yield return new WaitForSeconds(0.02f);
             //카드 확률
-            float randomValue = Random.Range(0.01f, 100f);
+            float randomValue = Random.Range(0f, 100f);
 
             //카드 확률 등급 string 리턴
             string grade = CardGrades(randomValue, coinUse);
