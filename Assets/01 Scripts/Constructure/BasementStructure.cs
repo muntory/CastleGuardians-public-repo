@@ -66,6 +66,13 @@ public class BasementStructure : StructureBase
     }
     public override void UpgradeApplyConcreteStructure()
     {
+        SetLevelStatus(structureData.CurrentLevel);
+        GameManager.Instance.Player.GetComponent<PlayerAttack>().currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
+    }
+
+    public override void SetLevelStatus(int level)
+    {
+        
     }
 
 
