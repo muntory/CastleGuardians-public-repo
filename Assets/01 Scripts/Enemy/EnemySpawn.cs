@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 public class EnemySpawn : Singleton<EnemySpawn>
 {
@@ -172,7 +173,7 @@ public class EnemySpawn : Singleton<EnemySpawn>
                     }
                     enemy.transform.position = spawnPos;
 
-                    enemy.GetComponent<EnemyController>().Initialize(waveIndex);
+                    enemy.GetComponent<EnemyController>().Initialize(waveIndex, stageNum);
                     enemy.GetComponent<EnemyController>().OnDeathStageHandler += OnWaveEnemyDeath;
                     var agent = enemy.GetComponent<NavMeshAgent>();
                     if(agent != null)
@@ -250,47 +251,34 @@ public class EnemySpawn : Singleton<EnemySpawn>
     public void StartStage(int stageNumber)
     {
         stageNum = stageNumber;
-        string key = $"SO_6{stageNumber:D5}";
         int keya = 6000 + stageNum;
-        if (stageData.ContainsKey(key))
-        {
-            //키가 있으면 스테이지를 가져오지 않고 바로 몬스터 생성
-            Debug.LogWarning($"Stage {stageNumber} 가 이미 있음");
-        }
-        else
-        {
-            // SO 데이터 가져와서 넣기
-            var handle = ResourceManager.Instance.Load<StageWaveSO>(key);
 
-            StageWaveSO waveSO = handle;
-            stageData[key] = waveSO.monsters;
-        }
-
-        // 스테이지 생성 시 활성화 bool array 초기화
-        isActivateWave = new bool[stageData[key].Count];
         StageManager.Instance.state = StageState.InPlay;
-        // 웨이브별 소환 정보 담는 딕셔너리 초기화
-        waveSpawnDict.Clear();
 
-//        var data = DataLoadManager.Instance.GetData<MonsterSpawnInfo>(keya);
-        
+        List<MonsterSpawnInfo> spawnInfo = new();
+
         for(int i = 0; i < 100; i++)
         {
             int value = keya * 100;
             value += i + 1;
             var data = DataLoadManager.Instance.GetData<MonsterSpawnInfo>(value);
             if (data == null) break;
-            ObjectPoolManager.Instance.CreatePool(data.keyName, enemyTransform);
-            StartCoroutine(SpawnMonster(data, i));
+            spawnInfo.Add(data);
         }
-/*
-        for (int i = 0; i < stageData[key].Count; i++)
+
+        // 스테이지 생성 시 활성화 bool array 초기화
+        isActivateWave = new bool[spawnInfo.Count];
+
+        // 웨이브별 소환 정보 담는 딕셔너리 초기화
+        waveSpawnDict.Clear();
+
+        for (int i = 0; i < spawnInfo.Count; i++)
         {
-            var spawnInfo = stageData[key][i];
-            ObjectPoolManager.Instance.CreatePool(spawnInfo.keyName, enemyTransform);
-            // 웨이브 스폰 정보 클리어
-            StartCoroutine(SpawnMonster(spawnInfo, i));
-        }*/
+            // 여기서 레벨별 스폰 데이터 조작 추가
+
+            ObjectPoolManager.Instance.CreatePool(spawnInfo[i].keyName, enemyTransform);
+            StartCoroutine(SpawnMonster(spawnInfo[i], i));
+        }
     }
 
     public void OnWaveEnemyDeath(int waveIndex, GameObject go)

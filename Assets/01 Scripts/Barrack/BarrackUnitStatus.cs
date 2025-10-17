@@ -2,10 +2,46 @@ using UnityEngine;
 
 public class BarrackUnitStatus : CharacterStats
 {
+    [SerializeField] private Transform weaponTrans;
+
     public Transform unitPosition;
 
     public Barrack spawnBarrack;
     public int spawnIndex;
+
+    BaseWeapon weapon;
+    private EnemyData unitData;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        var body = GetComponent<Rigidbody>();
+        body.freezeRotation = true;
+        body.velocity = Vector3.zero;
+    }
+
+    public void Initialize(int lv)
+    {
+        unitData = originData as EnemyData;
+
+        ObjectPoolManager.Instance.CreatePool(unitData.WeaponID, weaponTrans, 1);
+        var obj = ObjectPoolManager.Instance.GetPool(unitData.WeaponID, weaponTrans);
+        if (obj != null)
+        {
+            weapon = obj.GetComponent<BaseWeapon>();
+            weapon.InstigatorTrans = transform;
+        }
+
+        aiController = GetComponent<AIControllerBase>();
+        if (aiController != null && obj != null)
+        {
+            aiController.weapon = weapon;
+            if (aiController.agent != null)
+                aiController.agent.speed = data.moveSpeed;
+        }
+
+        SetLevelStatus(lv);
+    }
 
     protected override void OnEnable()
     {
@@ -20,11 +56,19 @@ public class BarrackUnitStatus : CharacterStats
         //사망시
         base.Death();
         spawnBarrack.UnitDespawn(this);
-//        BarrackUnitSpawn.Instance.nowUnit--;
+        ObjectPoolManager.Instance.ResivePool(unitData.WeaponID, weapon.gameObject, weaponTrans);
     }
 
     public void OnStageEnd()
     {
         Heal();
+    }
+
+    public override void SetLevelStatus(int level)
+    {
+        base.SetLevelStatus(level);
+        weapon?.SetWeaponLevelStatus(level);
+        // 레벨별 스테이터스 증감 추가
+
     }
 }
