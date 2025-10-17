@@ -102,6 +102,10 @@ public class CharacterStats : MonoBehaviour
         gaugebarUI.SetFillPercent(percent);
     }
 
+    public virtual void SetLevelStatus(int level)
+    {
+
+    }
 }
 
 [Serializable]

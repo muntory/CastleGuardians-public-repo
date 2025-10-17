@@ -108,6 +108,8 @@ public class Barrack : StructureBase
             unit.transform.position = savePosition[index];
             unit.spawnIndex = index;
             unit.spawnBarrack = this;
+
+            unit.Initialize(structureData.CurrentLevel);
             activateSpawnIndex[index] = true;
             currentSpawnCount++;
         }
@@ -127,6 +129,11 @@ public class Barrack : StructureBase
     {
         Clear();
         BuildEffect();
+
+        foreach(var unit in spawnUnits)
+        {
+            unit.GetComponent<BarrackUnitStatus>().Initialize(structureData.CurrentLevel);
+        }
     }
 
     public void UnitDespawn(BarrackUnitStatus unit)
