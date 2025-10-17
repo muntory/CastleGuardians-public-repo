@@ -127,7 +127,7 @@ public class Barrack : StructureBase
 
     public override void UpgradeApplyConcreteStructure()
     {
-        Clear();
+//        Clear();
         BuildEffect();
 
         // 소환된 유닛들 수치 적용
