@@ -26,7 +26,7 @@ public class EnemyController : CharacterStats
 
 
     [SerializeField] private int spawnWaveIndex;
-    public void Initialize(int spawnWaveIndex)
+    public void Initialize(int spawnWaveIndex, int stageLv)
     {
         isDead  = false;
         this.spawnWaveIndex = spawnWaveIndex;
@@ -47,6 +47,8 @@ public class EnemyController : CharacterStats
             if(aiController.agent != null)
                 aiController.agent.speed = data.moveSpeed;
         }
+
+        SetLevelStatus(stageLv);
 
         StartCoroutine(InitialCallback());
     }
@@ -80,5 +82,14 @@ public class EnemyController : CharacterStats
 
             OnDeathStageHandler?.Invoke(spawnWaveIndex, gameObject);
         });
+    }
+
+    public override void SetLevelStatus(int level)
+    {
+        base.SetLevelStatus(level);
+        weapon?.SetWeaponLevelStatus(level);
+        // 레벨별 스테이터스 증감 추가
+
+
     }
 }

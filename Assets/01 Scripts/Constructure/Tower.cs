@@ -85,6 +85,13 @@ public class Tower : StructureBase
 
     public override void UpgradeApplyConcreteStructure()
     {
+        SetLevelStatus(structureData.CurrentLevel);
+        currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
+    }
+
+    public override void SetLevelStatus(int level)
+    {
+        
     }
 }
 

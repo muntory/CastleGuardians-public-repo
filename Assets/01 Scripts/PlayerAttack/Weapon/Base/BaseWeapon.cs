@@ -11,6 +11,7 @@ public abstract class BaseWeapon : MonoBehaviour
     [SerializeField] protected BaseWeaponSO weaponData;
     protected float lastAttackTime;
 
+    [SerializeField] protected float Data;
 
     protected EnemyScanner scanner;
     public Transform InstigatorTrans;
@@ -21,6 +22,10 @@ public abstract class BaseWeapon : MonoBehaviour
         return weaponData;
     }
 
+    public virtual void SetWeaponLevelStatus(int level)
+    {
+
+    }
 
 
     public void SetWeapon(BaseWeaponSO weapon, Transform originTrans)
@@ -71,3 +76,9 @@ public abstract class BaseWeapon : MonoBehaviour
     }
 }
 
+public struct WeaponData
+{
+    public float Damage;
+    public float ScanRange;
+    public float AttackRange;
+}
