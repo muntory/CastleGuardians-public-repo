@@ -6,7 +6,7 @@ using UnityEngine;
 public class PlayerAttack : MonoBehaviour
 {
     // 인스펙터 창에서 현재 장착 중인 무기를 연결해줄 변수
-    [SerializeField] private BaseWeapon currentWeapon;
+    [SerializeField] public BaseWeapon currentWeapon;
     [SerializeField] private EnemyScanner scanner;
     [SerializeField] private Transform modelTrans;
     [SerializeField] private float rotationSpeed = 10f;

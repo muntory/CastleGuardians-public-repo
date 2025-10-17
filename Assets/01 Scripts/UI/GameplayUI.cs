@@ -220,8 +220,8 @@ public class GameplayUI : UIBase
     public void OnClickStructureButton()
     {
         if (targetStructure == null) return;
-        UIManager.Instance.OpenPopupUI<UpgradePopupUI>();
-        var ui = UIManager.Instance.GetUI<UpgradePopupUI>();
+        UIManager.Instance.OpenPopupUI<CardManagementUI>();
+        var ui = UIManager.Instance.GetUI<CardManagementUI>();
         ui.UpdateUI(targetStructure);
     }
 }

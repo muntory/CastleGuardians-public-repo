@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,16 +12,25 @@ public abstract class BaseWeapon : MonoBehaviour
     [SerializeField] protected BaseWeaponSO weaponData;
     protected float lastAttackTime;
 
+    [SerializeField] protected WeaponData Data;
 
     protected EnemyScanner scanner;
     public Transform InstigatorTrans;
 
     public BaseWeaponSO GetWeaponData()
-
     {
         return weaponData;
     }
 
+    public virtual void SetWeaponLevelStatus(int level)
+    {
+        var upgradeSO = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(weaponData.upgradeDataID);
+        if (upgradeSO == null) return;
+
+        Data.ScanRange = weaponData.ScanRange + upgradeSO.increaseScanrange * (level - 1) ;
+        Data.AttackRate = weaponData.AttackCooldown - upgradeSO.decreaseAttackCD * (level - 1);
+        Data.Damage = weaponData.Damage + upgradeSO.increaseDamage * (level - 1);
+    }
 
 
     public void SetWeapon(BaseWeaponSO weapon, Transform originTrans)
@@ -71,3 +81,10 @@ public abstract class BaseWeapon : MonoBehaviour
     }
 }
 
+[Serializable]
+public struct WeaponData
+{
+    public float Damage;
+    public float ScanRange;
+    public float AttackRate;
+}

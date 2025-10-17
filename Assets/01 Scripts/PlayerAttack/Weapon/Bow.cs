@@ -3,6 +3,8 @@ using UnityEngine;
 public class Bow : BaseWeapon
 {
     private RangedWeaponSO RangedData => weaponData as RangedWeaponSO;
+    private BowData bowData;
+
     protected void Awake()
     {
         //if (RangedData.ProjectilID != null)
@@ -24,7 +26,8 @@ public class Bow : BaseWeapon
         Projectile projectile = projectileObj.GetComponent<Projectile>();
         if (projectile != null)
         {
-            projectile.Initialize(transform, target, RangedData, InstigatorTrans, RangedData.ProjectilID);
+            projectile.Initialize(transform, target, bowData.spd, Data.Damage, Data.ScanRange, bowData.arcHeight,
+                InstigatorTrans, RangedData.ProjectilID);
             projectile.transform.SetParent(null);
         }
     }
@@ -34,4 +37,17 @@ public class Bow : BaseWeapon
         base.OnPoolingDisable();
         //ObjectPoolManager.Instance.ClearPool(RangedData.ProjectilID, transform);
     }
+
+    public override void SetWeaponLevelStatus(int level)
+    {
+        base.SetWeaponLevelStatus(level);
+        bowData.spd = RangedData.ProjectileSpeed;
+        bowData.arcHeight = RangedData.ProjectileArcHeight;
+    }
+}
+
+public struct BowData
+{
+    public float spd;
+    public float arcHeight;
 }
