@@ -27,6 +27,7 @@ public abstract class StructureBase : CharacterStats
     {
         base.Awake();
         structureCollider = GetComponent<BoxCollider>();
+        structureData.CurrentLevel = 1;
 //        obstacle = GetComponent<NavMeshObstacle>();
     }
 
@@ -41,13 +42,14 @@ public abstract class StructureBase : CharacterStats
         this.statData = originData as StructureSO;
         data.maxHealth = statData.maxHealth;
         data.currentHealth = data.maxHealth;
-        structureData.CurrentLevel = 1;
+//        structureData.CurrentLevel = 1;
 
         if(interactionZone == null)
             interactionZone = GetComponentInChildren<InteractionZone>();
 
         CopyStatusData(originData);
         UpdateModel();
+        UpgradeApplyConcreteStructure();
         Revive();
     }
 

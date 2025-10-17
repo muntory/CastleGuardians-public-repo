@@ -26,9 +26,9 @@ public class StageManager : Singleton<StageManager>
         state = StageState.Ready;
         OnStageClear += ClearCallback;
         OnStageFail += FailCallback;
-        GetGold(1000);
+        GetGold(10);
     }
-
+/*
     // For Test
     private void Update()
     {
@@ -36,7 +36,7 @@ public class StageManager : Singleton<StageManager>
         {
             NextStage();
         }
-    }
+    }*/
 
     public void FailStage()
     {
