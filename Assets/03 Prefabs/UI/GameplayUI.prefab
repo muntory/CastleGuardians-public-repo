@@ -449,12 +449,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 0
+  enableDuration: 0.3
+  enableDelay: 0.1
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -1135,16 +1133,16 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6232726331881020925}
   - {fileID: 8524237775146986489}
   - {fileID: 8375602988033428333}
   - {fileID: 2589635185251036488}
-  - {fileID: 7855866885350197484}
   - {fileID: 5240693150990127651}
   - {fileID: 5309467712077892459}
   - {fileID: 8599776987185700652}
   - {fileID: 8226928710812032618}
   - {fileID: 1109369910343104572}
+  - {fileID: 7855866885350197484}
+  - {fileID: 6232726331881020925}
   m_Father: {fileID: 4004416887850809408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1361,12 +1359,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 4
+  enableDuration: 0.8
+  enableDelay: 0
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -1689,12 +1685,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 0
+  enableDuration: 0.3
+  enableDelay: 0.05
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -1973,12 +1967,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 3
+  enableDuration: 0.25
+  enableDelay: 0
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -2166,12 +2158,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 3
+  enableDuration: 0.25
+  enableDelay: 0
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -2308,12 +2298,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 0
+  enableDuration: 0.3
+  enableDelay: 0
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
