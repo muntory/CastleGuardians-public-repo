@@ -263,8 +263,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: ada77d2eb2309e847aa796ecb28fce3f, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -286,16 +286,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 0
-  m_Spacing: 0
+    m_Left: 15
+    m_Right: 15
+    m_Top: 20
+    m_Bottom: 15
+  m_ChildAlignment: 4
+  m_Spacing: 20
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
@@ -328,6 +328,7 @@ GameObject:
   - component: {fileID: 4091717914969032095}
   - component: {fileID: 7520189344714662899}
   - component: {fileID: 8849237328701031564}
+  - component: {fileID: 2701778975934030431}
   m_Layer: 5
   m_Name: Reincarnation_Btn
   m_TagString: Untagged
@@ -351,9 +352,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 245, y: -125}
+  m_AnchoredPosition: {x: 295, y: -175}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4091717914969032095
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -382,7 +383,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -1854659063, guid: 9647ce8cf65f5ff498b406128db94c11, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -434,6 +435,27 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 7520189344714662899}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &2701778975934030431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 506576952087568202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleDown: 0.95
+  pressDuration: 0.1
+  punchScale: {x: 0.1, y: 0.1, z: 0.1}
+  punchDuration: 0.1
+  vibrato: 1
+  elasticity: 1
+  OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &973472626994284925
@@ -588,7 +610,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8226928710812032618
 RectTransform:
   m_ObjectHideFlags: 0
@@ -806,13 +828,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HUDGroup: {fileID: 4388638436784024451}
-  settingsBtn: {fileID: 5873095135776885149}
-  cardManagementBtn: {fileID: 6285290398909354338}
-  reincarnationBtn: {fileID: 8849237328701031564}
-  speedBtn: {fileID: 4071928989305063349}
-  interactionBtn: {fileID: 4587725740369259216}
-  weaponCardBtn: {fileID: 8561658304988321508}
-  commandBtn: {fileID: 2931479356519892460}
+  settingsBtn: {fileID: 6201561356945886961}
+  cardManagementBtn: {fileID: 7075930594293139117}
+  reincarnationBtn: {fileID: 2701778975934030431}
+  speedBtn: {fileID: 6630881778945123322}
+  interactionBtn: {fileID: 4775005213150000541}
+  commandBtn: {fileID: 8857868422296825095}
   nextStageBtn: {fileID: 6395161158118789507}
   currentStageText: {fileID: 2168209412360424613}
   speedText: {fileID: 3138498559060606653}
@@ -1218,6 +1239,7 @@ GameObject:
   - component: {fileID: 871420374381620647}
   - component: {fileID: 3809941619477019333}
   - component: {fileID: 4071928989305063349}
+  - component: {fileID: 6630881778945123322}
   m_Layer: 5
   m_Name: Speed_Btn
   m_TagString: Untagged
@@ -1242,9 +1264,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -15, y: -155}
+  m_AnchoredPosition: {x: -65, y: -205}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 1, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &871420374381620647
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1273,8 +1295,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 1656189245, guid: 3a0bb2692c8b9f4479a18211f65e34a6, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1325,6 +1347,27 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 3809941619477019333}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &6630881778945123322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4825870368430811960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleDown: 0.95
+  pressDuration: 0.1
+  punchScale: {x: 0.1, y: 0.1, z: 0.1}
+  punchDuration: 0.1
+  vibrato: 1
+  elasticity: 1
+  OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &4908371498513731049
@@ -1503,8 +1546,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: b68b996e88942794aa4935f3b2d6e3fe, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1525,6 +1568,7 @@ GameObject:
   - component: {fileID: 3326926270551300268}
   - component: {fileID: 7096688591829342765}
   - component: {fileID: 6285290398909354338}
+  - component: {fileID: 7075930594293139117}
   m_Layer: 5
   m_Name: CardManagement_Btn
   m_TagString: Untagged
@@ -1548,9 +1592,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 130, y: -125}
+  m_AnchoredPosition: {x: 180, y: -175}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3326926270551300268
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1579,7 +1623,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -529274601, guid: 9647ce8cf65f5ff498b406128db94c11, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1631,6 +1675,27 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 7096688591829342765}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &7075930594293139117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5299270058953671658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleDown: 0.95
+  pressDuration: 0.1
+  punchScale: {x: 0.1, y: 0.1, z: 0.1}
+  punchDuration: 0.1
+  vibrato: 1
+  elasticity: 1
+  OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &5363958423435363983
@@ -1787,6 +1852,7 @@ GameObject:
   - component: {fileID: 5925416318257952583}
   - component: {fileID: 7629412218905843941}
   - component: {fileID: 2931479356519892460}
+  - component: {fileID: 8857868422296825095}
   m_Layer: 5
   m_Name: Command_Btn
   m_TagString: Untagged
@@ -1810,9 +1876,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -15, y: 135}
+  m_AnchoredPosition: {x: -65, y: 185}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5925416318257952583
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1841,7 +1907,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -1535205706, guid: 97674d34c3046274f9cee23fa0f2aec1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1893,6 +1959,27 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 7629412218905843941}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8857868422296825095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5794031295739582248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleDown: 0.95
+  pressDuration: 0.1
+  punchScale: {x: 0.1, y: 0.1, z: 0.1}
+  punchDuration: 0.1
+  vibrato: 1
+  elasticity: 1
+  OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &6042255788389110151
@@ -1958,6 +2045,7 @@ GameObject:
   - component: {fileID: 9171075165179632021}
   - component: {fileID: 560443908480304680}
   - component: {fileID: 4587725740369259216}
+  - component: {fileID: 4775005213150000541}
   m_Layer: 5
   m_Name: Interaction_Btn
   m_TagString: Untagged
@@ -1981,9 +2069,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -15, y: 365}
+  m_AnchoredPosition: {x: -65, y: 300}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9171075165179632021
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2012,7 +2100,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -917661899, guid: 97674d34c3046274f9cee23fa0f2aec1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2066,6 +2154,27 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4775005213150000541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6053938339772381111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleDown: 0.95
+  pressDuration: 0.1
+  punchScale: {x: 0.1, y: 0.1, z: 0.1}
+  punchDuration: 0.1
+  vibrato: 1
+  elasticity: 1
+  OnClickAnimationComplete:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7163097569490690603
 GameObject:
   m_ObjectHideFlags: 0
@@ -2078,6 +2187,7 @@ GameObject:
   - component: {fileID: 8694205149280879872}
   - component: {fileID: 6949593444918349950}
   - component: {fileID: 5873095135776885149}
+  - component: {fileID: 6201561356945886961}
   m_Layer: 5
   m_Name: Setting_Btn
   m_TagString: Untagged
@@ -2101,9 +2211,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 15, y: -125}
+  m_AnchoredPosition: {x: 65, y: -175}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8694205149280879872
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2132,7 +2242,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -1921982819, guid: 9647ce8cf65f5ff498b406128db94c11, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2184,6 +2294,27 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 6949593444918349950}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &6201561356945886961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7163097569490690603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleDown: 0.95
+  pressDuration: 0.1
+  punchScale: {x: 0.1, y: 0.1, z: 0.1}
+  punchDuration: 0.1
+  vibrato: 1
+  elasticity: 1
+  OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &7709568766973151276
