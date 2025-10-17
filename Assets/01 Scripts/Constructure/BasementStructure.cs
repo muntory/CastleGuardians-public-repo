@@ -22,7 +22,7 @@ public class BasementStructure : StructureBase
     public override void SetDataSO(StructureSO statData)
     {
         base.SetDataSO(statData);
-
+        GameManager.Instance.Player.GetComponent<PlayerAttack>().currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
     }
 
     protected override void OnEnable()
@@ -72,7 +72,7 @@ public class BasementStructure : StructureBase
 
     public override void SetLevelStatus(int level)
     {
-        
+        GameManager.Instance.Player.SetLevelStatus(structureData.CurrentLevel);
     }
 
 

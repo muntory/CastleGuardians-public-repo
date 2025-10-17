@@ -20,7 +20,7 @@ public class Barrack : StructureBase
     //유닛 위치 저장
     [SerializeField] private List<Vector3> savePosition = new List<Vector3>();
 
-    
+    private int lastLevel = 1;
 
     public override void SetDataSO(StructureSO data)
     {
@@ -147,7 +147,13 @@ public class Barrack : StructureBase
 
     public override void SetLevelStatus(int level)
     {
+        var upgradeSO = DataManager.Instance.GetSOData<BarrackUpgradeSO>(statData.upgradeDataID);
+        if (upgradeSO == null) return;
 
+        barrackData.spawnRate -= (level - lastLevel) * upgradeSO.decreaseSpawnRate;
+        barrackData.spawnCount += (int)((level - lastLevel) * upgradeSO.increaseSpawnCount);
+
+        lastLevel = level;
     }
 
     public void UnitDespawn(BarrackUnitStatus unit)

@@ -21,7 +21,7 @@ public class PlayerChangeWeapon : MonoBehaviour
 
 
         //테스트용
-        ChangeWeapon(WeaponTypes.ChainLightning);
+        ChangeWeapon(WeaponTypes.Bow);
     }
 
     public void Update()
