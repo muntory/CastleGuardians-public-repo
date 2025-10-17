@@ -43,8 +43,8 @@ public class CurrencyPanelUI : MonoBehaviour
 
         // 일단 재화 3개
         goldSlot = CreateSlot(goldIcon, StageManager.data.Gold);
-        //soulCoinSlot = CreateSlot(soulCoinIcon, StageManager.data.SoulCoin);
-        //legendaryDustSlot = CreateSlot(legendaryDustIcon, StageManager.data.LegendaryDust);
+        soulCoinSlot = CreateSlot(soulCoinIcon, StageManager.data.Gold); // 일단 임시
+        legendaryDustSlot = CreateSlot(legendaryDustIcon, StageManager.data.Gold); // 일단 임시
     }
 
     private CurrencySlotUI CreateSlot(Sprite icon, int initialAmount)
