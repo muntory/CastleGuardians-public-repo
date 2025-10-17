@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -42,32 +43,51 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     public UnityEvent OnClickAnimationComplete;
 
     private RectTransform rectTransform;
-    private Vector2 originalPosition;
+    private Vector3 originalLocalPosition;
     private Vector3 originalScale; // 원래 크기를 저장할 변수
     private Tween currentTween;
+    private bool hasPositionBeenStored = false; // 위치가 저장됬는지 확인하는 변수
 
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         originalScale = transform.localScale;
-        originalPosition = rectTransform.anchoredPosition;
     }
+
+    //private void Start()
+    //{
+    //    transform.DOScale(originalScale * 1.5f, 1f).SetLoops(-1, LoopType.Yoyo); // 테스트 코드
+    //    Debug.Log($"[{gameObject.name}] DoTween Test Fired!");
+    //}
 
     private void OnEnable()
     {
         if(direction != AnimationDirection.None)
         {
-            PlayEnableAnimation();
+            StartCoroutine(PlayEnableAnimationCoroutine());
         }
     }
 
-    // 등장 애니메이션
-    public void PlayEnableAnimation()
+    // 등장 애니메이션 (코루틴으로 1프레임 기다리면서 Layout Group의 계산을 완료한 후 초기 위치를 잡을 수 있도록 수정)
+    public IEnumerator PlayEnableAnimationCoroutine()
     {
-        Vector2 startPosition = GetStartPosition();
-        rectTransform.anchoredPosition = startPosition;
+        CanvasGroup canvasGroup = GetComponentInParent<CanvasGroup>();
+        if(canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        canvasGroup.alpha = 0;
 
-        rectTransform.DOAnchorPos(originalPosition, enableDuration)
+        yield return null;
+
+        if(!hasPositionBeenStored)
+        {
+            originalLocalPosition = rectTransform.localPosition;
+            hasPositionBeenStored = true;
+        }
+
+        Vector3 startPosition = GetStartPosition(originalLocalPosition);
+        rectTransform.localPosition = startPosition;
+
+        canvasGroup.alpha = 1;
+        rectTransform.DOLocalMove(originalLocalPosition, enableDuration)
             .SetDelay(enableDelay)
             .SetEase(enableEaseType)
             .SetUpdate(true);
@@ -101,22 +121,17 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         }
     }
 
-    private Vector2 GetStartPosition()
+    private Vector3 GetStartPosition(Vector3 origin)
     {
-        Vector2 startPos = originalPosition;
-        RectTransform canvasRect = transform.root.GetComponent<RectTransform>();
-
-        if (canvasRect == null) return startPos;
-
-        float offScreenAmountX = canvasRect.rect.width / 2 + rectTransform.rect.width / 2;
-        float offScreenAmountY = canvasRect.rect.height / 2 + rectTransform.rect.height / 2;
+        Vector3 startPos = origin;
+        float offScreenAmount = 100f;
 
         switch (direction)
         {
-            case AnimationDirection.FromTop: startPos.y += offScreenAmountY; break;
-            case AnimationDirection.FromBottom: startPos.y -= offScreenAmountY; break;
-            case AnimationDirection.FromRight: startPos.y += offScreenAmountX; break;
-            case AnimationDirection.FromLeft: startPos.y -= offScreenAmountX; break;
+            case AnimationDirection.FromTop: startPos.y += offScreenAmount; break;
+            case AnimationDirection.FromBottom: startPos.y -= offScreenAmount; break;
+            case AnimationDirection.FromRight: startPos.x += offScreenAmount; break;
+            case AnimationDirection.FromLeft: startPos.x -= offScreenAmount; break;
         }
         return startPos;
     }
