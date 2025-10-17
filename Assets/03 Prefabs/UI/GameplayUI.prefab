@@ -449,12 +449,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 0
+  enableDuration: 0.8
+  enableDelay: 0.5
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -1122,7 +1120,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4096254882274992065
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1361,12 +1359,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 4
+  enableDuration: 0.8
+  enableDelay: 0
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -1689,12 +1685,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 0
+  enableDuration: 0.8
+  enableDelay: 0.25
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -1973,12 +1967,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 3
+  enableDuration: 0.8
+  enableDelay: 0
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -2166,12 +2158,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 3
+  enableDuration: 0.8
+  enableDelay: 0
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -2308,12 +2298,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dcba1eb66ff75445aab493016d8fe66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDown: 0.95
-  pressDuration: 0.1
-  punchScale: {x: 0.1, y: 0.1, z: 0.1}
-  punchDuration: 0.1
-  vibrato: 1
-  elasticity: 1
+  direction: 0
+  enableDuration: 0.8
+  enableDelay: 0
+  enableEaseType: 30
   OnClickAnimationComplete:
     m_PersistentCalls:
       m_Calls: []
