@@ -130,10 +130,24 @@ public class Barrack : StructureBase
         Clear();
         BuildEffect();
 
+        // 소환된 유닛들 수치 적용
         foreach(var unit in spawnUnits)
         {
             unit.GetComponent<BarrackUnitStatus>().Initialize(structureData.CurrentLevel);
         }
+
+        // 여기서 배럭 수치 조정
+        SetLevelStatus(structureData.CurrentLevel);
+
+        var newAry = new bool[barrackData.spawnCount];
+        Array.Copy(activateSpawnIndex, newAry, activateSpawnIndex.Length);
+
+        activateSpawnIndex = newAry;
+    }
+
+    public override void SetLevelStatus(int level)
+    {
+
     }
 
     public void UnitDespawn(BarrackUnitStatus unit)
