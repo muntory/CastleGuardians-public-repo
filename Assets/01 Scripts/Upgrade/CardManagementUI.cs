@@ -19,8 +19,6 @@ public class CardManagementUI : PopupUIBase
     [SerializeField] private Button CardFusionPanelButton;
     [SerializeField] private Button CardDismantlePanelButton;
 
-    private UpgradeableObject currentObject;
-
     private StructureBase targetSTructure;
 
 
@@ -30,10 +28,6 @@ public class CardManagementUI : PopupUIBase
         targetSTructure = null;
     }
 
-    public void Initialize(UpgradeableObject targetObject)
-    {
-        currentObject = targetObject;
-    }
 
     void Start()
     {
@@ -47,11 +41,6 @@ public class CardManagementUI : PopupUIBase
 
     void OnInteractionFinished()
     {
-        if (currentObject != null)
-        {
-            currentObject.hasBeenInteractedWith = true;
-        }
-
         UIManager.Instance.CloseAllPopupUI();
     }
 

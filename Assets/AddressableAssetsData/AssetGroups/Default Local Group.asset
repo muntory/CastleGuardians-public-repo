@@ -22,6 +22,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 019f6215186db3a4fb78b2a791a9018e
+    m_Address: UI/Elements/CardDrawUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 021a122b9e0fc814992186c6fdcc4575
     m_Address: Pref_510000
     m_ReadOnly: 0
@@ -44,11 +49,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 159eefb96fdd73b41bd2a2e95a5bc62f
     m_Address: UI/Elements/CardFusionUI
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 17df570936a7bae4caa864bbba4eac64
-    m_Address: Rare
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -99,6 +99,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 368d85561d6983d40acd8fc09beaf7bb
     m_Address: Pref_410004
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3905bcdf17b9bda43b2ad51aa82e1d51
+    m_Address: SO_380000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -162,8 +167,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6a62b92c444a2b04eabb5d3b99b3fbda
-    m_Address: UI/Elements/CardDrawUI
+  - m_GUID: 6dbeecd16fdc88c489ff111eef91b9fe
+    m_Address: SO_580000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -237,11 +242,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a6fe8575853e0f747b25eb47d19798ce
-    m_Address: UI/Elements/CardDismantleUI
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a92b1c6607e64fb43b8f81df88f957e2
     m_Address: Pref_Player
     m_ReadOnly: 0
@@ -272,6 +272,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb4270f9ce1ad6847a810a4e8e3aef6f
+    m_Address: SO_350000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bcc96a0d5d6129a449b033ee002a7cc9
     m_Address: UI_Card
     m_ReadOnly: 0
@@ -289,16 +294,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c667bc405ed0ef64f99f9b3564ddde11
     m_Address: SO_560001
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c7e2492ce8ec51648956b86496a93655
-    m_Address: Legendary
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cd68420fe22e58740bd90b32ccf61d09
-    m_Address: Epic
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -329,11 +324,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e9533c77767e6df4a8410d429ff98790
     m_Address: UI/Elements/SettingUI
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: eb389d0f80fce214a95313f5dd0da287
-    m_Address: Common
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

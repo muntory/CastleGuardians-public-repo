@@ -19,6 +19,7 @@ MonoBehaviour:
   ScanRange: 5
   AttackCooldown: 1
   Type: 0
+  upgradeDataID: 580000
   ProjectilID: Pref_440000
   ProjectileCount: 1
   ProjectileSpeed: 3

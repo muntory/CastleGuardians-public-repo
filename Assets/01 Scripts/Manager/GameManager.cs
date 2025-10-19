@@ -30,7 +30,7 @@ public class GameManager : Singleton<GameManager>
     {
         UIManager.Instance.OpenUI<GameplayUI>();
     }
-
+/*
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha0))
@@ -41,5 +41,5 @@ public class GameManager : Singleton<GameManager>
         {
             Time.timeScale = 1.0f;
         }
-    }
+    }*/
 }
