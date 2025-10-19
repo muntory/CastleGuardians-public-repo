@@ -20,7 +20,14 @@ public class Wall : StructureBase
     {
 
     }
+
     public override void UpgradeApplyConcreteStructure()
     {
+        SetLevelStatus(structureData.CurrentLevel);
+    }
+
+    public override void SetLevelStatus(int level)
+    {
+
     }
 }

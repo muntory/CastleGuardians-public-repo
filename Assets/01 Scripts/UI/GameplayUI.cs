@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class GameplayUI : UIBase
 {
@@ -10,14 +11,14 @@ public class GameplayUI : UIBase
     [SerializeField] private GameObject HUDGroup;
 
     [Header("버튼 연결")]
-    [SerializeField] private Button settingsBtn;        // A. 환경 설정
-    [SerializeField] private Button cardManagementBtn;  // B. 카드 관리
-    [SerializeField] private Button reincarnationBtn;   // C. 환생 버튼
-    [SerializeField] private Button speedBtn;           // E. 배속 버튼
+    [SerializeField] private ButtonAnimator settingsBtn;        // A. 환경 설정
+    [SerializeField] private ButtonAnimator cardManagementBtn;  // B. 카드 관리
+    [SerializeField] private ButtonAnimator reincarnationBtn;   // C. 환생 버튼
+    [SerializeField] private ButtonAnimator speedBtn;           // E. 배속 버튼
 
-    [SerializeField] private Button interactionBtn;     // F. 건물 상호작용
-    [SerializeField] private Button weaponCardBtn;      // G. 무기 카드 변경
-    [SerializeField] private Button commandBtn;         // H. 지휘 버튼(용병 명령)
+    [SerializeField] private ButtonAnimator interactionBtn;     // F. 건물 상호작용
+    //[SerializeField] private Button weaponCardBtn;      // G. 무기 카드 변경
+    [SerializeField] private ButtonAnimator commandBtn;         // H. 지휘 버튼(용병 명령)
     [SerializeField] private Button nextStageBtn;       // I. 다음 스테이지 이동
 
     [Header("텍스트 연결")]
@@ -33,15 +34,25 @@ public class GameplayUI : UIBase
     protected override void OnOpen()
     {
         base.OnOpen();
-        settingsBtn.onClick.AddListener(OnSettingsButtonClicked);               // A
-        cardManagementBtn.onClick.AddListener(OnCardManagementButtonClicked);   // B
-        reincarnationBtn.onClick.AddListener(OnReincarnationButtonClicked);     // C
-        speedBtn.onClick.AddListener(OnSpeedButtonClicked);                     // E
+        if (HUDGroup != null) HUDGroup.SetActive(true);
 
-        interactionBtn.onClick.AddListener(OnClickStructureButton);    // F
+        if(settingsBtn != null) settingsBtn.OnClickAnimationComplete.AddListener(OnSettingsButtonClicked);
+        if (cardManagementBtn != null) cardManagementBtn.OnClickAnimationComplete.AddListener(OnCardManagementButtonClicked);
+        if (reincarnationBtn != null) reincarnationBtn.OnClickAnimationComplete.AddListener(OnReincarnationButtonClicked);
+        if (speedBtn != null) speedBtn.OnClickAnimationComplete.AddListener(OnSpeedButtonClicked);
+        if (interactionBtn != null) interactionBtn.OnClickAnimationComplete.AddListener(OnClickStructureButton);
+        if (commandBtn != null) commandBtn.OnClickAnimationComplete.AddListener(OnCommandButtonClicked); 
+
         interactionBtn.gameObject.SetActive(false);
-        weaponCardBtn.onClick.AddListener(OnWeaponCardButtonClicked);        // G
-        commandBtn.onClick.AddListener(OnCommandButtonClicked);           // H
+
+        //settingsBtn.onClick.AddListener(OnSettingsButtonClicked);
+        //cardManagementBtn.onClick.AddListener(OnCardManagementButtonClicked);
+        //reincarnationBtn.onClick.AddListener(OnReincarnationButtonClicked); 
+        //speedBtn.onClick.AddListener(OnSpeedButtonClicked); 
+
+        //interactionBtn.onClick.AddListener(OnClickStructureButton);
+        //weaponCardBtn.onClick.AddListener(OnWeaponCardButtonClicked);        // G (삭제됨)
+        //commandBtn.onClick.AddListener(OnCommandButtonClicked);
         OnStageEnd();
 
         StageManager.Instance.OnGoldChanged += UpdateGoldText;
@@ -62,14 +73,21 @@ public class GameplayUI : UIBase
     protected override void OnClose()
     {
         base.OnClose();
-        settingsBtn.onClick.RemoveAllListeners();           // A
-        cardManagementBtn.onClick.RemoveAllListeners();     // B
-        reincarnationBtn.onClick.RemoveAllListeners();      // C
-        speedBtn.onClick.RemoveAllListeners();              // E
+        if (settingsBtn != null) settingsBtn.OnClickAnimationComplete.RemoveAllListeners();
+        if (cardManagementBtn != null) cardManagementBtn.OnClickAnimationComplete.RemoveAllListeners();
+        if (reincarnationBtn != null) reincarnationBtn.OnClickAnimationComplete.RemoveAllListeners();
+        if (speedBtn != null) speedBtn.OnClickAnimationComplete.RemoveAllListeners();
+        if (interactionBtn != null) interactionBtn.OnClickAnimationComplete.RemoveAllListeners();
+        if (commandBtn != null) commandBtn.OnClickAnimationComplete.RemoveAllListeners();
 
-        interactionBtn.onClick.RemoveAllListeners();        // F
-        weaponCardBtn.onClick.RemoveAllListeners();         // G
-        commandBtn.onClick.RemoveAllListeners();            // H
+        //settingsBtn.onClick.RemoveAllListeners();
+        //cardManagementBtn.onClick.RemoveAllListeners();     // B
+        //reincarnationBtn.onClick.RemoveAllListeners();      // C
+        //speedBtn.onClick.RemoveAllListeners();              // E
+
+        //interactionBtn.onClick.RemoveAllListeners();        // F
+        //weaponCardBtn.onClick.RemoveAllListeners();         // G (삭제됨)
+        //commandBtn.onClick.RemoveAllListeners();            // H
 
         if (StageManager.IsCreatedInstance()) // StageManager가 파괴되었을 경우를 대비
         {
