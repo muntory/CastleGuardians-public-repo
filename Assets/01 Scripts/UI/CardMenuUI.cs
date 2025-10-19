@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,8 +18,8 @@ public class CardMenuUI : PopupUIBase
     [SerializeField] private TextMeshProUGUI goldText; 
     [SerializeField] private TextMeshProUGUI coinText;
 
-    [Header("카드 위치")]
-    public Transform cardList;
+    [Header("카드")]
+    public List<ScriptableObject> cardDatas = new();
 
     private void OnEnable()
     {
@@ -48,23 +49,8 @@ public class CardMenuUI : PopupUIBase
 
     private void OnButtonClicked(int set,bool coin = false)
     {
-        //골드,코인 소모
-        //if (!coin && StageManager.Instance.ConsumeGold(2 * set) )
-        {
-            
             UIManager.Instance.GetUI<CardDrawUI>().CoinSetting(coin, set);
             UIManager.Instance.OpenPopupUI<CardDrawUI>();
-        }
-        //else if (coin && * StageManager.Instance.ConsumeCoin(1 * set))
-        {
-           // UIManager.Instance.GetUI<CardDrawUI>().CoinSetting(coin, set);
-           //UIManager.Instance.OpenPopupUI<CardDrawUI>();
-        }
-        //else 
-        {
-            //코인 또는 골드가 없다
-            //그럼 UI에 표기
-        }
     }
 
     protected override void OnClose()

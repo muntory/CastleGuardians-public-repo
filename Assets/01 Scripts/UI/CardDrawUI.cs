@@ -20,7 +20,7 @@ public class CardDrawUI : PopupUIBase
     public int drawPoint = 0;
 
 
-    public void CoinSetting(bool set, int coin)
+    public void CoinSetting(bool set, int coin )
     {
         UIManager.Instance.GetUI<CardMenuUI>().ResetViewGoldCoin();
 
@@ -39,9 +39,9 @@ public class CardDrawUI : PopupUIBase
             textSetting2 = "<color=#D59434>전설</color> : 0.01% <color=#9A6BC5> 영웅</color> : 3% \n<color=#50946E>희귀</color> : 15%  <color=#7F7F7F>일반</color> : 81.99%";
 
             if (drawPoint >= 10)
-                getImage = ResourceManager.Instance.Load<Sprite>("Card_3");
+                getImage = ResourceManager.Instance.Load<Sprite>("Legendary");
             else
-                getImage = ResourceManager.Instance.Load<Sprite>("Card_2");
+                getImage = ResourceManager.Instance.Load<Sprite>("Epic");
         }
         else
         {
@@ -49,9 +49,9 @@ public class CardDrawUI : PopupUIBase
             textSetting2 = "<color=#50946E>희귀</color> : 5%  <color=#7F7F7F>일반</color> : 95%";
 
             if (drawPoint >= 10)
-                getImage = ResourceManager.Instance.Load<Sprite>("Card_1");
+                getImage = ResourceManager.Instance.Load<Sprite>("Rare");
             else
-                getImage = ResourceManager.Instance.Load<Sprite>("Card_0");
+                getImage = ResourceManager.Instance.Load<Sprite>("Common");
         }
 
         titleText.text = textSetting;
@@ -66,8 +66,9 @@ public class CardDrawUI : PopupUIBase
         // 버튼에 기능 연결
         exitButton.onClick.AddListener(OnContinueButtonClicked);
 
+
         //뽑기
-        //drawButton.onClick.AddListener(() => OnButtonClicked(1));
+        drawButton.onClick.AddListener(() => DrawCard(drawPoint, coinUse));
 
     }
 
@@ -84,6 +85,26 @@ public class CardDrawUI : PopupUIBase
     {
         // UIManager에게 팝업을 닫아달라고 요청
         UIManager.Instance.ClosePopupUI();
+    }
+
+    private void DrawCard(int set, bool coin = false)
+    {
+        //골드,코인 소모
+        //if (!coin && StageManager.Instance.ConsumeGold(2 * set) )
+        {
+            UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
+            UIManager.Instance.GetUI<CardDrawEndUI>().CoinSetting(coin, set);
+        }
+        //else if (coin && * StageManager.Instance.ConsumeCoin(1 * set))
+        {
+            // UIManager.Instance.GetUI<CardDrawUI>().CoinSetting(coin, set);
+            //UIManager.Instance.OpenPopupUI<CardDrawUI>();
+        }
+        //else 
+        {
+            //코인 또는 골드가 없다
+            //그럼 UI에 표기
+        }
     }
 
 }
