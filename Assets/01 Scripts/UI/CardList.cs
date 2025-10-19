@@ -3,12 +3,10 @@ using UnityEngine;
 
 public class CardList : MonoBehaviour
 {
-    private Transform cardContentParent; // 카드가 생성될 부모 Transform 
-
+    private CardMenuUI cardList;
     private void Start()
     {
-        CardMenuUI cardList = GetComponent<CardMenuUI>();
-        cardContentParent = cardList.cardList;
+        cardList = GetComponent<CardMenuUI>();
         CardSetting();
     }
 
@@ -33,6 +31,8 @@ public class CardList : MonoBehaviour
         InputSODataStructure("BasementSO", 302000);
         InputSODataStructure("BasementSO", 303000);
 
+        yield return null;
+
         // 무기
         //            InputSODataWeapon(cardName, grade, "Bow", 560001);
         //            InputSODataWeapon(cardName, grade, "Sword", 550002);
@@ -40,8 +40,8 @@ public class CardList : MonoBehaviour
         yield return null;
 
         //카드 반납
-        foreach (Transform child in cardContentParent)
-            ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
+        //foreach (Transform child in cardContentParent)
+        //    ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
     }
 
     //카드 데이터 집어넣고 생성 건물쪽
@@ -56,7 +56,10 @@ public class CardList : MonoBehaviour
             "BasementSO" => Instantiate(DataManager.Instance.GetSOData<BasementSO>(sonumber)),
             _ => null
         };
+        so.name = so.name.Replace("(Clone)", "");
+        cardList.cardDatas.Add(so);
 
+        /*
         string cardName = $"{so.cardGrade.ToString()[0]}_Card";
 
         if (!ObjectPoolManager.Instance.ContainsPool(cardName, cardContentParent))
@@ -67,6 +70,7 @@ public class CardList : MonoBehaviour
 
         cardData.soNumber = so.soNumber;
         cardData.cardScriptableObject = so;
+        */
     }
 
     private void InputSODataWeapon( string weaponname, int sonumber)
@@ -77,6 +81,12 @@ public class CardList : MonoBehaviour
             "Sword" => Instantiate(DataManager.Instance.GetSOData<MeleeWeaponSO>(sonumber)),
             _ => null
         };
+
+        so.name = so.name.Replace("(Clone)", "");
+
+        cardList.cardDatas.Add(so);
+
+        /* 
         string cardName = $"{so.cardGrade.ToString()[0]}_Card";
 
         if (!ObjectPoolManager.Instance.ContainsPool(cardName, cardContentParent))
@@ -87,6 +97,7 @@ public class CardList : MonoBehaviour
 
         cardData.soNumber = so.soNumber;
         cardData.cardScriptableObject = so;
+        */
     }
 
 }
