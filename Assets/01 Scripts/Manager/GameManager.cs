@@ -19,6 +19,7 @@ public class GameManager : Singleton<GameManager>
     [Header("Inspector에서 보기용")]
     public List<CardListEntry> cardListInspector = new();
 
+
     private void Awake()
     {
         // Dictionary 초기화
