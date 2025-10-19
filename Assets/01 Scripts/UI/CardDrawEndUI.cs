@@ -87,8 +87,9 @@ public class CardDrawEndUI : PopupUIBase
             ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
         }
 
-        //CardDrawUI Transform 가져오기
-        Transform tr = UIManager.Instance.GetUI<CardDrawUI>().cardContentParent;
+        //CardList Transform 가져오기
+        //CardMenuUI tr = UIManager.Instance.GetUI<CardMenuUI>();
+        Transform tr = transform;
 
         //딕셔너리 초기화
         cardData = new ();
