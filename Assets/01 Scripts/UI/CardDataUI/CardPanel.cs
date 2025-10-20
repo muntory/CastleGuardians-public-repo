@@ -28,7 +28,8 @@ public class CardPanel : MonoBehaviour
 
             panel.color = Color.white;
             // 카드 이미지 로딩 후 적용해주기
-            //        cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.SpriteID);
+            //cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.SpriteID);
+            cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.cardGrade.ToString());
             cardImg.color = Color.white;
             // 카드 이름 적용해주기
             cardName.text = structure.CardName;

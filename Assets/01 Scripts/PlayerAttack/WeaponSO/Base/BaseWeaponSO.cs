@@ -19,6 +19,9 @@ public class BaseWeaponSO : ScriptableObject
     public float AttackCooldown;    // 공격 주기
     public WeaponType Type;
 
+    [Header("업그레이드 정보")]
+    public int upgradeDataID;
+
     public CardGrade GetRank()
     {
         return cardGrade;
