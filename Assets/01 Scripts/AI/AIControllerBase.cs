@@ -31,7 +31,6 @@ public abstract class AIControllerBase : MonoBehaviour
     protected ISearchStrategy searchStrategy;
 
     protected Collider[] overlaps = new Collider[10];
-    public int searchCount;
 
     public BaseWeapon weapon;
 
@@ -186,23 +185,14 @@ public abstract class AIControllerBase : MonoBehaviour
 
     protected virtual bool IsAttackable()
     {
+        if (attackCoolDown > 0f) return false;
         if (Target == null) return false;
 
-        LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
-        int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);
-        searchCount = count;
-        if (count == 0) return false;
-        for(int i = 0; i < searchCount; i++)
-        {
-            if (overlaps[i].transform == Target)
-                return true;
-        }
-        return false;
+        return true;
     }
 
     protected virtual void TryAttack()
     {
-        if (attackCoolDown > 0f) return;
 /*
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
         int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);

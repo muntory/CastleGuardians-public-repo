@@ -31,6 +31,25 @@ public class GroundAIController : AIControllerBase
         
     }
 
+    protected override bool IsAttackable()
+    {
+        if (!base.IsAttackable())
+        {
+            return false;
+        }
+
+        LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
+        int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);
+        if (count == 0) return false;
+
+        for (int i = 0; i < count; i++)
+        {
+            if (overlaps[i].transform == Target)
+                return true;
+        }
+        return false;
+    }
+
 
     protected override void ChaseTarget()
     {
