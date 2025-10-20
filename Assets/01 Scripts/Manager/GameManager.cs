@@ -1,6 +1,10 @@
+using Newtonsoft.Json;
+using System.Security.Cryptography;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using System.IO;
+using System;
 
 [System.Serializable]
 public class CardListEntry
@@ -51,16 +55,60 @@ public class GameManager : Singleton<GameManager>
     {
         UIManager.Instance.OpenUI<GameplayUI>();
     }
-/*
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha0))
         {
-            Time.timeScale = 5.0f;
+            GameSave();
         }
         if (Input.GetKeyDown(KeyCode.Alpha9))
         {
-            Time.timeScale = 1.0f;
+            GameLoad();
+            StageManager.Instance.GetGold(0);
         }
-    }*/
+    }
+
+    public void GameSave()
+    {
+        var data = JsonConvert.SerializeObject(StageManager.data);
+        Debug.Log(data);
+
+        string path = string.Concat(Application.persistentDataPath, "/save.dat");
+
+        CryptoManager crypt = new();
+        var encrypted = crypt.EncryptString(data);
+
+
+        File.WriteAllText(path, encrypted);
+    }
+
+    public void GameLoad()
+    {
+        string path = string.Concat(Application.persistentDataPath, "/save.dat");
+
+        if (!File.Exists(path))
+        {
+            Debug.Log("There is no save data");
+            return;
+        }
+
+        string encryptedData = File.ReadAllText(path);
+
+        CryptoManager crypt = new();
+
+        string json = crypt.DecryptString(encryptedData);
+
+        Debug.Log(json);
+
+        try
+        {
+            var data = JsonConvert.DeserializeObject<GameData>(json);
+            StageManager.data = data;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Load Game Data Fail. Error : {e.Message} exception!");
+        }
+    }
 }

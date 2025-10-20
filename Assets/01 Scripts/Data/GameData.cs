@@ -1,7 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Newtonsoft.Json;
+using System;
 
+
+[Serializable]
 public class GameData
 {
     // Stage 관련
@@ -19,4 +23,8 @@ public class GameData
 
     public float AddGoldDropRate;
     public float AddGoldGetRate;
+
+    public Dictionary<int, int> structureCards = new();
+    public Dictionary<int, int> structureLevels = new();
+
 }
