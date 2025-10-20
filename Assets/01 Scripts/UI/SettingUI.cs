@@ -38,12 +38,12 @@ public class SettingUI : PopupUIBase
     private readonly int[] frameRates = { 30, 60 }; // 지원 프레임 목록
     private int currentFrameIndex = 1;
 
-    [Header("게임 언어")]
-    [SerializeField] private Button languageLeftBtn;
-    [SerializeField] private Button languageRightBtn;
-    [SerializeField] private TextMeshProUGUI languageText;
-    private readonly string[] languages = { "한국어", "English" };
-    private int currentLanguageIndex = 0; // 기본 '한국어'
+    //[Header("게임 언어")]
+    //[SerializeField] private Button languageLeftBtn;
+    //[SerializeField] private Button languageRightBtn;
+    //[SerializeField] private TextMeshProUGUI languageText;
+    //private readonly string[] languages = { "한국어", "English" };
+    //private int currentLanguageIndex = 0; // 기본 '한국어'
 
     [Header("기타 버튼")]
     [SerializeField] private Button backButton;
@@ -69,8 +69,8 @@ public class SettingUI : PopupUIBase
         frameLeftBtn.onClick.AddListener(() => ChangeFrameRate(-1));
         frameRightBtn.onClick.AddListener(() => ChangeFrameRate(1));
 
-        languageLeftBtn.onClick.AddListener(() => ChangeLanguage(-1));
-        languageRightBtn.onClick.AddListener(() => ChangeLanguage(1));
+        //languageLeftBtn.onClick.AddListener(() => ChangeLanguage(-1));
+        //languageRightBtn.onClick.AddListener(() => ChangeLanguage(1));
 
         backButton.onClick.AddListener(OnBackButtonClicked);
     }
@@ -92,8 +92,8 @@ public class SettingUI : PopupUIBase
         frameLeftBtn.onClick.RemoveAllListeners();
         frameRightBtn.onClick.RemoveAllListeners();
 
-        languageLeftBtn.onClick.RemoveAllListeners();
-        languageRightBtn.onClick.RemoveAllListeners();
+        //languageLeftBtn.onClick.RemoveAllListeners();
+        //languageRightBtn.onClick.RemoveAllListeners();
 
         backButton.onClick.RemoveAllListeners();
     }
@@ -174,18 +174,18 @@ public class SettingUI : PopupUIBase
     }
 
     // ----- 게임 언어 설정 -----
-    private void ChangeLanguage(int direction)
-    {
-        currentLanguageIndex = (currentLanguageIndex + direction + languages.Length) % languages.Length;
-        UpdateLanguageVisual();
-    }
+    //private void ChangeLanguage(int direction)
+    //{
+    //    currentLanguageIndex = (currentLanguageIndex + direction + languages.Length) % languages.Length;
+    //    UpdateLanguageVisual();
+    //}
 
-    private void UpdateLanguageVisual()
-    {
-        string targetLanguage = languages[currentLanguageIndex];
-        languageText.text = targetLanguage;
-        // Todo: 실제 게임 언어 변경 시스템 호출
-    }
+    //private void UpdateLanguageVisual()
+    //{
+    //    string targetLanguage = languages[currentLanguageIndex];
+    //    languageText.text = targetLanguage;
+    //    // Todo: 실제 게임 언어 변경 시스템 호출
+    //}
 
     // ----- 뒤로가기 버튼 기능 -----
     private void OnBackButtonClicked()
