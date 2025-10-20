@@ -159,7 +159,6 @@ GameObject:
   - component: {fileID: 549330033131165611}
   - component: {fileID: 963553259631976870}
   - component: {fileID: 8656223510760459864}
-  - component: {fileID: 3268521792759686430}
   - component: {fileID: 1479320717849402376}
   - component: {fileID: 1099405521770251478}
   - component: {fileID: 415231626051048190}
@@ -281,18 +280,7 @@ MonoBehaviour:
   horseTrans: {fileID: 4303960178657379564}
   modelTrans: {fileID: 2349077129474816877}
   MoveSpeed: 5
---- !u!114 &3268521792759686430
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4865030376591887468}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc5e92c4839430c48a8ab5790510bd76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  playerCollider: {fileID: 0}
 --- !u!114 &1479320717849402376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372,6 +360,7 @@ MonoBehaviour:
   scanner: {fileID: 5422691134104806972}
   modelTrans: {fileID: 2349077129474816877}
   rotationSpeed: 10
+  controller: {fileID: 0}
 --- !u!54 &415231626051048190
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -464,7 +453,10 @@ MonoBehaviour:
     currentHealth: 0
     maxHealth: 0
     moveSpeed: 0
+  model: {fileID: 0}
+  gaugebarUI: {fileID: 0}
   statusData: {fileID: 11400000, guid: af360fe984361e94d8604eff86d7ae2e, type: 2}
+  controller: {fileID: 0}
 --- !u!1 &7155718342702162947
 GameObject:
   m_ObjectHideFlags: 0

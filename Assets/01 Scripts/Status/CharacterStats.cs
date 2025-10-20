@@ -104,7 +104,7 @@ public class CharacterStats : MonoBehaviour
 
     public virtual void SetLevelStatus(int level)
     {
-
+        
     }
 }
 

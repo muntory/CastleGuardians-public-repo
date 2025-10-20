@@ -27,7 +27,7 @@ public class Projectile : MonoBehaviour
     private Vector3 lastPosition;
 
 
-    public void Initialize(Transform start, Transform target, RangedWeaponSO weaponData, Transform instigator, string key)
+    public void Initialize(Transform start, Transform target, float spd, float dmg, float scanRange, float arcHeight, Transform instigator, string key)
     {
         // 상태 변수 초기화
         this.transform.position = start.position;
@@ -37,8 +37,8 @@ public class Projectile : MonoBehaviour
         // 데이터 변수 초기화
         this.poolKey = key;
         isBeingReturned = false;
-        this.speed = weaponData.ProjectileSpeed;
-        this.damage = weaponData.Damage;
+        this.speed = spd;
+        this.damage = dmg;
         this.Instigator = instigator;
 
         // 궤적 계산용 변수 초기화
@@ -65,8 +65,8 @@ public class Projectile : MonoBehaviour
 
             // 거리에 비례한 포물선 높이 동적 할당
             // ScanRange를 최대 사거리 기준으로 삼아 비율 계산
-            float arcRatio = Mathf.Clamp01(distance / weaponData.ScanRange);
-            this.arcHeight = weaponData.ProjectileArcHeight * arcRatio; // 최종 높이 결정
+            float arcRatio = Mathf.Clamp01(distance / scanRange);
+            this.arcHeight = arcHeight * arcRatio; // 최종 높이 결정
 
             flightDuration = distance / (speed + 0.001f); // 시간 = 거리 / 속력인대 여기서 speed에 0.001f를 더하는 것은
                                                           //만약 speed가 0이 되어도 아주 작은 값을 더해 오류가 발생하는 것을 막음
