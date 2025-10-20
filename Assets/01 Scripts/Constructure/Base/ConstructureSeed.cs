@@ -13,6 +13,8 @@ public class ConstructureSeed : MonoBehaviour
     [SerializeField] private ConstructureType type;
 
     [SerializeField] InteractionZone interactionZone;
+    [SerializeField] public int indexNumber;
+
     private void Awake()
     {
         if (interactionZone != null)
@@ -57,6 +59,7 @@ public class ConstructureSeed : MonoBehaviour
                 obj.transform.rotation = transform.rotation;
 
                 // SO Data로드 후 주입
+                obj.GetComponent<StructureBase>().IndexNumber = indexNumber;
                 obj.GetComponent<StructureBase>().SetDataSO(so);
                 //ObjectPoolManager.Instance.ResivePool("", gameObject);
                 Destroy(gameObject);

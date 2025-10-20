@@ -23,12 +23,13 @@ public abstract class StructureBase : CharacterStats
 
     public StructureTableSO table;
 
+    public int IndexNumber;
+
     protected override void Awake()
     {
         base.Awake();
         structureCollider = GetComponent<BoxCollider>();
-        structureData.CurrentLevel = 1;
-//        obstacle = GetComponent<NavMeshObstacle>();
+        //        obstacle = GetComponent<NavMeshObstacle>();
     }
 
     public StructureSO GetSO()
@@ -42,7 +43,19 @@ public abstract class StructureBase : CharacterStats
         this.statData = originData as StructureSO;
         data.maxHealth = statData.maxHealth;
         data.currentHealth = data.maxHealth;
-//        structureData.CurrentLevel = 1;
+
+        if (StageManager.data.structureLevels.ContainsKey(IndexNumber))
+        {
+            structureData.CurrentLevel = StageManager.data.structureLevels[IndexNumber];
+        }
+        else
+        {
+            structureData.CurrentLevel = 1;
+        }
+
+        StageManager.data.structureLevels[IndexNumber] = structureData.CurrentLevel;
+
+        StageManager.data.structureCards[IndexNumber] = statData.soNumber;
 
         if(interactionZone == null)
             interactionZone = GetComponentInChildren<InteractionZone>();
@@ -189,6 +202,7 @@ public abstract class StructureBase : CharacterStats
         // 자신의 레벨 상태를 올립니다.
         structureData.CurrentLevel++;
 
+        StageManager.data.structureLevels[IndexNumber] = structureData.CurrentLevel;
         //var upgrade = statData.upgradeData;
         var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
         if (upgrade == null) return;

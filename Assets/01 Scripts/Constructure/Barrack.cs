@@ -15,7 +15,7 @@ public class Barrack : StructureBase
     private float spawnWaitTime;
 
     private List<GameObject> spawnUnits = new();
-    private bool[] activateSpawnIndex;
+    [SerializeField] private bool[] activateSpawnIndex;
 
     //유닛 위치 저장
     [SerializeField] private List<Vector3> savePosition = new List<Vector3>();
@@ -27,8 +27,8 @@ public class Barrack : StructureBase
         // 기존 소환된 애들 삭제 처리
         Clear();
 
-        base.SetDataSO(data);
         activateSpawnIndex = new bool[barrackData.spawnCount];
+        base.SetDataSO(data);
 
         BuildEffect();
     }
@@ -89,6 +89,10 @@ public class Barrack : StructureBase
 
             }
         }
+        else
+        {
+            spawnWaitTime = 0;
+        }
     }
 
     private void Spawn(int index)
@@ -123,26 +127,29 @@ public class Barrack : StructureBase
         }
         ObjectPoolManager.Instance.ClearPool(barrackData.spawnUnitKey, transform);
         spawnUnits.Clear();
+
+        Array.Fill(activateSpawnIndex, false);
     }
 
     public override void UpgradeApplyConcreteStructure()
     {
-//        Clear();
-        BuildEffect();
-
-        // 소환된 유닛들 수치 적용
-        foreach(var unit in spawnUnits)
-        {
-            unit.GetComponent<BarrackUnitStatus>().Initialize(structureData.CurrentLevel);
-        }
+        Clear();
 
         // 여기서 배럭 수치 조정
         SetLevelStatus(structureData.CurrentLevel);
 
         var newAry = new bool[barrackData.spawnCount];
-        Array.Copy(activateSpawnIndex, newAry, activateSpawnIndex.Length);
-
+//        Array.Copy(activateSpawnIndex, newAry, activateSpawnIndex.Length);
         activateSpawnIndex = newAry;
+
+        BuildEffect();
+
+        // 소환된 유닛들 수치 적용
+        foreach (var unit in spawnUnits)
+        {
+            unit.GetComponent<BarrackUnitStatus>().Initialize(structureData.CurrentLevel);
+        }
+
     }
 
     public override void SetLevelStatus(int level)
