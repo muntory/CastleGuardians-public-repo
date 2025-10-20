@@ -5,6 +5,8 @@ using UnityEngine;
 public class SeedController : MonoBehaviour
 {
     private int startIndex = 1;
+    public Dictionary<int, ConstructureSeed> seeds = new();
+
 
     private void Awake()
     {
@@ -12,7 +14,9 @@ public class SeedController : MonoBehaviour
         {
             if(transform != obj)
             {
-                obj.GetComponent<ConstructureSeed>().indexNumber = startIndex++;
+                var seed = obj.GetComponent<ConstructureSeed>();
+                seeds[startIndex] = seed;
+                seed.indexNumber = startIndex++;
             }
         }
     }
