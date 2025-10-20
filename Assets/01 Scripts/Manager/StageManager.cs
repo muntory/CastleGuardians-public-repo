@@ -28,7 +28,7 @@ public class StageManager : Singleton<StageManager>
         OnStageFail += FailCallback;
         GetGold(10);
     }
-/*
+
     // For Test
     private void Update()
     {
@@ -36,7 +36,7 @@ public class StageManager : Singleton<StageManager>
         {
             NextStage();
         }
-    }*/
+    }
 
     public void FailStage()
     {

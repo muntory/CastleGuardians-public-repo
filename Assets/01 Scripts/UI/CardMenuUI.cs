@@ -1,7 +1,7 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class CardMenuUI : PopupUIBase
 {
@@ -9,26 +9,20 @@ public class CardMenuUI : PopupUIBase
 
     [Header("버튼 그룹")]
     [SerializeField] private Button goldButton; // 골드
-    [SerializeField] private Button goldButton2; // 골드
     [SerializeField] private Button coinButton; // 코인
-    [SerializeField] private Button coinButton2; // 코인
     [SerializeField] private Button exitButton; // 나가기 버튼
 
-    [Header("재화")]
-    [SerializeField] private TextMeshProUGUI goldText; 
-    [SerializeField] private TextMeshProUGUI coinText;
-
-    [Header("카드")]
-    public List<ScriptableObject> cardDatas = new();
-
-    private void OnEnable()
+    private void Awake()
     {
-        goldText.text = StageManager.data.Gold.ToString();
-        //코?인
-        //coinText.text = StageManager.data.;
+        UIManager.Instance.IsExistUI<CardDrawUI>();
+        UIManager.Instance.IsExistUI<CardDrawEndUI>();
+
     }
 
-
+    void OnDisable()
+    {
+        DOTween.Kill(titleText);
+    }
 
     protected override void OnOpen()
     {
@@ -36,21 +30,8 @@ public class CardMenuUI : PopupUIBase
 
         // 버튼에 기능 연결
         exitButton.onClick.AddListener(OnContinueButtonClicked);
-
-        //골드 
-        goldButton.onClick.AddListener(() => OnButtonClicked(1));
-        goldButton2.onClick.AddListener(() => OnButtonClicked(10));
-
-        //코인
-        coinButton.onClick.AddListener(() => OnButtonClicked(1,true));
-        coinButton2.onClick.AddListener(() => OnButtonClicked(10,true));
-
-    }
-
-    private void OnButtonClicked(int set,bool coin = false)
-    {
-            UIManager.Instance.GetUI<CardDrawUI>().CoinSetting(coin, set);
-            UIManager.Instance.OpenPopupUI<CardDrawUI>();
+        goldButton.onClick.AddListener(() => OnGCButtonClicked(false));
+        coinButton.onClick.AddListener(() => OnGCButtonClicked(true));
     }
 
     protected override void OnClose()
@@ -60,9 +41,7 @@ public class CardMenuUI : PopupUIBase
         // 버튼 리스너를 제거하여 메모리 누수 방지
         exitButton.onClick.RemoveAllListeners();
         goldButton.onClick.RemoveAllListeners();
-        goldButton2.onClick.RemoveAllListeners();
         coinButton.onClick.RemoveAllListeners();
-        coinButton2.onClick.RemoveAllListeners();
     }
 
     private void OnContinueButtonClicked()
@@ -71,11 +50,10 @@ public class CardMenuUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    public void ResetViewGoldCoin()
+    private void OnGCButtonClicked(bool set)
     {
-        goldText.text = StageManager.data.Gold.ToString();
-        //코?인
-        //coinText.text = StageManager.data.;
+        UIManager.Instance.GetUI<CardDrawUI>().CoinSetting(set);
+        UIManager.Instance.OpenPopupUI<CardDrawUI>();
     }
 
 }

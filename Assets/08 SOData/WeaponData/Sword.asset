@@ -19,7 +19,6 @@ MonoBehaviour:
   ScanRange: 4
   AttackCooldown: 1
   Type: 1
-  upgradeDataID: 580000
   AttackRadius: 5
   AttackArcAngle: 5
   hitboxActiveDuration: 0.3
