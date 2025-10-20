@@ -9,8 +9,12 @@ public class SettingUI : PopupUIBase
     [SerializeField] private AudioMixer mainMixer;
 
     [Header("아이콘 스프라이트")]
-    [SerializeField] private Sprite soundOnIcon;
-    [SerializeField] private Sprite soundOffIcon;
+    [SerializeField] private Sprite bgmOnIcon;
+    [SerializeField] private Sprite bgmOffIcon;
+    [SerializeField] private Sprite sfxOnIcon;
+    [SerializeField] private Sprite sfxOffIcon;
+    [SerializeField] private Sprite hapticsOnIcon;      // 진동 마땅한 아이콘이 없습니다.
+    [SerializeField] private Sprite hapticsOffIcon;
 
     [Header("배경음")]
     [SerializeField] private Button bgmMuteBtn;
@@ -118,7 +122,7 @@ public class SettingUI : PopupUIBase
             bgmSlider.value = (bgmSlider.value > 0) ? 0 : 10;
         }
 
-        bgmMuteIcon.sprite = bgmSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        bgmMuteIcon.sprite = bgmSlider.value > 0 ? bgmOnIcon : bgmOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
         float volume = bgmSlider.value > 0 ? Mathf.Lerp(-40f, 0f, bgmSlider.value / 10f ) : -80f;
         mainMixer.SetFloat("BGMVolume", volume);
     }
@@ -133,7 +137,7 @@ public class SettingUI : PopupUIBase
             sfxSlider.value = (sfxSlider.value > 0) ? 0 : 10;
         }
 
-        sfxMuteIcon.sprite = sfxSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        sfxMuteIcon.sprite = sfxSlider.value > 0 ? sfxOnIcon : sfxOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
         float volume = sfxSlider.value > 0 ? Mathf.Lerp(-40f, 0f, sfxSlider.value / 10f) : -80f;
         mainMixer.SetFloat("SFXVolume", volume);
     }
@@ -148,7 +152,7 @@ public class SettingUI : PopupUIBase
             hapticsSlider.value = (hapticsSlider.value > 0) ? 0 : 10;
         }
 
-        hapticsMuteIcon.sprite = hapticsSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        hapticsMuteIcon.sprite = hapticsSlider.value > 0 ? hapticsOnIcon : hapticsOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
         // Todo: 햅틱 기능 구현
     }
 
