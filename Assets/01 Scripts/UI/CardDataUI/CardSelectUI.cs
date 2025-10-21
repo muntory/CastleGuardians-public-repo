@@ -135,8 +135,6 @@ public class CardSelectUI : PopupUIBase
             UpdateSelectCard(selectData, null);
             currentData = selectData;
             selectData = null;
-            //
-            
         }
     }
 }
