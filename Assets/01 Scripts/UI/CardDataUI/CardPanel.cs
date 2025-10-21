@@ -36,7 +36,8 @@ public class CardPanel : MonoBehaviour
             // 카드 설명 적용해주기
             cardDescription.text = $"HP : {structure.currentHealth}\n";
             // 카드 설명 적용해주기
-            cardDescription2.text = structure.Desciption;
+            if(cardDescription2 != null)
+                cardDescription2.text = structure.Desciption;
         }
 
     }
