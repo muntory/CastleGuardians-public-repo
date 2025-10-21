@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public enum AnimationDirection
     {
@@ -47,6 +47,9 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     private Vector3 originalScale; // 원래 크기를 저장할 변수
     private Tween currentTween;
     private bool hasPositionBeenStored = false; // 위치가 저장됬는지 확인하는 변수
+
+    private bool isPointerDown = false;     // 포인터가 현재 버튼을 누르고 있는지
+    private bool isPointerInside = false;   // 포인터가 현재 버튼 범위 안에 있는지
 
     private void Awake()
     {
@@ -93,34 +96,6 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
             .SetUpdate(true);
     }
 
-    // 클릭 시 애니메이션
-    public void OnPointerDown(PointerEventData eventData)
-    {
-        // 이전에 실행 중이던 애니메이션이 있다면 즉시 중지
-        KillTween();
-        currentTween = transform.DOScale(originalScale * scaleDown, pressDuration);
-    }
-
-    // 클릭 종료 시 애니메이션
-    public void OnPointerUp(PointerEventData eventData)
-    {
-        KillTween();
-        currentTween = transform.DOPunchScale(punchScale, punchDuration, vibrato, elasticity)
-            .OnComplete(() => {
-                transform.localScale = originalScale;
-                OnClickAnimationComplete?.Invoke();
-            });
-    }
-
-    private void KillTween()
-    {
-        if (currentTween != null && currentTween.IsActive())
-        {
-            currentTween.Kill();
-            transform.localScale = originalScale;
-        }
-    }
-
     private Vector3 GetStartPosition(Vector3 origin)
     {
         Vector3 startPos = origin;
@@ -134,6 +109,75 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
             case AnimationDirection.FromLeft: startPos.x -= offScreenAmount; break;
         }
         return startPos;
+    }
+
+    // 클릭 시 애니메이션
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        // 이전에 실행 중이던 애니메이션이 있다면 즉시 중지
+        KillTween();
+        currentTween = transform.DOScale(originalScale * scaleDown, pressDuration);
+
+        isPointerDown = true;
+        isPointerInside = true;
+    }
+
+    // 포인터가 버튼 영역 안으로 들어왔을 때
+    public void OnPointerEnter(PointerEventData eventData)
+    { 
+        if(isPointerDown)
+        {
+            isPointerInside = true;
+            KillTween();
+            currentTween = transform.DOScale(originalScale * scaleDown, pressDuration);
+        }
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if(isPointerDown)
+        {
+            isPointerInside = false;
+        }
+    }
+
+    // 클릭 종료 시 애니메이션
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        //KillTween();
+        //currentTween = transform.DOPunchScale(punchScale, punchDuration, vibrato, elasticity)
+        //    .OnComplete(() => {
+        //        transform.localScale = originalScale;
+        //        OnClickAnimationComplete?.Invoke();
+        //    });
+        if(isPointerDown && isPointerInside)
+        {
+            OnClickAnimationComplete?.Invoke(); // 기능 수행
+
+            KillTween(); // 애니메이션 실행
+            currentTween = transform.DOPunchScale(punchScale, pressDuration, vibrato, elasticity)
+                .OnComplete(() => {
+                transform.localScale = originalScale;
+                });
+        }
+        else
+        {
+            // 드래그 오프 후 땠을 때는 기능 수행을 하지 않는다.
+            KillTween();
+            transform.localScale = originalScale;
+        }
+
+        isPointerDown = false;
+        isPointerInside = false;
+    }
+
+    private void KillTween()
+    {
+        if (currentTween != null && currentTween.IsActive())
+        {
+            currentTween.Kill();
+            transform.localScale = originalScale;
+        }
     }
 
     // 오브젝트가 비활성화될 때, 실행 중인 트윈을 정리합니다.
