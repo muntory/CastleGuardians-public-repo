@@ -10,6 +10,7 @@ public class BaseWeaponSO : ScriptableObject
 
     [Header("Base Data")]
     public string Name;
+    public string Desciption;
     // 무기 설명
     // 아이콘 등 추가 가능
 

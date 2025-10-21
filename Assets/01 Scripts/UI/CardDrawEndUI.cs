@@ -17,19 +17,36 @@ public class CardDrawEndUI : PopupUIBase
 
     private Dictionary<string, List<ScriptableObject>> cardData = new ();
 
-    public int drawPoint { get; private set; }
-    private bool coinUse;
+    public int drawPoint;
+    public bool coinUse;
     private bool clickCheck;
+    private int cardCount = 0;
 
-    public void CoinSetting(bool set,int coin)
+    private bool firstCheck;
+
+
+
+    public void OnEnable()
     {
-        clickCheck = false;
+        if (firstCheck)
+        {
+            clickCheck = false;
+            StartCoroutine(CardDraw(drawPoint));
+        }
+        else
+        {
+            string[] keys = { "L", "E", "R", "C" };
 
-        //코인사용유무 및 드로우 횟수 가져오기
-        coinUse = set;
-        drawPoint = coin;
+            foreach (string key in keys)
+            {
+                if (!ObjectPoolManager.Instance.ContainsPool($"{key}_Card", cardContentParent))
+                    ObjectPoolManager.Instance.CreatePool($"{key}_Card", cardContentParent,30);
+            }
+            // 풀 생성
 
-        Invoke("CardSettings", 0.3f);
+
+            firstCheck = true;
+        }
     }
 
     protected override void OnOpen()
@@ -59,26 +76,25 @@ public class CardDrawEndUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    private void CardSettings()
-    {
-        StartCoroutine(CardDraw(drawPoint));
-    }
-
     private IEnumerator CardDraw(int set)
     {
         //뽑기 횟수없으면 리턴
         if (set < 1) yield break;
 
-        if(cardContentParent.childCount > 0)
-        //기존 카드 모두 반납
+        if (cardContentParent.childCount > 0)
+            //기존 카드 모두 반납
             foreach (Transform child in cardContentParent)
             {
-                ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
+                if (child.gameObject.activeSelf)
+                {
+                    child.name = child.name.Substring(0, 6);
+                    ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
+                }
             }
 
         //CardList SO Data 가져오기
         CardMenuUI getSOData = UIManager.Instance.GetUI<CardMenuUI>();
-        List<ScriptableObject> soData = getSOData.cardDatas;
+        List<ScriptableObject> soData = GameManager.Instance.cardDatas;
 
         //딕셔너리 초기화
         cardData = new ();
@@ -90,6 +106,7 @@ public class CardDrawEndUI : PopupUIBase
         {
             // 키 생성
             cardData[key] = new List<ScriptableObject>();
+
         }
 
         //갯수 세기
@@ -117,7 +134,8 @@ public class CardDrawEndUI : PopupUIBase
 
         for (int i = 0; i < set; i++)
         {
-            yield return new WaitForSeconds(0.02f);
+            
+            //yield return new WaitForSeconds(0.02f);
             //카드 확률
             float randomValue = Random.Range(0f, 100f);
 
@@ -127,32 +145,53 @@ public class CardDrawEndUI : PopupUIBase
             //나온 카드 등급만큼 랜덤 수 찾기
             int randomCardGradeValue = Random.Range(0, cardData[grade].Count);
 
-            // 풀 없을시 생성
-            if (!ObjectPoolManager.Instance.ContainsPool($"{grade}_Card", cardContentParent))
-                ObjectPoolManager.Instance.CreatePool($"{grade}_Card", cardContentParent);
-
             GameObject cardObj = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
 
-            cardObj.name = $"{grade}_Card_{i}";
+            cardObj.transform.SetSiblingIndex(i);
 
-            //카드 스케일 초기화
-            cardObj.transform.localScale = Vector3.one;
+            cardObj.name = $"{grade}_Card_{cardCount}";
 
             CardData cardObjCardData = cardObj.GetComponent<CardData>();
 
             cardObjCardData.cardScriptableObject = cardData[grade][randomCardGradeValue];
 
-            //SoNumber 넣기
-            if (cardData[grade][randomCardGradeValue] is StructureSO structure)
-                cardObjCardData.soNumber = structure.soNumber;            
-            else if (cardData[grade][randomCardGradeValue] is BaseWeaponSO weapon)
-                cardObjCardData.soNumber = weapon.soNumber;
+            //SoNumber 넣기 + 카드 Desciption 저장
+            string cardDecriptionText;
 
+            if (cardData[grade][randomCardGradeValue] is StructureSO structure)
+            {
+                cardObjCardData.soNumber = structure.soNumber;
+                cardDecriptionText = structure.Desciption;
+            }
+            else if (cardData[grade][randomCardGradeValue] is BaseWeaponSO weapon)
+            {
+                cardObjCardData.soNumber = weapon.soNumber;
+                cardDecriptionText = weapon.Desciption;
+            }
+            else cardDecriptionText = "";
+
+            
+            if (grade == "L" || grade == "E")
+            {
+                Debug.Log(grade);
+                
+                //전설 또는 영웅일경우
+                UIManager.Instance.GetUI<CardDrawUI>().specialUI.cardGrade = grade;
+                UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay = false;
+                UIManager.Instance.GetUI<CardDrawUI>().specialUI.cardDesciption = cardDecriptionText;
+                UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+
+                yield return new WaitUntil(() => UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay == true);
+            }
+
+            cardCount++;
+            yield return new WaitForSeconds(0.05f);
         }
 
-        yield return null;
         InventoryInCard();
         clickCheck = true;
+
+        
     }
 
     private string CardGrades(float value, bool iscoins)
@@ -185,28 +224,23 @@ public class CardDrawEndUI : PopupUIBase
 
             if (childTransform.gameObject.activeSelf)
             {
-                string childName = childTransform.gameObject.name;
-                int index = childName.LastIndexOf("_");
-                if (index >= 0)
-                {
-                    childTransform.name = childName.Substring(0, index);
-                }
 
                 CardData gameObject = childTransform.GetComponent<CardData>();
 
-                soData = Instantiate(gameObject.cardScriptableObject);
-
-                char key = gameObject.GetCardGrade().ToString()[0];
-
-                GameManager.Instance.cardList[key.ToString()].Add(soData);
 
                 //확인용
-                if(key.ToString() == "L") GameManager.Instance.lCard.Add(soData);
-                else if (key.ToString() == "E") GameManager.Instance.eCard.Add(soData);
-                else if (key.ToString() == "R") GameManager.Instance.rCard.Add(soData);
-                else if (key.ToString() == "C") GameManager.Instance.cCard.Add(soData);
+                {
+                    soData = Instantiate(gameObject.cardScriptableObject);
 
-                //SO 키 있는지 확인
+                    char key = gameObject.GetCardGrade().ToString()[0];
+
+                    if (key.ToString() == "L") GameManager.Instance.lCard.Add(soData);
+                    else if (key.ToString() == "E") GameManager.Instance.eCard.Add(soData);
+                    else if (key.ToString() == "R") GameManager.Instance.rCard.Add(soData);
+                    else if (key.ToString() == "C") GameManager.Instance.cCard.Add(soData);
+                }
+
+                //SO 키 있는지 확인하고 집어넣기
                 if (GameManager.Instance.cardNumber.ContainsKey(gameObject.soNumber))
                 {
                     GameManager.Instance.cardNumber[gameObject.soNumber]++;
