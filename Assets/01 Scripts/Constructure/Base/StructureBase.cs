@@ -29,7 +29,6 @@ public abstract class StructureBase : CharacterStats
     {
         base.Awake();
         structureCollider = GetComponent<BoxCollider>();
-        //        obstacle = GetComponent<NavMeshObstacle>();
     }
 
     public StructureSO GetSO()
@@ -62,7 +61,6 @@ public abstract class StructureBase : CharacterStats
 
         CopyStatusData(originData);
         UpdateModel();
-        UpgradeApplyConcreteStructure();
         Revive();
     }
 
@@ -207,6 +205,8 @@ public abstract class StructureBase : CharacterStats
         var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
         if (upgrade == null) return;
 
+        // 자신의 레벨 상태를 올립니다.
+        structureData.CurrentLevel++;
 
         // 복제된 SO 데이터의 스탯을 직접 수정합니다.
         data.maxHealth += upgrade.maxHealthIncrease;
