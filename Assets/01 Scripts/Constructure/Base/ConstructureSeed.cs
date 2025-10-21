@@ -31,7 +31,7 @@ public class ConstructureSeed : MonoBehaviour
         }
     }
 
-    public void BuildStructure()
+    public StructureBase BuildStructure()
     {
         string keyName = "";
         StructureSO so = null;
@@ -65,10 +65,17 @@ public class ConstructureSeed : MonoBehaviour
             obj.transform.rotation = transform.rotation;
 
             // SO Data로드 후 주입
-            obj.GetComponent<StructureBase>().IndexNumber = indexNumber;
-            obj.GetComponent<StructureBase>().SetDataSO(so);
+            var structure = obj.GetComponent<StructureBase>();
+            if (structure != null)
+            {
+                obj.GetComponent<StructureBase>().IndexNumber = indexNumber;
+                obj.GetComponent<StructureBase>().SetDataSO(so);
+                Destroy(gameObject);
+                return structure;
+            }
             //ObjectPoolManager.Instance.ResivePool("", gameObject);
-            Destroy(gameObject);
         }
+
+        return null;
     }
 }

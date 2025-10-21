@@ -11,7 +11,8 @@ public class GameManager : Singleton<GameManager>
     public PlayerStatus Player;
 
     //public Dictionary<string, List<GameObject>> cardList = new Dictionary<string, List<GameObject>>();
-    public Dictionary<string, List<ScriptableObject>> cardList = new ()
+    public Dictionary<string, List<ScriptableObject>> cardList { get; set; }
+        = new ()
         {
             { "L", new () },
             { "E", new () },
@@ -83,7 +84,13 @@ public class GameManager : Singleton<GameManager>
         try
         {
             var data = JsonConvert.DeserializeObject<GameData>(json);
+            Debug.Log(data.structureCards.Count);
+            foreach(var d in data.structureCards.Keys)
+            {
+                Debug.Log(d);
+            }
             StageManager.data = data;
+            StageManager.Instance.Stage.seedController.LoadStructure();
         }
         catch (Exception e)
         {
