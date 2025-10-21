@@ -9,8 +9,12 @@ public class SettingUI : PopupUIBase
     [SerializeField] private AudioMixer mainMixer;
 
     [Header("아이콘 스프라이트")]
-    [SerializeField] private Sprite soundOnIcon;
-    [SerializeField] private Sprite soundOffIcon;
+    [SerializeField] private Sprite bgmOnIcon;
+    [SerializeField] private Sprite bgmOffIcon;
+    [SerializeField] private Sprite sfxOnIcon;
+    [SerializeField] private Sprite sfxOffIcon;
+    [SerializeField] private Sprite hapticsOnIcon;      // 진동 마땅한 아이콘이 없습니다.
+    [SerializeField] private Sprite hapticsOffIcon;
 
     [Header("배경음")]
     [SerializeField] private Button bgmMuteBtn;
@@ -34,12 +38,12 @@ public class SettingUI : PopupUIBase
     private readonly int[] frameRates = { 30, 60 }; // 지원 프레임 목록
     private int currentFrameIndex = 1;
 
-    [Header("게임 언어")]
-    [SerializeField] private Button languageLeftBtn;
-    [SerializeField] private Button languageRightBtn;
-    [SerializeField] private TextMeshProUGUI languageText;
-    private readonly string[] languages = { "한국어", "English" };
-    private int currentLanguageIndex = 0; // 기본 '한국어'
+    //[Header("게임 언어")]
+    //[SerializeField] private Button languageLeftBtn;
+    //[SerializeField] private Button languageRightBtn;
+    //[SerializeField] private TextMeshProUGUI languageText;
+    //private readonly string[] languages = { "한국어", "English" };
+    //private int currentLanguageIndex = 0; // 기본 '한국어'
 
     [Header("기타 버튼")]
     [SerializeField] private Button backButton;
@@ -65,8 +69,8 @@ public class SettingUI : PopupUIBase
         frameLeftBtn.onClick.AddListener(() => ChangeFrameRate(-1));
         frameRightBtn.onClick.AddListener(() => ChangeFrameRate(1));
 
-        languageLeftBtn.onClick.AddListener(() => ChangeLanguage(-1));
-        languageRightBtn.onClick.AddListener(() => ChangeLanguage(1));
+        //languageLeftBtn.onClick.AddListener(() => ChangeLanguage(-1));
+        //languageRightBtn.onClick.AddListener(() => ChangeLanguage(1));
 
         backButton.onClick.AddListener(OnBackButtonClicked);
     }
@@ -88,8 +92,8 @@ public class SettingUI : PopupUIBase
         frameLeftBtn.onClick.RemoveAllListeners();
         frameRightBtn.onClick.RemoveAllListeners();
 
-        languageLeftBtn.onClick.RemoveAllListeners();
-        languageRightBtn.onClick.RemoveAllListeners();
+        //languageLeftBtn.onClick.RemoveAllListeners();
+        //languageRightBtn.onClick.RemoveAllListeners();
 
         backButton.onClick.RemoveAllListeners();
     }
@@ -118,7 +122,7 @@ public class SettingUI : PopupUIBase
             bgmSlider.value = (bgmSlider.value > 0) ? 0 : 10;
         }
 
-        bgmMuteIcon.sprite = bgmSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        bgmMuteIcon.sprite = bgmSlider.value > 0 ? bgmOnIcon : bgmOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
         float volume = bgmSlider.value > 0 ? Mathf.Lerp(-40f, 0f, bgmSlider.value / 10f ) : -80f;
         mainMixer.SetFloat("BGMVolume", volume);
     }
@@ -133,7 +137,7 @@ public class SettingUI : PopupUIBase
             sfxSlider.value = (sfxSlider.value > 0) ? 0 : 10;
         }
 
-        sfxMuteIcon.sprite = sfxSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        sfxMuteIcon.sprite = sfxSlider.value > 0 ? sfxOnIcon : sfxOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
         float volume = sfxSlider.value > 0 ? Mathf.Lerp(-40f, 0f, sfxSlider.value / 10f) : -80f;
         mainMixer.SetFloat("SFXVolume", volume);
     }
@@ -148,7 +152,7 @@ public class SettingUI : PopupUIBase
             hapticsSlider.value = (hapticsSlider.value > 0) ? 0 : 10;
         }
 
-        hapticsMuteIcon.sprite = hapticsSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        hapticsMuteIcon.sprite = hapticsSlider.value > 0 ? hapticsOnIcon : hapticsOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
         // Todo: 햅틱 기능 구현
     }
 
@@ -170,18 +174,18 @@ public class SettingUI : PopupUIBase
     }
 
     // ----- 게임 언어 설정 -----
-    private void ChangeLanguage(int direction)
-    {
-        currentLanguageIndex = (currentLanguageIndex + direction + languages.Length) % languages.Length;
-        UpdateLanguageVisual();
-    }
+    //private void ChangeLanguage(int direction)
+    //{
+    //    currentLanguageIndex = (currentLanguageIndex + direction + languages.Length) % languages.Length;
+    //    UpdateLanguageVisual();
+    //}
 
-    private void UpdateLanguageVisual()
-    {
-        string targetLanguage = languages[currentLanguageIndex];
-        languageText.text = targetLanguage;
-        // Todo: 실제 게임 언어 변경 시스템 호출
-    }
+    //private void UpdateLanguageVisual()
+    //{
+    //    string targetLanguage = languages[currentLanguageIndex];
+    //    languageText.text = targetLanguage;
+    //    // Todo: 실제 게임 언어 변경 시스템 호출
+    //}
 
     // ----- 뒤로가기 버튼 기능 -----
     private void OnBackButtonClicked()
