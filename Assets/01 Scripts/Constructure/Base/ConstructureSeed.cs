@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class ConstructureSeed : MonoBehaviour
+public class ConstructureSeed : MonoBehaviour, IInteractable
 {
     private enum ConstructureType
     {
@@ -13,9 +15,10 @@ public class ConstructureSeed : MonoBehaviour
 
     [SerializeField] private ConstructureType type;
 
-    [SerializeField] InteractionZone interactionZone;
-    
+    [SerializeField] private InteractionZone interactionZone;
+
     [Header("건설 정보")]
+    [SerializeField] private int goldCost = 2;
     [SerializeField] private float constructionTime = 3f;
     [SerializeField] private Image timerCircle;
     
@@ -31,7 +34,7 @@ public class ConstructureSeed : MonoBehaviour
     {
         if (playerCollider.CompareTag("Player"))
         {
-            InteractionUI.instance.ShowPanel(this);
+            InteractionUI.Instance.ShowPanel(this);
         }
     }
     
@@ -39,13 +42,14 @@ public class ConstructureSeed : MonoBehaviour
     {
         if (playerCollider.CompareTag("Player"))
         {
-            InteractionUI.instance.HidePanel();
+            InteractionUI.Instance.HidePanel();
         }
     }
     
-    public void StartConstructionProcess()
+    public void StartConstruction()
     {
         StartCoroutine(ConstructionTimerCoroutine());
+        InteractionUI.Instance.HidePanel();
     }
 
     private IEnumerator ConstructionTimerCoroutine()
@@ -114,5 +118,43 @@ public class ConstructureSeed : MonoBehaviour
                 Destroy(gameObject);
             }
         }
+    }
+
+    public InteractionData GetInteractionData()
+    {
+        string title = "";
+        string description = "";
+
+        switch (type)
+        {
+            case ConstructureType.Tower:
+                title = "포탑 건설";
+                description = $"짱 쎈 포탑을 건설.\n(비용: {goldCost} 골드)";
+                break;
+            case ConstructureType.Barrack:
+                title = "배럭 건설";
+                description = $"도와줘! 친구들!.\n(비용: {goldCost} 골드)";
+                break;
+            case ConstructureType.GoldMining:
+                title = "금광 건설";
+                description = $"히히 돈 조아.\n(비용: {goldCost} 골드)";
+                break;
+            case ConstructureType.Wall:
+                title = "방벽 건설";
+                description = $"넌 못 지나간다.\n(비용: {goldCost} 골드)";
+                break;
+        }
+        
+        var data = new InteractionData
+        {
+            Title = title,
+            Description = description,
+            ButtonActions = new List<(string, UnityAction)>
+            {
+                ("건설", StartConstruction),
+                ("X", InteractionUI.Instance.HidePanel)
+            }
+        };
+        return data;
     }
 }

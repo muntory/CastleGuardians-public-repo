@@ -110,6 +110,17 @@ public class StageManager : Singleton<StageManager>
             isActiveStageEndHandle = false;
         }
     }
+
+    public void PerformRebirth()
+    {
+        Debug.Log("환생 드가쟈~");
+
+        data = new GameData();
+        data.CurrentStage = 1;
+        state = StageState.Ready;
+        
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
 }
 
 
