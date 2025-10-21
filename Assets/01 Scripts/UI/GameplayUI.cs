@@ -19,10 +19,10 @@ public class GameplayUI : UIBase
     [SerializeField] private ButtonAnimator interactionBtn;     // F. 건물 상호작용
     //[SerializeField] private Button weaponCardBtn;      // G. 무기 카드 변경
     [SerializeField] private ButtonAnimator commandBtn;         // H. 지휘 버튼(용병 명령)
-    [SerializeField] private Button nextStageBtn;       // I. 다음 스테이지 이동
+    [SerializeField] private ButtonAnimator nextStageBtn;       // I. 다음 스테이지 이동
 
     [Header("텍스트 연결")]
-    [SerializeField] private TextMeshProUGUI currentStageText;  // D. 현재 스테이지
+    //[SerializeField] private TextMeshProUGUI currentStageText;  // D. 현재 스테이지
     [SerializeField] private TextMeshProUGUI speedText;         // E. 배속 텍스트
     [SerializeField] private TextMeshProUGUI nextStageText;     // H. 다음 스테이지로 버튼 텍스트
 
@@ -34,8 +34,6 @@ public class GameplayUI : UIBase
     protected override void OnOpen()
     {
         base.OnOpen();
-        if (HUDGroup != null) HUDGroup.SetActive(true);
-
         if(settingsBtn != null) settingsBtn.OnClickAnimationComplete.AddListener(OnSettingsButtonClicked);
         if (cardManagementBtn != null) cardManagementBtn.OnClickAnimationComplete.AddListener(OnCardManagementButtonClicked);
         if (reincarnationBtn != null) reincarnationBtn.OnClickAnimationComplete.AddListener(OnReincarnationButtonClicked);
@@ -100,7 +98,7 @@ public class GameplayUI : UIBase
         }
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         // 팝업 UI가 열려있으면 일시정지 버튼을 숨김
         if (UIManager.Instance.PopupStackCount > 0)
@@ -137,13 +135,13 @@ public class GameplayUI : UIBase
     private void OnCardManagementButtonClicked()
     {
         // Todo : 카드를 보관, 뽑기 등등 팝업 UI 활성화
-        UIManager.Instance.OpenPopupUI<CardInventoryUI>();
     }
 
     // C. 환생
     private void OnReincarnationButtonClicked()
     {
         // Todo : 환생에 대한 팝업 UI 열기 버튼
+        StageManager.Instance.PerformRebirth();
     }
 
     // E. 배속
@@ -174,18 +172,23 @@ public class GameplayUI : UIBase
     private void OnNextStageButtonClicked()
     {
         StageManager.Instance.NextStage();
-        nextStageBtn.onClick.RemoveAllListeners();
-        nextStageBtn.gameObject.SetActive(false);
+        //nextStageBtn.onClick.RemoveAllListeners();
+        //nextStageBtn.gameObject.SetActive(false);
+        nextStageBtn.OnClickAnimationComplete.RemoveAllListeners();
+        nextStageBtn.HideButton();
         nextStageText.text = "NextStage";
         //structureBtn.gameObject.SetActive(false);
-        interactionBtn.gameObject.SetActive(false);
+        //interactionBtn.gameObject.SetActive(false);
+        interactionBtn.HideButton();
     }
 
     private void OnStageEnd()
     {
         nextStageBtn.gameObject.SetActive(true);
-        nextStageBtn.onClick.RemoveAllListeners();
-        nextStageBtn.onClick.AddListener(OnNextStageButtonClicked);
+        //nextStageBtn.onClick.RemoveAllListeners();
+        //nextStageBtn.onClick.AddListener(OnNextStageButtonClicked);
+        nextStageBtn.OnClickAnimationComplete.RemoveAllListeners();
+        nextStageBtn.OnClickAnimationComplete.AddListener(OnNextStageButtonClicked);
         nextStageText.text = "NextStage";
     }
 
@@ -215,7 +218,11 @@ public class GameplayUI : UIBase
     {
         targetStructure = null;
         //structureBtn.gameObject.SetActive(false);
-        interactionBtn.gameObject.SetActive(false);
+        //interactionBtn.gameObject.SetActive(false);
+        if(interactionBtn != null)
+        {
+            interactionBtn.HideButton();
+        }
     }
 
     public void OnClickStructureButton()

@@ -9,40 +9,44 @@ public class SettingUI : PopupUIBase
     [SerializeField] private AudioMixer mainMixer;
 
     [Header("아이콘 스프라이트")]
-    [SerializeField] private Sprite soundOnIcon;
-    [SerializeField] private Sprite soundOffIcon;
+    [SerializeField] private Sprite bgmOnIcon;
+    [SerializeField] private Sprite bgmOffIcon;
+    [SerializeField] private Sprite sfxOnIcon;
+    [SerializeField] private Sprite sfxOffIcon;
+    [SerializeField] private Sprite hapticsOnIcon;      // 진동 마땅한 아이콘이 없습니다.
+    [SerializeField] private Sprite hapticsOffIcon;
 
     [Header("배경음")]
-    [SerializeField] private Button bgmMuteBtn;
+    [SerializeField] private ButtonAnimator bgmMuteBtn;
     [SerializeField] private Slider bgmSlider;
     [SerializeField] private Image bgmMuteIcon;
 
     [Header("효과음")]
-    [SerializeField] private Button sfxMuteBtn;
+    [SerializeField] private ButtonAnimator sfxMuteBtn;
     [SerializeField] private Slider sfxSlider;
     [SerializeField] private Image sfxMuteIcon;
 
     [Header("진동")]
-    [SerializeField] private Button hapticsMuteBtn;
+    [SerializeField] private ButtonAnimator hapticsMuteBtn;
     [SerializeField] private Slider hapticsSlider;
     [SerializeField] private Image hapticsMuteIcon;
 
     [Header("프레임 설정")]
-    [SerializeField] private Button frameLeftBtn;
-    [SerializeField] private Button frameRightBtn;
+    [SerializeField] private ButtonAnimator frameLeftBtn;
+    [SerializeField] private ButtonAnimator frameRightBtn;
     [SerializeField] private TextMeshProUGUI frameText;
     private readonly int[] frameRates = { 30, 60 }; // 지원 프레임 목록
     private int currentFrameIndex = 1;
 
-    [Header("게임 언어")]
-    [SerializeField] private Button languageLeftBtn;
-    [SerializeField] private Button languageRightBtn;
-    [SerializeField] private TextMeshProUGUI languageText;
-    private readonly string[] languages = { "한국어", "English" };
-    private int currentLanguageIndex = 0; // 기본 '한국어'
+    //[Header("게임 언어")]
+    //[SerializeField] private Button languageLeftBtn;
+    //[SerializeField] private Button languageRightBtn;
+    //[SerializeField] private TextMeshProUGUI languageText;
+    //private readonly string[] languages = { "한국어", "English" };
+    //private int currentLanguageIndex = 0; // 기본 '한국어'
 
     [Header("기타 버튼")]
-    [SerializeField] private Button backButton;
+    [SerializeField] private ButtonAnimator backButton;
 
 
     protected override void OnOpen()
@@ -53,22 +57,32 @@ public class SettingUI : PopupUIBase
         InitializeSettings();
 
         // UI 리스너 연결
-        bgmMuteBtn.onClick.AddListener(ToggleBgmMute);
-        bgmSlider.onValueChanged.AddListener(OnBgmSliderChanged);
+        //bgmMuteBtn.onClick.AddListener(ToggleBgmMute);
+        //bgmSlider.onValueChanged.AddListener(OnBgmSliderChanged);
 
-        sfxMuteBtn.onClick.AddListener(ToggleSfxMute);
-        sfxSlider.onValueChanged.AddListener(OnSfxSliderChanged);
+        //sfxMuteBtn.onClick.AddListener(ToggleSfxMute);
+        //sfxSlider.onValueChanged.AddListener(OnSfxSliderChanged);
 
-        hapticsMuteBtn.onClick.AddListener(ToggleHapticsMute);
-        hapticsSlider.onValueChanged.AddListener(OnHapticsSliderChanged);
+        //hapticsMuteBtn.onClick.AddListener(ToggleHapticsMute);
+        //hapticsSlider.onValueChanged.AddListener(OnHapticsSliderChanged);
 
-        frameLeftBtn.onClick.AddListener(() => ChangeFrameRate(-1));
-        frameRightBtn.onClick.AddListener(() => ChangeFrameRate(1));
+        //frameLeftBtn.onClick.AddListener(() => ChangeFrameRate(-1));
+        //frameRightBtn.onClick.AddListener(() => ChangeFrameRate(1));
 
-        languageLeftBtn.onClick.AddListener(() => ChangeLanguage(-1));
-        languageRightBtn.onClick.AddListener(() => ChangeLanguage(1));
+        //backButton.onClick.AddListener(OnBackButtonClicked);
+        if (bgmMuteBtn != null) bgmMuteBtn.OnClickAnimationComplete.AddListener(ToggleBgmMute);
+        if (bgmSlider != null) bgmSlider.onValueChanged.AddListener(OnBgmSliderChanged);
 
-        backButton.onClick.AddListener(OnBackButtonClicked);
+        if (sfxMuteBtn != null) sfxMuteBtn.OnClickAnimationComplete.AddListener(ToggleSfxMute);
+        if (sfxSlider != null) sfxSlider.onValueChanged.AddListener(OnSfxSliderChanged);
+
+        if (hapticsMuteBtn != null) hapticsMuteBtn.OnClickAnimationComplete.AddListener(ToggleHapticsMute);
+        if (hapticsSlider != null) hapticsSlider.onValueChanged.AddListener(OnHapticsSliderChanged);
+
+        if (frameLeftBtn != null) frameLeftBtn.OnClickAnimationComplete.AddListener(() => ChangeFrameRate(-1));
+        if (frameRightBtn != null) frameRightBtn.OnClickAnimationComplete.AddListener(() => ChangeFrameRate(1));
+
+        if (backButton != null) backButton.OnClickAnimationComplete.AddListener(OnBackButtonClicked);
     }
 
     protected override void OnClose()
@@ -76,22 +90,33 @@ public class SettingUI : PopupUIBase
         base.OnClose();
 
         // 리스너 제거
-        bgmMuteBtn.onClick.RemoveAllListeners();
-        bgmSlider.onValueChanged.RemoveAllListeners();
+        //bgmMuteBtn.onClick.RemoveAllListeners();
+        //bgmSlider.onValueChanged.RemoveAllListeners();
 
-        sfxMuteBtn.onClick.RemoveAllListeners();
-        sfxSlider.onValueChanged.RemoveAllListeners();
+        //sfxMuteBtn.onClick.RemoveAllListeners();
+        //sfxSlider.onValueChanged.RemoveAllListeners();
 
-        hapticsMuteBtn.onClick.RemoveAllListeners();
-        hapticsSlider.onValueChanged.RemoveAllListeners();
+        //hapticsMuteBtn.onClick.RemoveAllListeners();
+        //hapticsSlider.onValueChanged.RemoveAllListeners();
 
-        frameLeftBtn.onClick.RemoveAllListeners();
-        frameRightBtn.onClick.RemoveAllListeners();
+        //frameLeftBtn.onClick.RemoveAllListeners();
+        //frameRightBtn.onClick.RemoveAllListeners();
 
-        languageLeftBtn.onClick.RemoveAllListeners();
-        languageRightBtn.onClick.RemoveAllListeners();
+        //backButton.onClick.RemoveAllListeners();
 
-        backButton.onClick.RemoveAllListeners();
+        if (bgmMuteBtn != null) bgmMuteBtn.OnClickAnimationComplete.RemoveAllListeners();
+        if (bgmSlider != null) bgmSlider.onValueChanged.RemoveAllListeners();
+
+        if (sfxMuteBtn != null) sfxMuteBtn.OnClickAnimationComplete.RemoveAllListeners();
+        if (sfxSlider != null) sfxSlider.onValueChanged.RemoveAllListeners();
+
+        if (hapticsMuteBtn != null) hapticsMuteBtn.OnClickAnimationComplete.RemoveAllListeners();
+        if (hapticsSlider != null) hapticsSlider.onValueChanged.RemoveAllListeners();
+
+        if (frameLeftBtn != null) frameLeftBtn.OnClickAnimationComplete.RemoveAllListeners();
+        if (frameRightBtn != null) frameRightBtn.OnClickAnimationComplete.RemoveAllListeners();
+
+        if (backButton != null) backButton.OnClickAnimationComplete.RemoveAllListeners();
     }
 
     private void InitializeSettings()
@@ -118,7 +143,7 @@ public class SettingUI : PopupUIBase
             bgmSlider.value = (bgmSlider.value > 0) ? 0 : 10;
         }
 
-        bgmMuteIcon.sprite = bgmSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        bgmMuteIcon.sprite = bgmSlider.value > 0 ? bgmOnIcon : bgmOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
         float volume = bgmSlider.value > 0 ? Mathf.Lerp(-40f, 0f, bgmSlider.value / 10f ) : -80f;
         mainMixer.SetFloat("BGMVolume", volume);
     }
@@ -133,7 +158,7 @@ public class SettingUI : PopupUIBase
             sfxSlider.value = (sfxSlider.value > 0) ? 0 : 10;
         }
 
-        sfxMuteIcon.sprite = sfxSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        sfxMuteIcon.sprite = sfxSlider.value > 0 ? sfxOnIcon : sfxOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
         float volume = sfxSlider.value > 0 ? Mathf.Lerp(-40f, 0f, sfxSlider.value / 10f) : -80f;
         mainMixer.SetFloat("SFXVolume", volume);
     }
@@ -148,7 +173,7 @@ public class SettingUI : PopupUIBase
             hapticsSlider.value = (hapticsSlider.value > 0) ? 0 : 10;
         }
 
-        hapticsMuteIcon.sprite = hapticsSlider.value > 0 ? soundOnIcon : soundOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        hapticsMuteIcon.sprite = hapticsSlider.value > 0 ? hapticsOnIcon : hapticsOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
         // Todo: 햅틱 기능 구현
     }
 
@@ -170,18 +195,18 @@ public class SettingUI : PopupUIBase
     }
 
     // ----- 게임 언어 설정 -----
-    private void ChangeLanguage(int direction)
-    {
-        currentLanguageIndex = (currentLanguageIndex + direction + languages.Length) % languages.Length;
-        UpdateLanguageVisual();
-    }
+    //private void ChangeLanguage(int direction)
+    //{
+    //    currentLanguageIndex = (currentLanguageIndex + direction + languages.Length) % languages.Length;
+    //    UpdateLanguageVisual();
+    //}
 
-    private void UpdateLanguageVisual()
-    {
-        string targetLanguage = languages[currentLanguageIndex];
-        languageText.text = targetLanguage;
-        // Todo: 실제 게임 언어 변경 시스템 호출
-    }
+    //private void UpdateLanguageVisual()
+    //{
+    //    string targetLanguage = languages[currentLanguageIndex];
+    //    languageText.text = targetLanguage;
+    //    // Todo: 실제 게임 언어 변경 시스템 호출
+    //}
 
     // ----- 뒤로가기 버튼 기능 -----
     private void OnBackButtonClicked()
