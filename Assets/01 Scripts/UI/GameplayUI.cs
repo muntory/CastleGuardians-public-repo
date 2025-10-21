@@ -34,8 +34,6 @@ public class GameplayUI : UIBase
     protected override void OnOpen()
     {
         base.OnOpen();
-        if (HUDGroup != null) HUDGroup.SetActive(true);
-
         if(settingsBtn != null) settingsBtn.OnClickAnimationComplete.AddListener(OnSettingsButtonClicked);
         if (cardManagementBtn != null) cardManagementBtn.OnClickAnimationComplete.AddListener(OnCardManagementButtonClicked);
         if (reincarnationBtn != null) reincarnationBtn.OnClickAnimationComplete.AddListener(OnReincarnationButtonClicked);
@@ -137,13 +135,13 @@ public class GameplayUI : UIBase
     private void OnCardManagementButtonClicked()
     {
         // Todo : 카드를 보관, 뽑기 등등 팝업 UI 활성화
-        UIManager.Instance.OpenPopupUI<CardInventoryUI>();
     }
 
     // C. 환생
     private void OnReincarnationButtonClicked()
     {
         // Todo : 환생에 대한 팝업 UI 열기 버튼
+        StageManager.Instance.PerformRebirth();
     }
 
     // E. 배속
