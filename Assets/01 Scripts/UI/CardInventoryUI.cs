@@ -142,6 +142,8 @@ public class CardInventoryUI : PopupUIBase
                 cardData.textDescription.text = textDecription;
                 cardData.lockImage.SetActive(false);
 
+                
+
                 if (GameManager.Instance.cardNumber[checkSoNumber] > 1)
                 {
                     cardData.cardCount.enabled = true;
@@ -174,7 +176,7 @@ public class CardInventoryUI : PopupUIBase
 
     private void CardSlotMax(Transform transform, int count)
     {
-        if (count == 1 || count % 4 == 0)
+        if (count > 0 && count % 4 == 1)
         {
             
             RectTransform ret = transform.GetComponent<RectTransform>();

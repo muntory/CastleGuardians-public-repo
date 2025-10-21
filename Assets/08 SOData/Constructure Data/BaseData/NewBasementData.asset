@@ -18,6 +18,7 @@ MonoBehaviour:
   moveSpeed: 0
   soNumber: 300000
   prefabKey: 
+  Desciption: "\u3141"
   SpriteID: 
   CardName: aa
   CardDesc: aa
