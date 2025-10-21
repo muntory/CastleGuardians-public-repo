@@ -176,8 +176,8 @@ public class CardDrawEndUI : PopupUIBase
             
             if (grade == "L" || grade == "E")
             {
-                Debug.Log(grade);
-                
+                yield return new WaitForSeconds(0.1f);
+
                 //전설 또는 영웅일경우
                 UIManager.Instance.GetUI<CardDrawUI>().specialUI.cardGrade = grade;
                 UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay = false;
