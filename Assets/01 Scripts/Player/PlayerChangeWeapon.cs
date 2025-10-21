@@ -20,10 +20,8 @@ public class PlayerChangeWeapon : MonoBehaviour
         ObjectPoolManager.Instance.CreatePool("Pref_510001", weaponPrefab.transform);
 
 
-        //테스트용
-        ChangeWeapon(WeaponTypes.ChainLightning);
     }
-
+    /*
     public void Update()
     {
         //테스트용
@@ -46,12 +44,18 @@ public class PlayerChangeWeapon : MonoBehaviour
                 ObjectPoolManager.Instance.GetPool("Pref_510001", weaponPrefab.transform);
             ChangeWeapon(WeaponTypes.ChainLightning);
         }
-    }
+    }*/
 
     public void ChangeWeapon(WeaponTypes name)
     {
         string keyValue = SelectWeapon(name);
 
+        ChangeWeapon(keyValue);
+
+    }
+
+    public void ChangeWeapon(string keyValue)
+    {
         //무기 바꾸기전 다 반환
         foreach (Transform transforms in weaponPrefab.transform)
         {
@@ -71,14 +75,6 @@ public class PlayerChangeWeapon : MonoBehaviour
             BaseWeapon changeWeapon = weaponGameobject.GetComponent<BaseWeapon>();
             playerAttack.EquipNewWeapon(changeWeapon);
 
-            
-            if (name == WeaponTypes.Bow)
-            {
-                //플레이어 화살있는 Transform, bow를 생성하면 start에서 화살을 만들고 있어서 Transform은 따로 설정할 필요는 없음
-                //throwObjects = weaponGameobject.transform;
-            }
-            else throwObjects = null;
-            
         }
     }
 

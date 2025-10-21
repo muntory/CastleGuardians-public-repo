@@ -191,23 +191,6 @@ public class CardDrawEndUI : PopupUIBase
                 CardData gameObject = childTransform.GetComponent<CardData>();
                 CardGrade grade = gameObject.GetCardGrade();
 
-                switch (grade)
-                {
-                    case CardGrade.Legendary:
-                        GameManager.Instance.cardList["L"].Add(childTransform.gameObject);
-                        break;
-                    case CardGrade.Epic:
-                        GameManager.Instance.cardList["E"].Add(childTransform.gameObject);
-                        break;
-                    case CardGrade.Rare:
-                        GameManager.Instance.cardList["R"].Add(childTransform.gameObject);
-                        break;
-                    case CardGrade.Common:
-                        GameManager.Instance.cardList["C"].Add(childTransform.gameObject);
-                        break;
-                    default:
-                        break;
-                }
 
                 //SO 키 있는지 확인
                 if (GameManager.Instance.cardNumber.ContainsKey(gameObject.soNumber))

@@ -13,6 +13,9 @@ public class BaseStatusSO : ScriptableObject
 
     public float moveSpeed;
 
+    [Header("업그레이드 정보")]
+    public int upgradeDataID;
+
     public CardGrade GetRank()
     {
         return cardGrade;
