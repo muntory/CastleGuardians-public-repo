@@ -98,7 +98,7 @@ public class GameplayUI : UIBase
         }
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         // 팝업 UI가 열려있으면 일시정지 버튼을 숨김
         if (UIManager.Instance.PopupStackCount > 0)

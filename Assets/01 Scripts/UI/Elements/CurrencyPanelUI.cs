@@ -20,16 +20,22 @@ public class CurrencyPanelUI : MonoBehaviour
     private void OnEnable()
     {
         InitializeSlots();
-        StageManager.Instance.OnGoldChanged += UpdateGold;
-        //StageManager.Instance.OnSoulCoinChanged += UpdateSoulCoin;
-        //StageManager.Instance.OnLegendaryDustChanged += UpdateLegendaryDust;
+        if (StageManager.IsCreatedInstance())
+        {
+            StageManager.Instance.OnGoldChanged += UpdateGold;
+            //StageManager.Instance.OnSoulCoinChanged += UpdateSoulCoin;
+            //StageManager.Instance.OnLegendaryDustChanged += UpdateLegendaryDust;
+        }
     }
 
     private void OnDisable()
     {
-        StageManager.Instance.OnGoldChanged -= UpdateGold;
-        //StageManager.Instance.OnSoulCoinChanged -= UpdateSoulCoin;
-        //StageManager.Instance.OnLegendaryDustChanged -= UpdateLegendaryDust;
+        if (StageManager.IsCreatedInstance())
+        {
+            StageManager.Instance.OnGoldChanged -= UpdateGold;
+            //StageManager.Instance.OnSoulCoinChanged -= UpdateSoulCoin;
+            //StageManager.Instance.OnLegendaryDustChanged -= UpdateLegendaryDust;
+        }
     }
 
     // 슬롯 생성 및 초기화
