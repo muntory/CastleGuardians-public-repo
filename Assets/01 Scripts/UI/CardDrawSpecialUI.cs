@@ -134,8 +134,9 @@ public class CardDrawSpecialUI : PopupUIBase
 
         Debug.Log("카드변경");
 
-        yield return new WaitForSeconds(delay);
+        yield return new WaitForSeconds(0.3f);
 
+        Debug.Log(cardDesciption);
 
         animator.enabled = false;
         textSet.enabled = true;
