@@ -16,9 +16,20 @@ public class CardDrawUI : PopupUIBase
     [Header("이미지")]
     [SerializeField] private Image mainImage;
 
+    private CardDrawEndUI endUI;
+    public CardDrawSpecialUI specialUI;
+
     public bool coinUse = false;
     public int drawPoint = 0;
 
+    private void Start()
+    {
+        endUI = UIManager.Instance.GetUI<CardDrawEndUI>();
+        specialUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        
+        endUI.CloseUI();
+        specialUI.CloseUI();
+    }
 
     public void CoinSetting(bool set, int coin )
     {
@@ -92,13 +103,16 @@ public class CardDrawUI : PopupUIBase
         //골드,코인 소모
         //if (!coin && StageManager.Instance.ConsumeGold(2 * set) )
         {
+            endUI.coinUse = coin;
+            endUI.drawPoint = set;
+
             UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
-            UIManager.Instance.GetUI<CardDrawEndUI>().CoinSetting(coin, set);
         }
         //else if (coin && * StageManager.Instance.ConsumeCoin(1 * set))
         {
-            // UIManager.Instance.GetUI<CardDrawUI>().CoinSetting(coin, set);
-            //UIManager.Instance.OpenPopupUI<CardDrawUI>();
+            //endUI.coinUse = coin;
+            //endUI.drawPoint = set;
+            //UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
         }
         //else 
         {

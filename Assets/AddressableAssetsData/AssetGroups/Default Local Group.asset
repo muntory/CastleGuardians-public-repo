@@ -22,11 +22,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 019f6215186db3a4fb78b2a791a9018e
-    m_Address: UI/Elements/CardDrawUI
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 021a122b9e0fc814992186c6fdcc4575
     m_Address: Pref_510000
     m_ReadOnly: 0
@@ -94,6 +89,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 32ec5dbfb76b3e14494ae37cb4008900
     m_Address: SO_300002
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 35273acf2ae89be418148a819b8a5290
+    m_Address: FlibCard_L
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -232,6 +232,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 991941e05a575b84ea4fa29783c3a4ab
+    m_Address: UI/Elements/CardDrawSpecialUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9a7c62b802bfb7d4b9eab8f7aa396f80
     m_Address: SO_301000
     m_ReadOnly: 0
@@ -342,6 +347,12 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: db73ab11eac72fb43b0492d7ddc93d65
+    m_Address: Assets/06 Externals/2D Pixel Quest Vol.3 - The UI-GUI/Sprites/Skill
+      Cards- Flip Animations/Skills face flip - Blank/F_U_Blank Aquamarine Card_Flip01.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e42fac1ae6cb4654b95a6e412b8f5c7a
     m_Address: Pref_700000
     m_ReadOnly: 0
@@ -374,6 +385,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f7714b397443d334b96660a9f4facfd7
     m_Address: UI/Elements/CardDrawEndUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f78377cd574cc4941842111b12b4eab1
+    m_Address: FlibCard_E
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

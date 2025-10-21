@@ -18,9 +18,6 @@ public class CardMenuUI : PopupUIBase
     [SerializeField] private TextMeshProUGUI goldText; 
     [SerializeField] private TextMeshProUGUI coinText;
 
-    [Header("카드")]
-    public List<ScriptableObject> cardDatas = new();
-
     private void OnEnable()
     {
         goldText.text = StageManager.data.Gold.ToString();
