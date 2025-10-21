@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
+[RequireComponent(typeof(CanvasGroup))]
 public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public enum AnimationDirection
@@ -14,6 +15,7 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         FromRight,
         None // 등장 애니메이션 사용 X
     }
+
     [Header("등장 애니메이션")]
     [SerializeField] 
     private AnimationDirection direction = AnimationDirection.None;
@@ -40,6 +42,25 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     //[SerializeField] 
     private float elasticity = 0.5f; 
 
+    public enum DisappearAnimationType
+    {
+        None,               // 효과 없음
+        FadeOut,            // 부드럽게 사라지기(알파값)
+        ScaleDown,          // 작아지며 사라지기
+        FlyOutToTop,        // 위로 날아가며 사라지기
+        FlyOutToBottom,     // 아래로
+        FlyOutToLeft,       // 왼쪽으로
+        FlyOutToRight,      // 오른쪽으로
+    }
+    [Header("사라짐 애니메이션")]
+    [SerializeField]
+    private DisappearAnimationType disappearAnimType = DisappearAnimationType.None;
+    [SerializeField]
+    private float disappearDuration = 0.3f;
+    [SerializeField]
+    private Ease disappearEase = Ease.InQuad;
+
+
     public UnityEvent OnClickAnimationComplete;
 
     private RectTransform rectTransform;
@@ -51,10 +72,14 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     private bool isPointerDown = false;     // 포인터가 현재 버튼을 누르고 있는지
     private bool isPointerInside = false;   // 포인터가 현재 버튼 범위 안에 있는지
 
+    private CanvasGroup canvasGroup;
+    private bool isHiding = false;
+
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         originalScale = transform.localScale;
+        canvasGroup = GetComponent<CanvasGroup>();
     }
 
     //private void Start()
@@ -65,7 +90,15 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
 
     private void OnEnable()
     {
-        if(direction != AnimationDirection.None)
+        isHiding = false;
+
+        // 애니메이션이 없을 때
+        if(direction == AnimationDirection.None)
+        {
+            canvasGroup.alpha = 1f;
+            transform.localScale = originalScale;
+        }
+        else
         {
             StartCoroutine(PlayEnableAnimationCoroutine());
         }
@@ -74,8 +107,6 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     // 등장 애니메이션 (코루틴으로 1프레임 기다리면서 Layout Group의 계산을 완료한 후 초기 위치를 잡을 수 있도록 수정)
     public IEnumerator PlayEnableAnimationCoroutine()
     {
-        CanvasGroup canvasGroup = GetComponentInParent<CanvasGroup>();
-        if(canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
         canvasGroup.alpha = 0;
 
         yield return null;
@@ -171,6 +202,62 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         isPointerInside = false;
     }
 
+    // 외부에서 호출할 사라지기 함수
+    public void HideButton(bool immediate = false)
+    {
+        // 이미 사라지기 중이거나, 비활성화 상태면 실행 X
+        if (isHiding || !gameObject.activeSelf) return;
+
+        // 즉시 사라져야 하거나, 애니메이션이 None 타입이면 바로 사라지기
+        if (immediate || disappearAnimType == DisappearAnimationType.None)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        isHiding = true;
+        KillTween();
+
+        // 알파와 다른 애니메이션을 동시에 실행
+        Sequence hideSequence = DOTween.Sequence();
+
+        // 페이드 아웃은 항상 실행 (변경가능)
+        hideSequence.Join(canvasGroup.DOFade(0f, disappearDuration).SetEase(disappearEase));
+
+        float offScreenAmount = 100f;   // 등장 애니메이션과 동일한대 이것도 변수로 빼야할 듯
+
+        switch (disappearAnimType)
+        {
+            case DisappearAnimationType.ScaleDown:
+                hideSequence.Join(transform.DOScale(originalScale * 0.7f, disappearDuration).SetEase(disappearEase));
+                break;
+            case DisappearAnimationType.FlyOutToTop:
+                hideSequence.Join(rectTransform.DOLocalMove(originalLocalPosition + new Vector3(0, offScreenAmount, 0), disappearDuration).SetEase(disappearEase));
+                break;
+            case DisappearAnimationType.FlyOutToBottom:
+                hideSequence.Join(rectTransform.DOLocalMove(originalLocalPosition + new Vector3(0, -offScreenAmount, 0), disappearDuration).SetEase(disappearEase));
+                break;
+            case DisappearAnimationType.FlyOutToLeft:
+                hideSequence.Join(rectTransform.DOLocalMove(originalLocalPosition + new Vector3(-offScreenAmount, 0, 0), disappearDuration).SetEase(disappearEase));
+                break;
+            case DisappearAnimationType.FlyOutToRight:
+                hideSequence.Join(rectTransform.DOLocalMove(originalLocalPosition + new Vector3(offScreenAmount, 0, 0), disappearDuration).SetEase(disappearEase));
+                break;
+        }
+
+        // 애니메이션 완료 시 비활성화 및 상태를 다시 리셋
+        hideSequence.SetUpdate(true).OnComplete(() => {
+            isHiding = false;
+            gameObject.SetActive(false);
+
+            // 다음에 켜질 때를 대비해 상태를 즉시 원복
+            canvasGroup.alpha = 1f;
+            transform.localScale = originalScale;
+            if (hasPositionBeenStored)
+                rectTransform.localPosition = originalLocalPosition;
+        });
+    }
+
     private void KillTween()
     {
         if (currentTween != null && currentTween.IsActive())
@@ -184,5 +271,21 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     private void OnDisable()
     {
         KillTween();
+
+        if(isHiding)
+        {
+            DOTween.Kill(transform);        // DOScale, LocalMove 중지
+            DOTween.Kill(canvasGroup);      // DOFade 중지
+
+            canvasGroup.alpha = 1f;
+            transform.localScale = originalScale;
+            if(hasPositionBeenStored)
+                rectTransform.localPosition = originalLocalPosition;
+
+            isHiding = false;
+        }
+
+        isPointerDown = false;
+        isPointerInside = false;
     }
 }
