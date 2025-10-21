@@ -99,6 +99,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   interactionZone: {fileID: 7651256494745762920}
+  goldCost: 2
+  constructionTime: 3
+  timerCircle: {fileID: 0}
 --- !u!1001 &280039118627170966
 PrefabInstance:
   m_ObjectHideFlags: 0

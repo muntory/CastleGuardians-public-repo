@@ -18,33 +18,22 @@ public class EnemyIndicator : MonoBehaviour
 
     private bool indicatorStart = false;
 
-    //인디케이터 업데이트 시간
-    private float updateInterval = 0.1f;
-    private float updateTimer = 0f;
-
     private void Awake()
     {
         ObjectPoolManager.Instance.CreatePool("Pref_000000", monsterArrowBox);
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (transform.childCount > 0 && !indicatorStart)
         {
-            updateTimer += Time.deltaTime;
-            if (updateTimer >= updateInterval)
-            {
-                UpdateIndicators();
-                updateTimer = 0f;
-            }
+            UpdateIndicators();
         }
         else if (transform.childCount == 0 && !indicatorStart)
         {
             StartIndicatorCleanup();
         }
     }
-
-    
 
     private void UpdateIndicators()
     {
