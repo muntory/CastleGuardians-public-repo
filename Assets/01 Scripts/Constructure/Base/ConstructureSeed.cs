@@ -129,19 +129,19 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
         {
             case ConstructureType.Tower:
                 title = "포탑 건설";
-                description = $"짱 쎈 포탑을 건설.\n(비용: {goldCost} 골드)";
+                description = $"짱 쎈 포탑을 건설.";
                 break;
             case ConstructureType.Barrack:
                 title = "배럭 건설";
-                description = $"도와줘! 친구들!.\n(비용: {goldCost} 골드)";
+                description = $"도와줘! 친구들!.";
                 break;
             case ConstructureType.GoldMining:
                 title = "금광 건설";
-                description = $"히히 돈 조아.\n(비용: {goldCost} 골드)";
+                description = $"히히 돈 조아.";
                 break;
             case ConstructureType.Wall:
                 title = "방벽 건설";
-                description = $"넌 못 지나간다.\n(비용: {goldCost} 골드)";
+                description = $"넌 못 지나간다.";
                 break;
         }
         
@@ -151,7 +151,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
             Description = description,
             ButtonActions = new List<(string, UnityAction)>
             {
-                ("건설", StartConstruction),
+                ("건설(2골드)", StartConstruction),
                 ("X", InteractionUI.Instance.HidePanel)
             }
         };
