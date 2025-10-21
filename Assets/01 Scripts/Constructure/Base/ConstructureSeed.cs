@@ -27,7 +27,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     {
         if (interactionZone != null)
         {
-            interactionZone.OnInteract += CheckBuild;
+//            interactionZone.OnInteract += CheckBuild;
             // interactionZone.OnInteract += Build;
         }
     }

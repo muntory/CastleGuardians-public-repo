@@ -28,19 +28,12 @@ public class GameManager : Singleton<GameManager>
         };
     public Dictionary<int, int> cardNumber = new();
 
-    [Header("Inspector에서 보기용")]
-    public List<CardListEntry> cardListInspector = new();
+//    [Header("Inspector에서 보기용")]
+//    public List<CardListEntry> cardListInspector = new();
 
     private void Awake()
     {
-        // Dictionary 초기화
-        cardList = new Dictionary<string, List<GameObject>>()
-        {
-            { "L", new List<GameObject>() },
-            { "E", new List<GameObject>() },
-            { "R", new List<GameObject>() },
-            { "C", new List<GameObject>() }
-        };
+
 
         // 인스펙터용 리스트로 복사
         SyncCardListToInspector();
@@ -48,9 +41,9 @@ public class GameManager : Singleton<GameManager>
 
     public void SyncCardListToInspector()
     {
-        cardListInspector = cardList
+/*        cardListInspector = cardList
             .Select(kv => new CardListEntry { key = kv.Key, value = kv.Value })
-            .ToList();
+            .ToList();*/
     }
 
 
