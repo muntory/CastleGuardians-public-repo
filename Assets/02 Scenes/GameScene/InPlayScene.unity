@@ -1439,8 +1439,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   interactionPanel: {fileID: 271894434}
-  buildButton: {fileID: 305003760}
-  cancelButton: {fileID: 795488356}
+  titleText: {fileID: 1426123612}
+  descriptionText: {fileID: 722939765}
+  actionButtons:
+  - {fileID: 305003760}
+  - {fileID: 795488356}
 --- !u!4 &630428170
 Transform:
   m_ObjectHideFlags: 0
@@ -2862,6 +2865,7 @@ MonoBehaviour:
   ObjDropTrans: {fileID: 0}
   playerSurface: {fileID: 533057687}
   enemySurface: {fileID: 1718743273}
+  seedController: {fileID: 0}
 --- !u!1 &1396399453
 GameObject:
   m_ObjectHideFlags: 0
