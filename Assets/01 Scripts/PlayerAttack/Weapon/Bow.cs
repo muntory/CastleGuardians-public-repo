@@ -27,15 +27,9 @@ public class Bow : BaseWeapon
         if (projectile != null)
         {
             projectile.Initialize(transform, target, bowData.spd, Data.Damage, Data.ScanRange, bowData.arcHeight,
-                InstigatorTrans, RangedData.ProjectilID);
+    InstigatorTrans, RangedData.ProjectilID);
             projectile.transform.SetParent(null);
         }
-    }
-
-    public override void OnPoolingDisable()
-    {
-        base.OnPoolingDisable();
-        //ObjectPoolManager.Instance.ClearPool(RangedData.ProjectilID, transform);
     }
 
     public override void SetWeaponLevelStatus(int level)
@@ -44,8 +38,13 @@ public class Bow : BaseWeapon
         bowData.spd = RangedData.ProjectileSpeed;
         bowData.arcHeight = RangedData.ProjectileArcHeight;
     }
-}
 
+    public override void OnPoolingDisable()
+    {
+        base.OnPoolingDisable();
+        //ObjectPoolManager.Instance.ClearPool(RangedData.ProjectilID, transform);
+    }
+}
 public struct BowData
 {
     public float spd;

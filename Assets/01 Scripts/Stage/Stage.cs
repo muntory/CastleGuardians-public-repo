@@ -16,6 +16,8 @@ public class Stage : MonoBehaviour
 
     private List<Wall> activateWallObjs = new();
 
+    public SeedController seedController;
+
     private void Awake()
     {
         StageManager.Instance.Stage = this;

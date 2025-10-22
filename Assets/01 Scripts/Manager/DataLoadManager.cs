@@ -27,7 +27,6 @@ public class DataLoadManager : Singleton<DataLoadManager>
         var handle = Addressables.LoadAssetAsync<TextAsset>(address);
         TextAsset jsonAsset = await handle.Task;
 
-        Debug.Log(jsonAsset.text);
         T data = DeserializeFromJson<T>(jsonAsset.text);
         
         Addressables.Release(handle);

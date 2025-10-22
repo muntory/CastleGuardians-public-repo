@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
-public class ConstructureSeed : MonoBehaviour
+public class ConstructureSeed : MonoBehaviour, IInteractable
 {
     private enum ConstructureType
     {
@@ -12,55 +15,161 @@ public class ConstructureSeed : MonoBehaviour
 
     [SerializeField] private ConstructureType type;
 
-    [SerializeField] InteractionZone interactionZone;
+    [SerializeField] public int indexNumber;
+    [SerializeField] private InteractionZone interactionZone;
+
+    [Header("건설 정보")]
+    [SerializeField] private int goldCost = 2;
+    [SerializeField] private float constructionTime = 3f;
+    [SerializeField] private Image timerCircle;
+    
     private void Awake()
     {
         if (interactionZone != null)
         {
-            interactionZone.OnInteract += Build;
+//            interactionZone.OnInteract += CheckBuild;
+            // interactionZone.OnInteract += Build;
         }
     }
+    
+    public void PlayerEnteredZone(Collider playerCollider)
+    {
+        if (playerCollider.CompareTag("Player"))
+        {
+            InteractionUI.Instance.ShowPanel(this);
+        }
+    }
+    
+    public void PlayerExitedZone(Collider playerCollider)
+    {
+        if (playerCollider.CompareTag("Player"))
+        {
+            InteractionUI.Instance.HidePanel();
+        }
+    }
+    
+    public void StartConstruction()
+    {
+        StartCoroutine(ConstructionTimerCoroutine());
+        InteractionUI.Instance.HidePanel();
+    }
 
+    private IEnumerator ConstructionTimerCoroutine()
+    {
+        // 원형 타이머 UI 활성화 및 초기화
+        if (timerCircle != null)
+        {
+            timerCircle.gameObject.SetActive(true);
+            timerCircle.fillAmount = 0;
+        }
+
+        // 타이머 시작. constructionTime 만큼 시간이 흐를 때까지 반복
+        float elapsedTime = 0f;
+        while (elapsedTime < constructionTime)
+        {
+            elapsedTime += Time.deltaTime; // 흐른 시간 누적
+            if (timerCircle != null)
+            {
+                // 시간에 따라 원형 이미지 채움
+                timerCircle.fillAmount = elapsedTime / constructionTime;
+            }
+            yield return null; // 다음 프레임까지 대기
+        }
+        
+        // 타이머가 완료되면 Build를 실행함
+        Build();
+    }
     private void Build()
     {
         if (StageManager.Instance.ConsumeGold(2))
         {
-            string keyName = "";
-            StructureSO so = null;
-            switch (type)
-            {
-                case ConstructureType.GoldMining:
-                    keyName = "GoldMining";
-                    so = DataManager.Instance.GetSOData<GoldMiningSO>(310000);
-                    break;
-
-                case ConstructureType.Tower:
-                    keyName = "Tower";
-                    so = DataManager.Instance.GetSOData<TowerSO>(320000);
-                    break;
-
-                case ConstructureType.Wall:
-                    keyName = "Wall";
-                    so = DataManager.Instance.GetSOData<WallSO>(340000);
-                    break;
-
-                case ConstructureType.Barrack:
-                    keyName = "Barrack";
-                    so = DataManager.Instance.GetSOData<BarrackSO>(330000);
-                    break;
-            }
-
-            if (keyName != "" && so != null)
-            {
-                var obj = ObjectPoolManager.Instance.GetPool(keyName, StageManager.Instance.Stage.StructureTrans);
-                obj.transform.position = transform.position;
-                obj.transform.rotation = transform.rotation;
-
-                // SO Data로드 후 주입
-                obj.GetComponent<StructureBase>().SetDataSO(so);
-                //ObjectPoolManager.Instance.ResivePool("", gameObject);
-                Destroy(gameObject);
-            }
+            BuildStructure();
         }
+    }
+
+    public StructureBase BuildStructure()
+    {
+        string keyName = "";
+        StructureSO so = null;
+        switch (type)
+        {
+            case ConstructureType.GoldMining:
+                keyName = "GoldMining";
+                so = DataManager.Instance.GetSOData<GoldMiningSO>(310000);
+                break;
+
+            case ConstructureType.Tower:
+                keyName = "Tower";
+                so = DataManager.Instance.GetSOData<TowerSO>(320000);
+                break;
+
+            case ConstructureType.Wall:
+                keyName = "Wall";
+                so = DataManager.Instance.GetSOData<WallSO>(340000);
+                break;
+
+            case ConstructureType.Barrack:
+                keyName = "Barrack";
+                so = DataManager.Instance.GetSOData<BarrackSO>(330000);
+                break;
+        }
+
+        if (keyName != "" && so != null)
+        {
+            var obj = ObjectPoolManager.Instance.GetPool(keyName, StageManager.Instance.Stage.StructureTrans);
+            obj.transform.position = transform.position;
+            obj.transform.rotation = transform.rotation;
+
+            // SO Data로드 후 주입
+            var structure = obj.GetComponent<StructureBase>();
+            if (structure != null)
+            {
+                obj.GetComponent<StructureBase>().IndexNumber = indexNumber;
+                obj.GetComponent<StructureBase>().SetDataSO(so);
+                Destroy(gameObject);
+                return structure;
+            }
+            //ObjectPoolManager.Instance.ResivePool("", gameObject);
+        }
+
+        return null;
+
+    }
+    public InteractionData GetInteractionData()
+    {
+        string title = "";
+        string description = "";
+
+        switch (type)
+        {
+            case ConstructureType.Tower:
+                title = "포탑 건설";
+                description = $"짱 쎈 포탑을 건설.";
+                break;
+            case ConstructureType.Barrack:
+                title = "배럭 건설";
+                description = $"도와줘! 친구들!.";
+                break;
+            case ConstructureType.GoldMining:
+                title = "금광 건설";
+                description = $"히히 돈 조아.";
+                break;
+            case ConstructureType.Wall:
+                title = "방벽 건설";
+                description = $"넌 못 지나간다.";
+                break;
+        }
+        
+        var data = new InteractionData
+        {
+            Title = title,
+            Description = description,
+            ButtonActions = new List<(string, UnityAction)>
+            {
+                ("건설(2골드)", StartConstruction),
+                ("X", InteractionUI.Instance.HidePanel)
+            }
+        };
+        return data;
     }
 }

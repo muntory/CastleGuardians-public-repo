@@ -26,9 +26,9 @@ public class StageManager : Singleton<StageManager>
         state = StageState.Ready;
         OnStageClear += ClearCallback;
         OnStageFail += FailCallback;
-        GetGold(10);
+        GetGold(1000);
     }
-/*
+
     // For Test
     private void Update()
     {
@@ -36,7 +36,7 @@ public class StageManager : Singleton<StageManager>
         {
             NextStage();
         }
-    }*/
+    }
 
     public void FailStage()
     {
@@ -109,6 +109,17 @@ public class StageManager : Singleton<StageManager>
             action.Invoke();
             isActiveStageEndHandle = false;
         }
+    }
+
+    public void PerformRebirth()
+    {
+        Debug.Log("환생 드가쟈~");
+
+        data = new GameData();
+        data.CurrentStage = 1;
+        state = StageState.Ready;
+        
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 }
 

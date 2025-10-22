@@ -19,6 +19,7 @@ MonoBehaviour:
   upgradeDataID: 350000
   soNumber: 303000
   prefabKey: 
+  Desciption: "\uBCA0\uC804\uB354\uB9AC"
   SpriteID: 
   CardName: Legendary
   CardDesc: Legendary
@@ -26,4 +27,4 @@ MonoBehaviour:
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000
-  WeaponID: Pref_500000
+  WeaponID: Pref_510001

@@ -24,7 +24,7 @@ public class BarrackUnitStatus : CharacterStats
     {
         unitData = originData as EnemyData;
 
-        if(weapon != null)
+        if (weapon != null)
         {
             ObjectPoolManager.Instance.ResivePool(unitData.WeaponID, weapon.gameObject, weaponTrans);
         }

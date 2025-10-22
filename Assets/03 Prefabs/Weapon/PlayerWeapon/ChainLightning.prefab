@@ -151,6 +151,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponData: {fileID: 11400000, guid: c667bc405ed0ef64f99f9b3564ddde11, type: 2}
+  Data:
+    Damage: 0
+    ScanRange: 0
+    AttackRate: 0
   InstigatorTrans: {fileID: 0}
   transitionCount: 5
   segmentCount: 10
