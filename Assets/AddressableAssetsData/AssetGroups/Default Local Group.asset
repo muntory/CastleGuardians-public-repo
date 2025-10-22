@@ -27,11 +27,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 02ecc9b8f7e958849b5fd5d0b88198c5
-    m_Address: Assets/06 Externals/Ultimate Fantasy RTS/GhostPref/WallGhost.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 02fb83223aff784429d6ad080e5a3586
     m_Address: SO_550002
     m_ReadOnly: 0
@@ -39,11 +34,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0619f45f4be3dd54398090522874b23b
     m_Address: SO_320000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0f81ab1610e68d04cb41e8be6a2ae741
-    m_Address: Pref_219999
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -72,11 +62,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1eda8e4333ba4a14ba75fe9237887951
-    m_Address: Pref_200000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 20857914b8a4c1c4eb65807660ea048c
     m_Address: UI/Elements/CardSelectUI
     m_ReadOnly: 0
@@ -89,11 +74,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 254a686ec86052646b0c3b447c35f881
     m_Address: Barrack
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2edcde5283d756243af4ef2645c7606e
-    m_Address: Pref_210000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -212,11 +192,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 745e04b9ddd46a245a3402bd33286564
-    m_Address: Pref_230000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 793f2b46ec380d549a0b9d10510bfd0e
     m_Address: Pref_400004
     m_ReadOnly: 0
@@ -224,11 +199,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7d43135eefde2414a9c95693627aea16
     m_Address: Pref_510001
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7f6b3df0d8f445644b5d7958ffc4cda3
-    m_Address: Pref_229999
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -259,11 +229,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8e87d4a82bbd1fa40be3f6dc617d8f7a
     m_Address: SO_399999
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9483335702156b741b83b5577d16a374
-    m_Address: Pref_240000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -307,11 +272,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a9f80e6616f9463478b4b9079ee127a8
-    m_Address: Pref_220000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ab11e458040aea6469b84afdd86eaf9c
     m_Address: SO_300000
     m_ReadOnly: 0
@@ -329,11 +289,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4f54f22e3ca83846837486da8a91248
     m_Address: Pref_410000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b87275ac41944914ebc9f9c831bd76f3
-    m_Address: Pref_239999
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
