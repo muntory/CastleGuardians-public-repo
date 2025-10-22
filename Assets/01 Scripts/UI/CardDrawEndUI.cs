@@ -128,6 +128,9 @@ public class CardDrawEndUI : PopupUIBase
             }
         }
 
+        float currentTimeScale = Time.timeScale;
+
+        Time.timeScale = 1.0f;
 
         for (int i = 0; i < set; i++)
         {
@@ -187,6 +190,8 @@ public class CardDrawEndUI : PopupUIBase
             cardCount++;
             yield return new WaitForSeconds(0.05f);
         }
+
+        Time.timeScale = currentTimeScale;
 
         InventoryInCard();
         clickCheck = true;
