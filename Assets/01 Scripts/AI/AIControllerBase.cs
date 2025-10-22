@@ -95,6 +95,16 @@ public abstract class AIControllerBase : MonoBehaviour
 
         }
 
+        if (Target)
+        {
+            Vector3 direction = Target.position - transform.position;
+            direction.y = 0;
+
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
+        }
+
 
         Vector3 dir = Target.position - transform.position;
         dir.y = 0f;
