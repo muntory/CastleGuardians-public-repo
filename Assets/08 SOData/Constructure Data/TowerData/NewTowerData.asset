@@ -16,6 +16,7 @@ MonoBehaviour:
   currentHealth: 50
   maxHealth: 50
   moveSpeed: 0
+  upgradeDataID: 370000
   soNumber: 320000
   prefabKey: 
   SpriteID: 
@@ -25,6 +26,5 @@ MonoBehaviour:
   - modelAddressableKey: Pref_220000
   - modelAddressableKey: Pref_220000
   - modelAddressableKey: Pref_220000
-  upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}
   weaponData: {fileID: 11400000, guid: c667bc405ed0ef64f99f9b3564ddde11, type: 2}
   weaponDataID: 560001

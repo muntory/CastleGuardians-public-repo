@@ -2865,6 +2865,7 @@ MonoBehaviour:
   ObjDropTrans: {fileID: 0}
   playerSurface: {fileID: 533057687}
   enemySurface: {fileID: 1718743273}
+  seedController: {fileID: 1425667616}
 --- !u!1 &1396399453
 GameObject:
   m_ObjectHideFlags: 0
@@ -3000,6 +3001,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1425667615}
+  - component: {fileID: 1425667616}
   m_Layer: 0
   m_Name: Seeds
   m_TagString: Untagged
@@ -3044,6 +3046,18 @@ Transform:
   - {fileID: 257080454}
   m_Father: {fileID: 405843457}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1425667616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1425667614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c593aa92462faf440b490b6af494b2e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1426123610
 GameObject:
   m_ObjectHideFlags: 0

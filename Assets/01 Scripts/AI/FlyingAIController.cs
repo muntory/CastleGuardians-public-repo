@@ -62,7 +62,10 @@ public class FlyingAIController : AIControllerBase
 
     protected override bool IsAttackable()
     {
-        if (Target == null) return false;
+        if (!base.IsAttackable())
+        {
+            return false;
+        }
 
         Vector3 groundPosition = transform.position;
         groundPosition.y = 0;
@@ -70,6 +73,7 @@ public class FlyingAIController : AIControllerBase
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
         int count = Physics.OverlapSphereNonAlloc(groundPosition, AttackRange, overlaps, targetLayer);
         if (count == 0) return false;
+
         for (int i = 0; i < count; i++)
         {
             if (overlaps[i].transform == Target)
@@ -82,7 +86,6 @@ public class FlyingAIController : AIControllerBase
 
     protected override void TryAttack()
     {
-        if (attackCoolDown > 0f) return;
 
 /*        Vector3 groundPosition = transform.position;
         groundPosition.y = 0;

@@ -59,9 +59,7 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
             return null;
         }
 
-        Stack<GameObject> stacks = stack[addressableKey];
-
-        if (stacks.Count == 0)
+        if (stack[addressableKey].Count == 0)
         {
             //비어있으면 재생성, 저장된 키값에 정보확인
             if (!poolOther.ContainsKey(addressableKey))
@@ -72,21 +70,22 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
             //SavePool 클래스에 저장된 부모위치, 프리팹Path불러온거 적용
             SavePool info = poolOther[addressableKey];
             GameObject obj = ResourceManager.Instance.Create<GameObject>(info.prefabPath, info.defaultTransform);
-            obj.SetActive(false);
+            obj.SetActive(true);
             obj.name = _addressableName;
 
-            //stacks 에 생성한 오브젝트 집어넣기
-            stacks.Push(obj);
-        }
+            if (_defaultTransform != null)
+                obj.transform.SetParent(poolOther[addressableKey].defaultTransform);
 
+            return obj; // 바로 반환
+        }
+         
         //오브젝트 활성화 및 반환 (새로 생성했으면 바로 반환)
-        GameObject otherObj = stacks.Pop();
+        GameObject otherObj = stack[addressableKey].Pop();
         otherObj.SetActive(true);
 
         if (_defaultTransform != null)
             otherObj.transform.SetParent(poolOther[addressableKey].defaultTransform);
 
-        Debug.Log($"부모 Transform : {poolOther[addressableKey].defaultTransform}");
         return otherObj;
     }
 
@@ -106,7 +105,9 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
         //오브젝트 비활성화 및 다시 키값에 반납
         obj.SetActive(false);
         obj.transform.SetParent(poolOther[addressableKey].defaultTransform, false);
+
         stack[addressableKey].Push(obj);
+
     }
 
     //풀 삭제

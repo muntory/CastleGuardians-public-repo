@@ -16,8 +16,10 @@ MonoBehaviour:
   currentHealth: 0
   maxHealth: 1000
   moveSpeed: 0
+  upgradeDataID: 350000
   soNumber: 301000
   prefabKey: 
+  Desciption: "\uC774\uBE10\uD558\uAC8C \uAD6C\uC6CC\uC9C4 \uBCA0\uC774\uC2A4"
   SpriteID: 
   CardName: Rare
   CardDesc: Rare
@@ -25,5 +27,4 @@ MonoBehaviour:
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000
-  upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}
-  WeaponID: Pref_500000
+  WeaponID: Pref_510000
