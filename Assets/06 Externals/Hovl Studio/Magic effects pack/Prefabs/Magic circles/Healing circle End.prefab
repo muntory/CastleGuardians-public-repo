@@ -5013,7 +5013,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 4
+      scalar: 1e+12
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -14800,7 +14800,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 4
+      scalar: 1e+12
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -19840,7 +19840,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 4
+      scalar: 1e+12
       minScalar: 5
       maxCurve:
         serializedVersion: 2

@@ -27,4 +27,16 @@ public class GameData
     public Dictionary<int, int> structureCards = new();
     public Dictionary<int, int> structureLevels = new();
     public Dictionary<int, int> cardInventory = new();
+
+    public void ConsumeCard(int id)
+    {
+        if (cardInventory.ContainsKey(id))
+        {
+            cardInventory[id]--;
+            if (cardInventory[id] <= 0)
+            {
+                cardInventory.Remove(id);
+            }
+        }
+    }
 }
