@@ -118,8 +118,7 @@ MonoBehaviour:
   - m_GUID: 3905bcdf17b9bda43b2ad51aa82e1d51
     m_Address: SO_380000
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 421f014b3bd0567429e1e1f8f5570be8
     m_Address: SO_600001
@@ -129,8 +128,7 @@ MonoBehaviour:
   - m_GUID: 4d2a67add31cbf34789fae734c75a080
     m_Address: SO_350000
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5170f6aa3d0a7dc4b83509f1339cbc9c
     m_Address: Pref_400002
@@ -247,8 +245,7 @@ MonoBehaviour:
   - m_GUID: 8e87d4a82bbd1fa40be3f6dc617d8f7a
     m_Address: SO_399999
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9483335702156b741b83b5577d16a374
     m_Address: Pref_240000
@@ -319,7 +316,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b54014973b5d4c94996d24f0537d9aee
-    m_Address: UI/Elements/CardDustFusionUI
+    m_Address: UI/Elements/CardSelectFusionUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

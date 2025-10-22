@@ -1,10 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class CardData : MonoBehaviour
+public class CardData : MonoBehaviour, IPointerClickHandler
 {
     [Header("ScriptableObject")]
     public ScriptableObject cardScriptableObject;
@@ -14,9 +14,22 @@ public class CardData : MonoBehaviour
 
     [Header("텍스트 및 이미지")]
     public Image mainImage;
+    public Image gradeImage;
     public GameObject lockImage;
     public TextMeshProUGUI cardCount;
     public TextMeshProUGUI textDescription;
+
+    public Action<int,GameObject, CardGrade> onclickAction;
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        onclickAction?.Invoke(soNumber,gameObject, GetCardGrade());
+    }
+
+    public void CardDataSet(Action<int, GameObject, CardGrade> set = null)
+    {
+        onclickAction = set;
+    }
 
     public CardGrade GetCardGrade()
     {
@@ -30,4 +43,7 @@ public class CardData : MonoBehaviour
         }
         else return CardGrade.Common;
     }
+
+
+
 }
