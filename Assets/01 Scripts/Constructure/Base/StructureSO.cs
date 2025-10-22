@@ -15,6 +15,7 @@ public class StructureSO : BaseStatusSO
 
     [Header("건물 정보")]
     public string prefabKey; // 현재 자신의 프리팹 아이디 데이터 테이블
+    public string Desciption; //설명
     public string SpriteID;
     public string CardName;
     public string CardDesc;

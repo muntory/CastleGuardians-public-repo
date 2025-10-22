@@ -11,6 +11,7 @@ public class CardPanel : MonoBehaviour
     [SerializeField] Image cardImg;
     [SerializeField] TMP_Text cardName;
     [SerializeField] TMP_Text cardDescription;
+    [SerializeField] TMP_Text cardDescription2;
 
 
     public void UpdateUI(StructureSO structure)
@@ -33,7 +34,10 @@ public class CardPanel : MonoBehaviour
             // 카드 이름 적용해주기
             cardName.text = structure.CardName;
             // 카드 설명 적용해주기
-            cardDescription.text = structure.CardDesc;
+            cardDescription.text = $"HP : {structure.currentHealth}\n";
+            // 카드 설명 적용해주기
+            if(cardDescription2 != null)
+                cardDescription2.text = structure.Desciption;
         }
 
     }

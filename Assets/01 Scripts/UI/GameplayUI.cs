@@ -135,6 +135,7 @@ public class GameplayUI : UIBase
     private void OnCardManagementButtonClicked()
     {
         // Todo : 카드를 보관, 뽑기 등등 팝업 UI 활성화
+        UIManager.Instance.OpenPopupUI<CardInventoryUI>();
     }
 
     // C. 환생
