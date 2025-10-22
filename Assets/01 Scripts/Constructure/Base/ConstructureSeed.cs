@@ -38,15 +38,29 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     {
         if (playerCollider.CompareTag("Player"))
         {
-            InteractionUI.Instance.ShowPanel(this);
+            if (InteractionUI.Instance != null)
+            {
+                InteractionUI.Instance.ShowPanel(this);
+            }
+            else
+            {
+                Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
+            }
         }
     }
-    
+
     public void PlayerExitedZone(Collider playerCollider)
     {
         if (playerCollider.CompareTag("Player"))
         {
-            InteractionUI.Instance.HidePanel();
+            if (InteractionUI.Instance != null)
+            {
+                InteractionUI.Instance.HidePanel();
+            }
+            else
+            {
+                Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
+            }
         }
     }
     
