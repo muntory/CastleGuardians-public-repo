@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -12,10 +13,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform horseTrans;
     [SerializeField] private Transform modelTrans;
     [SerializeField] private float MoveSpeed = 5f;
+    [SerializeField] private Collider orderCollider;
+    private bool isOrdering = false;
 
     PlayerAttack playerAttack;
 
     [SerializeField] private Collider playerCollider;
+    public event Action OnOrderEnd;
 
     public bool isDeath { get; private set; }
 
@@ -82,5 +86,15 @@ public class PlayerController : MonoBehaviour
         isDeath = false;
         playerCollider.enabled = true;
         tag = "Player";
+    }
+
+    public void ToggleOrderButton()
+    {
+        isOrdering = !isOrdering;
+        orderCollider.gameObject.SetActive(isOrdering);
+        if (!isOrdering)
+        {
+            OnOrderEnd?.Invoke();
+        }
     }
 }

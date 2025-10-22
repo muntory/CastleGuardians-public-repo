@@ -8,6 +8,10 @@ public class BarrackUnitAI : AIControllerBase
 
     public WeaponTypes weaponTypes;
 
+    private Vector3 wayPoint;
+
+    private bool isOrdering;
+
     protected override void Awake()
     {
         base.Awake();
@@ -15,6 +19,19 @@ public class BarrackUnitAI : AIControllerBase
         randomTargetOffset = Random.insideUnitSphere;
 
         Target = null;
+    }
+
+    void Start()
+    {
+        if (!NavMesh.SamplePosition(transform.position, out var hit, 1f, NavMesh.AllAreas))
+        {
+            Debug.LogError($"[Agent] NavMesh 위에 있지 않음! pos={transform.position}");
+        }
+        else
+        {
+            Debug.Log($"[Agent] NavMesh 위에 정상 배치됨: {hit.position}");
+            agent.Warp(hit.position);
+        }
     }
 
     protected override void OnEnable()
@@ -48,15 +65,23 @@ public class BarrackUnitAI : AIControllerBase
             dir.y = 0f;
             TargetGroundDistance = dir.magnitude;
 
-            if (IsAttackable())
+            if (!isOrdering)
             {
-                shouldStop = true;
-                TryAttack();
+                if (IsAttackable())
+                {
+                    shouldStop = true;
+                    TryAttack();
+                }
+                else
+                {
+                    shouldStop = false;
+                }
             }
-            else
-            {
-                shouldStop = false;
-            }
+        }
+        else
+        {
+            if(wayPoint != default(Vector3)) 
+                agent.SetDestination(wayPoint);
         }
     }
 
@@ -83,9 +108,61 @@ public class BarrackUnitAI : AIControllerBase
         else
         {
             agent.isStopped = false;
-            if(Target != null)
-            agent.SetDestination(Target.position + randomTargetOffset);
+            if (Target != null)
+            {
+                Vector3 dest = Target.position + randomTargetOffset;
+
+                // EnemySurface 기준에서 SamplePosition 수행
+                if (NavMesh.SamplePosition(dest, out var hit, 10.0f, agent.areaMask))
+                {
+                    agent.SetDestination(hit.position);
+                }
+                else
+                {
+                    Debug.LogWarning("Target이 현재 Agent NavMesh 위에 없음 — 근처 유효 지점 찾기 실패");
+                }
+            }
         }
     }
 
+    protected override bool IsAttackable()
+    {
+        if (!base.IsAttackable())
+        {
+            return false;
+        }
+
+        LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
+        int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);
+        if (count == 0) return false;
+
+        for (int i = 0; i < count; i++)
+        {
+            if (overlaps[i].transform == Target)
+                return true;
+        }
+        return false;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.gameObject.layer == LayerMask.NameToLayer("OrderLayer"))
+        {
+            isOrdering = true;
+            Target = GameManager.Instance.Player.transform;
+            Target.GetComponent<PlayerController>().OnOrderEnd += OrderCancle;
+        }
+    }
+
+    public void OrderCancle()
+    {
+        if (Target != null)
+        {
+            agent.Warp(Target.transform.position + Random.insideUnitSphere * 2f);
+            Target = null;
+        }
+
+        isOrdering = false;
+        wayPoint = transform.position;
+    }
 }
