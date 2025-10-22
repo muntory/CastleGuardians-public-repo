@@ -42,6 +42,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1245b8d2997d5b34fb1637be70a7eb05
+    m_Address: Pref_Healing
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 159eefb96fdd73b41bd2a2e95a5bc62f
     m_Address: UI/Elements/CardFusionUI
     m_ReadOnly: 0
@@ -59,6 +64,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1d8c5fdcc9c2ee0438a54fbbe70cb61b
     m_Address: Tower
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1eb833340b41fb444b576c4dced8d4dc
+    m_Address: Pref_Teleport
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -84,6 +94,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 35273acf2ae89be418148a819b8a5290
     m_Address: FlibCard_L
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 354b6251e950209409c75ab984acf000
+    m_Address: Pref_StartAura
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -117,8 +132,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 43d1d06cf70fcb2488255051aaae40a5
+    m_Address: Pref_LoveAura
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4d2a67add31cbf34789fae734c75a080
     m_Address: SO_350000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d9a3b35b3bc07649b697df7fb497b6d
+    m_Address: Pref_LighningAura
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -232,6 +257,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 97c43495f80a3244fad1301dfafbe252
+    m_Address: Pref_Buff
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 991941e05a575b84ea4fa29783c3a4ab
     m_Address: UI/Elements/CardDrawSpecialUI
     m_ReadOnly: 0
@@ -252,8 +282,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2a060732547fe64581bb0cb3c2bdf1d
+    m_Address: Pref_MagicCircle
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a382fab06a7ce9c41bc7e28cfcdcefff
     m_Address: Pref_400004
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a58aa9a78f2b45b45bb0f3e2e1e3ad3c
+    m_Address: Pref_Debuff
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -294,6 +334,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4f54f22e3ca83846837486da8a91248
     m_Address: Pref_410000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bad5794a53f5c3645bb444b3a040ba01
+    m_Address: Pref_Plexus
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

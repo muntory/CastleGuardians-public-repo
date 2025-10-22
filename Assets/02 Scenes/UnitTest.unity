@@ -156,6 +156,7 @@ MonoBehaviour:
   ObjDropTrans: {fileID: 0}
   playerSurface: {fileID: 0}
   enemySurface: {fileID: 0}
+  seedController: {fileID: 0}
 --- !u!4 &253199178
 Transform:
   m_ObjectHideFlags: 0
@@ -1033,6 +1034,8 @@ MonoBehaviour:
   structureCollider: {fileID: 0}
   navMeshModifiers: []
   isAlive: 1
+  table: {fileID: 0}
+  IndexNumber: 0
 --- !u!4 &1682616522 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 932154220346713607, guid: a92b1c6607e64fb43b8f81df88f957e2,

@@ -81,6 +81,8 @@ MonoBehaviour:
   structureCollider: {fileID: 5734643578374958214}
   navMeshModifiers: []
   isAlive: 1
+  table: {fileID: 0}
+  IndexNumber: 0
   goldMiningdata:
     AddGoldDropRate: 0
     AddGoldGetRate: 0

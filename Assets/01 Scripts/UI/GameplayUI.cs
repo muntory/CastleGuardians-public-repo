@@ -167,6 +167,8 @@ public class GameplayUI : UIBase
     private void OnCommandButtonClicked()
     {
         // Todo : 지휘 로직 - 활성화할 때 아이콘 형태 바뀜
+        var con = GameManager.Instance.Player.GetComponent<PlayerController>();
+        con.ToggleOrderButton();
     }
 
     // I. 다음 스테이지
