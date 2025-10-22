@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 426a80468de931846bc546b09f17ecc0, type: 3}
   m_Name: NewBaseUpgradeData
   m_EditorClassIdentifier: 
-  maxHealthIncrease: 0
+  maxHealthIncrease: 100

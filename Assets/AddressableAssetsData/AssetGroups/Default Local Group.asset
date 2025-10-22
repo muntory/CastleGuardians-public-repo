@@ -37,21 +37,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0756d6770a4b0544db0ace263b9e66c5
-    m_Address: Character/Melee08
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 082cdb9004b8b5041923e0837b4c982e
-    m_Address: Character/Range04
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0f365cd2f80bee6419fea1fd97c1eef7
-    m_Address: Character/Melee05
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1073e6e6ec92b7249b80ee237e7fc2f9
     m_Address: SO_330001
     m_ReadOnly: 0
@@ -68,7 +53,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1c07fba9769fa53478216a6fe9280e82
-    m_Address: Pref_4000011
+    m_Address: Pref_400001
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -84,11 +69,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 20857914b8a4c1c4eb65807660ea048c
     m_Address: UI/Elements/CardSelectUI
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2375619d42045c9468c4f51eb6c2a3df
-    m_Address: Character/Melee07
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -112,6 +92,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 35273acf2ae89be418148a819b8a5290
+    m_Address: FlibCard_L
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 357f377f24027ea48998e89bb0603838
     m_Address: testXlsx
     m_ReadOnly: 0
@@ -119,6 +104,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 368d85561d6983d40acd8fc09beaf7bb
     m_Address: Pref_410004
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3796789cd6ef83544bc2b28ffd8117cd
+    m_Address: SO_580000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -132,13 +122,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5170f6aa3d0a7dc4b83509f1339cbc9c
-    m_Address: Pref_400002
+  - m_GUID: 4d2a67add31cbf34789fae734c75a080
+    m_Address: SO_350000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 55b9cc05c73f43f45a78cacc3e37ad4b
-    m_Address: Character/Melee09
+  - m_GUID: 5170f6aa3d0a7dc4b83509f1339cbc9c
+    m_Address: Pref_400002
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -152,8 +142,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5900f99eb02fa824bac19b807c8d5f20
-    m_Address: Character/Melee03
+  - m_GUID: 5a10864b26865bd478d4fb6062b73321
+    m_Address: StructureUpgradeUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -197,8 +187,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 66f8e12e025521d459785e4c1ebb9061
-    m_Address: Character/Range01
+  - m_GUID: 6564d3eeb4205c245becaba6950a79f3
+    m_Address: UI/Elements/CardInventoryUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -207,23 +197,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6dbeecd16fdc88c489ff111eef91b9fe
-    m_Address: SO_580000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6e780aa14751f12488af0d4ab9aca614
     m_Address: StageWaveData
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 725f19482cae1c142961fc476cc119ed
-    m_Address: Character/Range09
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 73e374d7b9cb4cd4a80cbd6a536e8c18
-    m_Address: Character/Melee10
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -232,28 +207,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 793f2b46ec380d549a0b9d10510bfd0e
-    m_Address: Pref_40000100
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7a0f24ae20aa1de499368b110af5a73b
-    m_Address: Character/Melee02
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7d43135eefde2414a9c95693627aea16
     m_Address: Pref_510001
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7d9504edf216c86418893bee9305943a
-    m_Address: Character/Melee04
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7dae6f795263c024f83cb120368e99cb
-    m_Address: Character/Range07
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -287,23 +242,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8e97b57d58ed3904dba4e114ab20aa72
-    m_Address: Character/Melee06
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9483335702156b741b83b5577d16a374
     m_Address: Pref_240000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 94aaacd4feb0e8c4f93f6cdf76f5f7aa
-    m_Address: Character/Range03
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9923960650f7b394e8749f25b36d5da4
-    m_Address: Character/Range10
+  - m_GUID: 991941e05a575b84ea4fa29783c3a4ab
+    m_Address: UI/Elements/CardDrawSpecialUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -319,16 +264,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9f8eeaeab4a1a5441ba7ce58704b73fd
     m_Address: SO_600003
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a382fab06a7ce9c41bc7e28cfcdcefff
-    m_Address: Pref_400001
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a44d538f7551b6149b0210f81803d047
-    m_Address: Character/Range06
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -352,11 +287,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: aa39bc6307b6ce04082d5dd7a1d91fce
-    m_Address: Character/Melee01
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ab11e458040aea6469b84afdd86eaf9c
     m_Address: SO_300000
     m_ReadOnly: 0
@@ -374,16 +304,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4f54f22e3ca83846837486da8a91248
     m_Address: Pref_410000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b936808801699104cb6812f37e4d1bd9
-    m_Address: Character/Range05
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bb4270f9ce1ad6847a810a4e8e3aef6f
-    m_Address: SO_350000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -412,18 +332,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ccfac59e61d33c3419bb237166fe0ec5
-    m_Address: UI/Elements/CardInventoryUI
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cd68420fe22e58740bd90b32ccf61d09
     m_Address: Epic
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d11c902732db6994cbd416488914e50d
-    m_Address: Character/Range08
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -439,6 +349,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d95d511f73be0d04c826a010948686a9
     m_Address: R_Card
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: db73ab11eac72fb43b0492d7ddc93d65
+    m_Address: Assets/06 Externals/2D Pixel Quest Vol.3 - The UI-GUI/Sprites/Skill
+      Cards- Flip Animations/Skills face flip - Blank/F_U_Blank Aquamarine Card_Flip01.png
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -477,8 +393,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f8389be59151df741943df654b28183e
-    m_Address: Character/Range02
+  - m_GUID: f78377cd574cc4941842111b12b4eab1
+    m_Address: FlibCard_E
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

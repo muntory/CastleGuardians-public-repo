@@ -19,6 +19,7 @@ MonoBehaviour:
   upgradeDataID: 350000
   soNumber: 300001
   prefabKey: 
+  Desciption: "\uBC30\uBBFC"
   SpriteID: 
   CardName: bb
   CardDesc: bb

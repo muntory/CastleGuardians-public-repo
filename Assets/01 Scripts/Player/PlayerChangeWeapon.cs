@@ -20,10 +20,8 @@ public class PlayerChangeWeapon : MonoBehaviour
         ObjectPoolManager.Instance.CreatePool("Pref_510001", weaponPrefab.transform);
 
 
-        //테스트용
-        ChangeWeapon(WeaponTypes.Bow);
     }
-/*
+    /*
     public void Update()
     {
         //테스트용
@@ -53,6 +51,7 @@ public class PlayerChangeWeapon : MonoBehaviour
         string keyValue = SelectWeapon(name);
 
         ChangeWeapon(keyValue);
+
     }
 
     public void ChangeWeapon(string keyValue)
@@ -69,9 +68,6 @@ public class PlayerChangeWeapon : MonoBehaviour
         //스크립트 있는지 확인
         if (playerAttack != null)
         {
-            if (ObjectPoolManager.Instance.ContainsPool(keyValue, weaponPrefab.transform))
-                ObjectPoolManager.Instance.CreatePool(keyValue, weaponPrefab.transform);
-
             //name의 프리팹 무기 오브젝트를 활성화
             GameObject weaponGameobject = ObjectPoolManager.Instance.GetPool(keyValue, weaponPrefab.transform);
 
