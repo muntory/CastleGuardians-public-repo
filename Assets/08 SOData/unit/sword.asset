@@ -15,7 +15,8 @@ MonoBehaviour:
   cardGrade: 3
   currentHealth: 80
   maxHealth: 80
-  moveSpeed: 1
+  moveSpeed: 5
+  upgradeDataID: 0
   enemyName: "\uAC80"
   tier: 1
   damage: 5
