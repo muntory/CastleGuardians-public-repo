@@ -9,6 +9,7 @@ public class CardPanel : MonoBehaviour
 {
     [SerializeField] Image panel;
     [SerializeField] Image cardImg;
+    [SerializeField] Image cardImg2;
     [SerializeField] TMP_Text cardName;
     [SerializeField] TMP_Text cardDescription;
     [SerializeField] TMP_Text cardDescription2;
@@ -26,9 +27,10 @@ public class CardPanel : MonoBehaviour
         }
         else
         {
-
+            
             panel.color = Color.white;
             // 카드 이미지 로딩 후 적용해주기
+            cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.cardGrade.ToString());
             //        cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.SpriteID);
             cardImg.color = Color.white;
             // 카드 이름 적용해주기

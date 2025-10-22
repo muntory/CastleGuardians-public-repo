@@ -92,6 +92,7 @@ MonoBehaviour:
   img: {fileID: 6396107732924785393}
   quentityTxt: {fileID: 7112101670392957615}
   quentityImg: {fileID: 5462046003515017574}
+  targetID: 0
 --- !u!1 &2924565141623916813
 GameObject:
   m_ObjectHideFlags: 0
