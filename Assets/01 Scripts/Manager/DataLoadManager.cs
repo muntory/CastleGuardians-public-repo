@@ -97,7 +97,7 @@ public class DataLoadManager : Singleton<DataLoadManager>
 
         if (!dict.TryGetValue(id, out var data))
         {
-            Debug.LogError("매칭되는 id가 없음");
+            Debug.LogError($"{id} is not found. 매칭되는 id가 없음");
             return null;
         }
 

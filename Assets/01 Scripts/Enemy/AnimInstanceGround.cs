@@ -36,6 +36,7 @@ public class AnimInstanceGround : MonoBehaviour
     {
         animator.SetBool(Animator.StringToHash("IsMoving"), IsMoving);
         
+
     }
 
     private void LateUpdate()
