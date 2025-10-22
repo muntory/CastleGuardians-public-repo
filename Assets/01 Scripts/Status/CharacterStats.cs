@@ -36,6 +36,7 @@ public class CharacterStats : MonoBehaviour
             GameObject obj = ObjectPoolManager.Instance.GetPool("Pref_110000", transform);
             gaugebarUI = obj.GetComponent<GaugeBarUI>();
         }
+        
     }
 
     protected virtual void OnEnable()
@@ -91,7 +92,6 @@ public class CharacterStats : MonoBehaviour
 
     protected virtual void Death()
     {
-
 
     }
 

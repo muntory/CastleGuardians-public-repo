@@ -3,6 +3,7 @@ using UnityEngine.AI;
 
 public class GroundAIController : AIControllerBase
 {
+
     Vector3 randomTargetOffset;
     Vector3 targetPosition;
 

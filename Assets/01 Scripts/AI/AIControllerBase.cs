@@ -7,6 +7,7 @@ using UnityEngine.AI;
 public abstract class AIControllerBase : MonoBehaviour
 {
     [field: SerializeField] public Transform Target { get; protected set; }
+    public AnimInstanceGround animInstance;
 
     public float PlayerDetectRange;
     public float StructureDetectRange;
@@ -36,10 +37,14 @@ public abstract class AIControllerBase : MonoBehaviour
 
     public NavMeshAgent agent;
 
+
     protected virtual void Awake()
     {
         InitializeStrategy();
         agent = GetComponent<NavMeshAgent>();
+        if (animInstance == null)
+            animInstance = GetComponent<AnimInstanceGround>();
+        
     }
 
     protected virtual void OnEnable()
@@ -49,6 +54,9 @@ public abstract class AIControllerBase : MonoBehaviour
         {
             overlaps[i] = null;
         }
+
+        agent.stoppingDistance = AttackRange;
+
     }
 
     private void Start()
@@ -202,6 +210,7 @@ public abstract class AIControllerBase : MonoBehaviour
         if(weapon != null)
         {
             weapon.Attack(Target);
+            animInstance.PlayAttackAnimation();
         }
 
         Debug.Log("공격");
