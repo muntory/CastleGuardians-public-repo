@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform horseTrans;
     [SerializeField] private Transform modelTrans;
     [SerializeField] private float MoveSpeed = 5f;
-    [SerializeField] private Collider orderCollider;
+    [SerializeField] private OrderCollider orderCollider;
     private bool isOrdering = false;
 
     PlayerAttack playerAttack;
@@ -95,6 +95,10 @@ public class PlayerController : MonoBehaviour
         if (!isOrdering)
         {
             OnOrderEnd?.Invoke();
+        }
+        else
+        {
+            orderCollider.StartDiffuse();
         }
     }
 }
