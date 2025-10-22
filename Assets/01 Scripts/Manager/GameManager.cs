@@ -19,7 +19,6 @@ public class GameManager : Singleton<GameManager>
             { "R", new () },
             { "C", new () }
         };
-    public Dictionary<int, int> cardNumber = new();
 
 //    [Header("Inspector에서 보기용")]
 //    public List<CardListEntry> cardListInspector = new();
@@ -155,7 +154,7 @@ public class GameManager : Singleton<GameManager>
         {
             var data = JsonConvert.DeserializeObject<GameData>(json);
             Debug.Log(data.structureCards.Count);
-            foreach(var d in data.structureCards.Keys)
+            foreach (var d in data.structureCards.Keys)
             {
                 Debug.Log(d);
             }
@@ -166,6 +165,8 @@ public class GameManager : Singleton<GameManager>
         {
             Debug.LogError($"Load Game Data Fail. Error : {e.Message} exception!");
         }
+    }
+
     //카드 데이터 집어넣고 생성 건물쪽
     private void InputSODataStructure(string classname, int sonumber)
     {
