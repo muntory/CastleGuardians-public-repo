@@ -134,7 +134,7 @@ public class Barrack : StructureBase
 
     public override void UpgradeApplyConcreteStructure()
     {
-        Clear();
+//s        Clear();
 
         // 여기서 배럭 수치 조정
         SetLevelStatus(structureData.CurrentLevel);
@@ -143,7 +143,7 @@ public class Barrack : StructureBase
 //        Array.Copy(activateSpawnIndex, newAry, activateSpawnIndex.Length);
         activateSpawnIndex = newAry;
 
-        BuildEffect();
+//        BuildEffect();
 
         // 소환된 유닛들 수치 적용
         foreach (var unit in spawnUnits)

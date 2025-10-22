@@ -18,8 +18,16 @@ public class SeedController : MonoBehaviour
                 var seed = obj.GetComponent<ConstructureSeed>();
                 seeds[startIndex] = seed;
                 seed.indexNumber = startIndex++;
+                seed.GhostVisible();
             }
         }
+    }
+
+    private void Start()
+    {
+        StageManager.Instance.OnStageClear += OnStageEnd;
+        StageManager.Instance.OnStageFail += OnStageEnd;
+        StageManager.Instance.OnStageStart += OnStageStart;
     }
 
     public void LoadStructure()
@@ -45,6 +53,23 @@ public class SeedController : MonoBehaviour
                 targetStructure.SetDataSO(DataManager.Instance.GetSOData<StructureSO>(structureCardDict[card]));
                 targetStructure.SetLevelStatus(structureLvDict[card]);
             }
+        }
+    }
+
+    public void OnStageStart()
+    {
+        foreach(var ghost in seeds.Keys.ToList())
+        {
+            seeds[ghost].GhostInvisible();
+        }
+    }
+
+    public void OnStageEnd()
+    {
+        foreach (var ghost in seeds.Keys.ToList())
+        {
+            if (seeds[ghost] != null && seeds[ghost].gameObject.activeSelf)
+                seeds[ghost].GhostVisible();
         }
     }
 }

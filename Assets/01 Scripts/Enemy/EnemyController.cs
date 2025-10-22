@@ -82,6 +82,7 @@ public class EnemyController : CharacterStats
 
             OnDeathStageHandler?.Invoke(spawnWaveIndex, gameObject);
         });
+
     }
 
     public override void SetLevelStatus(int level)
