@@ -60,6 +60,8 @@ MonoBehaviour:
   structureCollider: {fileID: 0}
   navMeshModifiers: []
   isAlive: 1
+  table: {fileID: 0}
+  IndexNumber: 0
 --- !u!65 &7067862987930370394
 BoxCollider:
   m_ObjectHideFlags: 0

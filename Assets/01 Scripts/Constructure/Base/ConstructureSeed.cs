@@ -38,22 +38,45 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     {
         if (playerCollider.CompareTag("Player"))
         {
-            InteractionUI.Instance.ShowPanel(this);
+            if (InteractionUI.Instance != null)
+            {
+                InteractionUI.Instance.ShowPanel(this);
+            }
+            else
+            {
+                Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
+            }
         }
     }
-    
+
     public void PlayerExitedZone(Collider playerCollider)
     {
         if (playerCollider.CompareTag("Player"))
         {
-            InteractionUI.Instance.HidePanel();
+            if (InteractionUI.Instance != null)
+            {
+                InteractionUI.Instance.HidePanel();
+            }
+            else
+            {
+                Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
+            }
         }
     }
     
     public void StartConstruction()
     {
+        if (StageManager.Instance.ConsumeGold(goldCost) == false) 
+        {
+            Debug.Log($"골드가 부족합니다! ({goldCost} 필요)");
+            return;
+        }
+        
         StartCoroutine(ConstructionTimerCoroutine());
+        
         InteractionUI.Instance.HidePanel();
+        Collider col = GetComponentInChildren<Collider>();
+        if (col != null) col.enabled = false;
     }
 
     private IEnumerator ConstructionTimerCoroutine()

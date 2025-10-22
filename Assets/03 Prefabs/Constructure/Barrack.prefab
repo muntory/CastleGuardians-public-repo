@@ -60,11 +60,14 @@ MonoBehaviour:
   structureCollider: {fileID: 0}
   navMeshModifiers: []
   isAlive: 1
+  table: {fileID: 0}
+  IndexNumber: 0
   currentSpawnCount: 0
   barrackData:
     spawnUnitKey: 
     spawnCount: 0
     spawnRate: 0
+  activateSpawnIndex: 
   savePosition: []
 --- !u!65 &5450158671443279334
 BoxCollider:
