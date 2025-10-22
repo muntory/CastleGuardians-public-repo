@@ -27,6 +27,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 02ecc9b8f7e958849b5fd5d0b88198c5
+    m_Address: Assets/06 Externals/Ultimate Fantasy RTS/GhostPref/WallGhost.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 02fb83223aff784429d6ad080e5a3586
     m_Address: SO_550002
     m_ReadOnly: 0
@@ -34,6 +39,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0619f45f4be3dd54398090522874b23b
     m_Address: SO_320000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0f81ab1610e68d04cb41e8be6a2ae741
+    m_Address: Pref_219999
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -217,6 +227,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7f6b3df0d8f445644b5d7958ffc4cda3
+    m_Address: Pref_229999
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7fd78291e5d28df4d9802021cbfabe74
     m_Address: UI/Elements/CardMenuUI
     m_ReadOnly: 0
@@ -314,6 +329,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4f54f22e3ca83846837486da8a91248
     m_Address: Pref_410000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b87275ac41944914ebc9f9c831bd76f3
+    m_Address: Pref_239999
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
