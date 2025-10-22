@@ -135,6 +135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Target>k__BackingField: {fileID: 0}
+  animInstance: {fileID: 0}
   PlayerDetectRange: 10
   StructureDetectRange: 10
   AttackRange: 1
@@ -148,9 +149,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   SearchType: 0
-  searchCount: 0
   weapon: {fileID: 0}
-  agent: {fileID: 0}
+  agent: {fileID: 3615258751993516272}
 --- !u!136 &3806159758738529535
 CapsuleCollider:
   m_ObjectHideFlags: 0
