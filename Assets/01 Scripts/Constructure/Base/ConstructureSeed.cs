@@ -18,7 +18,6 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     [SerializeField] private InteractionZone interactionZone;
 
     [Header("건설 정보")]
-    [SerializeField] private int goldCost = 2;
     [SerializeField] private float constructionTime = 3f;
     [SerializeField] private Image timerCircle;
     
