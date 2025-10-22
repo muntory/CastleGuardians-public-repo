@@ -11,6 +11,8 @@ public class BarrackUnitAI : AIControllerBase
     private Vector3 wayPoint;
 
     private bool isOrdering;
+    GameObject particle;
+
 
     protected override void Awake()
     {
@@ -151,6 +153,13 @@ public class BarrackUnitAI : AIControllerBase
             isOrdering = true;
             Target = GameManager.Instance.Player.transform;
             Target.GetComponent<PlayerController>().OnOrderEnd += OrderCancle;
+            if(particle != null)
+            {
+                Destroy(particle);
+                particle = null;
+            }
+            particle = ResourceManager.Instance.Create<GameObject>("Pref_MagicCircle");
+            particle.transform.SetParent(transform, false);
         }
     }
 
@@ -159,6 +168,13 @@ public class BarrackUnitAI : AIControllerBase
         if (Target != null)
         {
             agent.Warp(Target.transform.position + Random.insideUnitSphere * 2f);
+            if (particle != null)
+            {
+                Destroy(particle);
+                particle = null;
+            }
+            particle = ResourceManager.Instance.Create<GameObject>("Pref_Teleport");
+            particle.transform.SetParent(transform, false);
             Target = null;
         }
 
