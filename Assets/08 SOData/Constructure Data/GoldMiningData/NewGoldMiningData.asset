@@ -16,6 +16,7 @@ MonoBehaviour:
   currentHealth: 30
   maxHealth: 30
   moveSpeed: 0
+  upgradeDataID: 360000
   soNumber: 310000
   prefabKey: 
   SpriteID: 
@@ -25,6 +26,5 @@ MonoBehaviour:
   - modelAddressableKey: Pref_210000
   - modelAddressableKey: Pref_210000
   - modelAddressableKey: Pref_210000
-  upgradeData: {fileID: 11400000, guid: 0f1daabaabbd9c54fa11b45da09d4041, type: 2}
   AddGoldDropRate: 0.05
   AddGoldGetRate: 0
