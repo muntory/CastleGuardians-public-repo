@@ -132,9 +132,21 @@ public class CardSelectUI : PopupUIBase
         if(selectData != null)
         {
             targetStructure.SetDataSO(selectData);
+            StageManager.data.ConsumeCard(selectData.soNumber);
             UpdateSelectCard(selectData, null);
+            UpdateCardDatas();
             currentData = selectData;
             selectData = null;
         }
+    }
+
+    public void UpdateCardDatas()
+    {
+        foreach(var obj in objs)
+        {
+            ObjectPoolManager.Instance.ResivePool(cardPrefID, obj, invenTrans);
+        }
+        objs.Clear();
+        SetCardDatas();
     }
 }
