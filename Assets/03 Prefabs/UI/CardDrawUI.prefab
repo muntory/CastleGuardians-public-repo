@@ -121,6 +121,7 @@ MonoBehaviour:
   titleText: {fileID: 1997462211097782844}
   probabilityText: {fileID: 7002806637680761077}
   mainImage: {fileID: 5052504147683864778}
+  specialUI: {fileID: 0}
   coinUse: 0
   drawPoint: 0
 --- !u!1 &441718874408256228

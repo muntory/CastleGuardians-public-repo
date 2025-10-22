@@ -15,7 +15,8 @@ MonoBehaviour:
   cardGrade: 3
   currentHealth: 5
   maxHealth: 5
-  moveSpeed: 1
+  moveSpeed: 5
+  upgradeDataID: 0
   enemyName: "\uD65C"
   tier: 1
   damage: 10

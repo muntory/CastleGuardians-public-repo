@@ -1609,6 +1609,7 @@ MonoBehaviour:
   cardImg: {fileID: 1456497558417040347}
   cardName: {fileID: 1046287083238005128}
   cardDescription: {fileID: 2075653798873375768}
+  cardDescription2: {fileID: 0}
 --- !u!1 &5569980528693645608
 GameObject:
   m_ObjectHideFlags: 0
@@ -1931,6 +1932,7 @@ MonoBehaviour:
   cardImg: {fileID: 8039507653461832490}
   cardName: {fileID: 5980111821847330781}
   cardDescription: {fileID: 2128705168004608240}
+  cardDescription2: {fileID: 0}
 --- !u!1 &6517663158026252014
 GameObject:
   m_ObjectHideFlags: 0

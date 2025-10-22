@@ -98,6 +98,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   type: 3
+  indexNumber: 0
   interactionZone: {fileID: 7289269879044619410}
   goldCost: 2
   constructionTime: 3
