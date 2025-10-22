@@ -66,6 +66,13 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     
     public void StartConstruction()
     {
+        if (StageManager.Instance != null && StageManager.Instance.state == StageState.InPlay)
+        {
+            Debug.Log("스테이지 진행 중에는 건설을 시작할 수 없습니다.");
+            InteractionUI.Instance.HidePanel(); // 안전을 위해 UI도 닫음
+            return; // 함수 실행 중단
+        }
+        
         if (StageManager.Instance.ConsumeGold(goldCost) == false) 
         {
             Debug.Log($"골드가 부족합니다! ({goldCost} 필요)");
