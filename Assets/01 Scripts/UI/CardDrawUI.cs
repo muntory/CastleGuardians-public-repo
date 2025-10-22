@@ -47,7 +47,7 @@ public class CardDrawUI : PopupUIBase
         if (coinUse)
         {
             textSetting = "<color=#25FFE8>코인 뽑기</color>";
-            textSetting2 = "<color=#D59434>전설</color> : 0.01% <color=#9A6BC5> 영웅</color> : 3% \n<color=#50946E>희귀</color> : 15%  <color=#7F7F7F>일반</color> : 81.99%";
+            textSetting2 = "<color=#D59434>전설</color> : 0.01% <color=#9A6BC5> 영웅</color> : 3% \n<color=#1973BE>희귀</color> : 15%  <color=#30544E>일반</color> : 81.99%";
 
             if (drawPoint >= 10)
                 getImage = ResourceManager.Instance.Load<Sprite>("Legendary");
@@ -57,7 +57,7 @@ public class CardDrawUI : PopupUIBase
         else
         {
             textSetting = "<color=#FFD300>골드 뽑기</color>";
-            textSetting2 = "<color=#50946E>희귀</color> : 5%  <color=#7F7F7F>일반</color> : 95%";
+            textSetting2 = "<color=#1973BE>희귀</color> : 5%  <color=#30544E>일반</color> : 95%";
 
             if (drawPoint >= 10)
                 getImage = ResourceManager.Instance.Load<Sprite>("Rare");
