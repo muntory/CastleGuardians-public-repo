@@ -27,7 +27,7 @@ public class GameEndUI : PopupUIBase
     [Header("중앙 결과 패널")]
     [SerializeField] private float unfoldDelay = 0.2f; // 펼쳐짐 시작 딜레이 (공통)
 
-    // Todo: 애니메이션은 설정 후에 인스펙터에서 안 보이게 할수도 있음
+    // Todo: 애니메이션은 설정 후에 인스펙터에서 안 보이게 할수도 있음 (애니메이션 따로 뺄게요)
     [Header("승리 시 애니메이션")]
     [SerializeField] private float victoryPopScale = 1.1f;    // 팝 효과 시 커지는 정도
     [SerializeField] private float victoryPopDuration = 0.6f; // 총 애니메이션 시간
@@ -54,11 +54,31 @@ public class GameEndUI : PopupUIBase
     private Vector2 originalResultPanelSize;    // 결과 배너 패널의 원래 크기
     private bool lastGameResult = true; // 게임 결과를 저장하는 변수(임시)
 
+    [Header("승리 시 정보")]
+    [SerializeField] private GameObject victoryInfoPanel; // 승리 정보 텍스트들의 부모 오브젝트
+    [SerializeField] private TextMeshProUGUI enemiesDefeatedText;
+    [SerializeField] private TextMeshProUGUI timeTakenText;
+    [SerializeField] private TextMeshProUGUI stageRewardsText;
+
+    [Header("패배 시 정보")]
+    [SerializeField] private GameObject defeatInfoPanel; // 패배 정보 텍스트들의 부모 오브젝트
+    [SerializeField] private TextMeshProUGUI defeatCauseText;
+    [SerializeField] private TextMeshProUGUI tipText;
+
+    [Header("패배 시 팁 목록")]
+    [SerializeField] private List<string> tipsList = new List<string>();
+
     // 배너 초기 상태 저장을 위한 변수
     private Vector3 originalBannerLeftPos;
     private Vector3 originalBannerRightPos;
     private Quaternion originalBannerLeftRot;
     private Quaternion originalBannerRightRot;
+
+    // 데이터 저장용 변수
+    private string enemiesDefeated;
+    private string timeTaken;
+    private string stageRewards;
+    private string defeatCause;
 
     private void Awake()
     {
@@ -91,6 +111,9 @@ public class GameEndUI : PopupUIBase
             gameResultTxt.color = c;
         }
 
+        if (victoryInfoPanel != null) victoryInfoPanel.SetActive(false);
+        if (defeatInfoPanel != null) defeatInfoPanel.SetActive(false);
+
         // 뒤로가기 버튼 리스너 연결
         if (backButton != null) backButton.OnClickAnimationComplete.AddListener(OnBackButtonClicked);
 
@@ -115,6 +138,13 @@ public class GameEndUI : PopupUIBase
         }
 
         if (backButton != null) backButton.OnClickAnimationComplete.RemoveAllListeners();
+
+        // 텍스트 초기화
+        if (enemiesDefeatedText != null) enemiesDefeatedText.text = "";
+        if (timeTakenText != null) timeTakenText.text = "";
+        if (stageRewardsText != null) stageRewardsText.text = "";
+        if (defeatCauseText != null) defeatCauseText.text = "";
+        if (tipText != null) tipText.text = "";
     }
 
     // ----- 외부 호출용 메서드 -----
@@ -126,6 +156,18 @@ public class GameEndUI : PopupUIBase
     public void SetResult(bool isVictory)
     {
         lastGameResult = isVictory;
+    }
+
+    public void SetVictoryData(string enemies, string time, string rewards)
+    {
+        enemiesDefeated = enemies;
+        timeTaken = time;
+        stageRewards = rewards;
+    }
+
+    public void SetDefeatData(string cause)
+    {
+        defeatCause = cause;
     }
 
     // 실제 스프라이트 변경 및 애니메이션 실행 로직
@@ -178,6 +220,13 @@ public class GameEndUI : PopupUIBase
 
             if (isVictory)  // 승리시 애니메이션
             {
+                if (victoryInfoPanel != null) victoryInfoPanel.SetActive(true);
+                if (defeatInfoPanel != null) defeatInfoPanel.SetActive(false);
+
+                if (enemiesDefeatedText != null) enemiesDefeatedText.text = enemiesDefeated;
+                if (timeTakenText != null) timeTakenText.text = timeTaken;
+                if (stageRewardsText != null) stageRewardsText.text = stageRewards;
+
                 panelSequence.Append(resultPanelRect.DOSizeDelta(originalResultPanelSize, victoryPopDuration).SetEase(victoryPopEase));
                 resultPanelRect.localScale = Vector3.one * 0.8f;
                 panelSequence.Join(resultPanelRect.DOScale(victoryPopScale, victoryPopDuration * 0.6f).SetEase(Ease.OutQuad)
@@ -185,6 +234,12 @@ public class GameEndUI : PopupUIBase
             }
             else            // 패배시 애니메이션
             {
+                if (victoryInfoPanel != null) victoryInfoPanel.SetActive(false);
+                if (defeatInfoPanel != null) defeatInfoPanel.SetActive(true);
+
+                if (defeatCauseText != null) defeatCauseText.text = defeatCause;
+                if (tipText != null) tipText.text = $"Tip: {GetRandomTip()}"; // 팁 자체 생성
+
                 panelSequence.Append(resultPanelRect.DOSizeDelta(originalResultPanelSize, defeatScaleDuration).SetEase(defeatScaleEase));
                 panelSequence.Join(resultPanelRect.DOScale(defeatScale, defeatScaleDuration * 0.5f).SetEase(defeatScaleEase)); // Join으로 변경하여 sizeDelta와 scale 동시 진행
 
@@ -227,6 +282,15 @@ public class GameEndUI : PopupUIBase
             }
             panelSequence.SetUpdate(true).SetId(this);
         }
+    }
+
+    private string GetRandomTip()
+    {
+        if(tipsList == null || tipsList.Count == 0)
+        {
+            return "더 좋은 카드를 뽑아보시는 건 어떨까요? ㅋ";
+        }
+        return tipsList[Random.Range(0, tipsList.Count)];
     }
 
     private void OnBackButtonClicked()

@@ -114,12 +114,6 @@ public class GameManager : Singleton<GameManager>
             GameLoad();
             StageManager.Instance.GetGold(0);
         }
-        if (Input.GetKeyDown(KeyCode.Alpha8))
-        {
-            GameEndUI endUI = UIManager.Instance.GetUI<GameEndUI>();
-            endUI.SetResult(false);
-            UIManager.Instance.OpenPopupUI<GameEndUI>();
-        }
     }
 
     public void GameSave()
