@@ -17,17 +17,25 @@ public class InteractionTrigger : MonoBehaviour
         {
             if (StageManager.Instance != null && StageManager.Instance.state != StageState.InPlay)
             {
-                // 3. 스테이지 진행 중이 아닐 때만 부모에게 UI를 띄우라고 신호 보냄
-                if (parentInteractable != null)
+                if (parentSeedScript != null) // parentSeedScript 변수 사용
                 {
-                    parentInteractable.PlayerEnteredZone(other);
+                    // 부모의 PlayerEnteredZone 함수 호출
+                    parentSeedScript.PlayerEnteredZone(other);
+                }
+                else
+                {
+                    Debug.LogError("[InteractionTrigger] 부모 ConstructureSeed를 찾을 수 없음!");
                 }
             }
-            // 스테이지 진행 중일 때 메시지를 보여줄 수 있음
-            // else
-            // {
-            //     Debug.Log("스테이지 진행 중에는 건설할 수 없습니다.");
-            // }
+            // (선택 사항) 스테이지 진행 중일 때 로그 표시
+            else if (StageManager.Instance != null && StageManager.Instance.state == StageState.InPlay)
+            {
+                Debug.Log("스테이지 진행 중이라 상호작용 UI를 표시하지 않음.");
+            }
+            else if (StageManager.Instance == null)
+            {
+                Debug.LogError("[InteractionTrigger] StageManager.Instance를 찾을 수 없음!");
+            }
         }
     }
 
