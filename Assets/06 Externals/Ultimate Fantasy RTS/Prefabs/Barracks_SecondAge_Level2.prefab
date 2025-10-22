@@ -64,14 +64,25 @@ PrefabInstance:
       value: Barracks_SecondAge_Level2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8164078558771037576, guid: 43b63a0afa0f6fc48a51093eef7bf0c4, type: 3}
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 43b63a0afa0f6fc48a51093eef7bf0c4,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 96674976749315221}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 43b63a0afa0f6fc48a51093eef7bf0c4,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 3922565443811977737}
   m_SourcePrefab: {fileID: 100100000, guid: 43b63a0afa0f6fc48a51093eef7bf0c4, type: 3}
+--- !u!4 &330421922478813046 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 43b63a0afa0f6fc48a51093eef7bf0c4,
+    type: 3}
+  m_PrefabInstance: {fileID: 225001317672978589}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1143408875646072268 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 43b63a0afa0f6fc48a51093eef7bf0c4,
@@ -90,3 +101,80 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d9e69171a8d6e1478270ce6d2b285e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  modelY: 0
+  modelZ: 0
+  modelScale: {x: 0, y: 0, z: 0}
+--- !u!1001 &494775956615103358
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 330421922478813046}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ba3727a92b788c042ae5366c295e3fc5,
+        type: 3}
+      propertyPath: m_Name
+      value: Barracks_SecondAge_Level2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ba3727a92b788c042ae5366c295e3fc5, type: 3}
+--- !u!4 &96674976749315221 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ba3727a92b788c042ae5366c295e3fc5,
+    type: 3}
+  m_PrefabInstance: {fileID: 494775956615103358}
+  m_PrefabAsset: {fileID: 0}

@@ -13,6 +13,8 @@ public class StageManager : Singleton<StageManager>
     public event Action OnStageFail;
     public event Action OnStageClear;
 
+    public event Action OnStageStart;
+
     public static GameData data;
 
     public StageState state = StageState.Ready;
@@ -26,7 +28,7 @@ public class StageManager : Singleton<StageManager>
         state = StageState.Ready;
         OnStageClear += ClearCallback;
         OnStageFail += FailCallback;
-        GetGold(10);
+        GetGold(1000);
     }
 
     // For Test
@@ -66,6 +68,7 @@ public class StageManager : Singleton<StageManager>
     {
         EnemySpawn.Instance.StartStage(data.CurrentStage);
         data.getGoldCurrentStage = 0;
+        OnStageStart?.Invoke();
     }
 
     public void GetGold(int amount)

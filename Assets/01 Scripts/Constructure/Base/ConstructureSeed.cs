@@ -15,16 +15,20 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
 
     [SerializeField] private ConstructureType type;
 
+    [SerializeField] public int indexNumber;
     [SerializeField] private InteractionZone interactionZone;
 
     [Header("건설 정보")]
     [SerializeField] private float constructionTime = 3f;
     [SerializeField] private Image timerCircle;
+
+    private GameObject ghostObj;
     
     private void Awake()
     {
         if (interactionZone != null)
         {
+//            interactionZone.OnInteract += CheckBuild;
             // interactionZone.OnInteract += Build;
         }
     }
@@ -80,45 +84,58 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     {
         if (StageManager.Instance.ConsumeGold(2))
         {
-            string keyName = "";
-            StructureSO so = null;
-            switch (type)
-            {
-                case ConstructureType.GoldMining:
-                    keyName = "GoldMining";
-                    so = DataManager.Instance.GetSOData<GoldMiningSO>(310000);
-                    break;
-
-                case ConstructureType.Tower:
-                    keyName = "Tower";
-                    so = DataManager.Instance.GetSOData<TowerSO>(320000);
-                    break;
-
-                case ConstructureType.Wall:
-                    keyName = "Wall";
-                    so = DataManager.Instance.GetSOData<WallSO>(340000);
-                    break;
-
-                case ConstructureType.Barrack:
-                    keyName = "Barrack";
-                    so = DataManager.Instance.GetSOData<BarrackSO>(330000);
-                    break;
-            }
-
-            if (keyName != "" && so != null)
-            {
-                var obj = ObjectPoolManager.Instance.GetPool(keyName, StageManager.Instance.Stage.StructureTrans);
-                obj.transform.position = transform.position;
-                obj.transform.rotation = transform.rotation;
-
-                // SO Data로드 후 주입
-                obj.GetComponent<StructureBase>().SetDataSO(so);
-                //ObjectPoolManager.Instance.ResivePool("", gameObject);
-                Destroy(gameObject);
-            }
+            BuildStructure();
         }
     }
 
+    public StructureBase BuildStructure()
+    {
+        string keyName = "";
+        StructureSO so = null;
+        switch (type)
+        {
+            case ConstructureType.GoldMining:
+                keyName = "GoldMining";
+                so = DataManager.Instance.GetSOData<GoldMiningSO>(310000);
+                break;
+
+            case ConstructureType.Tower:
+                keyName = "Tower";
+                so = DataManager.Instance.GetSOData<TowerSO>(320000);
+                break;
+
+            case ConstructureType.Wall:
+                keyName = "Wall";
+                so = DataManager.Instance.GetSOData<WallSO>(340000);
+                break;
+
+            case ConstructureType.Barrack:
+                keyName = "Barrack";
+                so = DataManager.Instance.GetSOData<BarrackSO>(330000);
+                break;
+        }
+
+        if (keyName != "" && so != null)
+        {
+            var obj = ObjectPoolManager.Instance.GetPool(keyName, StageManager.Instance.Stage.StructureTrans);
+            obj.transform.position = transform.position;
+            obj.transform.rotation = transform.rotation;
+
+            // SO Data로드 후 주입
+            var structure = obj.GetComponent<StructureBase>();
+            if (structure != null)
+            {
+                obj.GetComponent<StructureBase>().IndexNumber = indexNumber;
+                obj.GetComponent<StructureBase>().SetDataSO(so);
+                Destroy(gameObject);
+                return structure;
+            }
+            //ObjectPoolManager.Instance.ResivePool("", gameObject);
+        }
+
+        return null;
+
+    }
     public InteractionData GetInteractionData()
     {
         string title = "";
@@ -155,5 +172,41 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
             }
         };
         return data;
+    }
+
+    public void GhostVisible()
+    {
+        if(ghostObj == null)
+        {
+            string key = "";
+            switch (type)
+            {
+                case ConstructureType.Tower:
+                    key = "Pref_229999";
+                    break;
+                case ConstructureType.Barrack:
+                    key = "Pref_239999";
+                    break;
+                case ConstructureType.GoldMining:
+                    key = "Pref_219999";
+                    break;
+                case ConstructureType.Wall:
+                    key = "Pref_249999";
+                    break;
+            }
+            ghostObj = ResourceManager.Instance.Create<GameObject>(key, transform);
+            ghostObj.GetComponent<ConstructureModel>()?.Initialize();
+            ghostObj.transform.localScale = ghostObj.transform.localScale * 2;
+        }
+
+        ghostObj.SetActive(true);
+    }
+
+    public void GhostInvisible()
+    {
+        if (ghostObj != null)
+        {
+            ghostObj.SetActive(false);
+        }
     }
 }

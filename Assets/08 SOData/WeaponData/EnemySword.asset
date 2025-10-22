@@ -12,11 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adf6b09bf85635b46a0055ad5dd526be, type: 3}
   m_Name: EnemySword
   m_EditorClassIdentifier: 
+  cardGrade: 3
+  soNumber: 0
   Name: "\uBC0B\uBC0B\uD55C \uAC80"
   Damage: 1
   ScanRange: 4
   AttackCooldown: 1
   Type: 1
+  upgradeDataID: 580000
   AttackRadius: 5
   AttackArcAngle: 5
   hitboxActiveDuration: 0.3
