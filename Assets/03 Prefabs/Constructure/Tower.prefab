@@ -83,6 +83,8 @@ MonoBehaviour:
   structureCollider: {fileID: 0}
   navMeshModifiers: []
   isAlive: 1
+  table: {fileID: 0}
+  IndexNumber: 0
   currentWeapon: {fileID: 0}
   scanner: {fileID: 0}
   towerdata:
