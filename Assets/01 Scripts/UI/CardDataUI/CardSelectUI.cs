@@ -71,7 +71,7 @@ public class CardSelectUI : PopupUIBase
     private void SetCardDatas()
     {
         ObjectPoolManager.Instance.CreatePool(cardPrefID, transform);
-        var cardDict = GameManager.Instance.cardNumber;
+        var cardDict = StageManager.data.cardInventory;
         var cards = cardDict.Keys.ToList();
 
         cards.Sort((a, b) =>

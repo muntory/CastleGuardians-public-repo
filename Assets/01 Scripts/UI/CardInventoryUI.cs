@@ -128,7 +128,7 @@ public class CardInventoryUI : PopupUIBase
             GameObject gameObj;
             CardData cardData;
 
-            if (GameManager.Instance.cardNumber.ContainsKey(checkSoNumber))
+            if (StageManager.data.cardInventory.ContainsKey(checkSoNumber))
             {
                 if (cardGrade == "Legendary") { gameObj = ObjectPoolManager.Instance.GetPool("L_Card", legenCard); leCount++; CardSlotMax(legenCard, leCount); }
                 else if (cardGrade == "Epic") { gameObj = ObjectPoolManager.Instance.GetPool("E_Card", epicCard); eCount++; CardSlotMax(epicCard, eCount); }
@@ -144,10 +144,10 @@ public class CardInventoryUI : PopupUIBase
 
                 
 
-                if (GameManager.Instance.cardNumber[checkSoNumber] > 1)
+                if (StageManager.data.cardInventory[checkSoNumber] > 1)
                 {
                     cardData.cardCount.enabled = true;
-                    cardData.cardCount.text = $"X{GameManager.Instance.cardNumber[checkSoNumber]}";
+                    cardData.cardCount.text = $"X{StageManager.data.cardInventory[checkSoNumber]}";
                 }
                 else cardData.cardCount.enabled = false;
 

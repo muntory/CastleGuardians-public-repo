@@ -48,8 +48,6 @@ public class GameManager : Singleton<GameManager>
     [Header("모든카드 SO Data")]
     public List<ScriptableObject> cardDatas = new();
 
-    [Header("현재카드 SO")]
-    public Dictionary<int, int> cardNumber = new();
 
     public void GameStart()
     {
@@ -72,8 +70,8 @@ public class GameManager : Singleton<GameManager>
 
     private void StartCardSetting(int soNumber)
     {
-        cardNumber[soNumber] = new();
-        cardNumber[soNumber]++;
+        StageManager.data.cardInventory[soNumber] = new();
+        StageManager.data.cardInventory[soNumber]++;
     }
 
     private IEnumerator InitializeCardPools()
