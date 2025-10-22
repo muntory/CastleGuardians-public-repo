@@ -322,6 +322,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponData: {fileID: 11400000, guid: 5b27a1173e7bdc744928a64b266c3ba2, type: 2}
+  Data:
+    Damage: 0
+    ScanRange: 0
+    AttackRate: 0
   InstigatorTrans: {fileID: 0}
   attackHitbox: {fileID: 5614096177803376679}
   trailRenderer: {fileID: 6002083672231767316}

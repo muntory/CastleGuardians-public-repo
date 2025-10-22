@@ -326,6 +326,7 @@ MonoBehaviour:
   ObjDropTrans: {fileID: 0}
   playerSurface: {fileID: 0}
   enemySurface: {fileID: 0}
+  seedController: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -811,7 +812,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 2143020167}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1f2f2104e86ba74b923e5a0680878ea, type: 3}
   m_Name: 
@@ -1051,6 +1052,8 @@ MonoBehaviour:
   structureCollider: {fileID: 1422829813}
   navMeshModifiers: []
   isAlive: 1
+  table: {fileID: 0}
+  IndexNumber: 0
 --- !u!4 &1700056476 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8625695982660654986, guid: 559539f3e44c94e4592c12e50e3c7b87,
