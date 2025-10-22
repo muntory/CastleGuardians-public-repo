@@ -22,6 +22,8 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     [SerializeField] private int goldCost = 2;
     [SerializeField] private float constructionTime = 3f;
     [SerializeField] private Image timerCircle;
+
+    private GameObject ghostObj;
     
     private void Awake()
     {
@@ -171,5 +173,41 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
             }
         };
         return data;
+    }
+
+    public void GhostVisible()
+    {
+        if(ghostObj == null)
+        {
+            string key = "";
+            switch (type)
+            {
+                case ConstructureType.Tower:
+                    key = "Pref_229999";
+                    break;
+                case ConstructureType.Barrack:
+                    key = "Pref_239999";
+                    break;
+                case ConstructureType.GoldMining:
+                    key = "Pref_219999";
+                    break;
+                case ConstructureType.Wall:
+                    key = "Pref_249999";
+                    break;
+            }
+            ghostObj = ResourceManager.Instance.Create<GameObject>(key, transform);
+            ghostObj.GetComponent<ConstructureModel>()?.Initialize();
+            ghostObj.transform.localScale = ghostObj.transform.localScale * 2;
+        }
+
+        ghostObj.SetActive(true);
+    }
+
+    public void GhostInvisible()
+    {
+        if (ghostObj != null)
+        {
+            ghostObj.SetActive(false);
+        }
     }
 }
