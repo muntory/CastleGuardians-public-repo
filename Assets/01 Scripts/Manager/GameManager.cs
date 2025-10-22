@@ -57,10 +57,12 @@ public class GameManager : Singleton<GameManager>
     private void Start()
     {
         UIManager.Instance.OpenUI<GameplayUI>();
-        CardSetting();
+        
+        //so라벨화 로드
+        StartCoroutine(SODataLoad("cardSO", true));
 
         //처음 가지고 있는 카드 세팅 해야함
-        //StartCardSetting(440000);
+        //StartCoroutine(SODataLoad("startCardSO", true));
     }
 
     private void CardSetting()
@@ -78,17 +80,17 @@ public class GameManager : Singleton<GameManager>
     {
         yield return null;
 
-        InputSODataStructure("WallSO", 340000);
-        InputSODataStructure("BarrackSO", 330000);
-        InputSODataStructure("BarrackSO", 330001);
-        InputSODataStructure("TowerSO", 320000);
-        InputSODataStructure("GoldMiningSO", 310000);
-        InputSODataStructure("BasementSO", 300000);
-        InputSODataStructure("BasementSO", 300001);
-        InputSODataStructure("BasementSO", 300002);
-        InputSODataStructure("BasementSO", 301000);
-        InputSODataStructure("BasementSO", 302000);
-        InputSODataStructure("BasementSO", 303000);
+        //InputSODataStructure("WallSO", 340000);
+        //InputSODataStructure("BarrackSO", 330000);
+        //InputSODataStructure("BarrackSO", 330001);
+        //InputSODataStructure("TowerSO", 320000);
+        //InputSODataStructure("GoldMiningSO", 310000);
+        //InputSODataStructure("BasementSO", 300000);
+        //InputSODataStructure("BasementSO", 300001);
+        //InputSODataStructure("BasementSO", 300002);
+        //InputSODataStructure("BasementSO", 301000);
+        //InputSODataStructure("BasementSO", 302000);
+        //InputSODataStructure("BasementSO", 303000);
 
         yield return null;
 
@@ -193,5 +195,37 @@ public class GameManager : Singleton<GameManager>
         so.name = so.name.Replace("(Clone)", "");
 
         cardDatas.Add(so);
+    }
+
+    private IEnumerator SODataLoad(string label,bool addData)
+    {
+        bool isDone = false;
+        List<ScriptableObject> loadedList = null;
+
+        DataManager.Instance.LoadSODataByLabel<ScriptableObject>(label, (list) =>
+        {
+            loadedList = new List<ScriptableObject>(list);
+            isDone = true;
+        });
+
+        yield return new WaitUntil(() => isDone);
+
+        
+        foreach (ScriptableObject data in loadedList)
+        {
+            if (data is StructureSO structure)
+                if (addData)
+                    cardDatas.Add(structure);
+                else
+                    StartCardSetting(structure.soNumber);
+            else if (data is BaseWeaponSO weapon)
+                if(addData)
+                    cardDatas.Add(weapon);
+                else
+                    StartCardSetting(weapon.soNumber);
+
+            yield return null; 
+        }
+
     }
 }
