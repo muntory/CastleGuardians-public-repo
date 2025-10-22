@@ -423,11 +423,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f70588a96097fa94da73e001a026f3d7
-    m_Address: UI/Elements/GameEndUI
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f7714b397443d334b96660a9f4facfd7
     m_Address: UI/Elements/CardDrawEndUI
     m_ReadOnly: 0
