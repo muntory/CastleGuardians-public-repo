@@ -19,6 +19,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     [SerializeField] private InteractionZone interactionZone;
 
     [Header("건설 정보")]
+    [SerializeField] private int goldCost = 2;
     [SerializeField] private float constructionTime = 3f;
     [SerializeField] private Image timerCircle;
 
@@ -51,8 +52,17 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     
     public void StartConstruction()
     {
+        if (StageManager.Instance.ConsumeGold(goldCost) == false) 
+        {
+            Debug.Log($"골드가 부족합니다! ({goldCost} 필요)");
+            return;
+        }
+        
         StartCoroutine(ConstructionTimerCoroutine());
+        
         InteractionUI.Instance.HidePanel();
+        Collider col = GetComponentInChildren<Collider>();
+        if (col != null) col.enabled = false;
     }
 
     private IEnumerator ConstructionTimerCoroutine()
