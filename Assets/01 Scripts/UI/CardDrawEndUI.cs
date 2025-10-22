@@ -244,14 +244,14 @@ public class CardDrawEndUI : PopupUIBase
                 }
 
                 //SO 키 있는지 확인하고 집어넣기
-                if (GameManager.Instance.cardNumber.ContainsKey(gameObject.soNumber))
+                if (StageManager.data.cardInventory.ContainsKey(gameObject.soNumber))
                 {
-                    GameManager.Instance.cardNumber[gameObject.soNumber]++;
+                    StageManager.data.cardInventory[gameObject.soNumber]++;
                 }
                 else
                 {
-                    GameManager.Instance.cardNumber[gameObject.soNumber] = new();
-                    GameManager.Instance.cardNumber[gameObject.soNumber]++;
+                    StageManager.data.cardInventory[gameObject.soNumber] = new();
+                    StageManager.data.cardInventory[gameObject.soNumber]++;
                 }
                
             }

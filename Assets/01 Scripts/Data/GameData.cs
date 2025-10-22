@@ -26,5 +26,5 @@ public class GameData
 
     public Dictionary<int, int> structureCards = new();
     public Dictionary<int, int> structureLevels = new();
-
+    public Dictionary<int, int> cardInventory = new();
 }
