@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
   m_Name: VFX
   m_EditorClassIdentifier: 
-  m_GroupName: Packed Assets
+  m_GroupName: VFX
   m_Data:
     m_SerializedData: []
   m_GUID: f5b68dfbe06587546a326dfc628e4a0b
