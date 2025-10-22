@@ -28,8 +28,8 @@ public class Barrack : StructureBase
         // 기존 소환된 애들 삭제 처리
         Clear();
 
-        activateSpawnIndex = new bool[barrackData.spawnCount];
         base.SetDataSO(data);
+        activateSpawnIndex = new bool[barrackData.spawnCount];
 
         BuildEffect();
     }
