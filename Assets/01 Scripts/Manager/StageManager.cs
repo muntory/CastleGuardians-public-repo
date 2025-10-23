@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 
 public class StageManager : Singleton<StageManager>
@@ -21,14 +22,27 @@ public class StageManager : Singleton<StageManager>
 
     public event Action<int> OnGoldChanged;
 
+    private class EnemyKillData
+    {
+        public string DisplayName;  // UI에 표시될 이름? (ex "고블린")
+        public int KillCount;
+    }
+
+    private Dictionary<string, EnemyKillData> enemiesDefeatedThisStage = new Dictionary<string, EnemyKillData>();
+    private float stageStartTime = 0f;
+    private string currentDefeatCause = "";
+
     private void Awake()
     {
         data = new GameData();
         data.CurrentStage = 1;
         state = StageState.Ready;
-        OnStageClear += ClearCallback;
-        OnStageFail += FailCallback;
         GetGold(1000);
+
+        OnStageClear += ClearCallback;
+        OnStageClear += ShowGameClearUI;
+        OnStageFail += FailCallback;
+        OnStageFail += ShowGameFailUI;
     }
 
     // For Test
@@ -38,16 +52,31 @@ public class StageManager : Singleton<StageManager>
         {
             NextStage();
         }
+        if (Input.GetKeyDown(KeyCode.Alpha8))
+        {
+            FailStage();
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha7))
+        {
+            StageClear();
+        }
     }
 
     public void FailStage()
     {
+        if (state != StageState.InPlay) return;
+        state = StageState.None;
+
+        //currentDefeatCause = "실패원인"; // 실패 원인 추가하는 것 필요합니다.
         Debug.Log("스테이지 실패. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageFail, 3f));
     }
 
     public void StageClear()
     {
+        if (state != StageState.InPlay) return;
+        state = StageState.None;
+
         Debug.Log("스테이지 클리어. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageClear, 3f));
     }
@@ -69,6 +98,9 @@ public class StageManager : Singleton<StageManager>
         EnemySpawn.Instance.StartStage(data.CurrentStage);
         data.getGoldCurrentStage = 0;
         OnStageStart?.Invoke();
+
+        enemiesDefeatedThisStage.Clear();
+        stageStartTime = Time.time;
     }
 
     public void GetGold(int amount)
@@ -123,6 +155,67 @@ public class StageManager : Singleton<StageManager>
         state = StageState.Ready;
         
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+
+    private void ShowGameClearUI()
+    {
+        GameEndUI gameEndPopup = UIManager.Instance.GetUI<GameEndUI>();
+        gameEndPopup.SetResult(true); // 승리면 true, 실패면 false
+
+        float timeTaken = Time.time - stageStartTime;
+
+        StringBuilder enemiesBuilder = new StringBuilder("잡은 적 수 \n");
+        if(enemiesDefeatedThisStage.Count == 0)
+        {
+            enemiesBuilder.Append(" 0 ");
+        }
+        else
+        {
+            foreach( var pair in enemiesDefeatedThisStage)
+            {
+                enemiesBuilder.AppendLine($"- {pair.Value.DisplayName}: {pair.Value.KillCount}마리");
+            }
+        }
+        string enemies = enemiesBuilder.ToString();
+        string time = $"소요 시간: {FormatTime(timeTaken)}";
+        string rewards = $"스테이지 보상: {data.getGoldCurrentStage} G";
+
+        gameEndPopup.SetVictoryData(enemies, time, rewards);
+
+        UIManager.Instance.OpenPopupUI<GameEndUI>();
+    }
+
+    private void ShowGameFailUI()
+    {
+        GameEndUI gameEndPopup = UIManager.Instance.GetUI<GameEndUI>();
+        gameEndPopup.SetResult(false);
+
+        string cause = $"패배 요인: {currentDefeatCause}";
+
+        gameEndPopup.SetDefeatData(cause); // 팁 전달 안 함
+
+        UIManager.Instance.OpenPopupUI<GameEndUI>();
+    }
+
+    public void AddKillCount(string key, string displayName, int amount = 1)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+
+        if (enemiesDefeatedThisStage.ContainsKey(key))
+        {
+            enemiesDefeatedThisStage[key].KillCount += amount;
+        }
+        else
+        {
+            enemiesDefeatedThisStage[key] = new EnemyKillData { DisplayName = displayName, KillCount = amount };
+        }
+    }
+
+    private string FormatTime(float timeInSeconds)
+    {
+        int minutes = (int)timeInSeconds / 60;
+        int seconds = (int)timeInSeconds % 60;
+        return $"{minutes:00}:{seconds:00}";
     }
 }
 
