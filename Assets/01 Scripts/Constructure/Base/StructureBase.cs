@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System;
+using System.Collections;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
@@ -24,6 +25,8 @@ public abstract class StructureBase : CharacterStats
     public StructureTableSO table;
 
     public int IndexNumber;
+
+    private Coroutine modelHitCoroutine;
 
     protected override void Awake()
     {
@@ -269,6 +272,16 @@ public abstract class StructureBase : CharacterStats
             return true;
         }
         return false;
+    }
+
+    protected override IEnumerator HitEffect(float t)
+    {
+        if(modelHitCoroutine != null)
+        {
+            StopCoroutine(modelHitCoroutine);
+        }
+        modelHitCoroutine = StartCoroutine(meshRender.HitEffect(t));
+        yield return null;
     }
 }
 [Serializable]

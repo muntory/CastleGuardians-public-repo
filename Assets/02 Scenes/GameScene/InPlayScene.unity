@@ -515,7 +515,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 40
+  field of view: 50
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -541,13 +541,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: -0, y: 33.65025, z: -14.999998}
+  m_LocalRotation: {x: 0.5347164, y: -0, z: -0, w: 0.8450316}
+  m_LocalPosition: {x: -0, y: 33.65025, z: -15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 83.595, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 60, y: 0, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1008,6 +1008,12 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5124029063014526995, guid: 4a40dfe274bdb844cbeb9e71d77cb5f5,
     type: 3}
   m_PrefabInstance: {fileID: 807548575}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &569472040 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5429829038716261063, guid: a92b1c6607e64fb43b8f81df88f957e2,
+    type: 3}
+  m_PrefabInstance: {fileID: 864053924}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &574693749 stripped
 Transform:
@@ -1503,6 +1509,26 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6867594606406851209, guid: a92b1c6607e64fb43b8f81df88f957e2,
+        type: 3}
+      propertyPath: model
+      value: 
+      objectReference: {fileID: 569472040}
+    - target: {fileID: 6867594606406851209, guid: a92b1c6607e64fb43b8f81df88f957e2,
+        type: 3}
+      propertyPath: hitColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6867594606406851209, guid: a92b1c6607e64fb43b8f81df88f957e2,
+        type: 3}
+      propertyPath: hitColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6867594606406851209, guid: a92b1c6607e64fb43b8f81df88f957e2,
+        type: 3}
+      propertyPath: hitColor.r
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
