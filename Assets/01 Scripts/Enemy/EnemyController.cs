@@ -46,6 +46,7 @@ public class EnemyController : CharacterStats
             aiController.weapon = weapon;
             if(aiController.agent != null)
                 aiController.agent.speed = data.moveSpeed;
+            aiController.SearchType = enemyData.aiSearchType;
         }
 
         SetLevelStatus(stageLv);
