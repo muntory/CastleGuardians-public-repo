@@ -1,7 +1,6 @@
-using System.Security.Cryptography;
-using Unity.VisualScripting;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class CardSelectFusionUI : PopupUIBase
@@ -19,6 +18,8 @@ public class CardSelectFusionUI : PopupUIBase
 
     private bool createPool;
 
+    private Dictionary<string, List<ScriptableObject>> cardData = new();
+    private CardDrawSpecialUI cardDrawSpecialUI;
 
     protected override void OnOpen()
     {
@@ -36,6 +37,9 @@ public class CardSelectFusionUI : PopupUIBase
             ObjectPoolManager.Instance.CreatePool("E_Card", cardSelect, 20);
             ObjectPoolManager.Instance.CreatePool("R_Card", cardSelect, 20);
             ObjectPoolManager.Instance.CreatePool("C_Card", cardSelect, 20);
+
+            cardDrawSpecialUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+            cardDrawSpecialUI.CloseUI();
         }
 
         // 버튼에 기능 연결
@@ -165,7 +169,7 @@ public class CardSelectFusionUI : PopupUIBase
 
     }
 
-    public void AllResivePool()
+    public void AllResivePool(bool save = false)
     {
         cardCount = 0;
         rememberGrade = null;
@@ -178,32 +182,168 @@ public class CardSelectFusionUI : PopupUIBase
             CardData cardData = child.GetComponent<CardData>();
             
             cardData.cardCount.enabled = false;
-            cardData.mainImage.color = new Color32(255, 255, 255, 255);
+            cardData.gradeImage.color = new Color32(255, 255, 255, 255);
 
-            StageManager.data.cardInventory[cardData.soNumber]++;
+            if(StageManager.data.cardInventory.ContainsKey(cardData.soNumber))
+                Debug.Log(cardData.soNumber);
 
-            ObjectPoolManager.Instance.ResivePool(child.name,child.gameObject,cardMain);
+            if (!save) StageManager.data.cardInventory[cardData.soNumber]++;
+            else
+            {
+                if (StageManager.data.cardInventory.ContainsKey(cardData.soNumber))
+                    if(StageManager.data.cardInventory[cardData.soNumber] <= 0)
+                        StageManager.data.cardInventory.Remove(cardData.soNumber);
+            }
+
+            ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardMain);
         }
 
         foreach (Transform child in cardSelect)
         {
             if (!child.gameObject.activeSelf) continue;
 
-            //카운트 끄기
             CardData cardData = child.GetComponent<CardData>();
 
-            cardData.cardCount.enabled = false;
+            if (!save)
+            {
+                //카운트 끄기
+                cardData.cardCount.enabled = false;
 
-            ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardSelect);
+                ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardSelect);
+            }
+            else
+            {
+                if (StageManager.data.cardInventory[cardData.soNumber] > 1)
+                {
+                    cardData.cardCount.enabled = true;
+                    cardData.cardCount.text = "X" + StageManager.data.cardInventory[cardData.soNumber].ToString();
+                }
+                else
+                    cardData.cardCount.enabled = false;
+            }
+
+            //색 원상복구
+            cardData.gradeImage.color = new Color32(255, 255, 255, 255);
         }
 
         
     }
 
-    public void FusionCard(int cardCount)
+    private void FusionCard(int cardCount)
     {
         if (cardCount != 10) return;
 
+        StartCoroutine(CardSet());
+
+    }
+
+    private IEnumerator CardSet()
+    {
+        yield return null;
+
+        //딕셔너리 초기화
+        cardData = new();
+
+        //빈 키 생성
+        string[] keys = { "L", "E", "R", "C" };
+
+        foreach (var key in keys)
+        {
+            // 키 생성
+            cardData[key] = new List<ScriptableObject>();
+
+        }
+
+        //갯수 세기
+        int le = 0, he = 0, re = 0, no = 0;
+
+        foreach (ScriptableObject so in GameManager.Instance.cardDatas)
+        {
+            if (so is StructureSO structure)
+            {
+                if (structure.cardGrade == CardGrade.Legendary) { le++; cardData["L"].Add(so); }
+                else if (structure.cardGrade == CardGrade.Epic) { he++; cardData["E"].Add(so); }
+                else if (structure.cardGrade == CardGrade.Rare) { re++; cardData["R"].Add(so); }
+                else if (structure.cardGrade == CardGrade.Common) { no++; cardData["C"].Add(so); }
+
+            }
+            else if (so is BaseWeaponSO weapon)
+            {
+                if (weapon.cardGrade == CardGrade.Legendary) { le++; cardData["L"].Add(so); }
+                else if (weapon.cardGrade == CardGrade.Epic) { he++; cardData["E"].Add(so); }
+                else if (weapon.cardGrade == CardGrade.Rare) { re++; cardData["R"].Add(so); }
+                else if (weapon.cardGrade == CardGrade.Common) { no++; cardData["C"].Add(so); }
+            }
+        }
+
+        float raw = Random.Range(0, 10001); // 0 ~ 9999 정수
+        float randomValue = raw / 100f;
+
+        string cardDescriptionText;
+
+        //카드 확률 등급 string 리턴
+        string grade = CardGrades(randomValue);
+
+        //나온 카드 등급만큼 랜덤 수 찾기
+        int randomCardGradeValue = Random.Range(0, cardData[grade].Count);
+
+        if (cardData[grade][randomCardGradeValue] is StructureSO structures)
+        {
+            if (StageManager.data.cardInventory.ContainsKey(structures.soNumber))
+                StageManager.data.cardInventory[structures.soNumber]++;
+            else
+            {
+                StageManager.data.cardInventory[structures.soNumber] = new();
+                StageManager.data.cardInventory[structures.soNumber]++;
+            }
+            cardDescriptionText = structures.Desciption;
+            Debug.Log(structures.soNumber);
+        }
+        else if (cardData[grade][randomCardGradeValue] is BaseWeaponSO weapons)
+        {
+            if (StageManager.data.cardInventory.ContainsKey(weapons.soNumber))
+                StageManager.data.cardInventory[weapons.soNumber]++;
+            else
+            {
+                StageManager.data.cardInventory[weapons.soNumber] = new();
+                StageManager.data.cardInventory[weapons.soNumber]++;
+            }
+            
+            cardDescriptionText = weapons.Desciption;
+            Debug.Log(weapons.soNumber);
+        }
+        else cardDescriptionText = null;
+
+        cardDrawSpecialUI.cardGrade = grade;
+        cardDrawSpecialUI.animationPlay = false;
+        cardDrawSpecialUI.cardDesciption = cardDescriptionText;
+        UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+
+        yield return new WaitUntil(() => cardDrawSpecialUI.animationPlay == true);
+
         
+        //카드 원복
+        AllResivePool(true);
+    }
+
+    private string CardGrades(float value)
+    {
+        string grades = null;
+        if (rememberGrade == CardGrade.Common.ToString())
+        {
+            if (value <= 10.0f) return "R";
+            else return "C";
+        }
+        else if (rememberGrade == CardGrade.Rare.ToString())
+        {
+            if (value <= 5f) return "E";
+            else return "R";
+        }
+        else if (rememberGrade == CardGrade.Epic.ToString())
+        {
+            if (value <= 1f) return "L";
+            else return "E";
+        }
+        else return grades;
     }
 }
