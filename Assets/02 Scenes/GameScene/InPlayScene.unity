@@ -1442,8 +1442,9 @@ MonoBehaviour:
   titleText: {fileID: 1426123612}
   descriptionText: {fileID: 722939765}
   actionButtons:
-  - {fileID: 305003760}
-  - {fileID: 795488356}
+  - {fileID: 0}
+  - {fileID: 0}
+  backgroundClosePanelButton: {fileID: 0}
 --- !u!4 &630428170
 Transform:
   m_ObjectHideFlags: 0
@@ -2058,7 +2059,7 @@ PrefabInstance:
     - target: {fileID: 932154220346713607, guid: a92b1c6607e64fb43b8f81df88f957e2,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.99
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 932154220346713607, guid: a92b1c6607e64fb43b8f81df88f957e2,
         type: 3}
