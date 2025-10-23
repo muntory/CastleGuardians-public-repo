@@ -5,6 +5,7 @@ using UnityEngine;
 public class TutorialManager : Singleton<TutorialManager>
 {
     DialoguePopupUI dialoguePopupUI;
+    Vector3 destination;
 
     private void Awake()
     {
@@ -19,7 +20,11 @@ public class TutorialManager : Singleton<TutorialManager>
             UIManager.Instance.OpenPopupUI<DialoguePopupUI>();
             dialoguePopupUI.StartTyping("대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! ");
         }
-        
+
+        if (Input.GetKeyDown(KeyCode.Alpha6))
+        {
+            UIManager.Instance.HighlightUIElement<GameplayUI>("Reincarnation_Btn");
+        }
     }
     
 
@@ -31,5 +36,11 @@ public class TutorialManager : Singleton<TutorialManager>
         }
 
         return dialoguePopupUI;
+    }
+
+    public void GuideToDestination(Vector3 dest)
+    {
+        destination = dest;
+
     }
 }

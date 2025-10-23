@@ -204,7 +204,7 @@ public class Barrack : StructureBase
             //생성위치는 나중에 배럭 크기라던지 고려해서 다시 설정해야함
             savePosition.Add(transform.position + new Vector3(spawnRangeX + (i % unitRow) * unitInterval, 0, spawnRangeY + unitIntervalRow * -(i / unitRow)));
         }
-
+        
     }
 }
 
