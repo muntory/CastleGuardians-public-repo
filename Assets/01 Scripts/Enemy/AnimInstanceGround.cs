@@ -7,7 +7,6 @@ using UnityEngine.AI;
 public class AnimInstanceGround : MonoBehaviour
 {
     [SerializeField] Animator animator;
-    [SerializeField] AIControllerBase aiController;
     [SerializeField] NavMeshAgent agent;
     [SerializeField] Transform model;
 
@@ -19,8 +18,6 @@ public class AnimInstanceGround : MonoBehaviour
             animator = GetComponentInChildren<Animator>();
         if (agent == null)
             agent = GetComponent<NavMeshAgent>();
-        if (aiController == null)
-            aiController = GetComponent<AIControllerBase>();
         if (model == null)
         {
             model = transform.GetChild(0);
