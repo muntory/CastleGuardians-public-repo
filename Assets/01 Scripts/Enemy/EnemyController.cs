@@ -68,6 +68,15 @@ public class EnemyController : CharacterStats
         
         base.Death();
 
+        if(enemyData != null) // 어차피 몹은 어드레서블 명으로 생성되서 gameObject.name으로 했습니다.
+        {
+            StageManager.Instance.AddKillCount(gameObject.name, enemyData.enemyName);
+        }
+        else if(originData != null)
+        {
+            StageManager.Instance.AddKillCount(gameObject.name, originData.name);
+        }
+
         float downTiem = 0.5f;
 
         transform.DOMoveY(transform.position.y - 0.5f, downTiem).SetEase(Ease.OutQuad);
@@ -82,6 +91,7 @@ public class EnemyController : CharacterStats
 
             OnDeathStageHandler?.Invoke(spawnWaveIndex, gameObject);
         });
+
     }
 
     public override void SetLevelStatus(int level)

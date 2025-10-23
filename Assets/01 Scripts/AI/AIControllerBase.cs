@@ -7,6 +7,7 @@ using UnityEngine.AI;
 public abstract class AIControllerBase : MonoBehaviour
 {
     [field: SerializeField] public Transform Target { get; protected set; }
+    public AnimInstanceGround animInstance;
 
     public float PlayerDetectRange;
     public float StructureDetectRange;
@@ -31,16 +32,19 @@ public abstract class AIControllerBase : MonoBehaviour
     protected ISearchStrategy searchStrategy;
 
     protected Collider[] overlaps = new Collider[10];
-    public int searchCount;
 
     public BaseWeapon weapon;
 
     public NavMeshAgent agent;
 
+
     protected virtual void Awake()
     {
         InitializeStrategy();
         agent = GetComponent<NavMeshAgent>();
+        if (animInstance == null)
+            animInstance = GetComponent<AnimInstanceGround>();
+        
     }
 
     protected virtual void OnEnable()
@@ -50,6 +54,9 @@ public abstract class AIControllerBase : MonoBehaviour
         {
             overlaps[i] = null;
         }
+
+        agent.stoppingDistance = AttackRange;
+
     }
 
     private void Start()
@@ -86,6 +93,16 @@ public abstract class AIControllerBase : MonoBehaviour
         {
             Target = searchStrategy.SearchTarget();
 
+        }
+
+        if (Target)
+        {
+            Vector3 direction = Target.position - transform.position;
+            direction.y = 0;
+
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
         }
 
 
@@ -186,23 +203,14 @@ public abstract class AIControllerBase : MonoBehaviour
 
     protected virtual bool IsAttackable()
     {
+        if (attackCoolDown > 0f) return false;
         if (Target == null) return false;
 
-        LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
-        int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);
-        searchCount = count;
-        if (count == 0) return false;
-        for(int i = 0; i < searchCount; i++)
-        {
-            if (overlaps[i].transform == Target)
-                return true;
-        }
-        return false;
+        return true;
     }
 
     protected virtual void TryAttack()
     {
-        if (attackCoolDown > 0f) return;
 /*
         LayerMask targetLayer = LayerMask.GetMask(LayerMask.LayerToName(Target.gameObject.layer));
         int count = Physics.OverlapSphereNonAlloc(transform.position, AttackRange, overlaps, targetLayer);
@@ -212,6 +220,7 @@ public abstract class AIControllerBase : MonoBehaviour
         if(weapon != null)
         {
             weapon.Attack(Target);
+            animInstance.PlayAttackAnimation();
         }
 
         Debug.Log("공격");
