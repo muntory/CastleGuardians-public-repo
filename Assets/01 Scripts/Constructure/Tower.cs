@@ -47,6 +47,7 @@ public class Tower : StructureBase
         {
             scanner.detectCollider.height = scanner.scanRange;
         }
+        currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
     }
 
     protected override void BuildEffect()
