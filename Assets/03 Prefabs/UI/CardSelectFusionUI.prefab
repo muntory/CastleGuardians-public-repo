@@ -157,6 +157,7 @@ MonoBehaviour:
   fusionButton: {fileID: 6413645694291746401}
   cardMain: {fileID: 6037453349024759215}
   cardSelect: {fileID: 8700947985600363715}
+  fusionImage: {fileID: 4426629558517548889}
 --- !u!1 &1439332779581176581
 GameObject:
   m_ObjectHideFlags: 0
