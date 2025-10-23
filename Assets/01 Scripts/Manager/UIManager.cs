@@ -1,9 +1,12 @@
+using Coffee.UIEffects;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class UIManager : Singleton<UIManager>
 {
@@ -278,5 +281,45 @@ public class UIManager : Singleton<UIManager>
 
         return ui.gameObject.activeInHierarchy;
         
+    }
+
+    public void TurnOffUIEffect<T>(string name) where T : UIBase
+    {
+        RectTransform parent = GetUI<T>().transform as RectTransform;
+        RectTransform target = FindChildByName(parent, name);
+
+        if (!target.TryGetComponent<UIEffect>(out var uiEffect)) return;
+
+        uiEffect.Clear();
+    }
+
+    public void HighlightUIElement<T>(string name) where T : UIBase
+    {
+        RectTransform parent = GetUI<T>().transform as RectTransform;
+        RectTransform target = FindChildByName(parent, name);
+
+        if (!target.TryGetComponent<UIEffect>(out var uiEffect))
+        {
+            uiEffect = target.AddComponent<UIEffect>();
+        }
+
+        uiEffect.edgeMode = EdgeMode.Shiny;
+        uiEffect.edgeWidth = 0.03f;
+
+        uiEffect.enabled = false;
+        uiEffect.enabled = true;
+    }
+
+    RectTransform FindChildByName(RectTransform parent, string name)
+    {
+        foreach (RectTransform child in parent)
+        {
+            if (child.name == name) return child;
+
+            var found = FindChildByName(child, name);
+            if (found != null) return found;
+
+        }
+        return null;
     }
 }
