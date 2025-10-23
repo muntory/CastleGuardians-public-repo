@@ -8,6 +8,12 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerAttack))]
 public class PlayerController : MonoBehaviour
 {
+    public static PlayerController Instance { get; private set; }
+
+    // 움직임 이벤트
+    public event Action OnMovementStarted;
+    public event Action OnMovementStopped;
+    
     private Vector2 TargetVelocity;
     [SerializeField] private float rotationSpeed = 10f; // 회전 속도 조절
     [SerializeField] private Transform horseTrans;
@@ -22,9 +28,20 @@ public class PlayerController : MonoBehaviour
     public event Action OnOrderEnd;
 
     public bool isDeath { get; private set; }
+    
+    private bool isMoving = false;
 
     private void Awake()
     {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject); // 중복 방지
+        }
+        
         playerAttack = GetComponent<PlayerAttack>();
         playerCollider = GetComponent<Collider>();
     }
@@ -53,15 +70,31 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         if (isDeath) return;
+        
+        bool currentlyMoving = (TargetVelocity != Vector2.zero);
+        
+        // 상태 변경 감지
+        if (currentlyMoving && !isMoving)
+        {
+            // 멈춤 -> 이동 상태로
+            OnMovementStarted?.Invoke();
+        }
+        else if (!currentlyMoving && isMoving)
+        {
+            // 이동 -> 멈춤 상태로
+            OnMovementStopped?.Invoke();
+        }
+        
+        // 현재 상태 저장
+        isMoving = currentlyMoving;
 
+
+        // 기존 이동 및 회전 로직
         Vector2 movDelta = TargetVelocity;
-
         movDelta *= Time.fixedDeltaTime * MoveSpeed;
-
         transform.position += new Vector3(movDelta.x, 0, movDelta.y);
         
-        // 이동 중일때만 회전 적용
-        if (TargetVelocity != Vector2.zero) 
+        if (currentlyMoving) // (TargetVelocity != Vector2.zero) 대신 currentlyMoving 변수 사용
         {
             float targetAngle = Mathf.Atan2(TargetVelocity.x, TargetVelocity.y) * Mathf.Rad2Deg;
             Quaternion targetRotation = Quaternion.Euler(0f, targetAngle, 0f);
