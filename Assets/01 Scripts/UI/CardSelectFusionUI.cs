@@ -13,6 +13,9 @@ public class CardSelectFusionUI : PopupUIBase
     [SerializeField] private Transform cardMain;
     [SerializeField] private Transform cardSelect;
 
+    [Header("카드 생성 위치")]
+    [SerializeField] private Image fusionImage;
+
     private int cardCount = 0;
     private string rememberGrade = null;
 
@@ -46,6 +49,9 @@ public class CardSelectFusionUI : PopupUIBase
         // 버튼에 기능 연결
         closeButton.onClick.AddListener(OnInteractionFinished);
         fusionButton.onClick.AddListener(() => FusionCard(cardCount));
+
+        //클릭 이미지 어둡게
+        fusionImage.color = new Color32(125, 125, 125, 255);
 
         ViewPlayerCard();
     }
@@ -167,7 +173,10 @@ public class CardSelectFusionUI : PopupUIBase
                 data.gradeImage.color = new Color32(125, 125, 125, 255);
         }
         cardCount++;
-
+        if (cardCount == 10)
+        {
+            fusionImage.color = new Color32(255, 255, 255, 255);
+        }
     }
 
     public void AllResivePool(bool save = false)
@@ -339,6 +348,7 @@ public class CardSelectFusionUI : PopupUIBase
         else AllResivePool(true);
 
         newCard = false;
+        fusionImage.color = new Color32(125, 125, 125, 255);
     }
 
     private string CardGrades(float value)
