@@ -44,22 +44,27 @@ public class ConstructureModel : MonoBehaviour
         }
     }
 
-    public IEnumerator HitEffect(float t)
+    public IEnumerator HitEffect(float duration, Color targetColor)
     {
         for(int i = 0; i < model.materials.Length; i++)
         {
-            model.materials[i].color = Color.white;
+            model.materials[i].color = targetColor;
         }
 
         float time = 0;
-        while(time < t)
+        while(time < duration)
         {
-            t += Time.deltaTime;
+            time += Time.deltaTime;
             for(int i = 0; i < model.materials.Length; i++)
             {
-                model.materials[i].color = Color.Lerp(Color.white, materialColors[i], time / t);
+                model.materials[i].color = Color.Lerp(targetColor, materialColors[i], time / duration);
             }
             yield return null;
+        }
+
+        for(int i = 0; i < model.materials.Length; i++)
+        {
+            model.materials[i].color = materialColors[i];
         }
     }
 }

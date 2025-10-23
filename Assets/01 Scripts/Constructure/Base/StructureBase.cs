@@ -280,7 +280,7 @@ public abstract class StructureBase : CharacterStats
         {
             StopCoroutine(modelHitCoroutine);
         }
-        modelHitCoroutine = StartCoroutine(meshRender.HitEffect(t));
+        modelHitCoroutine = StartCoroutine(meshRender.HitEffect(t, hitColor));
         yield return null;
     }
 }
