@@ -14,6 +14,7 @@ public class EnemyData : BaseStatusSO
     public string WeaponID;
 
     [Header("AI옵션")]
+    public AISearchType aiSearchType;
     public float targetDetectrange;
     public float playerFollowTime;
     public float attackDistance;
