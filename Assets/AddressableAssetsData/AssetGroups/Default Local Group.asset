@@ -191,7 +191,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5a10864b26865bd478d4fb6062b73321
-    m_Address: StructureUpgradeUI
+    m_Address: UI/Elements/StructureUpgradeUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -361,6 +361,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: af360fe984361e94d8604eff86d7ae2e
     m_Address: SO_100000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b23816aca95adc343b1fc17ed146872d
+    m_Address: UI/Elements/ConfirmCancelUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
