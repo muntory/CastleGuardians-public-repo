@@ -23,6 +23,7 @@ public class GameEndUI : PopupUIBase
     [SerializeField] private RectTransform resultPanelRect;             // 펼쳐질 패널 (예: GameResult_Panel)
     [SerializeField] private TextMeshProUGUI gameResultTxt;             // 결과 텍스트 (승리/패배)
     [SerializeField] private ButtonAnimator backButton;                 // 뒤로가기 버튼
+    [SerializeField] private Button bgBackButton;                       // 백그라운드 버튼
 
     [Header("중앙 결과 패널")]
     [SerializeField] private float unfoldDelay = 0.2f; // 펼쳐짐 시작 딜레이 (공통)

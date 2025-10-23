@@ -14,6 +14,7 @@ public class ConfirmCancelUI : PopupUIBase
     [Header("버튼")]
     [SerializeField] private ButtonAnimator confirmButton;
     [SerializeField] private ButtonAnimator backButton;
+    [SerializeField] private Button bgBackButton;
 
     [SerializeField] private TextMeshProUGUI confirmButtonText; // 확인 버튼 텍스트
     private Action onConfirm;
@@ -51,6 +52,7 @@ public class ConfirmCancelUI : PopupUIBase
 
         if (backButton != null)
             backButton.OnClickAnimationComplete.AddListener(OnBackClicked); // 'X' 버튼은 취소와 동일하게 처리
+        if (bgBackButton != null) bgBackButton.onClick.AddListener(OnBackClicked);
     }
 
     protected override void OnClose()
@@ -63,6 +65,7 @@ public class ConfirmCancelUI : PopupUIBase
 
         if (backButton != null)
             backButton.OnClickAnimationComplete.RemoveAllListeners();
+        if (bgBackButton != null) bgBackButton.onClick.RemoveAllListeners();
 
         // 콜백 초기화 (메모리 누수 방지)
         onConfirm = null;
