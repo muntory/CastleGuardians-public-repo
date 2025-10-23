@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class DataManager : Singleton<DataManager>
 {
@@ -50,6 +52,34 @@ public class DataManager : Singleton<DataManager>
             Debug.LogError($"{ID} instance is not {typeof(T).Name} Data");
             return null;
         }
+    }
+
+
+    //라벨로 가져오기
+    public void LoadSODataByLabel<T>(string label, System.Action<List<T>> onLoaded) where T : ScriptableObject
+    {
+        Addressables.LoadAssetsAsync<T>(label, null).Completed += handle =>
+        {
+            if (handle.Status == AsyncOperationStatus.Succeeded)
+            {
+                List<T> resultList = new List<T>();
+                foreach (var so in handle.Result)
+                {
+                    string id = so.name;
+                    if (!SODataDict.ContainsKey(id))
+                    {
+                        SODataDict[id] = so;
+                    }
+                    resultList.Add(so);
+                }
+                onLoaded?.Invoke(resultList);
+            }
+            else
+            {
+                Debug.LogError($"[DataManager] Failed to load assets with label: {label}");
+                onLoaded?.Invoke(null);
+            }
+        };
     }
 
     public void ReleaseSOData(int id)

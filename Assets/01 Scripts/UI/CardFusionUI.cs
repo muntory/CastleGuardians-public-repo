@@ -3,26 +3,47 @@ using UnityEngine.UI;
 
 public class CardFusionUI : PopupUIBase
 {
-
+    [Header("버튼")]
     [SerializeField] private Button closeButton;
     [SerializeField] private Button cardDrawButton;
+    [SerializeField] private Button cardFusionButton;
+    [SerializeField] private Button cardDustButton;
 
-    [Header("UI")]
+
+    [Header("UI버튼")]
     [SerializeField] private Button CardManagementPanelButton;
     [SerializeField] private Button CardDismantlePanelButton;
 
-    private void Start()
+    protected override void OnOpen()
     {
+        base.OnOpen();
+
+        // 버튼에 기능 연결
         closeButton.onClick.AddListener(OnInteractionFinished);
         cardDrawButton.onClick.AddListener(DrawCardUIButtonClicked);
         CardManagementPanelButton.onClick.AddListener(CardManagementUIButtonClicked);
         CardDismantlePanelButton.onClick.AddListener(CardDismantleUIButtonClicked);
+        cardFusionButton.onClick.AddListener(CardSelectFusionUIButtonClicked);
+        cardDustButton.onClick.AddListener(CardDustFusionUIButtonClicked);
+
     }
+    protected override void OnClose()
+    {
+        base.OnClose();
+
+        // 버튼 리스너를 제거하여 메모리 누수 방지
+        closeButton.onClick.RemoveAllListeners();
+        cardDrawButton.onClick.RemoveAllListeners();
+        CardManagementPanelButton.onClick.RemoveAllListeners();
+        CardDismantlePanelButton.onClick.RemoveAllListeners();
+        cardFusionButton.onClick.RemoveAllListeners();
+        cardDustButton.onClick.RemoveAllListeners();
+    }
+
     void OnInteractionFinished()
     {
         UIManager.Instance.CloseAllPopupUI();
     }
-
     private void DrawCardUIButtonClicked()
     {
         UIManager.Instance.OpenPopupUI<CardMenuUI>();
@@ -35,4 +56,14 @@ public class CardFusionUI : PopupUIBase
     {
         UIManager.Instance.OpenPopupUI<CardDismantleUI>();
     }
+    private void CardSelectFusionUIButtonClicked()
+    {
+        UIManager.Instance.OpenPopupUI<CardSelectFusionUI>();
+    }
+    private void CardDustFusionUIButtonClicked()
+    {
+        UIManager.Instance.OpenPopupUI<CardDustFusionUI>();
+    }
+
+
 }

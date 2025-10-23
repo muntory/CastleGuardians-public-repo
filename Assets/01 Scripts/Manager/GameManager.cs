@@ -1,10 +1,9 @@
 using Newtonsoft.Json;
-using System.Security.Cryptography;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using System.IO;
-using System;
+using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
@@ -25,7 +24,8 @@ public class GameManager : Singleton<GameManager>
 
     private void Awake()
     {
-
+        //테스트용 더미 카드 생성
+        TestData();
 
         // 인스펙터용 리스트로 복사
         SyncCardListToInspector();
@@ -57,50 +57,18 @@ public class GameManager : Singleton<GameManager>
     private void Start()
     {
         UIManager.Instance.OpenUI<GameplayUI>();
-        CardSetting();
+        
+        //so라벨화 로드
+        StartCoroutine(SODataLoad("cardSO", true));
 
         //처음 가지고 있는 카드 세팅 해야함
-        //StartCardSetting(440000);
-    }
-
-    private void CardSetting()
-    {
-        StartCoroutine(InitializeCardPools());
+        //StartCoroutine(SODataLoad("startCardSO", true));
     }
 
     private void StartCardSetting(int soNumber)
     {
         StageManager.data.cardInventory[soNumber] = new();
         StageManager.data.cardInventory[soNumber]++;
-    }
-
-    private IEnumerator InitializeCardPools()
-    {
-        yield return null;
-
-        InputSODataStructure("WallSO", 340000);
-        InputSODataStructure("BarrackSO", 330000);
-        InputSODataStructure("BarrackSO", 330001);
-        InputSODataStructure("TowerSO", 320000);
-        InputSODataStructure("GoldMiningSO", 310000);
-        InputSODataStructure("BasementSO", 300000);
-        InputSODataStructure("BasementSO", 300001);
-        InputSODataStructure("BasementSO", 300002);
-        InputSODataStructure("BasementSO", 301000);
-        InputSODataStructure("BasementSO", 302000);
-        InputSODataStructure("BasementSO", 303000);
-
-        yield return null;
-
-        // 무기
-        //            InputSODataWeapon(cardName, grade, "Bow", 560001);
-        //            InputSODataWeapon(cardName, grade, "Sword", 550002);
-
-        yield return null;
-
-        //카드 반납
-        //foreach (Transform child in cardContentParent)
-        //    ObjectPoolManager.Instance.ResivePool(child.name, child.gameObject, cardContentParent);
     }
 
     public void Update()
@@ -165,33 +133,54 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
-    //카드 데이터 집어넣고 생성 건물쪽
-    private void InputSODataStructure(string classname, int sonumber)
+    private IEnumerator SODataLoad(string label,bool addData)
     {
-        StructureSO so = classname switch
+        bool isDone = false;
+        List<ScriptableObject> loadedList = null;
+
+        DataManager.Instance.LoadSODataByLabel<ScriptableObject>(label, (list) =>
         {
-            "WallSO" => Instantiate(DataManager.Instance.GetSOData<WallSO>(sonumber)),
-            "GoldMiningSO" => Instantiate(DataManager.Instance.GetSOData<GoldMiningSO>(sonumber)),
-            "TowerSO" => Instantiate(DataManager.Instance.GetSOData<TowerSO>(sonumber)),
-            "BarrackSO" => Instantiate(DataManager.Instance.GetSOData<BarrackSO>(sonumber)),
-            "BasementSO" => Instantiate(DataManager.Instance.GetSOData<BasementSO>(sonumber)),
-            _ => null
-        };
-        so.name = so.name.Replace("(Clone)", "");
-        cardDatas.Add(so);
+            loadedList = new List<ScriptableObject>(list);
+            isDone = true;
+        });
+
+        yield return new WaitUntil(() => isDone);
+
+        
+        foreach (ScriptableObject data in loadedList)
+        {
+            if (data is StructureSO structure)
+                if (addData)
+                    cardDatas.Add(structure);
+                else
+                    StartCardSetting(structure.soNumber);
+            else if (data is BaseWeaponSO weapon)
+                if(addData)
+                    cardDatas.Add(weapon);
+                else
+                    StartCardSetting(weapon.soNumber);
+
+            yield return null; 
+        }
+
     }
 
-    private void InputSODataWeapon(string weaponname, int sonumber)
+    private void TestData()
     {
-        BaseWeaponSO so = weaponname switch
-        {
-            "Bow" => Instantiate(DataManager.Instance.GetSOData<RangedWeaponSO>(sonumber)),
-            "Sword" => Instantiate(DataManager.Instance.GetSOData<MeleeWeaponSO>(sonumber)),
-            _ => null
-        };
+        StageManager.data.cardInventory[301000] = new();
+        StageManager.data.cardInventory[302000] = new();
+        StageManager.data.cardInventory[303000] = new();
 
-        so.name = so.name.Replace("(Clone)", "");
+        StageManager.data.cardInventory[340000] = new();
+        StageManager.data.cardInventory[330001] = new();
+        StageManager.data.cardInventory[330000] = new();
 
-        cardDatas.Add(so);
+        StageManager.data.cardInventory[301000] = 10;
+        StageManager.data.cardInventory[302000] = 10;
+        StageManager.data.cardInventory[303000] = 10;
+
+        StageManager.data.cardInventory[340000] = 4;
+        StageManager.data.cardInventory[330001] = 5;
+        StageManager.data.cardInventory[330000] = 6;
     }
 }
