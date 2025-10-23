@@ -1009,12 +1009,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 807548575}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &569472040 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5429829038716261063, guid: a92b1c6607e64fb43b8f81df88f957e2,
-    type: 3}
-  m_PrefabInstance: {fileID: 864053924}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &574693749 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3073114949946216973, guid: 40429878c8c84df46b20970cf55380aa,
@@ -1510,24 +1504,19 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 6867594606406851209, guid: a92b1c6607e64fb43b8f81df88f957e2,
+    - target: {fileID: 6256948300956638641, guid: a92b1c6607e64fb43b8f81df88f957e2,
         type: 3}
-      propertyPath: model
-      value: 
-      objectReference: {fileID: 569472040}
-    - target: {fileID: 6867594606406851209, guid: a92b1c6607e64fb43b8f81df88f957e2,
-        type: 3}
-      propertyPath: hitColor.b
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6867594606406851209, guid: a92b1c6607e64fb43b8f81df88f957e2,
         type: 3}
-      propertyPath: hitColor.g
-      value: 0
+      propertyPath: hitColor.a
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6867594606406851209, guid: a92b1c6607e64fb43b8f81df88f957e2,
         type: 3}
-      propertyPath: hitColor.r
+      propertyPath: hitEffectTime
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
