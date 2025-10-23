@@ -1,10 +1,9 @@
 using Newtonsoft.Json;
-using System.Security.Cryptography;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using System.IO;
-using System;
+using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
@@ -25,21 +24,8 @@ public class GameManager : Singleton<GameManager>
 
     private void Awake()
     {
-        StageManager.data.cardInventory[301000] = new();
-        StageManager.data.cardInventory[302000] = new();
-        StageManager.data.cardInventory[303000] = new();
-
-        StageManager.data.cardInventory[340000] = new();
-        StageManager.data.cardInventory[330001] = new();
-        StageManager.data.cardInventory[330000] = new();
-
-        StageManager.data.cardInventory[301000] = 11;
-        StageManager.data.cardInventory[302000] = 12;
-        StageManager.data.cardInventory[303000] = 13;
-
-        StageManager.data.cardInventory[340000] = 4;
-        StageManager.data.cardInventory[330001] = 5;
-        StageManager.data.cardInventory[330000] = 6;
+        //테스트용 더미 카드 생성
+        TestData();
 
         // 인스펙터용 리스트로 복사
         SyncCardListToInspector();
@@ -177,5 +163,24 @@ public class GameManager : Singleton<GameManager>
             yield return null; 
         }
 
+    }
+
+    private void TestData()
+    {
+        StageManager.data.cardInventory[301000] = new();
+        StageManager.data.cardInventory[302000] = new();
+        StageManager.data.cardInventory[303000] = new();
+
+        StageManager.data.cardInventory[340000] = new();
+        StageManager.data.cardInventory[330001] = new();
+        StageManager.data.cardInventory[330000] = new();
+
+        StageManager.data.cardInventory[301000] = 10;
+        StageManager.data.cardInventory[302000] = 10;
+        StageManager.data.cardInventory[303000] = 10;
+
+        StageManager.data.cardInventory[340000] = 4;
+        StageManager.data.cardInventory[330001] = 5;
+        StageManager.data.cardInventory[330000] = 6;
     }
 }
