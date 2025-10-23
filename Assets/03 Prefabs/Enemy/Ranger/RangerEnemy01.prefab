@@ -170,8 +170,10 @@ MonoBehaviour:
     currentHealth: 0
     maxHealth: 0
     moveSpeed: 0
-  model: {fileID: 0}
+  model: {fileID: 4893689560563926360}
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
   gaugebarUI: {fileID: 0}
+  hitEffectTime: 1
   body: {fileID: 0}
   weaponTrans: {fileID: 8999155657070477748}
   spawnWaveIndex: 0
@@ -188,7 +190,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 3321604188378968943}
-  aiController: {fileID: 6878616812548384341}
   agent: {fileID: 3203763070078506142}
   model: {fileID: 0}
 --- !u!1 &5595297137754754707
@@ -316,6 +317,12 @@ PrefabInstance:
 --- !u!4 &1226464892491698663 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5974661584474250539, guid: 66f8e12e025521d459785e4c1ebb9061,
+    type: 3}
+  m_PrefabInstance: {fileID: 4895136113254337740}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &4893689560563926360 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1940527423768980, guid: 66f8e12e025521d459785e4c1ebb9061,
     type: 3}
   m_PrefabInstance: {fileID: 4895136113254337740}
   m_PrefabAsset: {fileID: 0}
