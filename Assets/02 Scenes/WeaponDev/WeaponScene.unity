@@ -719,7 +719,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 872471309}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1f2f2104e86ba74b923e5a0680878ea, type: 3}
   m_Name: 
@@ -1120,7 +1120,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 2143020167}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1f2f2104e86ba74b923e5a0680878ea, type: 3}
   m_Name: 
@@ -1138,7 +1138,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   type: 3
+  indexNumber: 0
   interactionZone: {fileID: 2143020169}
+  goldCost: 2
+  constructionTime: 3
+  timerCircle: {fileID: 0}
 --- !u!1001 &3454377863777877995
 PrefabInstance:
   m_ObjectHideFlags: 0

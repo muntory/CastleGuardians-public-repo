@@ -186,7 +186,7 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
             OnClickAnimationComplete?.Invoke(); // 기능 수행
 
             KillTween(); // 애니메이션 실행
-            currentTween = transform.DOPunchScale(punchScale, pressDuration, vibrato, elasticity)
+            currentTween = transform.DOPunchScale(punchScale, punchDuration, vibrato, elasticity)
                 .OnComplete(() => {
                 transform.localScale = originalScale;
                 });

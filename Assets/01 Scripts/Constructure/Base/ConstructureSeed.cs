@@ -22,6 +22,8 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     [SerializeField] private int goldCost = 2;
     [SerializeField] private float constructionTime = 3f;
     [SerializeField] private Image timerCircle;
+
+    private GameObject ghostObj;
     
     private void Awake()
     {
@@ -36,22 +38,52 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     {
         if (playerCollider.CompareTag("Player"))
         {
-            InteractionUI.Instance.ShowPanel(this);
+            if (InteractionUI.Instance != null)
+            {
+                InteractionUI.Instance.ShowPanel(this);
+            }
+            else
+            {
+                Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
+            }
         }
     }
-    
+
     public void PlayerExitedZone(Collider playerCollider)
     {
         if (playerCollider.CompareTag("Player"))
         {
-            InteractionUI.Instance.HidePanel();
+            if (InteractionUI.Instance != null)
+            {
+                InteractionUI.Instance.HidePanel();
+            }
+            else
+            {
+                Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
+            }
         }
     }
     
     public void StartConstruction()
     {
+        if (StageManager.Instance != null && StageManager.Instance.state == StageState.InPlay)
+        {
+            Debug.Log("스테이지 진행 중이라 건설 시작 불가.");
+            InteractionUI.Instance.HidePanel(); // UI 닫음
+            return; // 함수 실행 중단
+        }
+        
+        if (StageManager.Instance.ConsumeGold(goldCost) == false) 
+        {
+            Debug.Log($"골드가 부족합니다! ({goldCost} 필요)");
+            return;
+        }
+        
         StartCoroutine(ConstructionTimerCoroutine());
+        
         InteractionUI.Instance.HidePanel();
+        Collider col = GetComponentInChildren<Collider>();
+        if (col != null) col.enabled = false;
     }
 
     private IEnumerator ConstructionTimerCoroutine()
@@ -171,5 +203,41 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
             }
         };
         return data;
+    }
+
+    public void GhostVisible()
+    {
+        if(ghostObj == null)
+        {
+            string key = "";
+            switch (type)
+            {
+                case ConstructureType.Tower:
+                    key = "Pref_229999";
+                    break;
+                case ConstructureType.Barrack:
+                    key = "Pref_239999";
+                    break;
+                case ConstructureType.GoldMining:
+                    key = "Pref_219999";
+                    break;
+                case ConstructureType.Wall:
+                    key = "Pref_249999";
+                    break;
+            }
+            ghostObj = ResourceManager.Instance.Create<GameObject>(key, transform);
+            ghostObj.GetComponent<ConstructureModel>()?.Initialize();
+            ghostObj.transform.localScale = ghostObj.transform.localScale * 2;
+        }
+
+        ghostObj.SetActive(true);
+    }
+
+    public void GhostInvisible()
+    {
+        if (ghostObj != null)
+        {
+            ghostObj.SetActive(false);
+        }
     }
 }

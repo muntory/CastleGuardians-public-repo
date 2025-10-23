@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 17cefe0c33b178a4eadac85b75915d96
   m_currentHash:
     serializedVersion: 2
-    Hash: c8f8ee891f900fffa435b26c2539dd9f
+    Hash: 00000000000000000000000000000000
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_BundleLocalCatalog: 0
@@ -45,7 +45,9 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: 5a6486d6eff3ec140afec5f5b5248b9d, type: 2}
+  - {fileID: 11400000, guid: 78bef65ca29639d4bafe6934cd9140a7, type: 2}
   - {fileID: 11400000, guid: 54d9c084c7e432446adbd31084f82e9d, type: 2}
+  - {fileID: 11400000, guid: b5168f8f3ce10584eb79c0ad97e579e6, type: 2}
   m_BuildSettings:
     m_CompileScriptsInVirtualMode: 0
     m_CleanupStreamingAssetsAfterBuilds: 1
@@ -87,7 +89,6 @@ MonoBehaviour:
   m_LabelTable:
     m_LabelNames:
     - default
-    - cardSO
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 4adc2d2c20e957148a679f50a582a1ff, type: 2}

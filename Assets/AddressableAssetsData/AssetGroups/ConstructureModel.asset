@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: ConstructureModel
+  m_EditorClassIdentifier: 
+  m_GroupName: Constructure
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 2074f61e7c5defa479dcacb531a6d568
+  m_SerializeEntries:
+  - m_GUID: 02ecc9b8f7e958849b5fd5d0b88198c5
+    m_Address: Pref_249999
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0f81ab1610e68d04cb41e8be6a2ae741
+    m_Address: Pref_219999
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1eda8e4333ba4a14ba75fe9237887951
+    m_Address: Pref_200000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2edcde5283d756243af4ef2645c7606e
+    m_Address: Pref_210000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 745e04b9ddd46a245a3402bd33286564
+    m_Address: Pref_230000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7f6b3df0d8f445644b5d7958ffc4cda3
+    m_Address: Pref_229999
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9483335702156b741b83b5577d16a374
+    m_Address: Pref_240000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a9f80e6616f9463478b4b9079ee127a8
+    m_Address: Pref_220000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b87275ac41944914ebc9f9c831bd76f3
+    m_Address: Pref_239999
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 4efd53647d131ee4c80040b144c5c629, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 8a720438c7772274eb6ac8318a2464cd, type: 2}
+    - {fileID: 11400000, guid: dae33f9bd5531884681a863c7c6305c2, type: 2}

@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8634953071902751958
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8117838383567433097}
+  m_Layer: 0
+  m_Name: BowSocket
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8117838383567433097
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8634953071902751958}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.44, z: 0}
+  m_LocalScale: {x: 3.0000148, y: 3.0000148, z: 3.0000148}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2970074605418726397}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3178500619791824924
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -75,6 +106,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 372565560437292001, guid: ea621cf1fb994724885be8e56f080790,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8117838383567433097}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ea621cf1fb994724885be8e56f080790, type: 3}
+--- !u!4 &2970074605418726397 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 372565560437292001, guid: ea621cf1fb994724885be8e56f080790,
+    type: 3}
+  m_PrefabInstance: {fileID: 3178500619791824924}
+  m_PrefabAsset: {fileID: 0}
