@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -41,6 +39,8 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
         }
 
         OnclickAction = onclick;
+
+        img.sprite = ResourceManager.Instance.Load<Sprite>(data.cardGrade.ToString());
 
         if (isMatch) 
         {
