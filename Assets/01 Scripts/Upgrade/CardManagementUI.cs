@@ -59,8 +59,11 @@ public class CardManagementUI : PopupUIBase
     {
         if(targetSTructure != null)
         {
-            targetSTructure.TryStartUpgrade();
-            UpdateUI(targetSTructure);
+            //targetSTructure.TryStartUpgrade();
+            //UpdateUI(targetSTructure);
+            ConfirmCancelUI confirmUI = UIManager.Instance.GetUI<ConfirmCancelUI>();
+            confirmUI.Initialize("카드 업그레이드", "카드를 업그레이드 하시겠습니까?", onConfirm: () => { targetSTructure.TryStartUpgrade(); UpdateUI(targetSTructure); }, null, "진행한다");
+            UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
         }
     }
 
