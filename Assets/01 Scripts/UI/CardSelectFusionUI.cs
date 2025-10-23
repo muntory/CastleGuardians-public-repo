@@ -17,6 +17,7 @@ public class CardSelectFusionUI : PopupUIBase
     private string rememberGrade = null;
 
     private bool createPool;
+    private bool newCard;
 
     private Dictionary<string, List<ScriptableObject>> cardData = new();
     private CardDrawSpecialUI cardDrawSpecialUI;
@@ -184,9 +185,6 @@ public class CardSelectFusionUI : PopupUIBase
             cardData.cardCount.enabled = false;
             cardData.gradeImage.color = new Color32(255, 255, 255, 255);
 
-            if(StageManager.data.cardInventory.ContainsKey(cardData.soNumber))
-                Debug.Log(cardData.soNumber);
-
             if (!save) StageManager.data.cardInventory[cardData.soNumber]++;
             else
             {
@@ -279,6 +277,8 @@ public class CardSelectFusionUI : PopupUIBase
         float raw = Random.Range(0, 10001); // 0 ~ 9999 정수
         float randomValue = raw / 100f;
 
+        Debug.Log("합성 확률 : " + randomValue);
+
         string cardDescriptionText;
 
         //카드 확률 등급 string 리턴
@@ -286,6 +286,8 @@ public class CardSelectFusionUI : PopupUIBase
 
         //나온 카드 등급만큼 랜덤 수 찾기
         int randomCardGradeValue = Random.Range(0, cardData[grade].Count);
+
+        int soNumber;
 
         if (cardData[grade][randomCardGradeValue] is StructureSO structures)
         {
@@ -297,7 +299,7 @@ public class CardSelectFusionUI : PopupUIBase
                 StageManager.data.cardInventory[structures.soNumber]++;
             }
             cardDescriptionText = structures.Desciption;
-            Debug.Log(structures.soNumber);
+            soNumber = structures.soNumber;
         }
         else if (cardData[grade][randomCardGradeValue] is BaseWeaponSO weapons)
         {
@@ -307,12 +309,16 @@ public class CardSelectFusionUI : PopupUIBase
             {
                 StageManager.data.cardInventory[weapons.soNumber] = new();
                 StageManager.data.cardInventory[weapons.soNumber]++;
+                newCard = true;
             }
-            
             cardDescriptionText = weapons.Desciption;
-            Debug.Log(weapons.soNumber);
+            soNumber = weapons.soNumber;
         }
-        else cardDescriptionText = null;
+        else { cardDescriptionText = null; soNumber = 0; }
+
+
+        if (StageManager.data.cardInventory[soNumber] == 1)
+            ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
 
         cardDrawSpecialUI.cardGrade = grade;
         cardDrawSpecialUI.animationPlay = false;
@@ -323,7 +329,16 @@ public class CardSelectFusionUI : PopupUIBase
 
         
         //카드 원복
-        AllResivePool(true);
+        
+
+        if (newCard)
+        {
+            AllResivePool();
+            ViewPlayerCard();
+        }
+        else AllResivePool(true);
+
+        newCard = false;
     }
 
     private string CardGrades(float value)
