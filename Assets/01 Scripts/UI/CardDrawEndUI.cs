@@ -42,9 +42,6 @@ public class CardDrawEndUI : PopupUIBase
                 if (!ObjectPoolManager.Instance.ContainsPool($"{key}_Card", cardContentParent))
                     ObjectPoolManager.Instance.CreatePool($"{key}_Card", cardContentParent,30);
             }
-            // 풀 생성
-
-
             firstCheck = true;
         }
     }
@@ -131,6 +128,9 @@ public class CardDrawEndUI : PopupUIBase
             }
         }
 
+        float currentTimeScale = Time.timeScale;
+
+        Time.timeScale = 1.0f;
 
         for (int i = 0; i < set; i++)
         {
@@ -176,8 +176,8 @@ public class CardDrawEndUI : PopupUIBase
             
             if (grade == "L" || grade == "E")
             {
-                Debug.Log(grade);
-                
+                yield return new WaitForSeconds(0.1f);
+
                 //전설 또는 영웅일경우
                 UIManager.Instance.GetUI<CardDrawUI>().specialUI.cardGrade = grade;
                 UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay = false;
@@ -190,6 +190,8 @@ public class CardDrawEndUI : PopupUIBase
             cardCount++;
             yield return new WaitForSeconds(0.05f);
         }
+
+        Time.timeScale = currentTimeScale;
 
         InventoryInCard();
         clickCheck = true;
