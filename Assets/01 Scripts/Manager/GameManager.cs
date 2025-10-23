@@ -82,6 +82,7 @@ public class GameManager : Singleton<GameManager>
             GameLoad();
             StageManager.Instance.GetGold(0);
         }
+        
     }
 
     public void GameSave()
