@@ -10,6 +10,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private EnemyScanner scanner;
     [SerializeField] private Transform modelTrans;
     [SerializeField] private float rotationSpeed = 10f;
+    [SerializeField] AnimInstanceGround animInstance;
 
     [SerializeField] private PlayerController controller;
 
@@ -22,6 +23,11 @@ public class PlayerAttack : MonoBehaviour
         if(controller == null)
         {
             controller = GetComponent<PlayerController>();
+        }
+
+        if (animInstance == null)
+        {
+            animInstance = GetComponent<AnimInstanceGround>();
         }
     }
 
@@ -55,6 +61,7 @@ public class PlayerAttack : MonoBehaviour
         {
             if (currentWeapon != null)
             {
+                animInstance.PlayAttackAnimation();
                 isAttacking = true;
                 currentWeapon.Attack(scanner.nearestTarget);
             }

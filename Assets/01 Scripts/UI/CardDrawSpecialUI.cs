@@ -129,8 +129,12 @@ public class CardDrawSpecialUI : PopupUIBase
 
         if (cardGrade == "L")
             cardImage.sprite = ResourceManager.Instance.Load<Sprite>("Legendary");
-        else
+        else if (cardGrade == "E")
             cardImage.sprite = ResourceManager.Instance.Load<Sprite>("Epic");
+        else if (cardGrade == "R")
+            cardImage.sprite = ResourceManager.Instance.Load<Sprite>("Rare");
+        else
+            cardImage.sprite = ResourceManager.Instance.Load<Sprite>("Common");
 
         Debug.Log("카드변경");
 
