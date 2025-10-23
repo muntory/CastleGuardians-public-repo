@@ -11,7 +11,7 @@ public class CharacterStats : MonoBehaviour
 
     [SerializeField] public StatusData data;
     public Renderer model;
-    [SerializeField] Color hitColor;
+    [SerializeField] protected Color hitColor;
     public event Action<float> OnHealthChanged;
     public event Action OnDeath;
 
