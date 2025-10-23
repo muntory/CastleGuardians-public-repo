@@ -47,6 +47,7 @@ public class SettingUI : PopupUIBase
 
     [Header("기타 버튼")]
     [SerializeField] private ButtonAnimator backButton;
+    [SerializeField] private Button bgBackButton;
 
 
     protected override void OnOpen()
@@ -82,6 +83,7 @@ public class SettingUI : PopupUIBase
         if (frameRightBtn != null) frameRightBtn.OnClickAnimationComplete.AddListener(() => ChangeFrameRate(1));
 
         if (backButton != null) backButton.OnClickAnimationComplete.AddListener(OnBackButtonClicked);
+        if (bgBackButton != null) bgBackButton.onClick.AddListener(OnBackButtonClicked);
     }
 
     protected override void OnClose()
