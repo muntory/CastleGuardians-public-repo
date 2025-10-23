@@ -27,9 +27,9 @@ public class SettingUI : PopupUIBase
     [SerializeField] private Image sfxMuteIcon;
 
     [Header("진동")]
-    [SerializeField] private ButtonAnimator hapticsMuteBtn;
-    [SerializeField] private Slider hapticsSlider;
-    [SerializeField] private Image hapticsMuteIcon;
+    [SerializeField] private ButtonAnimator hapticsToggleBtn;
+    [SerializeField] private Image hapticsToggleIcon;
+    private bool isHapticsOn = true;
 
     [Header("프레임 설정")]
     [SerializeField] private ButtonAnimator frameLeftBtn;
@@ -76,8 +76,7 @@ public class SettingUI : PopupUIBase
         if (sfxMuteBtn != null) sfxMuteBtn.OnClickAnimationComplete.AddListener(ToggleSfxMute);
         if (sfxSlider != null) sfxSlider.onValueChanged.AddListener(OnSfxSliderChanged);
 
-        if (hapticsMuteBtn != null) hapticsMuteBtn.OnClickAnimationComplete.AddListener(ToggleHapticsMute);
-        if (hapticsSlider != null) hapticsSlider.onValueChanged.AddListener(OnHapticsSliderChanged);
+        if (hapticsToggleBtn != null) hapticsToggleBtn.OnClickAnimationComplete.AddListener(ToggleHaptics);
 
         if (frameLeftBtn != null) frameLeftBtn.OnClickAnimationComplete.AddListener(() => ChangeFrameRate(-1));
         if (frameRightBtn != null) frameRightBtn.OnClickAnimationComplete.AddListener(() => ChangeFrameRate(1));
@@ -110,8 +109,7 @@ public class SettingUI : PopupUIBase
         if (sfxMuteBtn != null) sfxMuteBtn.OnClickAnimationComplete.RemoveAllListeners();
         if (sfxSlider != null) sfxSlider.onValueChanged.RemoveAllListeners();
 
-        if (hapticsMuteBtn != null) hapticsMuteBtn.OnClickAnimationComplete.RemoveAllListeners();
-        if (hapticsSlider != null) hapticsSlider.onValueChanged.RemoveAllListeners();
+        if (hapticsToggleBtn != null) hapticsToggleBtn.OnClickAnimationComplete.RemoveAllListeners();
 
         if (frameLeftBtn != null) frameLeftBtn.OnClickAnimationComplete.RemoveAllListeners();
         if (frameRightBtn != null) frameRightBtn.OnClickAnimationComplete.RemoveAllListeners();
@@ -122,14 +120,14 @@ public class SettingUI : PopupUIBase
     private void InitializeSettings()
     {
         // 일단 저장 기능이 없으니 계속 On 상태로 시작하도록 설정
+        isHapticsOn = true;
         bgmSlider.value = 10;
         sfxSlider.value = 10;
-        hapticsSlider.value = 10;
         currentFrameIndex = 1; // 60프레임
 
         UpdateBgmVisuals(false);
         UpdateSfxVisuals(false);
-        UpdateHapticsVisuals(false);
+        UpdateHapticsVisuals();
         UpdateFrameRateVisual();
     }
 
@@ -164,17 +162,19 @@ public class SettingUI : PopupUIBase
     }
 
     // ----- 진동 -----
-    private void ToggleHapticsMute() => UpdateHapticsVisuals(true);
-    private void OnHapticsSliderChanged(float value) => UpdateHapticsVisuals(false);
-    private void UpdateHapticsVisuals(bool isTogglingMute)
+    // 진동 기능 메서드
+    private void ToggleHaptics()
     {
-        if (isTogglingMute)
-        {
-            hapticsSlider.value = (hapticsSlider.value > 0) ? 0 : 10;
-        }
-
-        hapticsMuteIcon.sprite = hapticsSlider.value > 0 ? hapticsOnIcon : hapticsOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
+        isHapticsOn = !isHapticsOn; // 상태 반전
+        UpdateHapticsVisuals();
         // Todo: 햅틱 기능 구현
+    }
+
+    // UI에 업데이트
+    private void UpdateHapticsVisuals()
+    {
+        if (hapticsToggleIcon != null)
+            hapticsToggleIcon.sprite = isHapticsOn ? hapticsOnIcon : hapticsOffIcon;
     }
 
     // ----- 프레임 설정 -----
