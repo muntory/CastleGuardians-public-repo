@@ -15,7 +15,7 @@ public class DynamicCameraZoom : MonoBehaviour
     [SerializeField] private float smoothTime = 0.3f;
     
     private Camera mainCamera;      
-    private float targetFOV;        // 목표 FOV 값
+    private float targetFOV;
     private float zoomVelocity;     
 
     void Start()
