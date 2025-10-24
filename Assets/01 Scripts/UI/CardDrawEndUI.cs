@@ -30,6 +30,8 @@ public class CardDrawEndUI : PopupUIBase
 
     private bool firstCheck;
 
+    private Image drawUIDarkImage;
+
     private Sequence dotSeq;
 
     public void OnEnable()
@@ -49,6 +51,9 @@ public class CardDrawEndUI : PopupUIBase
                 if (!ObjectPoolManager.Instance.ContainsPool($"{key}_Card", cardContentParent))
                     ObjectPoolManager.Instance.CreatePool($"{key}_Card", cardContentParent,30);
             }
+
+            drawUIDarkImage = UIManager.Instance.GetUI<CardDrawUI>().darkImage;
+
             firstCheck = true;
         }
     }
@@ -186,16 +191,19 @@ public class CardDrawEndUI : PopupUIBase
             if (grade == "L" || grade == "E")
             {
                 darkImage.enabled = true;
+                drawUIDarkImage.enabled = true;
                 yield return new WaitForSeconds(0.1f);
 
                 //전설 또는 영웅일경우
-                var drawUI = UIManager.Instance.GetUI<CardDrawUI>();
-                drawUI.specialUI.cardGrade = grade;
-                drawUI.specialUI.animationPlay = false;
-                drawUI.specialUI.cardDesciption = cardDecriptionText;
+                var drawUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+                drawUI.cardGrade = grade;
+                drawUI.animationPlay = false;
+                drawUI.cardDesciption = cardDecriptionText;
                 UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
                 yield return new WaitUntil(() => UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay == true);
+
+                drawUIDarkImage.enabled = false;
                 darkImage.enabled = false;
             }
 
