@@ -59,6 +59,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1698c38661ff865439f931eadbb22631
+    m_Address: Destination
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 17df570936a7bae4caa864bbba4eac64
     m_Address: Rare
     m_ReadOnly: 0
@@ -112,11 +117,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 354b6251e950209409c75ab984acf000
     m_Address: Pref_StartAura
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 357f377f24027ea48998e89bb0603838
-    m_Address: testXlsx
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -246,8 +246,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bfbc0aec17cde94a8b165856f9faf57
+    m_Address: Tutorial01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6e780aa14751f12488af0d4ab9aca614
     m_Address: StageWaveData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 759b148644cf3e54db37bed2b68d256c
+    m_Address: UI/Elements/UnmaskedPanel
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -477,6 +487,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - cardSO
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f70588a96097fa94da73e001a026f3d7
+    m_Address: UI/Elements/GameEndUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f7714b397443d334b96660a9f4facfd7
     m_Address: UI/Elements/CardDrawEndUI
