@@ -7,23 +7,64 @@ public class TutorialManager : Singleton<TutorialManager>
     DialoguePopupUI dialoguePopupUI;
     Vector3 destination;
 
-    private void Awake()
-    {
-        
-    }
+    bool isReached = false;
+    public bool doNextTutorial = false;
+    SO_TutorialData tutorialData;
+
 
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha5))
         {
-            DialoguePopupUI dialoguePopupUI = UIManager.Instance.GetUI<DialoguePopupUI>();
-            UIManager.Instance.OpenPopupUI<DialoguePopupUI>();
-            dialoguePopupUI.StartTyping("대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! 대화창 열었음! ");
+            tutorialData = ResourceManager.Instance.Load<SO_TutorialData>("Tutorial01");
+            Debug.Log($"tutorial data count : {tutorialData.Data.Count}");
+            StartTutorial(tutorialData);
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha6))
+        if (Input.GetKeyDown(KeyCode.Alpha4))
         {
-            UIManager.Instance.HighlightUIElement<GameplayUI>("Reincarnation_Btn");
+            GenerateDestination(Vector3.zero);
+        }
+    }
+
+    public void StartTutorial(SO_TutorialData tutorialData)
+    {
+        if (tutorialData == null || tutorialData.Data.Count < 1) return;
+
+        StartCoroutine(RunTutorial(tutorialData));
+    }
+
+    IEnumerator RunTutorial(SO_TutorialData tutorialData)
+    {
+        for (int i = 0; i < tutorialData.Data.Count; ++i)
+        {
+            ProcessTutorialData(tutorialData.Data[i]);
+            while (!doNextTutorial) yield return null;
+        }
+    }
+
+    void ProcessTutorialData(TutorialPageData tutorialData)
+    {
+        doNextTutorial = false;
+
+        if (tutorialData.TutorialType == TutorialType.Dialogue)
+        {
+            DialoguePopupUI dialoguePopupUI = UIManager.Instance.GetUI<DialoguePopupUI>();
+            UIManager.Instance.OpenPopupUI<DialoguePopupUI>(false);
+            dialoguePopupUI.StartTyping(tutorialData.Dialogue);
+            return;
+        }
+
+        if (tutorialData.TutorialType == TutorialType.Destination)
+        {
+            GenerateDestination(tutorialData.DestinationPosition);
+            return;
+        }
+
+        if (tutorialData.TutorialType == TutorialType.ClickUI)
+        {
+            UIManager.Instance.HighlightUIElement(tutorialData.TargetUIElementName);
+            
         }
     }
     
@@ -38,9 +79,12 @@ public class TutorialManager : Singleton<TutorialManager>
         return dialoguePopupUI;
     }
 
-    public void GuideToDestination(Vector3 dest)
+    public void GenerateDestination(Vector3 pos)
     {
-        destination = dest;
-
+        GameObject go = ResourceManager.Instance.Create<GameObject>("Destination");
+        Destination dest = go.GetComponent<Destination>();
+        dest.transform.position = pos;
+        dest.InitDestination(() => { doNextTutorial = true; }, Vector3.one * 0.3f);
+        
     }
 }
