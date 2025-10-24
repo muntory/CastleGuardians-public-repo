@@ -51,7 +51,7 @@ public class SceneLoadManager : Singleton<SceneLoadManager>
         _currentScene = scene;
         
         // 씬 로딩 시작
-        var operation = SceneManager.LoadSceneAsync(sceneType.ToString());
+        var operation = SceneManager.LoadSceneAsync(sceneType.ToString() + "Scene");
         operation.allowSceneActivation = false;
         
         // 씬 로드하면서 불러올 데이터가 있으면 로딩
