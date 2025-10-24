@@ -16,6 +16,7 @@ public class CardDrawUI : PopupUIBase
     [Header("이미지")]
     [SerializeField] private Image mainImage;
     [SerializeField] private Image drawImage;
+    public Image darkImage;
 
     private CardDrawEndUI endUI;
     public CardDrawSpecialUI specialUI;
@@ -78,7 +79,6 @@ public class CardDrawUI : PopupUIBase
     protected override void OnOpen()
     {
         base.OnOpen();
-
         //세팅
         CoinSetting();
 
