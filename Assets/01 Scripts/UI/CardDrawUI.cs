@@ -15,6 +15,7 @@ public class CardDrawUI : PopupUIBase
 
     [Header("이미지")]
     [SerializeField] private Image mainImage;
+    [SerializeField] private Image drawImage;
 
     private CardDrawEndUI endUI;
     public CardDrawSpecialUI specialUI;
@@ -26,19 +27,13 @@ public class CardDrawUI : PopupUIBase
     {
         endUI = UIManager.Instance.GetUI<CardDrawEndUI>();
         specialUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
-        
+
         endUI.CloseUI();
         specialUI.CloseUI();
     }
 
-    public void CoinSetting(bool set, int coin )
+    public void CoinSetting()
     {
-        UIManager.Instance.GetUI<CardMenuUI>().ResetViewGoldCoin();
-
-        //코인사용유무 및 드로우 횟수 가져오기
-        coinUse = set;
-        drawPoint = coin;
-
         //세팅
         string textSetting;
         string textSetting2;
@@ -46,23 +41,33 @@ public class CardDrawUI : PopupUIBase
 
         if (coinUse)
         {
+            //뽑기 코인 갯수 설정
+            int consumeCoin = drawPoint * 1;
+
             textSetting = "<color=#25FFE8>코인 뽑기</color>";
             textSetting2 = "<color=#D59434>전설</color> : 0.01% <color=#9A6BC5> 영웅</color> : 3% \n<color=#1973BE>희귀</color> : 15%  <color=#30544E>일반</color> : 81.99%";
 
             if (drawPoint >= 10)
-                getImage = ResourceManager.Instance.Load<Sprite>("Legendary");
+            getImage = ResourceManager.Instance.Load<Sprite>("Legendary"); 
             else
-                getImage = ResourceManager.Instance.Load<Sprite>("Epic");
+            getImage = ResourceManager.Instance.Load<Sprite>("Epic");
+
+            ResourceCheck(consumeCoin);
         }
         else
         {
+            //뽑기 골드 갯수 설정
+            int consumeGold = drawPoint * 100;
+
             textSetting = "<color=#FFD300>골드 뽑기</color>";
             textSetting2 = "<color=#1973BE>희귀</color> : 5%  <color=#30544E>일반</color> : 95%";
 
             if (drawPoint >= 10)
-                getImage = ResourceManager.Instance.Load<Sprite>("Rare");
+                getImage = ResourceManager.Instance.Load<Sprite>("Rare"); 
             else
                 getImage = ResourceManager.Instance.Load<Sprite>("Common");
+
+            ResourceCheck(consumeGold,false);
         }
 
         titleText.text = textSetting;
@@ -73,6 +78,9 @@ public class CardDrawUI : PopupUIBase
     protected override void OnOpen()
     {
         base.OnOpen();
+
+        //세팅
+        CoinSetting();
 
         // 버튼에 기능 연결
         exitButton.onClick.AddListener(OnContinueButtonClicked);
@@ -98,27 +106,49 @@ public class CardDrawUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    private void DrawCard(int set, bool coin = false)
+    private void DrawCard(int set, bool resources = false)
     {
-        //골드,코인 소모
-        //if (!coin && StageManager.Instance.ConsumeGold(2 * set) )
+        //코인,골드 소모
+        if (resources)
         {
-            endUI.coinUse = coin;
+            //뽑기 코인 갯수 설정
+            int consumeCoin = drawPoint * 1;
+
+            if (!StageManager.Instance.ConsumeResource(1 * set,true)) return;
+
+            endUI.coinUse = resources;
             endUI.drawPoint = set;
 
+            UIManager.Instance.GetUI<CardMenuUI>().RefreshText(true);
             UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
+
+            ResourceCheck(consumeCoin);
         }
-        //else if (coin && * StageManager.Instance.ConsumeCoin(1 * set))
+        else if (!resources)
         {
-            //endUI.coinUse = coin;
-            //endUI.drawPoint = set;
-            //UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
-        }
-        //else 
-        {
-            //코인 또는 골드가 없다
-            //그럼 UI에 표기
+            //뽑기 골드 갯수 설정
+            int consumeGold = drawPoint * 100;
+
+            if (!StageManager.Instance.ConsumeResource(100 * set)) return;
+
+            endUI.coinUse = resources;
+            endUI.drawPoint = set;
+
+            UIManager.Instance.GetUI<CardMenuUI>().RefreshText(false);
+            UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
+
+            ResourceCheck(consumeGold, false);
         }
     }
 
+    private void ResourceCheck(int item,bool coin = true)
+    {
+        int resource;
+
+        if (coin) resource = StageManager.data.Coin;
+        else resource = StageManager.data.Gold;
+
+        if (resource < item) drawImage.color = new Color32(125, 125, 125, 255);
+        else drawImage.color = new Color32(255, 255, 255, 255); 
+    }
 }

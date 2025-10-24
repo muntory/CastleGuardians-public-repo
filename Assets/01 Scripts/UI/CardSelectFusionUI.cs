@@ -144,6 +144,7 @@ public class CardSelectFusionUI : PopupUIBase
         }
         else return;
 
+        Debug.Log(StageManager.data.cardInventory[id]);
         StageManager.data.cardInventory[id]--;
         
         //풀 가져오기
@@ -388,6 +389,8 @@ public class CardSelectFusionUI : PopupUIBase
 
         if (StageManager.data.cardInventory[soNumber] == 1)
             ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
+
+        yield return new WaitForSeconds(0.1f);
 
         cardDrawSpecialUI.cardGrade = grade;
         cardDrawSpecialUI.animationPlay = false;
