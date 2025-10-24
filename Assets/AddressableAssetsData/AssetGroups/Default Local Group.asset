@@ -297,6 +297,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 941fc3696634644499a53d9dff6f5443
+    m_Address: Assets/08 SOData/Tutorial/4.card.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 97c43495f80a3244fad1301dfafbe252
     m_Address: Pref_Buff
     m_ReadOnly: 0
@@ -500,6 +505,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f9bd7fe5e50755348a8afe714ccbb227
     m_Address: GoldMining
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9ea41df8b775e444a54327208b3a692
+    m_Address: Assets/08 SOData/Tutorial/5.end.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
