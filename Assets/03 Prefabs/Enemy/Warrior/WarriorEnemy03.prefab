@@ -224,7 +224,7 @@ MonoBehaviour:
     currentHealth: 0
     maxHealth: 0
     moveSpeed: 0
-  model: {fileID: 0}
+  model: {fileID: 1833441642292099394}
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   gaugebarUI: {fileID: 0}
   hitEffectTime: 1
@@ -314,6 +314,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8e97b57d58ed3904dba4e114ab20aa72, type: 3}
+--- !u!137 &1833441642292099394 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3632207172417456324, guid: 8e97b57d58ed3904dba4e114ab20aa72,
+    type: 3}
+  m_PrefabInstance: {fileID: 3105654535568961926}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4651646983425271162 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7751952874233369852, guid: 8e97b57d58ed3904dba4e114ab20aa72,
