@@ -16,8 +16,10 @@ public class CardDrawEndUI : PopupUIBase
     [Header("카드 드로우 완료시")]
     [SerializeField] private TextMeshProUGUI endText;
 
+    [Header("미리보기 방지")]
+    [SerializeField] private Image darkImage;
+
     public List<GameObject> inventory = new List<GameObject>();
-    public Image darkPanel;
 
     private Dictionary<string, List<ScriptableObject>> cardData = new ();
 
@@ -183,6 +185,7 @@ public class CardDrawEndUI : PopupUIBase
             
             if (grade == "L" || grade == "E")
             {
+                darkImage.enabled = true;
                 yield return new WaitForSeconds(0.1f);
 
                 //전설 또는 영웅일경우
@@ -193,6 +196,7 @@ public class CardDrawEndUI : PopupUIBase
                 UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
                 yield return new WaitUntil(() => UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay == true);
+                darkImage.enabled = false;
             }
 
             cardCount++;
