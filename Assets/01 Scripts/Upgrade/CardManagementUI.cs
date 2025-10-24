@@ -19,6 +19,9 @@ public class CardManagementUI : PopupUIBase
     [SerializeField] private Button CardFusionPanelButton;
     [SerializeField] private Button CardDismantlePanelButton;
 
+    [Header("버튼 이미지")]
+    [SerializeField] private Image upgradeButtonImage;
+
     private UpgradeableObject currentObject;
 
     private StructureBase targetSTructure;
@@ -33,6 +36,7 @@ public class CardManagementUI : PopupUIBase
     public void Initialize(UpgradeableObject targetObject)
     {
         currentObject = targetObject;
+
     }
 
     void Start()
@@ -57,7 +61,7 @@ public class CardManagementUI : PopupUIBase
 
     public void TryUpgrade()
     {
-        if(targetSTructure != null)
+        if (targetSTructure != null)
         {
             //targetSTructure.TryStartUpgrade();
             //UpdateUI(targetSTructure);
@@ -128,6 +132,17 @@ public class CardManagementUI : PopupUIBase
 
 
         consumeGoldText.text = $"{targetSTructure.table.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
+
+        if (targetSTructure.IsCanUpgrade())
+        {
+            upgradeButtonImage.color = new Color32(255, 255, 255, 255);
+            upgradeButton.enabled = true;
+        }
+        else
+        {
+            upgradeButtonImage.color = new Color32(125, 125, 125, 255);
+            upgradeButton.enabled = false;
+        }
     }
 
 }
