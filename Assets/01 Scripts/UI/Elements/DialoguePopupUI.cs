@@ -71,6 +71,7 @@ public class DialoguePopupUI : PopupUIBase
         else
         {
             UIManager.Instance.ClosePopupUI();
+            TutorialManager.Instance.doNextTutorial = true;
         }
     }
 }

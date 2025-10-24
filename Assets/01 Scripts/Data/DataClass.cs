@@ -36,3 +36,13 @@ public class MonsterSpawnInfo : DataClassBase
     public List<int> checkPrevWaveIndexes;
 }
 
+public enum TutorialType
+{
+    Dialogue,
+    Destination,
+    ClickUI,
+
+}
+
+
+

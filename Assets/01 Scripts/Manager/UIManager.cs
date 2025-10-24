@@ -1,4 +1,5 @@
 using Coffee.UIEffects;
+using Coffee.UIExtensions;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -283,31 +284,48 @@ public class UIManager : Singleton<UIManager>
         
     }
 
-    public void TurnOffUIEffect<T>(string name) where T : UIBase
+    public void TurnOffUIEffect(string name)
     {
-        RectTransform parent = GetUI<T>().transform as RectTransform;
-        RectTransform target = FindChildByName(parent, name);
+        RectTransform target = FindChildByName(_uiRoot.GetChild(0).transform as RectTransform, name);
 
         if (!target.TryGetComponent<UIEffect>(out var uiEffect)) return;
 
         uiEffect.Clear();
     }
 
-    public void HighlightUIElement<T>(string name) where T : UIBase
+    public void HighlightUIElement(string name) 
     {
-        RectTransform parent = GetUI<T>().transform as RectTransform;
-        RectTransform target = FindChildByName(parent, name);
+        RectTransform target = FindChildByName(_uiRoot.GetChild(0).transform as RectTransform, name);
+        UnmaskedPanel unmaskedPanel = GetUI<UnmaskedPanel>();
+        unmaskedPanel.transform.SetParent(_uiRoot.GetChild(0).transform, false);
+        unmaskedPanel.SetTarget(target);
+        unmaskedPanel.OpenUI();
 
-        if (!target.TryGetComponent<UIEffect>(out var uiEffect))
+        //if (!target.TryGetComponent<UIEffect>(out var uiEffect))
+        //{
+        //    uiEffect = target.AddComponent<UIEffect>();
+        //}
+
+        //uiEffect.edgeMode = EdgeMode.Shiny;
+        //uiEffect.edgeWidth = 0.03f;
+
+        //uiEffect.enabled = false;
+        //uiEffect.enabled = true;
+
+        if (!target.TryGetComponent<Button>(out var button))
         {
-            uiEffect = target.AddComponent<UIEffect>();
+            button = target.AddComponent<Button>();
         }
-
-        uiEffect.edgeMode = EdgeMode.Shiny;
-        uiEffect.edgeWidth = 0.03f;
-
-        uiEffect.enabled = false;
-        uiEffect.enabled = true;
+        if (button.enabled == false)
+        {
+            button.enabled = true;
+        }
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(() =>
+        {
+            TutorialManager.Instance.doNextTutorial = true;
+            unmaskedPanel.CloseUI();
+        });
     }
 
     RectTransform FindChildByName(RectTransform parent, string name)
