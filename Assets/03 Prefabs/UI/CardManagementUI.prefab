@@ -127,6 +127,7 @@ MonoBehaviour:
   closeButton: {fileID: 846411120009864429}
   CardFusionPanelButton: {fileID: 587733688819319663}
   CardDismantlePanelButton: {fileID: 288971588344759446}
+  upgradeButtonImage: {fileID: 8892231725250516002}
 --- !u!1 &870295687574036102
 GameObject:
   m_ObjectHideFlags: 0
@@ -2209,6 +2210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panel: {fileID: 306607531093029664}
   cardImg: {fileID: 3815751784146464805}
+  cardImg2: {fileID: 0}
   cardName: {fileID: 3097541813730702837}
   cardDescription: {fileID: 1285085650729757729}
   cardDescription2: {fileID: 2999568759638471073}
