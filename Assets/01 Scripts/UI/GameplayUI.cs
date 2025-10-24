@@ -101,20 +101,20 @@ public class GameplayUI : UIBase
     private void LateUpdate()
     {
         // 팝업 UI가 열려있으면 일시정지 버튼을 숨김
-        if (UIManager.Instance.PopupStackCount > 0)
-        {
-            if (HUDGroup.gameObject.activeSelf)
-            {
-                HUDGroup.gameObject.SetActive(false);
-            }
-        }
-        else
-        {
-            if (!HUDGroup.gameObject.activeSelf)
-            {
-                HUDGroup.gameObject.SetActive(true);
-            }
-        }
+        //if (UIManager.Instance.PopupStackCount > 0)
+        //{
+        //    if (HUDGroup.gameObject.activeSelf)
+        //    {
+        //        HUDGroup.gameObject.SetActive(false);
+        //    }
+        //}
+        //else
+        //{
+        //    if (!HUDGroup.gameObject.activeSelf)
+        //    {
+        //        HUDGroup.gameObject.SetActive(true);
+        //    }
+        //}
     }
 
     // =============== 버튼 이벤트 ===============

@@ -2,17 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DialoguePopupUI : PopupUIBase
 {
     [SerializeField] TextMeshProUGUI textUI;
     [SerializeField] float typingSpeed = 0.05f;
+    [SerializeField] Button touchCatcher;
 
     Coroutine typingCoroutine;
     bool isTyping = false;
     string currentText = string.Empty;
 
     WaitForSeconds typingDelay;
+
+    private void Start()
+    {
+        touchCatcher.onClick.AddListener(OnTouch);
+    }
 
     public void StartTyping(string text)
     {
@@ -53,5 +60,18 @@ public class DialoguePopupUI : PopupUIBase
         textUI.text = currentText;
         isTyping = false;
         
+    }
+
+    void OnTouch()
+    {
+        if (isTyping)
+        {
+            SkipText();
+        }
+        else
+        {
+            UIManager.Instance.ClosePopupUI();
+            TutorialManager.Instance.doNextTutorial = true;
+        }
     }
 }
