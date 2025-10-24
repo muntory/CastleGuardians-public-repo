@@ -193,7 +193,7 @@ public abstract class StructureBase : CharacterStats
 
         if (IsCanUpgrade())
         {
-            StageManager.Instance.ConsumeGold(requireGold);
+            StageManager.Instance.ConsumeResource(requireGold);
             ConfirmUpgrade();
         }
     }

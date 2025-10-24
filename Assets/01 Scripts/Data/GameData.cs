@@ -24,6 +24,15 @@ public class GameData
     public float AddGoldDropRate;
     public float AddGoldGetRate;
 
+    public int Coin;
+    public int CollectedCoins; // 획득한 총 코인
+    public int ConsumeCoins;    // 사용한 총 코인
+
+    public int getCoinCurrentStage;
+
+    public float AddCoinDropRate;
+    public float AddCoinGetRate;
+
     public Dictionary<int, int> structureCards = new();
     public Dictionary<int, int> structureLevels = new();
     public Dictionary<int, int> cardInventory = new();

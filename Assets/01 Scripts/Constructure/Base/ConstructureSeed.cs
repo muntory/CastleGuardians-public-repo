@@ -73,7 +73,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
             return; // 함수 실행 중단
         }
         
-        if (StageManager.Instance.ConsumeGold(goldCost) == false) 
+        if (StageManager.Instance.ConsumeResource(goldCost) == false) 
         {
             Debug.Log($"골드가 부족합니다! ({goldCost} 필요)");
             return;
@@ -113,7 +113,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     }
     private void Build()
     {
-        if (StageManager.Instance.ConsumeGold(2))
+        if (StageManager.Instance.ConsumeResource(2))
         {
             BuildStructure();
         }
