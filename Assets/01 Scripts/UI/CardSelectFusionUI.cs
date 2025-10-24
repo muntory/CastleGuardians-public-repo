@@ -13,7 +13,7 @@ public class CardSelectFusionUI : PopupUIBase
     [SerializeField] private Transform cardMain;
     [SerializeField] private Transform cardSelect;
 
-    [Header("카드 생성 위치")]
+    [Header("버튼 이미지")]
     [SerializeField] private Image fusionImage;
 
     private int cardCount = 0;
