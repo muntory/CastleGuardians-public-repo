@@ -13,6 +13,9 @@ public class CardSelectFusionUI : PopupUIBase
     [SerializeField] private Transform cardMain;
     [SerializeField] private Transform cardSelect;
 
+    [Header("버튼 이미지")]
+    [SerializeField] private Image fusionImage;
+
     private int cardCount = 0;
     private string rememberGrade = null;
 
@@ -46,6 +49,9 @@ public class CardSelectFusionUI : PopupUIBase
         // 버튼에 기능 연결
         closeButton.onClick.AddListener(OnInteractionFinished);
         fusionButton.onClick.AddListener(() => FusionCard(cardCount));
+
+        //클릭 이미지 어둡게
+        fusionImage.color = new Color32(125, 125, 125, 255);
 
         ViewPlayerCard();
     }
@@ -128,9 +134,14 @@ public class CardSelectFusionUI : PopupUIBase
 
     public void OnCardSlotClicked(int id, GameObject gameObject, CardGrade cardGrade)
     {
-        
-        if (rememberGrade == null || rememberGrade == cardGrade.ToString() && cardCount < 10)
+        Debug.Log(cardGrade);
+        if (rememberGrade == null || rememberGrade == cardGrade.ToString() && cardCount < 10 && gameObject.transform.parent.name == cardSelect.name)
             rememberGrade = cardGrade.ToString()!;
+        else if (gameObject.transform.parent.name == cardMain.name)
+        {
+            OnCardBacktoSelect(id, gameObject, cardGrade);
+            return;
+        }
         else return;
 
         StageManager.data.cardInventory[id]--;
@@ -139,9 +150,10 @@ public class CardSelectFusionUI : PopupUIBase
         GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
         gameObj.name = gameObj.name.Replace("(Clone)", "");
         gameObj.GetComponent<CardData>().soNumber = id;
+        gameObj.GetComponent<CardData>().cardScriptableObject = DataManager.Instance.GetSOData<ScriptableObject>(id);
+        gameObj.GetComponent<CardData>().CardDataSet(OnCardSlotClicked);
 
         //갯수 다시 확인
-
         CardData cardData = gameObject.GetComponent<CardData>();
 
         if (StageManager.data.cardInventory[id] > 1)
@@ -167,7 +179,64 @@ public class CardSelectFusionUI : PopupUIBase
                 data.gradeImage.color = new Color32(125, 125, 125, 255);
         }
         cardCount++;
+        if (cardCount == 10)
+        {
+            fusionImage.color = new Color32(255, 255, 255, 255);
+        }
+    }
 
+    private void OnCardBacktoSelect(int id, GameObject gameObject, CardGrade cardGrade)
+    {
+        CardData cardDatas = gameObject.GetComponent<CardData>();
+
+        //키 없으면 생성 + 오브젝트풀로도 가져옮
+        if (!StageManager.data.cardInventory.ContainsKey(id))
+        {
+            StageManager.data.cardInventory[id] = new();
+            GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardSelect);
+            gameObj.name = gameObj.name.Replace("(Clone)", "");
+            gameObj.GetComponent<CardData>().soNumber = id;
+            gameObj.GetComponent<CardData>().cardScriptableObject = cardDatas.cardScriptableObject;
+            gameObj.GetComponent<CardData>().CardDataSet(OnCardSlotClicked);
+        }
+        else
+        {
+            StageManager.data.cardInventory[id]++;
+        }
+
+        //카드 보여주는란에 있는거 반납
+        ObjectPoolManager.Instance.ResivePool($"{cardGrade.ToString().Substring(0, 1)}_Card", gameObject, cardMain);
+        
+        cardCount--;
+        if (cardCount < 10)
+        {
+            fusionImage.color = new Color32(125, 125, 125, 255);
+        }
+
+
+        foreach (Transform child in cardSelect)
+        {
+            CardData data = child.GetComponent<CardData>();
+
+            //색상 변하게 다르면
+            if (child.gameObject.activeSelf)
+            {
+                if (StageManager.data.cardInventory[id] > 1 && data.soNumber.ToString() == id.ToString())
+                {
+                    data.cardCount.enabled = true;
+                    data.cardCount.text = "X" + StageManager.data.cardInventory[id].ToString();
+                }
+                else if (StageManager.data.cardInventory[id] < 1 && data.soNumber.ToString() == id.ToString()) 
+                    data.cardCount.enabled = false;
+
+                if (cardCount == 0)
+                    data.gradeImage.color = new Color32(255, 255, 255, 255);
+
+            }
+        }
+
+        if (cardCount == 0)
+            rememberGrade = null;
     }
 
     public void AllResivePool(bool save = false)
@@ -339,6 +408,7 @@ public class CardSelectFusionUI : PopupUIBase
         else AllResivePool(true);
 
         newCard = false;
+        fusionImage.color = new Color32(125, 125, 125, 255);
     }
 
     private string CardGrades(float value)

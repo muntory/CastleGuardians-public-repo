@@ -21,6 +21,8 @@ public class CardData : MonoBehaviour, IPointerClickHandler
 
     public Action<int,GameObject, CardGrade> onclickAction;
 
+    public bool cardSelect;
+
     public void OnPointerClick(PointerEventData eventData)
     {
         onclickAction?.Invoke(soNumber,gameObject, GetCardGrade());
