@@ -35,11 +35,11 @@ MonoBehaviour:
     Dialogue: 
     TargetUIElementName: Command_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
+  - TutorialType: 1
     Dialogue: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 15}
-  - TutorialType: 0
+  - TutorialType: 2
     Dialogue: 
     TargetUIElementName: Command_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}

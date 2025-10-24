@@ -35,7 +35,7 @@ MonoBehaviour:
   - TutorialType: 1
     Dialogue: 
     TargetUIElementName: 
-    DestinationPosition: {x: 4, y: 0, z: 15}
+    DestinationPosition: {x: 4, y: 0, z: 10}
   - TutorialType: 0
     Dialogue: "\uC798\uD558\uC168\uC5B4\uC694!"
     TargetUIElementName: 

@@ -30,7 +30,7 @@ MonoBehaviour:
   - TutorialType: 1
     Dialogue: 
     TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 6.3}
+    DestinationPosition: {x: -4, y: 0, z: -6}
   - TutorialType: 2
     Dialogue: 
     TargetUIElementName: Interaction_Btn
