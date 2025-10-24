@@ -140,7 +140,7 @@ public class Barrack : StructureBase
         SetLevelStatus(structureData.CurrentLevel);
 
         var newAry = new bool[barrackData.spawnCount];
-//        Array.Copy(activateSpawnIndex, newAry, activateSpawnIndex.Length);
+        Array.Copy(activateSpawnIndex, newAry, activateSpawnIndex.Length);
         activateSpawnIndex = newAry;
 
 //        BuildEffect();
@@ -178,7 +178,7 @@ public class Barrack : StructureBase
         {
             var unit = spawnUnits[i].GetComponent<BarrackUnitStatus>();
             var AI = spawnUnits[i].GetComponent<AIControllerBase>();
-            AI.agent.Warp(savePosition[unit.spawnIndex]);
+//            AI.agent.Warp(savePosition[unit.spawnIndex]);
             AI.SetTargetNull();
             unit.OnStageEnd();
         }
@@ -186,25 +186,35 @@ public class Barrack : StructureBase
     }
     private void SavePositions()
     {
-        //유닛 생성
-        //한줄 유닛 생성
-        int unitRow = 4;
-        //유닛 생성 간격
-        float unitInterval = 2f;
-        //유닛 줄간격
-        float unitIntervalRow = 2f;
+        savePosition.Clear();
 
-        //유닛 생성 위치
-        float spawnRangeX = -3f;
-        float spawnRangeY = -2f;
+        int totalCount = 100;
+        int baseUnitsPerCircle = 8;           // 첫 번째 원의 기본 유닛 수
+        float buildingRadius = 4f;            // 건물의 크기
+        float radiusStep = 1.5f;              // 원마다 반지름 증가량
 
-        //일단 위치 100까진 저장
-        for (int i = 0; i < 100; i++)
+        Vector3 center = transform.position;
+        float radius = buildingRadius;        // 최소 거리부터 시작
+        int unitIndex = 0;
+
+        while (unitIndex < totalCount)
         {
-            //생성위치는 나중에 배럭 크기라던지 고려해서 다시 설정해야함
-            savePosition.Add(transform.position + new Vector3(spawnRangeX + (i % unitRow) * unitInterval, 0, spawnRangeY + unitIntervalRow * -(i / unitRow)));
-        }
+            // 반지름에 비례해서 유닛 수 증가
+            int unitsThisCircle = Mathf.RoundToInt(baseUnitsPerCircle * (radius / buildingRadius));
 
+            for (int i = 0; i < unitsThisCircle && unitIndex < totalCount; i++)
+            {
+                float angle = i * Mathf.PI * 2f / unitsThisCircle;
+                Vector3 offset = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * radius;
+
+                Vector3 spawnPos = center + offset;
+                savePosition.Add(spawnPos);
+
+                unitIndex++;
+            }
+
+            radius += radiusStep; // 다음 원으로 이동
+        }
     }
 }
 

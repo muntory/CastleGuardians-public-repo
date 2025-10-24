@@ -187,6 +187,7 @@ public abstract class StructureBase : CharacterStats
     // 업그레이드 시도 메서드
     public void TryStartUpgrade()
     {
+
         var UpgradeTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
         var requireGold = UpgradeTable.GetUpgradeGold(structureData.CurrentLevel);
 
@@ -258,6 +259,10 @@ public abstract class StructureBase : CharacterStats
 
     public bool IsCanUpgrade()
     {
+        // 임시 제한 레벨 10까지만
+        if (structureData.CurrentLevel >= 10)
+            return false;
+
         if (table == null)
             table = DataManager.Instance.GetSOData<StructureTableSO>(399999);
         if (this is not BasementStructure)
