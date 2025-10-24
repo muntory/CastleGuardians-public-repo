@@ -90,7 +90,7 @@ public class CardDrawSpecialUI : PopupUIBase
 
     private void StartShaking()
     {
-        Debug.Log("흔들기");
+        //Debug.Log("흔들기");
         textSet.enabled = false;
         exitObject.SetActive(false);
 
@@ -135,11 +135,9 @@ public class CardDrawSpecialUI : PopupUIBase
         else
             cardImage.sprite = ResourceManager.Instance.Load<Sprite>("Common");
 
-        Debug.Log("카드변경");
+        //Debug.Log("카드변경");
 
         yield return new WaitForSeconds(0.3f);
-
-        Debug.Log(cardDesciption);
 
         animator.enabled = false;
         textSet.enabled = true;
