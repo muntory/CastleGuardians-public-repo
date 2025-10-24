@@ -370,7 +370,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b3081da7c20da0540978470a8757521c
-    m_Address: Assets/03 Prefabs/UI/TitleUI.prefab
+    m_Address: UI/Elements/TitleUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
