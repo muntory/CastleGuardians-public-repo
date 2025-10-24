@@ -1,9 +1,13 @@
+using Coffee.UIEffects;
+using Coffee.UIExtensions;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class UIManager : Singleton<UIManager>
 {
@@ -278,5 +282,62 @@ public class UIManager : Singleton<UIManager>
 
         return ui.gameObject.activeInHierarchy;
         
+    }
+
+    public void TurnOffUIEffect(string name)
+    {
+        RectTransform target = FindChildByName(_uiRoot.GetChild(0).transform as RectTransform, name);
+
+        if (!target.TryGetComponent<UIEffect>(out var uiEffect)) return;
+
+        uiEffect.Clear();
+    }
+
+    public void HighlightUIElement(string name) 
+    {
+        RectTransform target = FindChildByName(_uiRoot.GetChild(0).transform as RectTransform, name);
+        UnmaskedPanel unmaskedPanel = GetUI<UnmaskedPanel>();
+        unmaskedPanel.transform.SetParent(_uiRoot.GetChild(0).transform, false);
+        unmaskedPanel.SetTarget(target);
+        unmaskedPanel.OpenUI();
+
+        //if (!target.TryGetComponent<UIEffect>(out var uiEffect))
+        //{
+        //    uiEffect = target.AddComponent<UIEffect>();
+        //}
+
+        //uiEffect.edgeMode = EdgeMode.Shiny;
+        //uiEffect.edgeWidth = 0.03f;
+
+        //uiEffect.enabled = false;
+        //uiEffect.enabled = true;
+
+        if (!target.TryGetComponent<Button>(out var button))
+        {
+            button = target.AddComponent<Button>();
+        }
+        if (button.enabled == false)
+        {
+            button.enabled = true;
+        }
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(() =>
+        {
+            TutorialManager.Instance.doNextTutorial = true;
+            unmaskedPanel.CloseUI();
+        });
+    }
+
+    RectTransform FindChildByName(RectTransform parent, string name)
+    {
+        foreach (RectTransform child in parent)
+        {
+            if (child.name == name) return child;
+
+            var found = FindChildByName(child, name);
+            if (found != null) return found;
+
+        }
+        return null;
     }
 }
