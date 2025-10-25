@@ -465,7 +465,9 @@ MonoBehaviour:
     maxHealth: 0
     moveSpeed: 0
   model: {fileID: 0}
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
   gaugebarUI: {fileID: 0}
+  hitEffectTime: 1
   structureData:
     CurrentLevel: 0
   statData: {fileID: 0}

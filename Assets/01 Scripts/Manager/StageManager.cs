@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Text;
 using UnityEngine;
 
@@ -21,6 +22,7 @@ public class StageManager : Singleton<StageManager>
     public StageState state = StageState.Ready;
 
     public event Action<int> OnGoldChanged;
+    public event Action<int> OnCoinChanged;
 
     private class EnemyKillData
     {
@@ -90,7 +92,7 @@ public class StageManager : Singleton<StageManager>
     private void FailCallback()
     {
         state = StageState.Ready;
-        ConsumeGold(data.getGoldCurrentStage);
+        ConsumeResource(data.getGoldCurrentStage);
     }
 
     public void NextStage()
@@ -103,27 +105,56 @@ public class StageManager : Singleton<StageManager>
         stageStartTime = Time.time;
     }
 
-    public void GetGold(int amount)
+    public void GetGold(int amount, bool coin = false)
     {
-        int getGold = (int)(amount * (1 + data.AddGoldGetRate));
-        Debug.Log($"{data.AddGoldGetRate} {getGold}");
-        data.Gold += getGold;
-        data.CollectedGolds += getGold;
+        int getResource;
 
-        OnGoldChanged?.Invoke(data.Gold);
-        data.getGoldCurrentStage += getGold;
+        if (coin)
+        {
+            getResource = (int)(amount * (1 + data.AddCoinGetRate));
+            Debug.Log($"{data.AddCoinGetRate} {getResource}");
+            data.Coin += getResource;
+            data.CollectedCoins += getResource;
+
+            OnCoinChanged?.Invoke(data.Coin);
+            data.getCoinCurrentStage += getResource;
+        }
+        else
+        {
+            getResource = (int)(amount * (1 + data.AddGoldGetRate));
+            Debug.Log($"{data.AddGoldGetRate} {getResource}");
+            data.Gold += getResource;
+            data.CollectedGolds += getResource;
+
+            OnGoldChanged?.Invoke(data.Gold);
+            data.getGoldCurrentStage += getResource;
+        }
     }
 
-    public bool ConsumeGold(int amount)
+    public bool ConsumeResource(int amount,bool coin = false)
     {
-        if (data.Gold < amount) return false;
+        if (coin)
+        {
+            if (data.Coin < amount) return false;
 
-        data.Gold -= amount;
-        data.ConsumeGolds += amount;
+            data.Coin -= amount;
+            data.ConsumeCoins += amount;
 
-        OnGoldChanged?.Invoke(data.Gold);
+            OnCoinChanged?.Invoke(data.Coin);
 
-        return true;
+            return true;
+        }
+        else
+        {
+            if (data.Gold < amount) return false;
+
+            data.Gold -= amount;
+            data.ConsumeGolds += amount;
+
+            OnGoldChanged?.Invoke(data.Gold);
+
+            return true;
+        }
     }
 
     private static bool isActiveStageEndHandle = false;

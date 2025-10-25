@@ -221,6 +221,7 @@ MonoBehaviour:
   lockImage: {fileID: 280147470352401602}
   cardCount: {fileID: 6304425655705338903}
   textDescription: {fileID: 8929068403372291194}
+  cardSelect: 0
 --- !u!114 &6059202326369055083
 MonoBehaviour:
   m_ObjectHideFlags: 0

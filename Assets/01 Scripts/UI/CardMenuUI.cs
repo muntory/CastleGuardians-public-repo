@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,14 +19,12 @@ public class CardMenuUI : PopupUIBase
     [SerializeField] private TextMeshProUGUI goldText; 
     [SerializeField] private TextMeshProUGUI coinText;
 
-    private void OnEnable()
+    private CardDrawUI drawUI;
+
+    private void Start()
     {
-        goldText.text = StageManager.data.Gold.ToString();
-        //코?인
-        //coinText.text = StageManager.data.;
+        drawUI = UIManager.Instance.GetUI<CardDrawUI>();
     }
-
-
 
     protected override void OnOpen()
     {
@@ -42,12 +41,15 @@ public class CardMenuUI : PopupUIBase
         coinButton.onClick.AddListener(() => OnButtonClicked(1,true));
         coinButton2.onClick.AddListener(() => OnButtonClicked(10,true));
 
+        RefreshText(true);
+        RefreshText(false);
     }
 
     private void OnButtonClicked(int set,bool coin = false)
     {
-            UIManager.Instance.GetUI<CardDrawUI>().CoinSetting(coin, set);
-            UIManager.Instance.OpenPopupUI<CardDrawUI>();
+        drawUI.coinUse = coin;
+        drawUI.drawPoint = set;
+        UIManager.Instance.OpenPopupUI<CardDrawUI>();
     }
 
     protected override void OnClose()
@@ -68,11 +70,9 @@ public class CardMenuUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    public void ResetViewGoldCoin()
+    public void RefreshText(bool coinUse)
     {
-        goldText.text = StageManager.data.Gold.ToString();
-        //코?인
-        //coinText.text = StageManager.data.;
+        if (!coinUse) goldText.text = StageManager.data.Gold.ToString();
+        else coinText.text = StageManager.data.Coin.ToString() ;
     }
-
 }

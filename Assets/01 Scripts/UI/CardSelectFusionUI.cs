@@ -13,8 +13,9 @@ public class CardSelectFusionUI : PopupUIBase
     [SerializeField] private Transform cardMain;
     [SerializeField] private Transform cardSelect;
 
-    [Header("버튼 이미지")]
+    [Header("이미지")]
     [SerializeField] private Image fusionImage;
+    [SerializeField] private Image shadowImage;
 
     private int cardCount = 0;
     private string rememberGrade = null;
@@ -84,6 +85,7 @@ public class CardSelectFusionUI : PopupUIBase
             string textDecription;
             string cardGrade;
 
+
             StructureSO stSO = null;
             BaseWeaponSO baSO = null;
 
@@ -134,7 +136,7 @@ public class CardSelectFusionUI : PopupUIBase
 
     public void OnCardSlotClicked(int id, GameObject gameObject, CardGrade cardGrade)
     {
-        Debug.Log(cardGrade);
+        //Debug.Log(cardGrade);
         if (rememberGrade == null || rememberGrade == cardGrade.ToString() && cardCount < 10 && gameObject.transform.parent.name == cardSelect.name)
             rememberGrade = cardGrade.ToString()!;
         else if (gameObject.transform.parent.name == cardMain.name)
@@ -148,14 +150,14 @@ public class CardSelectFusionUI : PopupUIBase
         
         //풀 가져오기
         GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
+        CardData cardData = gameObj.GetComponent<CardData>();
         gameObj.name = gameObj.name.Replace("(Clone)", "");
-        gameObj.GetComponent<CardData>().soNumber = id;
-        gameObj.GetComponent<CardData>().cardScriptableObject = DataManager.Instance.GetSOData<ScriptableObject>(id);
-        gameObj.GetComponent<CardData>().CardDataSet(OnCardSlotClicked);
+        cardData.soNumber = id;
+        cardData.cardScriptableObject = gameObject.GetComponent<CardData>().cardScriptableObject;
+        cardData.CardDataSet(OnCardSlotClicked);
 
         //갯수 다시 확인
-        CardData cardData = gameObject.GetComponent<CardData>();
-
+        cardData = gameObject.GetComponent<CardData>();
         if (StageManager.data.cardInventory[id] > 1)
         {
             cardData.cardCount.enabled = true;
@@ -189,30 +191,29 @@ public class CardSelectFusionUI : PopupUIBase
     {
         CardData cardDatas = gameObject.GetComponent<CardData>();
 
-        //키 없으면 생성 + 오브젝트풀로도 가져옮
+        //키 없으면 생성
         if (!StageManager.data.cardInventory.ContainsKey(id))
-        {
             StageManager.data.cardInventory[id] = new();
+
+        StageManager.data.cardInventory[id]++;
+
+        //다시 반환했을때 1개일경우 선택창에 생성
+        if (StageManager.data.cardInventory[id] == 1)
+        {
             GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardSelect);
             gameObj.name = gameObj.name.Replace("(Clone)", "");
-            gameObj.GetComponent<CardData>().soNumber = id;
-            gameObj.GetComponent<CardData>().cardScriptableObject = cardDatas.cardScriptableObject;
-            gameObj.GetComponent<CardData>().CardDataSet(OnCardSlotClicked);
+            CardData gamObjCardData = gameObj.GetComponent<CardData>();
+            gamObjCardData.soNumber = id;
+            gamObjCardData.cardScriptableObject = cardDatas.cardScriptableObject;
+            gamObjCardData.CardDataSet(OnCardSlotClicked);
         }
-        else
-        {
-            StageManager.data.cardInventory[id]++;
-        }
-
+        
         //카드 보여주는란에 있는거 반납
         ObjectPoolManager.Instance.ResivePool($"{cardGrade.ToString().Substring(0, 1)}_Card", gameObject, cardMain);
         
         cardCount--;
-        if (cardCount < 10)
-        {
-            fusionImage.color = new Color32(125, 125, 125, 255);
-        }
-
+        
+        fusionImage.color = new Color32(125, 125, 125, 255);
 
         foreach (Transform child in cardSelect)
         {
@@ -346,7 +347,7 @@ public class CardSelectFusionUI : PopupUIBase
         float raw = Random.Range(0, 10001); // 0 ~ 9999 정수
         float randomValue = raw / 100f;
 
-        Debug.Log("합성 확률 : " + randomValue);
+        //Debug.Log("합성 확률 : " + randomValue);
 
         string cardDescriptionText;
 
@@ -387,8 +388,20 @@ public class CardSelectFusionUI : PopupUIBase
 
 
         if (StageManager.data.cardInventory[soNumber] == 1)
-            ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
+        {
+           GameObject gamObj = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
+            CardData gamObjCardData = gamObj.GetComponent<CardData>();
 
+            gamObj.name = gamObj.name.Replace("(Clone)", "");
+            gamObjCardData.soNumber = soNumber;
+            gamObjCardData.cardScriptableObject = cardData[grade][randomCardGradeValue];
+            gamObjCardData.CardDataSet(OnCardSlotClicked);
+        }
+
+        shadowImage.enabled = true;
+        
+        yield return new WaitForSeconds(0.1f);
+        
         cardDrawSpecialUI.cardGrade = grade;
         cardDrawSpecialUI.animationPlay = false;
         cardDrawSpecialUI.cardDesciption = cardDescriptionText;
@@ -396,9 +409,9 @@ public class CardSelectFusionUI : PopupUIBase
 
         yield return new WaitUntil(() => cardDrawSpecialUI.animationPlay == true);
 
-        
+        shadowImage.enabled = false;
         //카드 원복
-        
+
 
         if (newCard)
         {

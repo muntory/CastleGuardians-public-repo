@@ -1,7 +1,8 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class CardDrawEndUI : PopupUIBase
@@ -12,8 +13,13 @@ public class CardDrawEndUI : PopupUIBase
     [Header("카드 스크롤 그룹")]
     [SerializeField] private Transform cardContentParent; // 카드가 생성될 부모 Transform 
 
+    [Header("카드 드로우 완료시")]
+    [SerializeField] private TextMeshProUGUI endText;
+
+    [Header("미리보기 방지")]
+    [SerializeField] private Image darkImage;
+
     public List<GameObject> inventory = new List<GameObject>();
-    public Image darkPanel;
 
     private Dictionary<string, List<ScriptableObject>> cardData = new ();
 
@@ -24,13 +30,16 @@ public class CardDrawEndUI : PopupUIBase
 
     private bool firstCheck;
 
+    private Image drawUIDarkImage;
 
+    private Sequence dotSeq;
 
     public void OnEnable()
     {
         if (firstCheck)
         {
             clickCheck = false;
+            endText.enabled = false;
             StartCoroutine(CardDraw(drawPoint));
         }
         else
@@ -42,6 +51,9 @@ public class CardDrawEndUI : PopupUIBase
                 if (!ObjectPoolManager.Instance.ContainsPool($"{key}_Card", cardContentParent))
                     ObjectPoolManager.Instance.CreatePool($"{key}_Card", cardContentParent,30);
             }
+
+            drawUIDarkImage = UIManager.Instance.GetUI<CardDrawUI>().darkImage;
+
             firstCheck = true;
         }
     }
@@ -61,7 +73,9 @@ public class CardDrawEndUI : PopupUIBase
 
         base.OnClose();
         // 버튼 리스너를 제거하여 메모리 누수 방지
-            exitButton.onClick.RemoveAllListeners();
+        exitButton.onClick.RemoveAllListeners();
+        dotSeq.Kill(); // 시퀀스 중단
+        endText.DOFade(125f / 255f, 0.2f); // 빠르게 원상복귀
     }
 
     private void OnContinueButtonClicked()
@@ -140,7 +154,7 @@ public class CardDrawEndUI : PopupUIBase
             float raw = Random.Range(0, 10001); // 0 ~ 9999 정수
             float randomValue = raw / 100f;
 
-            Debug.Log($"확률 : {randomValue}");
+            //Debug.Log($"확률 : {randomValue}");
 
             //카드 확률 등급 string 리턴
             string grade = CardGrades(randomValue, coinUse);
@@ -176,15 +190,21 @@ public class CardDrawEndUI : PopupUIBase
             
             if (grade == "L" || grade == "E")
             {
-                yield return new WaitForSeconds(0.05f);
+                darkImage.enabled = true;
+                drawUIDarkImage.enabled = true;
+                yield return new WaitForSeconds(0.1f);
 
                 //전설 또는 영웅일경우
-                UIManager.Instance.GetUI<CardDrawUI>().specialUI.cardGrade = grade;
-                UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay = false;
-                UIManager.Instance.GetUI<CardDrawUI>().specialUI.cardDesciption = cardDecriptionText;
+                var drawUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+                drawUI.cardGrade = grade;
+                drawUI.animationPlay = false;
+                drawUI.cardDesciption = cardDecriptionText;
                 UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
                 yield return new WaitUntil(() => UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay == true);
+
+                drawUIDarkImage.enabled = false;
+                darkImage.enabled = false;
             }
 
             cardCount++;
@@ -195,8 +215,13 @@ public class CardDrawEndUI : PopupUIBase
 
         InventoryInCard();
         clickCheck = true;
+        endText.enabled = true;
 
-        
+        dotSeq = DOTween.Sequence();
+
+        dotSeq.Append(endText.DOFade(0f, 1.5f).SetEase(Ease.OutSine))
+           .Append(endText.DOFade(125f / 255f, 0.5f).SetEase(Ease.InSine))
+           .SetLoops(-1, LoopType.Restart);
     }
 
     private string CardGrades(float value, bool iscoins)

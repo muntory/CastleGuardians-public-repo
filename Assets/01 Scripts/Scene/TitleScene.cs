@@ -4,30 +4,22 @@ using UnityEngine;
 
 public class TitleScene : SceneBase
 {
+    public override void SceneLoading()
+    {
+        // Todo: UIManager로 타이틀 UI 불러오기
+        UIManager.Instance.GetUI<TitleUI>();
+        // Todo: 배경음악? 로드
+    }
+
     public override void OnSceneEnter()
     {
-        throw new System.NotImplementedException();
+        // Todo: 타이틀 UI 열기
+        UIManager.Instance.OpenUI<TitleUI>();
+        // Todo: 배경음악 재생
     }
 
     public override void OnSceneExit()
     {
-        throw new System.NotImplementedException();
-    }
-
-    public override void SceneLoading()
-    {
-        throw new System.NotImplementedException();
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        // Todo: 배경음악 정지
     }
 }

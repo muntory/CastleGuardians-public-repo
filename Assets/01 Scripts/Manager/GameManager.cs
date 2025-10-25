@@ -26,6 +26,7 @@ public class GameManager : Singleton<GameManager>
     {
         //테스트용 더미 카드 생성
         TestData();
+        
 
         // 인스펙터용 리스트로 복사
         SyncCardListToInspector();
@@ -180,8 +181,10 @@ public class GameManager : Singleton<GameManager>
         StageManager.data.cardInventory[302000] = 10;
         StageManager.data.cardInventory[303000] = 10;
 
-        StageManager.data.cardInventory[340000] = 4;
-        StageManager.data.cardInventory[330001] = 5;
-        StageManager.data.cardInventory[330000] = 6;
+        StageManager.data.cardInventory[340000] = 24;
+        StageManager.data.cardInventory[330001] = 35;
+        StageManager.data.cardInventory[330000] = 26;
+
+        StageManager.Instance.GetGold(1000,true);
     }
 }
