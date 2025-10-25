@@ -1,7 +1,10 @@
+using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.SceneManagement;
 
 
@@ -12,7 +15,10 @@ public class SceneLoadManager : Singleton<SceneLoadManager>
     private SceneBase _currentScene;
     
     Coroutine _loadingCoroutine;
-    
+
+    private const string LOADING_UI_PREFAB_KEY = "LoadingUI";
+    private GameObject loadingUIPrefab;
+
     private void Awake()
     {
         // 씬 클래스와 enum 매핑
@@ -21,7 +27,7 @@ public class SceneLoadManager : Singleton<SceneLoadManager>
         _scenes.Add(SceneType.InPlay, new InPlayScene());
     }
 
-    public void LoadScene(SceneType sceneType)
+    public void LoadScene(SceneType sceneType, bool withUI = false)
     {
         // 진행중인 씬 로딩이 있으면 정지
         if (_loadingCoroutine != null) StopCoroutine(_loadingCoroutine);
@@ -36,11 +42,61 @@ public class SceneLoadManager : Singleton<SceneLoadManager>
         // 로드할 씬이 현재 씬과 같은지 확인
         if (_currentScene == scene) return;
         
-        _loadingCoroutine = StartCoroutine(LoadSceneProcess(sceneType));
+        _loadingCoroutine = StartCoroutine(LoadSceneProcess(sceneType, withUI));
     }
 
-    IEnumerator LoadSceneProcess(SceneType sceneType)
+    IEnumerator LoadSceneProcess(SceneType sceneType, bool withUI)
     {
+        LoadingUIManager loadingUI = null;
+        float minLoadingTime = 0f;
+        float closeAnimCompleteTime = 0f;
+        bool isCloseAnimDone = false;
+
+        if (withUI)
+        {
+            // 프리팹 로드
+            if (loadingUIPrefab == null)
+            {
+                var handle = Addressables.LoadAssetAsync<GameObject>(LOADING_UI_PREFAB_KEY);
+                yield return handle;
+
+                if (handle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    loadingUIPrefab = handle.Result;
+                }
+                else
+                {
+                    Addressables.Release(handle); // 실패 시 핸들 해제
+                    withUI = false; // UI 플래그 강제 해제
+                }
+            }
+
+            // 프리팹 생성 및 Show 호출
+            if (withUI && loadingUIPrefab != null)
+            {
+                GameObject uiInstance = Instantiate(loadingUIPrefab);
+                loadingUI = uiInstance.GetComponent<LoadingUIManager>();
+
+                if (loadingUI != null)
+                {
+                    loadingUI.Show(() => {
+                        isCloseAnimDone = true;
+                    });
+                }
+                else
+                {
+                    Destroy(uiInstance); // 잘못된 인스턴스 파괴
+                    withUI = false;
+                }
+            }
+
+            // 닫기 애니메이션 완료 대기
+            if (withUI)
+            {
+                yield return new WaitUntil(() => isCloseAnimDone);
+            }
+        }
+
         // 씬 타입에 따른 씬 오브젝트
         // 기존 씬이 있다면 종료 콜백 실행
         var scene = _scenes[sceneType];
@@ -49,31 +105,72 @@ public class SceneLoadManager : Singleton<SceneLoadManager>
         // 이전 씬과 현재 씬의 기록을 전환
         _prevScene = _currentScene;
         _currentScene = scene;
-        
-        // 씬 로딩 시작
-        var operation = SceneManager.LoadSceneAsync(sceneType.ToString() + "Scene");
-        operation.allowSceneActivation = false;
-        
+
         // 씬 로드하면서 불러올 데이터가 있으면 로딩
         // API 및 어드레서블등의 비동기 사용을 안하고 있어서 예제에서는 불필요
         _currentScene.SceneLoading();
-        
+
+        // 씬 로딩 시작
+        var operation = SceneManager.LoadSceneAsync(sceneType.ToString() + "Scene");
+        operation.allowSceneActivation = false;
+
         // operation.allowSceneActivation 가 false 일떄는 0.9 까지만 진행됨
-        while (operation.progress < 0.9f)
-            yield return null;
-            
+        //while (operation.progress < 0.9f)
+        //    yield return null;
+
         // 씬 전환 허가
-        operation.allowSceneActivation = true;
-        
+        //operation.allowSceneActivation = true;
+
         // 씬 전환 완료 기다리기
-        while (!operation.isDone)
-            yield return null;
+        //while (!operation.isDone)
+        //    yield return null;
 
         // 한프레임 전환 대기
         // (씬의 있는 오브젝트 - OnEnable / Awake / Start 등 초기화 대기) 
-        yield return null;
-        
+        //yield return null;
+
         // 로딩된 씬의 진입 콜백 실행
+        //_currentScene.OnSceneEnter();
+        //_loadingCoroutine = null;
+
+        // -- 정진규 -- 수정
+        // 90% 까지 대기
+        while (operation.progress < 0.9f)
+        {
+            yield return null;
+        }
+
+        // 최소 로딩 시간 대기
+        if (withUI)
+        {
+            while (Time.realtimeSinceStartup < loadingUI.CloseAnimCompleteTime + loadingUI.MinLoadingTime)
+            {
+                yield return null;
+            }
+        }
+
+        // 씬 활성화 이후 로딩 UI 애니메이션 호출
+        Sequence openAnimSequence = null;
+        if(withUI && loadingUI != null)
+        {
+            openAnimSequence = loadingUI.Animator.PlayOpenAnimation(null);
+        }
+            
+        // 씬 활성화 시작
+        operation.allowSceneActivation = true;
+
+        if(withUI && loadingUI != null)
+        {
+            loadingUI.StartCoroutine(loadingUI.HideAndDestroy(openAnimSequence));
+        }
+
+        // 씬 활성화 완료 대기
+        while (!operation.isDone)
+            yield return null;
+
+        // 씬 진입 처리
+        yield return null;
+
         _currentScene.OnSceneEnter();
         _loadingCoroutine = null;
     }
