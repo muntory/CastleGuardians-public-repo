@@ -19,6 +19,9 @@ public class CardDrawEndUI : PopupUIBase
     [Header("미리보기 방지")]
     [SerializeField] private Image darkImage;
 
+    [Header("미리보기 방지")]
+    [SerializeField] private Animator wordAnimation;
+
     public List<GameObject> inventory = new List<GameObject>();
 
     private Dictionary<string, List<ScriptableObject>> cardData = new ();
@@ -31,8 +34,6 @@ public class CardDrawEndUI : PopupUIBase
     private bool firstCheck;
 
     private Image drawUIDarkImage;
-
-    private Sequence dotSeq;
 
     public void OnEnable()
     {
@@ -55,6 +56,7 @@ public class CardDrawEndUI : PopupUIBase
             drawUIDarkImage = UIManager.Instance.GetUI<CardDrawUI>().darkImage;
 
             firstCheck = true;
+            wordAnimation.enabled = false;
         }
     }
 
@@ -74,8 +76,8 @@ public class CardDrawEndUI : PopupUIBase
         base.OnClose();
         // 버튼 리스너를 제거하여 메모리 누수 방지
         exitButton.onClick.RemoveAllListeners();
-        dotSeq.Kill(); // 시퀀스 중단
         endText.DOFade(125f / 255f, 0.2f); // 빠르게 원상복귀
+        wordAnimation.enabled = false;
     }
 
     private void OnContinueButtonClicked()
@@ -216,12 +218,7 @@ public class CardDrawEndUI : PopupUIBase
         InventoryInCard();
         clickCheck = true;
         endText.enabled = true;
-
-        dotSeq = DOTween.Sequence();
-
-        dotSeq.Append(endText.DOFade(0f, 1.5f).SetEase(Ease.OutSine))
-           .Append(endText.DOFade(125f / 255f, 0.5f).SetEase(Ease.InSine))
-           .SetLoops(-1, LoopType.Restart);
+        wordAnimation.enabled = true;
     }
 
     private string CardGrades(float value, bool iscoins)
