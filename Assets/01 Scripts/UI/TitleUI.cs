@@ -5,6 +5,11 @@ using UnityEngine.UI;
 using DG.Tweening;
 using TMPro;
 
+public static class LoadingData
+{
+    //다음에 로드할 목표 SceneType
+    public static SceneType TargetSceneToLoad;
+}
 public class TitleUI : UIBase
 {
     [Header("UI 요소")]
@@ -24,6 +29,7 @@ public class TitleUI : UIBase
 
         if(backgroundButton != null )
         {
+            backgroundButton.interactable = true;
             backgroundButton.onClick.RemoveAllListeners();
             backgroundButton.onClick.AddListener(StartGame);
         }
@@ -46,7 +52,7 @@ public class TitleUI : UIBase
         if (tapText == null) return;
         StopBreathingAnimation(); // 방어코드
 
-        tapText.transform.localEulerAngles = Vector3.one;
+        tapText.transform.localScale = Vector3.one;
         breatheSequence = DOTween.Sequence();
         breatheSequence.Append(tapText.transform.DOScale(breatheScale, breatheDuration / 2).SetEase(Ease.OutQuad));
         breatheSequence.Append(tapText.transform.DOScale(1f, breatheDuration / 2).SetEase(Ease.InQuad));
@@ -73,6 +79,8 @@ public class TitleUI : UIBase
             backgroundButton.interactable = false;
         }
 
-        SceneLoadManager.Instance.LoadScene(SceneType.InPlay);
+        LoadingData.TargetSceneToLoad = SceneType.InPlay;
+
+        LoadingUIManager.LoadSceneWithLoading(SceneType.InPlay);
     }
 }
