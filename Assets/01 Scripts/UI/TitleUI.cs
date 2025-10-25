@@ -81,6 +81,7 @@ public class TitleUI : UIBase
 
         LoadingData.TargetSceneToLoad = SceneType.InPlay;
 
-        LoadingUIManager.LoadSceneWithLoading(SceneType.InPlay);
+//        LoadingUIManager.LoadSceneWithLoading(SceneType.InPlay);
+        SceneLoadManager.Instance.LoadScene(SceneType.InPlay);
     }
 }
