@@ -28,6 +28,17 @@ public class Stage : MonoBehaviour
         ObjectPoolManager.Instance.CreatePool("Barrack", StructureTrans);
     }
 
+    private void Start()
+    {
+        StartMeshBuild();
+    }
+
+    private void StartMeshBuild()
+    {
+        playerSurface.BuildNavMesh();
+        enemySurface.BuildNavMesh();
+    }
+
     public void WallEnable(Wall wall)
     {
         if (!activateWallObjs.Contains(wall))

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class FollowCamera : MonoBehaviour
 {
-    [SerializeField] private Transform target; 
+    [SerializeField] private Transform target;
     [SerializeField] private float smoothTime = 0.3f;
 
     private Vector3 velocity = Vector3.zero;
@@ -14,7 +14,11 @@ public class FollowCamera : MonoBehaviour
 
     private void Awake()
     {
-        cameraConst = transform.position;
+        if(target != null)
+        {
+            cameraConst = transform.position - target.position;
+
+        }
 
     }
 
