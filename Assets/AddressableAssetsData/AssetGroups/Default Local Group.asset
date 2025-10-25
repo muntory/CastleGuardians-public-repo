@@ -482,6 +482,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ebd24b7fe32e8374b99a314e7dd512fe
+    m_Address: LoadingUIManager
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ec1256fd46d3bdf4aae090be7858f5cd
     m_Address: Pref_4000040
     m_ReadOnly: 0
