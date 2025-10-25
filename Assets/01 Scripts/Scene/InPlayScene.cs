@@ -6,6 +6,7 @@ public class InPlayScene : SceneBase
 {
     public override void OnSceneEnter()
     {
+        ResourceManager.Instance.Create<GameObject>("InGame");
     }
 
     public override void OnSceneExit()
@@ -14,6 +15,7 @@ public class InPlayScene : SceneBase
 
     public override void SceneLoading()
     {
+        ResourceManager.Instance.Load<GameObject>("InGame");
     }
 
 }
