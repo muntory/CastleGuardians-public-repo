@@ -29,6 +29,6 @@ MonoBehaviour:
   - modelAddressableKey: Pref_230000
   - modelAddressableKey: Pref_230000
   - modelAddressableKey: Pref_230000
-  spawnUnitKey: Pref_480000
+  spawnUnitKey: Pref_470000
   spawnCount: 4
   spawnRate: 10

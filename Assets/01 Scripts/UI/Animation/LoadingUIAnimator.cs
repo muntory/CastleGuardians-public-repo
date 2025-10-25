@@ -13,7 +13,8 @@ public class LoadingUIAnimator : MonoBehaviour
     [SerializeField] private RectTransform loadingIcon;
     [SerializeField] private Image loadingIconImage;
 
-    [Header("애니메이션 세팅")]
+    // --- 애니메이션 설정 ---
+    [Header("카드 닫기 애니메이션(시작)")]
     [SerializeField] private float doorCloseDuration = 0.5f;
     [SerializeField] private Ease doorCloseEase = Ease.OutExpo;
     [SerializeField] private float doorImpactOvershoot = 20f;
@@ -26,6 +27,8 @@ public class LoadingUIAnimator : MonoBehaviour
     [SerializeField] private float iconPopInDuration = 0.3f;
     [SerializeField] private Ease iconPopInEase = Ease.OutBack;
     [SerializeField] private float iconRotateSpeed = -360f;
+
+    [Header("카드 열기 애니메이션(끝)")]
     [SerializeField] private float iconPopOutScale = 1.2f;
     [SerializeField] private float iconPopOutDuration = 0.3f;
     [SerializeField] private Ease iconPopOutEase = Ease.InBack;
@@ -39,6 +42,9 @@ public class LoadingUIAnimator : MonoBehaviour
     [SerializeField] private Ease backgroundSlideDownEase = Ease.InCubic;
     [SerializeField] private float finalFadeOutDuration = 0.3f; // 전체 페이드 아웃
 
+    [Header("타이밍")]
+    [SerializeField] private float openAnimationStartDelay = 0.2f; // 문 열기 시작 전 추가 딜레이
+
     private Vector2 leftDoorClosedPos, rightDoorClosedPos, leftDoorOpenPos, rightDoorOpenPos;
     private Vector2 backgroundOpenedPos, backgroundClosedPos;
     private Sequence loadingIconRotateSequence;
@@ -51,21 +57,24 @@ public class LoadingUIAnimator : MonoBehaviour
         // --- 초기 위치 계산 ---
         if (leftDoor != null)
         {
-            leftDoorClosedPos = leftDoor.anchoredPosition;
+            leftDoorClosedPos = new Vector2(0, leftDoor.anchoredPosition.y);
             leftDoorOpenPos = new Vector2(leftDoorClosedPos.x - leftDoor.rect.width, leftDoorClosedPos.y);
-            // 초기 상태는 열려 있도록 설정 (애니메이션 시작 시 적용)
+            leftDoor.anchoredPosition = leftDoorOpenPos; // 시작 시 열린 상태
         }
         if (rightDoor != null)
         {
-            rightDoorClosedPos = rightDoor.anchoredPosition;
+            rightDoorClosedPos = new Vector2(0, rightDoor.anchoredPosition.y);
             rightDoorOpenPos = new Vector2(rightDoorClosedPos.x + rightDoor.rect.width, rightDoorClosedPos.y);
+            rightDoor.anchoredPosition = rightDoorOpenPos; // 시작 시 열린 상태
         }
         if (fullScreenBackground != null)
         {
-            backgroundOpenedPos = fullScreenBackground.anchoredPosition;
-            // 캔버스 높이 기반 계산 (이전 코드 참고)
+            // 최종 위치 (화면 중앙 = 0)
+            backgroundOpenedPos = fullScreenBackground.anchoredPosition; // 인스펙터 기준 최종 위치 (아마도 Y=0)
+
+            // 캔버스 높이 가져오기 (이전과 동일)
             Canvas parentCanvas = GetComponentInParent<Canvas>();
-            float canvasHeight = 1920f; // 기본값
+            float canvasHeight = 1920f; // 기본값 또는 계산
             if (parentCanvas != null && parentCanvas.renderMode == RenderMode.ScreenSpaceOverlay)
             {
                 CanvasScaler scaler = parentCanvas.GetComponent<CanvasScaler>();
@@ -76,7 +85,20 @@ public class LoadingUIAnimator : MonoBehaviour
                 else { canvasHeight = parentCanvas.GetComponent<RectTransform>().rect.height; }
             }
             else if (parentCanvas != null) { canvasHeight = parentCanvas.GetComponent<RectTransform>().rect.height; }
-            backgroundClosedPos = new Vector2(backgroundOpenedPos.x, backgroundOpenedPos.y - canvasHeight);
+
+            // 이미지 자체의 높이 가져오기
+            float imageHeight = fullScreenBackground.rect.height;
+
+            // 시작 위치 계산:
+            // 화면 하단 경계선 Y = -canvasHeight / 2
+            // 이미지 윗부분이 화면 하단 경계선에 닿으려면 이미지 중심 Y = -(canvasHeight / 2) - (imageHeight / 2)
+            // (Pivot이 0.5 이므로 중심 Y = anchoredPosition.y)
+            float startPosY = -(canvasHeight / 2f) - (imageHeight / 2f);
+
+            backgroundClosedPos = new Vector2(backgroundOpenedPos.x, startPosY); // X는 유지, Y만 변경
+
+            // 시작 시 계산된 위치로 설정
+            fullScreenBackground.anchoredPosition = backgroundClosedPos;
         }
     }
 
@@ -123,11 +145,16 @@ public class LoadingUIAnimator : MonoBehaviour
         closeSequence.Play();
     }
 
-    public void PlayOpenAnimation(Action onComplete)
+    public Sequence PlayOpenAnimation(Action onComplete)
     {
-        Sequence allOpenSequence = DOTween.Sequence().SetUpdate(true); // 전체 시퀀스
+        Debug.Log("Animator: PlayOpenAnimation called."); // 로그 추가
 
-        // 1. 별 사라짐 애니메이션
+        Sequence allOpenSequence = DOTween.Sequence().SetUpdate(true);
+
+        allOpenSequence.PrependInterval(openAnimationStartDelay);
+        // --- ▼▼▼ 시퀀스 구성 방식 변경 ▼▼▼ ---
+
+        // 1. 별 사라짐 애니메이션 (독립 실행)
         Sequence iconDisappearSequence = DOTween.Sequence().SetUpdate(true);
         if (loadingIcon != null && loadingIconImage != null)
         {
@@ -135,40 +162,56 @@ public class LoadingUIAnimator : MonoBehaviour
             iconDisappearSequence.Append(loadingIcon.DOScale(iconPopOutScale, iconPopOutDuration * 0.5f).SetEase(Ease.OutQuad));
             iconDisappearSequence.Append(loadingIcon.DOScale(0f, iconPopOutDuration * 0.5f).SetEase(iconPopOutEase));
             iconDisappearSequence.Join(loadingIconImage.DOFade(0f, iconPopOutDuration));
+            allOpenSequence.Append(iconDisappearSequence); // 전체 시퀀스에 추가 (먼저 실행)
         }
 
-        // 2. 문 열기 (반동) + 배경 내리기
+        // 2. 문 열기 (반동) + 배경 내리기 (별 사라짐과 *동시에* 시작되도록 Join)
         Sequence openSequence = DOTween.Sequence().SetUpdate(true);
-        openSequence.PrependInterval(doorOpenDelay); // 약간 딜레이 후 시작
+        openSequence.PrependInterval(doorOpenDelay); // 약간 딜레이
+
+        Sequence leftDoorOpenSeq = DOTween.Sequence().SetUpdate(true);
         if (leftDoor != null)
         {
-            openSequence.Append(leftDoor.DOAnchorPosX(leftDoorOpenPos.x - doorRecoilOvershoot, doorOpenDuration).SetEase(doorOpenEase));
-            openSequence.Append(leftDoor.DOAnchorPosX(leftDoorOpenPos.x, doorRecoilDuration).SetEase(doorRecoilEase));
+            leftDoorOpenSeq.Append(leftDoor.DOAnchorPosX(leftDoorOpenPos.x - doorRecoilOvershoot, doorOpenDuration).SetEase(doorOpenEase));
+            leftDoorOpenSeq.Append(leftDoor.DOAnchorPosX(leftDoorOpenPos.x, doorRecoilDuration).SetEase(doorRecoilEase));
         }
+        Sequence rightDoorOpenSeq = DOTween.Sequence().SetUpdate(true);
         if (rightDoor != null)
         {
-            openSequence.Join(rightDoor.DOAnchorPosX(rightDoorOpenPos.x + doorRecoilOvershoot, doorOpenDuration).SetEase(doorOpenEase));
-            openSequence.Join(rightDoor.DOAnchorPosX(rightDoorOpenPos.x, doorRecoilDuration).SetEase(doorRecoilEase));
+            rightDoorOpenSeq.Append(rightDoor.DOAnchorPosX(rightDoorOpenPos.x + doorRecoilOvershoot, doorOpenDuration).SetEase(doorOpenEase));
+            rightDoorOpenSeq.Append(rightDoor.DOAnchorPosX(rightDoorOpenPos.x, doorRecoilDuration).SetEase(doorRecoilEase));
         }
+        Tween backgroundTween = null;
         if (fullScreenBackground != null)
         {
-            openSequence.Join(fullScreenBackground.DOAnchorPos(backgroundClosedPos, backgroundSlideDownDuration).SetEase(backgroundSlideDownEase));
+            backgroundTween = fullScreenBackground.DOAnchorPos(backgroundClosedPos, backgroundSlideDownDuration).SetEase(backgroundSlideDownEase);
         }
 
-        // 별 사라짐과 문/배경 열기를 전체 시퀀스에 추가 (동시 시작 가능)
-        allOpenSequence.Append(iconDisappearSequence);
-        allOpenSequence.Join(openSequence); // Join으로 동시에 시작 (또는 Append로 순차)
+        // 개별 애니메이션들을 openSequence에 Join
+        if (leftDoorOpenSeq.Duration() > 0) openSequence.Join(leftDoorOpenSeq);
+        if (rightDoorOpenSeq.Duration() > 0) openSequence.Join(rightDoorOpenSeq);
+        if (backgroundTween != null) openSequence.Join(backgroundTween);
 
-        // 3. 마지막 전체 페이드 아웃 (문/배경 애니메이션과 동시에 시작 가능)
+        // openSequence를 전체 시퀀스에 Join (별 사라짐과 동시에 시작)
+        allOpenSequence.Join(openSequence);
+
+        // 3. 마지막 전체 페이드 아웃 (별 사라짐 + 문/배경 열기가 *모두 끝난 후* Append)
         if (_canvasGroup != null)
         {
-            // 문/배경 열기 시작과 동시에 페이드 아웃 시작
-            allOpenSequence.Join(_canvasGroup.DOFade(0f, finalFadeOutDuration).SetUpdate(true).SetDelay(doorOpenDelay));
+            Tween fadeTween = _canvasGroup.DOFade(0f, finalFadeOutDuration).SetUpdate(true);
+            // Append를 사용하여 이전 애니메이션들이 끝난 후 실행되도록 함
+            allOpenSequence.Append(fadeTween);
         }
 
+        // --- ▲▲▲ 시퀀스 구성 방식 변경 ▲▲▲ ---
 
-        allOpenSequence.OnComplete(() => onComplete?.Invoke()); // 모든 애니메이션 완료 시 콜백 호출
-        allOpenSequence.Play();
+
+        // 완료 콜백 및 반환
+        allOpenSequence.OnComplete(() => {
+            onComplete?.Invoke();
+        });
+
+        return allOpenSequence; // Play() 호출 없음!
     }
 
     // 로딩 아이콘 회전 시작
