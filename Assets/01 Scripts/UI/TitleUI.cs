@@ -79,8 +79,6 @@ public class TitleUI : UIBase
             backgroundButton.interactable = false;
         }
 
-        LoadingData.TargetSceneToLoad = SceneType.InPlay;
-
-        LoadingUIManager.LoadSceneWithLoading(SceneType.InPlay);
+        SceneLoadManager.Instance.LoadScene(SceneType.InPlay, true);
     }
 }
