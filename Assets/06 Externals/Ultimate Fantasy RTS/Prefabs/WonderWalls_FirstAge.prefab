@@ -90,3 +90,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d9e69171a8d6e1478270ce6d2b285e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  modelY: 0
+  modelZ: 0
+  modelScale: {x: 0, y: 0, z: 0}

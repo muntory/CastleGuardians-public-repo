@@ -122,8 +122,6 @@ MonoBehaviour:
   titleText: {fileID: 1997462211097782844}
   probabilityText: {fileID: 7002806637680761077}
   mainImage: {fileID: 5052504147683864778}
-  drawImage: {fileID: 4212115063220793540}
-  darkImage: {fileID: 1439039327596896933}
   specialUI: {fileID: 0}
   coinUse: 0
   drawPoint: 0
