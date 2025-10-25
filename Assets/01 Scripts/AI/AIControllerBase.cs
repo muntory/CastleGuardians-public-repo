@@ -68,7 +68,9 @@ public abstract class AIControllerBase : MonoBehaviour
 
     public void SetTargetNull()
     {
-        Target = null;
+        // 플레이어는 계속 따라가도록
+        if(Target != GameManager.Instance.Player.transform)
+            Target = null;
     }
 
     protected virtual void Update()
@@ -175,7 +177,7 @@ public abstract class AIControllerBase : MonoBehaviour
 
 
 
-    public void OnHit(Transform instigator)
+    public virtual void OnHit(Transform instigator)
     {
         if (SearchType == AISearchType.BaseOnly) return;
         {

@@ -69,6 +69,7 @@ public class BarrackUnitStatus : CharacterStats
         Heal();
     }
 
+
     public override void SetLevelStatus(int level)
     {
         base.SetLevelStatus(level);
