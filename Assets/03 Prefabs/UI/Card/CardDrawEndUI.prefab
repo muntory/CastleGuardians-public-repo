@@ -121,8 +121,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   exitButton: {fileID: 8188787702305739155}
   cardContentParent: {fileID: 6705528809712924540}
+  endText: {fileID: 7553360273798243357}
+  darkImage: {fileID: 451341990176255772}
   inventory: []
-  darkPanel: {fileID: 8382002415657987915}
   drawPoint: 0
   coinUse: 0
 --- !u!1 &533346019610639746
