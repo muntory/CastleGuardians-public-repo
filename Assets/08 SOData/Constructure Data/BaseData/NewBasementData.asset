@@ -21,7 +21,7 @@ MonoBehaviour:
   prefabKey: 
   Desciption: "\u3141"
   SpriteID: 
-  CardName: aa
+  CardName: "\uBCA0\uC774\uC2A4"
   CardDesc: aa
   levelProgressionData:
   - modelAddressableKey: Pref_200000
