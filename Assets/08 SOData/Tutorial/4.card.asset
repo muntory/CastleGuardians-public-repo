@@ -49,10 +49,6 @@ MonoBehaviour:
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 2
     Dialogue: 
-    TargetUIElementName: Title2
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
     TargetUIElementName: DrawButton
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
