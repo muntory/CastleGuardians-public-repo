@@ -1058,6 +1058,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panel: {fileID: 1163906616443596156}
   cardImg: {fileID: 0}
+  cardImg2: {fileID: 0}
   cardName: {fileID: 0}
   cardDescription: {fileID: 0}
   cardDescription2: {fileID: 0}
