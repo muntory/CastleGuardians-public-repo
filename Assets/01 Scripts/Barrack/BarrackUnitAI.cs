@@ -51,7 +51,10 @@ public class BarrackUnitAI : AIControllerBase
 
         if (Target == null )
         {
-            Target = searchStrategy.SearchTarget();
+            if (!isOrdering)
+                Target = searchStrategy.SearchTarget();
+            else
+                Target = GameManager.Instance.Player.transform;
         }
 
 
@@ -99,6 +102,13 @@ public class BarrackUnitAI : AIControllerBase
         //타입별 공격
         weapon.Attack(Target);
 
+    }
+
+    public override void OnHit(Transform instigator)
+    {
+        if (isOrdering) return;
+
+        base.OnHit(instigator);
     }
 
     protected override void ChaseTarget()
@@ -160,6 +170,7 @@ public class BarrackUnitAI : AIControllerBase
             }
             particle = ResourceManager.Instance.Create<GameObject>("Pref_MagicCircle");
             particle.transform.SetParent(transform, false);
+            shouldStop = false;
         }
     }
 
