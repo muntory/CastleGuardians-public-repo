@@ -19,6 +19,8 @@ public class CardData : MonoBehaviour, IPointerClickHandler
     public TextMeshProUGUI cardCount;
     public TextMeshProUGUI textDescription;
 
+    public int count = 0;
+
     public Action<int,GameObject, CardGrade> onclickAction;
 
     public bool cardSelect;

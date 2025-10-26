@@ -133,11 +133,6 @@ public class CardManagementUI : PopupUIBase
 
         consumeGoldText.text = $"{targetSTructure.table.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
 
-        if (type.Name != "BasementStructure")
-        {
-
-        }
-
         if (targetSTructure.IsCanUpgrade())
         {
             upgradeButtonImage.color = new Color32(255, 255, 255, 255);

@@ -62,7 +62,7 @@ public class CardFusionUI : PopupUIBase
     }
     private void CardDustFusionUIButtonClicked()
     {
-        UIManager.Instance.OpenPopupUI<CardDustFusionUI>();
+        UIManager.Instance.OpenPopupUI<CardSelectDustFusionUI>();
     }
 
 
