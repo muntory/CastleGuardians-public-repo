@@ -7,7 +7,7 @@ public class CardDismantleUI : PopupUIBase
 {
     
     [SerializeField] private Button closeButton;
-    [SerializeField] private Button cardDrawButton;
+    [SerializeField] private Button cardSelectDismantleButton;
 
     [Header("UI")]
     [SerializeField] private Button CardManagementPanelButton;
@@ -16,7 +16,7 @@ public class CardDismantleUI : PopupUIBase
     private void Start()
     {
         closeButton.onClick.AddListener(OnInteractionFinished);
-        cardDrawButton.onClick.AddListener(DrawCardUIButtonClicked);
+        cardSelectDismantleButton.onClick.AddListener(cardSelectDismantleButtonCliked);
         CardManagementPanelButton.onClick.AddListener(CardManagementUIButtonClicked);
         CardFusionPanelButton.onClick.AddListener(CardFusionPanelUIButton);
     }
@@ -25,9 +25,9 @@ public class CardDismantleUI : PopupUIBase
         UIManager.Instance.CloseAllPopupUI();
     }
 
-    private void DrawCardUIButtonClicked()
+    private void cardSelectDismantleButtonCliked()
     {
-        UIManager.Instance.OpenPopupUI<CardMenuUI>();
+        UIManager.Instance.OpenPopupUI<CardSelectDismantleUI>();
     }
     private void CardManagementUIButtonClicked()
     {
@@ -36,5 +36,17 @@ public class CardDismantleUI : PopupUIBase
     private void CardFusionPanelUIButton()
     {
         UIManager.Instance.OpenPopupUI<CardFusionUI>();
+    }
+
+    protected override void OnClose()
+    {
+        base.OnClose();
+
+        // 버튼 리스너를 제거하여 메모리 누수 방지
+
+        closeButton.onClick.RemoveAllListeners();
+        cardSelectDismantleButton.onClick.RemoveAllListeners();
+        CardManagementPanelButton.onClick.RemoveAllListeners();
+        CardFusionPanelButton.onClick.RemoveAllListeners();
     }
 }

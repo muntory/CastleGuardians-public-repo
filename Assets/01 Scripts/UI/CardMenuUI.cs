@@ -24,6 +24,7 @@ public class CardMenuUI : PopupUIBase
     private void Start()
     {
         drawUI = UIManager.Instance.GetUI<CardDrawUI>();
+        drawUI.CloseUI();
     }
 
     protected override void OnOpen()
