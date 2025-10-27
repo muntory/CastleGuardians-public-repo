@@ -22,7 +22,7 @@ MonoBehaviour:
   Damage: 10
   AttackCooldown: 1
   ScanRange: 1.5
-  aoeRadius: 1
+  aoeRadius: 1.5
   hitCount: 1
   pierceCount: 1
   ProjectileID: 
