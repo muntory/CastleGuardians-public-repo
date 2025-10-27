@@ -150,11 +150,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3796789cd6ef83544bc2b28ffd8117cd
-    m_Address: SO_580000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3905bcdf17b9bda43b2ad51aa82e1d51
     m_Address: SO_380000
     m_ReadOnly: 0
@@ -192,6 +187,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4d9a3b35b3bc07649b697df7fb497b6d
     m_Address: Pref_LighningAura
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50b201eefacf9f6429495f92e7c6bfde
+    m_Address: SO_560001
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -435,6 +435,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b6e56ea1d48e399459f84f668f672dec
+    m_Address: SO_580000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b96d67bf461fa1c4f9c64ab9bcc75d00
     m_Address: Tutorial3
     m_ReadOnly: 0
@@ -455,16 +460,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c36372a87dd33194eb82a555386c8387
+    m_Address: SO_560501
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c5bae5156ed75844084f4382eb60ce29
     m_Address: SO_302000
     m_ReadOnly: 0
     m_SerializedLabels:
     - cardSO
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c667bc405ed0ef64f99f9b3564ddde11
-    m_Address: SO_560001
-    m_ReadOnly: 0
-    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c7e2492ce8ec51648956b86496a93655
     m_Address: Legendary
@@ -488,6 +493,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d95d511f73be0d04c826a010948686a9
     m_Address: R_Card
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da8ef12c6f0e09c4194e5e9d0be9dbbc
+    m_Address: SO_550002
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

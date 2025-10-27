@@ -41,13 +41,10 @@ public class CardData : MonoBehaviour, IPointerClickHandler
         {
             return baseStatus.GetRank();
         }
-        else if (cardScriptableObject is WeaponDataSO baseWeapon)
+        else if (cardScriptableObject is WeaponDataSO baseWeapon) // 무기 데이터 변경에 맞게 수정했습니다. (정진규, 10.27)
         {
-            return baseWeapon.GetRank();
+            return baseWeapon.cardGrade;
         }
         else return CardGrade.Common;
     }
-
-
-
 }
