@@ -28,6 +28,9 @@ public abstract class StructureBase : CharacterStats
 
     private Coroutine modelHitCoroutine;
 
+
+    protected int lastLevel = 1;
+
     protected override void Awake()
     {
         base.Awake();
