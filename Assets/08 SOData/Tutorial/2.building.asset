@@ -10,42 +10,41 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f0967386374f754cb894d8d04b43fcd, type: 3}
-  m_Name: New Tutorial Data
+  m_Name: 2.building
   m_EditorClassIdentifier: 
   Data:
   - TutorialType: 0
-    Dialogue: "\uC6D0\uD65C\uD55C \uAC8C\uC784 \uC9C4\uD589\uC744 \uC704\uD574 \uC124\uBA85\uC744
-      \uD558\uAE30 \uC704\uD574 \uB098\uC628 \uB9D0\uC774\uB77C\uACE0 \uD574\uC694."
+    Dialogue: "\uC774\uBC88\uC5D4 \uAC74\uCD95\uC5D0 \uB300\uD574 \uC54C\uB824\uB4DC\uB9B4\uAC8C\uC694."
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uC9C0\uAE08\uBD80\uD130 \uAC8C\uC784 \uD50C\uB808\uC774\uC5D0 \uB300\uD574
-      \uC124\uBA85\uC744 \uD574\uB4DC\uB9B4\uAC8C\uC694."
+    Dialogue: "\uBC14\uB2E5\uC5D0 \uC788\uB294 \uB3C4\uD615\uB4E4\uC740 \uAC74\uBB3C\uC744
+      \uAC74\uC124\uD560 \uC218 \uC788\uB294 \uACF5\uAC04\uC744 \uC758\uBBF8\uD574\uC694."
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uC2A4\uC640\uC774\uD504\uB85C \uCE90\uB9AD\uD130\uB97C \uC6C0\uC9C1\uC77C
-      \uC218 \uC788\uC5B4\uC694."
+    Dialogue: "\uB3C4\uD615\uC5D0 \uAC00\uAE4C\uC774 \uB2E4\uAC00\uAC00\uAC8C \uB418\uBA74
+      \uAC74\uC124\uD560 \uC218 \uC788\uC5B4\uC694."
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uCE90\uB9AD\uD130\uB97C \uBAA9\uD45C \uC9C0\uC810\uAE4C\uC9C0 \uC774\uB3D9\uD574\uBCFC\uAE4C\uC694?"
+    Dialogue: "\uC77C\uB2E8 \uBC30\uB7ED \uAC74\uBB3C\uC744 \uAC74\uC124\uD574\uBCFC\uAE4C\uC694?"
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 1
     Dialogue: 
     TargetUIElementName: 
-    DestinationPosition: {x: 4, y: 0, z: 12}
-  - TutorialType: 0
-    Dialogue: "\uC798\uD558\uC168\uC5B4\uC694!"
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
-    Dialogue: "\uAC8C\uC784\uC744 \uC2DC\uC791\uD558\uAE30 \uC804\uC5D0 \uD658\uACBD
-      \uC124\uC815\uBD80\uD130 \uD574\uBCFC\uAE4C\uC694?"
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
+    DestinationPosition: {x: -4.76, y: 0, z: 5}
   - TutorialType: 2
     Dialogue: 
-    TargetUIElementName: Setting_Btn
+    TargetUIElementName: Confirm_Btn
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: "\uC798\uD588\uC5B4\uC694!"
+    TargetUIElementName: 
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: "\uCC38\uACE0\uB85C \uAC74\uBB3C \uC885\uB958\uC5D0\uB294 \uD0C0\uC6CC,
+      \uBC30\uB7ED, \uC131\uBCBD\uC774 \uC788\uB2F5\uB2C8\uB2E4."
+    TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
