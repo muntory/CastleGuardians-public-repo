@@ -234,38 +234,50 @@ public class Barrack : StructureBase
             builders[i] = new();
         }
 
-
         WeaponDataSO weaponDataSO = null;
 
-        if (int.TryParse(((statData as BarrackSO).unitUseWeaponKey).Replace("Pref_", ""), out int ID))
+        if (so == null)
+        {
+            so = statData;
+        }
+        BarrackSO barrackSO = so as BarrackSO;
+        if (int.TryParse((barrackSO.unitUseWeaponKey).Replace("Pref_", ""), out int ID))
         {
             weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID + 50000);
 
             if (weaponDataSO == null) return;
             weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData weaponData);
 
-            SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{data.maxHealth}");
-            SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 수", $"{barrackData.spawnCount}");
-            SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 주기", $"{barrackData.spawnRate}");
+            barrackSO.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
+            barrackSO.GetBarrackData(structureData.CurrentLevel, out BarrackData uiBData);
+            
+
+            SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
+            SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 수", $"{uiBData.spawnCount}");
+            SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 주기", $"{uiBData.spawnRate}");
             SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.weaponName);
             SetDescLine(builders[0], builders[1], builders[2], "무기 공격력", $"{weaponData.Damage}");
             SetDescLine(builders[0], builders[1], builders[2], "공격 속도", $"{weaponData.AttackRate}");
             SetDescLine(builders[0], builders[1], builders[2], "무기 사거리", $"{weaponData.ScanRange}");
 
-            var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
 
-            if (weaponDataSO != null && upgrade != null)
+            if(cardDescTxt != null)
             {
-                builders[0].AppendLine("");
-                builders[0].AppendLine("다음 업그레이드 수치");
-                builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+                var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(so.upgradeDataID);
 
-                weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData newWeapnonData);
+                if (weaponDataSO != null && upgrade != null)
+                {
+                    builders[0].AppendLine("");
+                    builders[0].AppendLine("다음 업그레이드 수치");
+                    builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
 
-                var increaseValue = newWeapnonData.Damage - weaponData.Damage;
+                    weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData newWeapnonData);
 
-                builders[0].AppendLine($"무기 공격력 : {weaponData.Damage + increaseValue} (+ {increaseValue})");
+                    var increaseValue = newWeapnonData.Damage - weaponData.Damage;
 
+                    builders[0].AppendLine($"무기 공격력 : {weaponData.Damage + increaseValue} (+ {increaseValue})");
+
+                }
             }
         }
 

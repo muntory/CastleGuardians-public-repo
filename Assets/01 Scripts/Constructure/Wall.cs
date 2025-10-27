@@ -43,17 +43,22 @@ public class Wall : StructureBase
             builders[i] = new();
         }
 
+        if (so == null)
+            so = statData;
+
+        so.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
+
         SetDescLine(builders[0], builders[1], builders[2], "", "", false);
 
-        SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{data.maxHealth}");
+        SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
 
-        var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(statData.upgradeDataID);
+        var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(so.upgradeDataID);
 
         if (upgrade != null)
         {
             builders[0].AppendLine("");
             builders[0].AppendLine("다음 업그레이드 수치");
-            builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+            builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
 
             tipsTxt.text = $"Tips : 집의 레벨이 증가하면 획득 골드가 증가합니다.";
         }

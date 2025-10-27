@@ -102,24 +102,34 @@ public class GoldMining : StructureBase
             builders[i] = new();
         }
 
+        if(so == null)
+        {
+            so = statData;
+        }
+
+        so.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
+        GoldMiningSO goldSO = so as GoldMiningSO;
+
+        goldSO.GetGoldData(structureData.CurrentLevel, out GoldMiningData goldData);
+
         SetDescLine(builders[0], builders[1], builders[2], "", "", false);
 
-        SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{data.maxHealth}");
+        SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
 
-        SetDescLine(builders[0], builders[1], builders[2], "추가 골드 확률", $"{goldMiningdata.AddGoldDropRate}");
-        SetDescLine(builders[0], builders[1], builders[2], "골드 획득량", $"{goldMiningdata.AddGoldGetRate}");
-        SetDescLine(builders[0], builders[1], builders[2], "추가 클리어 보상", $"{goldMiningdata.AddClearGoldP}");
+        SetDescLine(builders[0], builders[1], builders[2], "추가 골드 확률", $"{goldData.AddGoldDropRate}");
+        SetDescLine(builders[0], builders[1], builders[2], "골드 획득량", $"{goldData.AddGoldGetRate}");
+        SetDescLine(builders[0], builders[1], builders[2], "추가 클리어 보상", $"{goldData.AddClearGoldP}");
 
 
-        var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(statData.upgradeDataID);
+        var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(so.upgradeDataID);
 
         if (upgrade != null)
         {
             builders[0].AppendLine("");
             builders[0].AppendLine("다음 업그레이드 수치");
-            builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+            builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
 
-            builders[0].AppendLine($"추가 클리어 보상 : {goldMiningdata.AddClearGoldP + upgrade.IncreaseClearGoldP} (+ {upgrade.IncreaseClearGoldP})");
+            builders[0].AppendLine($"추가 클리어 보상 : {goldData.AddClearGoldP + upgrade.IncreaseClearGoldP} (+ {upgrade.IncreaseClearGoldP})");
 
         }
         descPanel.cardDesc1Left.text = builders[0].ToString();
