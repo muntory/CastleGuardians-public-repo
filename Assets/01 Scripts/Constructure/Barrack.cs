@@ -225,7 +225,7 @@ public class Barrack : StructureBase
         }
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt, TMP_Text tipsTxt)
+    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
         base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
         StringBuilder[] builders = new StringBuilder[3];
@@ -271,7 +271,8 @@ public class Barrack : StructureBase
         descPanel.cardDesc1Center.text = builders[1].ToString();
         descPanel.cardDesc1Right.text = builders[2].ToString();
 
-        tipsTxt.text = $"Tips : 배럭의 레밸이 20의 배수마다 소환하는 유닛의 수가 증가합니다.";
+        if(tipsTxt != null)
+            tipsTxt.text = $"Tips : 배럭의 레밸이 20의 배수마다 소환하는 유닛의 수가 증가합니다.";
     }
 }
 

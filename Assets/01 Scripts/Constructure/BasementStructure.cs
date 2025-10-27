@@ -87,7 +87,7 @@ public class BasementStructure : StructureBase
         
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt, TMP_Text tipsTxt)
+    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
         base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
 
@@ -139,7 +139,8 @@ public class BasementStructure : StructureBase
         descPanel.cardDesc1Center.text = builders[1].ToString();
         descPanel.cardDesc1Right.text = builders[2].ToString();
 
-        tipsTxt.text = $"Tips : 베이스의 카드를 변경 시 플레이어의 무기가 변경됩니다.";
+        if(tipsTxt != null)
+            tipsTxt.text = $"Tips : 베이스의 카드를 변경 시 플레이어의 무기가 변경됩니다.";
     }
 }
 

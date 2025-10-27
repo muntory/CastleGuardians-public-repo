@@ -92,7 +92,7 @@ public class GoldMining : StructureBase
         lastLevel = level;
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt, TMP_Text tipsTxt)
+    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
         base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
 
@@ -126,7 +126,8 @@ public class GoldMining : StructureBase
         descPanel.cardDesc1Center.text = builders[1].ToString();
         descPanel.cardDesc1Right.text = builders[2].ToString();
 
-        tipsTxt.text = $"Tips : 집의 레벨이 증가하면 획득 골드가 증가합니다.";
+        if(tipsTxt != null)
+            tipsTxt.text = $"Tips : 집의 레벨이 증가하면 획득 골드가 증가합니다.";
     }
 }
 
