@@ -186,5 +186,6 @@ public class GameManager : Singleton<GameManager>
         StageManager.data.cardInventory[330000] = 26;
 
         StageManager.Instance.GetGold(1000,true);
+        StageManager.data.cardDust = 40;
     }
 }

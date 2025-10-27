@@ -14,6 +14,12 @@ public class CardFusionUI : PopupUIBase
     [SerializeField] private Button CardManagementPanelButton;
     [SerializeField] private Button CardDismantlePanelButton;
 
+    private void Start()
+    {
+
+        var uiLoad = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        uiLoad.CloseUI();
+    }
     protected override void OnOpen()
     {
         base.OnOpen();

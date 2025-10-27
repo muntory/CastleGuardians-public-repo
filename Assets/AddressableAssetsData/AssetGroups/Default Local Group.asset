@@ -38,10 +38,13 @@ MonoBehaviour:
     m_SerializedLabels:
     - cardSO
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0bf3716b0b27a8848949504cf00ed5a9
-    m_Address: SO_360000
   - m_GUID: 079997dcaf376bb4b85aea838b7e8a8b
     m_Address: Tutorial2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0bf3716b0b27a8848949504cf00ed5a9
+    m_Address: SO_360000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -434,6 +437,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bad5794a53f5c3645bb444b3a040ba01
     m_Address: Pref_Plexus
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bcb736dab1ba7a249b5a649aee6feb93
+    m_Address: UI/Elements/CardSelectDustFusionSpecialUI
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

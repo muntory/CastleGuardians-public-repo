@@ -200,9 +200,11 @@ public class CardDrawEndUI : PopupUIBase
                 var drawUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
                 drawUI.cardGrade = grade;
                 drawUI.animationPlay = false;
+                drawUI.fusionAnimation = false;
                 drawUI.cardDesciption = cardDecriptionText;
+                drawUI.soNumber = cardObjCardData.soNumber;
                 UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
-
+                Debug.Log("End" + cardDecriptionText);
                 yield return new WaitUntil(() => UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay == true);
 
                 drawUIDarkImage.enabled = false;
