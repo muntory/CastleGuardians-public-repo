@@ -271,7 +271,7 @@ public class Barrack : StructureBase
                     builders[0].AppendLine("다음 업그레이드 수치");
                     builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
 
-                    weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData newWeapnonData);
+                    weaponDataSO.GetLevelData(structureData.CurrentLevel+1, out WeaponData newWeapnonData);
 
                     var increaseValue = newWeapnonData.Damage - weaponData.Damage;
 
