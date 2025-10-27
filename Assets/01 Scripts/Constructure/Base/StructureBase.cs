@@ -253,11 +253,10 @@ public abstract class StructureBase : CharacterStats
             if(interactionZone != null)
             {
                 interactionZone.transform.localScale = Vector3.one;
-                interactionZone.transform.rotation = Quaternion.identity;
             }
             if (meshRender != null && interactionZone != null)
             {
-                interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale;
+                interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one;
             }
         }
     }
