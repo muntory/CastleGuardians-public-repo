@@ -298,9 +298,10 @@ public abstract class StructureBase : CharacterStats
         yield return null;
     }
 
-    public virtual void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt, TMP_Text tipsTxt)
+    public virtual void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
-        cardDescTxt.text = statData.CardDesc;
+        if(cardDescTxt != null)
+            cardDescTxt.text = statData.CardDesc;
     }
 
     protected void SetDescLine(StringBuilder left, StringBuilder center, StringBuilder right,
