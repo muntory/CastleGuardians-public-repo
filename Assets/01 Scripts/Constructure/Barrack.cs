@@ -247,7 +247,7 @@ public class Barrack : StructureBase
             SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{data.maxHealth}");
             SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 수", $"{barrackData.spawnCount}");
             SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 주기", $"{barrackData.spawnRate}");
-            SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.name);
+            SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.Name);
             SetDescLine(builders[0], builders[1], builders[2], "무기 공격력", $"{weaponData.Damage}");
             SetDescLine(builders[0], builders[1], builders[2], "공격 속도", $"{weaponData.AttackRate}");
             SetDescLine(builders[0], builders[1], builders[2], "무기 사거리", $"{weaponData.ScanRange}");
