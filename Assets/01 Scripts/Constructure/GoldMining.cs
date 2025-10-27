@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
+using TMPro;
 using UnityEngine;
 
 public class GoldMining : StructureBase
@@ -88,6 +90,17 @@ public class GoldMining : StructureBase
 
         goldMiningdata.AddClearGoldP += (int)totalIncrease;
         lastLevel = level;
+    }
+
+    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt, TMP_Text tipsTxt)
+    {
+        base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
+
+        StringBuilder[] builders = new StringBuilder[3];
+        for (int i = 0; i < builders.Length; i++)
+        {
+            builders[i] = new();
+        }
     }
 }
 

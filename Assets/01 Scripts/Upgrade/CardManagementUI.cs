@@ -18,6 +18,7 @@ public class CardManagementUI : PopupUIBase
     [Header("UI")]
     [SerializeField] private Button CardFusionPanelButton;
     [SerializeField] private Button CardDismantlePanelButton;
+    [SerializeField] private TMP_Text TipsText;
 
     [Header("버튼 이미지")]
     [SerializeField] private Image upgradeButtonImage;
@@ -146,7 +147,7 @@ public class CardManagementUI : PopupUIBase
             upgradeButton.enabled = false;
         }
 
-        targetSTructure.DrawDescriptText(panel, panel.cardDescription2);
+        targetSTructure.DrawDescriptText(panel, panel.cardDescription2, TipsText);
     }
 
 }

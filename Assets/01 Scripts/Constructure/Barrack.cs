@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using DG.Tweening;
+using TMPro;
+using System.Text;
 
 public class Barrack : StructureBase
 {
@@ -221,6 +223,55 @@ public class Barrack : StructureBase
 
             radius += radiusStep; // 다음 원으로 이동
         }
+    }
+
+    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt, TMP_Text tipsTxt)
+    {
+        base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
+        StringBuilder[] builders = new StringBuilder[3];
+        for (int i = 0; i < builders.Length; i++)
+        {
+            builders[i] = new();
+        }
+
+
+        BaseWeaponSO weaponDataSO = null;
+
+        if (int.TryParse(((statData as BarrackSO).unitUseWeaponKey).Replace("Pref_", ""), out int ID))
+        {
+            weaponDataSO = DataManager.Instance.GetSOData<BaseWeaponSO>(ID + 50000);
+
+            if (weaponDataSO == null) return;
+            var weaponData = weaponDataSO.GetLevelData(structureData.CurrentLevel);
+
+            SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{data.maxHealth}");
+            SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 수", $"{barrackData.spawnCount}");
+            SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 주기", $"{barrackData.spawnRate}");
+            SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.name);
+            SetDescLine(builders[0], builders[1], builders[2], "무기 공격력", $"{weaponData.Damage}");
+            SetDescLine(builders[0], builders[1], builders[2], "공격 속도", $"{weaponData.AttackRate}");
+            SetDescLine(builders[0], builders[1], builders[2], "무기 사거리", $"{weaponData.ScanRange}");
+
+            var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
+
+            if (weaponDataSO != null && upgrade != null)
+            {
+                builders[0].AppendLine("");
+                builders[0].AppendLine("다음 업그레이드 수치");
+                builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+
+                var increaseValue = weaponDataSO.GetLevelData(structureData.CurrentLevel + 1).Damage - weaponData.Damage;
+
+                builders[0].AppendLine($"무기 공격력 : {weaponData.Damage + increaseValue} (+ {increaseValue})");
+
+            }
+        }
+
+        descPanel.cardDesc1Left.text = builders[0].ToString();
+        descPanel.cardDesc1Center.text = builders[1].ToString();
+        descPanel.cardDesc1Right.text = builders[2].ToString();
+
+        tipsTxt.text = $"Tips : 배럭의 레밸이 20의 배수마다 소환하는 유닛의 수가 증가합니다.";
     }
 }
 
