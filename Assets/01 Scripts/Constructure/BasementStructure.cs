@@ -23,9 +23,10 @@ public class BasementStructure : StructureBase
 
     public override void SetDataSO(StructureSO statData)
     {
+        Debug.Log("베이스 SO 데이터 설정");
         base.SetDataSO(statData);
         GameManager.Instance.Player.GetComponent<PlayerChangeWeapon>().ChangeWeapon((statData as BasementSO).WeaponID);
-        GameManager.Instance.Player.GetComponent<PlayerAttack>().currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
+        //GameManager.Instance.Player.GetComponent<PlayerAttack>().currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
     }
 
     protected override void OnEnable()
