@@ -109,11 +109,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 23e031ca8aaa334419eee3abbfe14688
-    m_Address: Pref_410001
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 254a686ec86052646b0c3b447c35f881
     m_Address: Barrack
     m_ReadOnly: 0
@@ -140,13 +135,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 368d85561d6983d40acd8fc09beaf7bb
-    m_Address: Pref_410004
+  - m_GUID: 3905bcdf17b9bda43b2ad51aa82e1d51
+    m_Address: SO_380000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3905bcdf17b9bda43b2ad51aa82e1d51
-    m_Address: SO_380000
+  - m_GUID: 3d6f6c53206a73a47b6b5b87f1cba9ce
+    m_Address: AnimControllerRange
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -220,11 +215,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5a506a1fe2b95d149a0fe07b56247c9e
-    m_Address: Pref_410003
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5b27a1173e7bdc744928a64b266c3ba2
     m_Address: Assets/01 Scripts/PlayerAttack/WeaponData/EnemySword.asset
     m_ReadOnly: 0
@@ -243,11 +233,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5f3e3b4ec63575e4db2cd10370c1f04f
     m_Address: Pref_500000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 60ecbc5dc3501b141a21ef4efd0f8710
-    m_Address: Pref_410002
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -430,11 +415,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - cardSO
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b4f54f22e3ca83846837486da8a91248
-    m_Address: Pref_410000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b54014973b5d4c94996d24f0537d9aee
     m_Address: UI/Elements/CardSelectFusionUI
     m_ReadOnly: 0
@@ -476,6 +456,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - cardSO
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c679d5717bfa0784a96d79490233c1dc
+    m_Address: AnimControllerMelee
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c7e2492ce8ec51648956b86496a93655
     m_Address: Legendary
     m_ReadOnly: 0
@@ -509,6 +494,11 @@ MonoBehaviour:
   - m_GUID: db73ab11eac72fb43b0492d7ddc93d65
     m_Address: Assets/06 Externals/2D Pixel Quest Vol.3 - The UI-GUI/Sprites/Skill
       Cards- Flip Animations/Skills face flip - Blank/F_U_Blank Aquamarine Card_Flip01.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dca7a2c7e46919c47a140533957446c5
+    m_Address: AnimControllerMage
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

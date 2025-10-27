@@ -46,7 +46,7 @@ public class WeaponDataSO : ScriptableObject
     public int upgradeDataID;   // WeaponLevelStatusSO의 ID
 
     [Header("리소스")]
-    public string impact_fx;    // 타격 이펙트
-    public string sound_fx;     // 타격음
+    public AudioClip impact_fx;    // 타격 이펙트
+    public AudioClip sound_fx;     // 타격음
 
 }

@@ -85,14 +85,26 @@ public abstract class BaseWeapon : MonoBehaviour
         }
 
         TargetView(target);
+        if (weaponData.sound_fx)
+        {
+            SoundManager.Instance.PlaySFXRandom(weaponData.sound_fx);
+
+        }
+
         PerformAttack(target);
-        SoundManager.Instance.PlaySFX(weaponData.SoundEffect);
         // 마지막 공격 시간 갱신
         lastAttackTime = Time.time;
     }
 
     // 추가 필요 (플레이어 위치, 방향에 따라 활의 위치 변경?)
-    protected abstract void PerformAttack(Transform target);
+    protected virtual void PerformAttack(Transform target)
+    {
+        if (weaponData.impact_fx)
+        {
+            SoundManager.Instance.PlaySFXRandom(weaponData.impact_fx);
+
+        }
+    }
 
     //방향 전환
     private void TargetView(Transform target)

@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.Audio;
-using System.Collections.Generic;
 using System.Collections;
 
 public class SoundManager : Singleton<SoundManager>
@@ -130,6 +129,16 @@ public class SoundManager : Singleton<SoundManager>
         AudioSource source = GetAvailableSFXSource();
         source.clip = clip;
         source.volume = volume;
+        source.Play();
+        StartCoroutine(DisableWhenDone(source));
+    }
+
+    public void PlaySFXRandom(AudioClip clip, float volume = 1f)
+    {
+        AudioSource source = GetAvailableSFXSource();
+        source.clip = clip;
+        source.pitch = UnityEngine.Random.Range(0.9f, 1.1f);
+        source.volume = UnityEngine.Random.Range(volume * 0.8f, volume);
         source.Play();
         StartCoroutine(DisableWhenDone(source));
     }
