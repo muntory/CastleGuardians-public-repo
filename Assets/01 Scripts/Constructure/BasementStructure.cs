@@ -73,7 +73,7 @@ public class BasementStructure : StructureBase
 
     public override void SetLevelStatus(int level)
     {
-        
+        base.SetLevelStatus(level);
     }
 
 

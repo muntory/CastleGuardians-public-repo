@@ -31,5 +31,6 @@ public class OrderCollider : MonoBehaviour
         playTime = 0;
         isDiffuse = true;
         firstObj.SetActive(true);
+        secondObj.SetActive(false);
     }
 }
