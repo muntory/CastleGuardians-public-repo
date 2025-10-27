@@ -34,7 +34,7 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: 
-    DestinationPosition: {x: 16, y: -12, z: 10}
+    DestinationPosition: {x: 18, y: -12, z: 3}
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
