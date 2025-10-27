@@ -87,9 +87,9 @@ public class BasementStructure : StructureBase
         
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, TMP_Text upgradeText = null)
+    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt, TMP_Text tipsTxt)
     {
-        base.DrawDescriptText(descPanel, upgradeText);
+        base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
 
         StringBuilder[] builders = new StringBuilder[3];
         for (int i = 0; i < builders.Length; i++)
@@ -111,7 +111,7 @@ public class BasementStructure : StructureBase
             var weaponData = weaponDataSO.GetLevelData(structureData.CurrentLevel);
 
             // 이거 현재 데이터로 컨버팅 하는거 필요함
-            SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.GetWeaponTypeText());
+            SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.name);
             SetDescLine(builders[0], builders[1], builders[2], "무기 공격력", $"{weaponData.Damage}");
             SetDescLine(builders[0], builders[1], builders[2], "공격 속도", $"{weaponData.AttackRate}");
             SetDescLine(builders[0], builders[1], builders[2], "무기 사거리", $"{weaponData.ScanRange}");
@@ -122,7 +122,7 @@ public class BasementStructure : StructureBase
 
             var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
 
-            if (upgradeText != null && weaponDataSO != null && upgrade != null)
+            if (weaponDataSO != null && upgrade != null)
             {
                 builders[0].AppendLine("");
                 builders[0].AppendLine("다음 업그레이드 수치");
@@ -140,6 +140,7 @@ public class BasementStructure : StructureBase
         descPanel.cardDesc1Center.text = builders[1].ToString();
         descPanel.cardDesc1Right.text = builders[2].ToString();
 
+        tipsTxt.text = $"Tips : 베이스의 카드를 변경 시 플레이어의 무기가 변경됩니다.";
     }
 }
 
