@@ -120,17 +120,19 @@ public class GoldMining : StructureBase
         SetDescLine(builders[0], builders[1], builders[2], "골드 획득량", $"{goldData.AddGoldGetRate}");
         SetDescLine(builders[0], builders[1], builders[2], "추가 클리어 보상", $"{goldData.AddClearGoldP}");
 
-
-        var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(so.upgradeDataID);
-
-        if (upgrade != null)
+        if(cardDescTxt != null)
         {
-            builders[0].AppendLine("");
-            builders[0].AppendLine("다음 업그레이드 수치");
-            builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+            var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(so.upgradeDataID);
 
-            builders[0].AppendLine($"추가 클리어 보상 : {goldData.AddClearGoldP + upgrade.IncreaseClearGoldP} (+ {upgrade.IncreaseClearGoldP})");
+            if (upgrade != null)
+            {
+                builders[0].AppendLine("");
+                builders[0].AppendLine("다음 업그레이드 수치");
+                builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
 
+                builders[0].AppendLine($"추가 클리어 보상 : {goldData.AddClearGoldP + upgrade.IncreaseClearGoldP} (+ {upgrade.IncreaseClearGoldP})");
+
+            }
         }
         descPanel.cardDesc1Left.text = builders[0].ToString();
         descPanel.cardDesc1Center.text = builders[1].ToString();
