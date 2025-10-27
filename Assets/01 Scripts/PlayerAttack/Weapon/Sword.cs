@@ -5,7 +5,7 @@ using DG.Tweening;
 
 public class Sword : BaseWeapon
 {
-    private MeleeWeaponSO MeleeData => weaponData as MeleeWeaponSO;
+    //private MeleeWeaponSO MeleeData => weaponData as MeleeWeaponSO;
 
     [SerializeField] private Collider attackHitbox;
     [SerializeField] private TrailRenderer trailRenderer;
@@ -26,6 +26,17 @@ public class Sword : BaseWeapon
         //attackHitbox.enabled = false; // 시작 시 반드시 꺼두기
         targetsHitThisSwing = new List<Collider>();
         // Todo: 플레이어 애니메이터를 가져오는 로직
+    }
+
+    public override void SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
+    {
+        base.SetWeapon(weapon, originTrans, currentLevel);
+
+        // 검의 고유 공격 범위 설정 (일단 무조건 구 콜라이더여야 한다)
+        if(attackHitbox is SphereCollider collider)
+        {
+            collider.radius = weaponData.aoeRadius;
+        }
     }
 
     protected override void PerformAttack(Transform target)
@@ -50,15 +61,15 @@ public class Sword : BaseWeapon
         //if (trailRenderer != null) trailRenderer.emitting = true;
 
         //시작시 
-        transform.DOLocalRotate(new Vector3(0, -90f, 0), MeleeData.hitboxActiveDuration / 3, RotateMode.LocalAxisAdd).SetEase(Ease.OutCubic).
+        transform.DOLocalRotate(new Vector3(0, -90f, 0), weaponData.hitboxActiveDuration / 3, RotateMode.LocalAxisAdd).SetEase(Ease.OutCubic).
             OnComplete(() =>
             {
-                transform.DOLocalRotate(new Vector3(0, 90f, 0), (MeleeData.hitboxActiveDuration / 3)*2, RotateMode.LocalAxisAdd).SetEase(Ease.OutCubic);
+                transform.DOLocalRotate(new Vector3(0, 90f, 0), (weaponData.hitboxActiveDuration / 3)*2, RotateMode.LocalAxisAdd).SetEase(Ease.OutCubic);
             
             });
 
         trailRenderer.enabled = true;
-        yield return new WaitForSeconds(MeleeData.hitboxActiveDuration);
+        yield return new WaitForSeconds(weaponData.hitboxActiveDuration);
 
         Debug.Log($"검 휘두르기 종료, 총 {targetsHitThisSwing.Count}명의 적을 타격했습니다.");
 
@@ -76,11 +87,11 @@ public class Sword : BaseWeapon
         }
 
         // LayerMask를 이용한 2차 필터
-        if ((MeleeData.targetLayer.value & (1 << other.gameObject.layer)) > 0)
+        if ((weaponData.targetLayer.value & (1 << other.gameObject.layer)) > 0)
         {
             if (other.TryGetComponent<CharacterStats>(out var status))
             {
-                status.TakeDamage(InstigatorTrans, MeleeData.Damage);
+                status.TakeDamage(InstigatorTrans, Data.Damage);    // Data.Damage로 해야 최종 적용된 실제 인게임 공격력으로 적용
                 targetsHitThisSwing.Add(other); // 맞은 적 목록에 추가
             }
         }
