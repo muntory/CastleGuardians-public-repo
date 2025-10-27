@@ -46,4 +46,23 @@ public class WeaponDataSO : ScriptableObject
     public string impact_fx;    // 타격 이펙트
     public string sound_fx;     // 타격음
 
+
+
+    public WeaponData GetLevelData(int level)
+    {
+        WeaponData data = new();
+        data.AttackRate = AttackCooldown;
+        data.Damage = Damage;
+        data.ScanRange = ScanRange;
+
+        var upgradeData = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(upgradeDataID);
+        if (upgradeData != null)
+        {
+            data.Damage += (level - 1) * upgradeData.increaseDamage;
+            data.AttackRate -= (level - 1) * upgradeData.decreaseAttackCD;
+            data.ScanRange += (level - 1) * upgradeData.increaseScanrange;
+        }
+
+        return data;
+    }
 }

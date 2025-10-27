@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Weapon Data", menuName = "WeaponSO/Sword")]
-public class MeleeWeaponSO : BaseWeaponSO
+public class MeleeWeaponSO : WeaponDataSO
 {
     [Header("Melee Weapon Data")]
     public float AttackRadius; // 공격 판정 범위
