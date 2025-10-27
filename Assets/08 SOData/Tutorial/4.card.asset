@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Data:
   - TutorialType: 0
-    Dialogue: "\uCF54\uC778\uC744 \uD68D\uB4DD\uD558\uC168\uAD70\uC694. \uADF8 \uCF54\uC778\uC758
+    Dialogue: "\uCF54\uC778\uC744 \uD68D\uB4DD\uD558\uC168\uB124\uC694. \uADF8 \uCF54\uC778\uC758
       \uC0AC\uC6A9 \uBC29\uBC95\uC744 \uC54C\uB824\uB4DC\uB9B4\uAC8C\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uD68D\uB4DD\uD55C \uCF54\uC778\uC740 \uC774\uACF3\uC5D0\uC11C \uC0AC\uC6A9\uD560
+    Dialogue: "\uD68D\uB4DD\uD55C \uCF54\uC778\uC740 \uC5EC\uB7EC \uACF3\uC5D0 \uC0AC\uC6A9\uD560
       \uC218 \uC788\uC5B4\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uD55C \uBC88 \uBF51\uAE30\uB97C \uD574\uBCFC\uAE4C\uC694?"
+    Dialogue: "\uC774\uBC88\uC5D4 \uADF8 \uC911 \uCE74\uB4DC\uC5D0 \uB300\uD574 \uC54C\uB824\uB4DC\uB9B4\uAC8C\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
@@ -39,6 +39,17 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: Interaction_Btn
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: "\uC5EC\uAE30\uC11C \uCE74\uB4DC\uB97C \uBF51\uACE0 \uC0AC\uC6A9\uD560\uC218\uB3C4,
+      \uAC15\uD654\uD560 \uC218\uB3C4 \uC788\uC5B4\uC694."
+    ShouldOpenUIName: 
+    TargetUIElementName: 
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: "\uC77C\uB2E8 \uAC04\uB2E8\uD558\uAC8C \uBF51\uAE30\uBD80\uD130 \uD574\uBCFC\uAE4C\uC694?"
+    ShouldOpenUIName: 
+    TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 2
     Dialogue: 
@@ -78,7 +89,8 @@ MonoBehaviour:
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uC774\uC81C \uBF51\uC740 \uCE74\uB4DC\uB97C \uD55C \uBC88 \uC0AC\uC6A9\uD574\uBCFC\uAE4C\uC694?"
+    Dialogue: "\uC774\uBC88\uC5D4 \uBF51\uC740 \uCE74\uB4DC\uB97C \uC5B4\uB5BB\uAC8C
+      \uC0AC\uC6A9\uD560 \uC218 \uC788\uB294\uC9C0 \uC54C\uB824\uB4DC\uB9B4\uAC8C\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
@@ -90,7 +102,7 @@ MonoBehaviour:
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uC77C\uB2E8 \uBC30\uB7ED\uC5D0 \uC0AC\uC6A9\uD574\uBCFC\uAE4C\uC694?"
+    Dialogue: "\uD55C \uBC88 \uD655\uC778\uD574\uBCFC\uAE4C\uC694?"
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
@@ -99,24 +111,9 @@ MonoBehaviour:
     ShouldOpenUIName: 
     TargetUIElementName: CardManagementPanel
     DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
-    ShouldOpenUIName: 
-    TargetUIElementName: changeButton
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
-    ShouldOpenUIName: 
-    TargetUIElementName: changeButton
-    DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uC774 \uC678\uC5D0\uB3C4 \uCE74\uB4DC\uB85C \uB9CE\uC740 \uAC83\uC744
-      \uD560 \uC218 \uC788\uB2F5\uB2C8\uB2E4!"
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
-    Dialogue: "\uC774\uC81C \uC5BC\uB9C8\uB098 \uAC15\uD574\uC84C\uB294\uC9C0 \uC2DC\uD5D8\uD574\uBCFC\uAE4C\uC694."
+    Dialogue: "\uC5EC\uAE30\uC11C \uCE74\uB4DC\uB97C \uBCC0\uACBD\uD560\uC218\uB3C4,
+      \uAC15\uD654\uD560\uC218\uB3C4 \uC788\uC5B4\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
@@ -124,9 +121,4 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: CloseBtn
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
-    ShouldOpenUIName: 
-    TargetUIElementName: NextStage_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}
