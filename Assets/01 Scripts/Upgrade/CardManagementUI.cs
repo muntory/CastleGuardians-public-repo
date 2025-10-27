@@ -147,7 +147,7 @@ public class CardManagementUI : PopupUIBase
             upgradeButton.enabled = false;
         }
 
-        targetSTructure.DrawDescriptText(panel, panel.cardDescription2, TipsText);
+        targetSTructure.DrawDescriptText(panel, null, panel.cardDescription2, TipsText);
     }
 
 }
