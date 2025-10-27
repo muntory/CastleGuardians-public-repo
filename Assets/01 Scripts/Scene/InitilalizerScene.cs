@@ -7,6 +7,6 @@ public class InitilalizerScene : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //SceneLoadManager.Instance.LoadScene(SceneType.Title);
+        SceneLoadManager.Instance.LoadScene(SceneType.Title);
     }
 }
