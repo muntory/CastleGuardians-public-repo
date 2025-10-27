@@ -90,7 +90,7 @@ public class CardSelectDismantleUI : PopupUIBase
 
 
             StructureSO stSO = null;
-            BaseWeaponSO baSO = null;
+            WeaponDataSO baSO = null;
 
             if (scObj is StructureSO structure)
             {
@@ -98,9 +98,9 @@ public class CardSelectDismantleUI : PopupUIBase
                 cardGrade = structure.cardGrade.ToString();
                 stSO = structure;
             }
-            else if (scObj is BaseWeaponSO weapon)
+            else if (scObj is WeaponDataSO weapon)
             {
-                textDecription = weapon.Desciption;
+                textDecription = weapon.Description;
                 cardGrade = weapon.cardGrade.ToString();
                 baSO = weapon;
             }

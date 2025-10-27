@@ -87,7 +87,7 @@ public class CardSelectFusionUI : PopupUIBase
 
 
             StructureSO stSO = null;
-            BaseWeaponSO baSO = null;
+            WeaponDataSO baSO = null;
 
             if (scObj is StructureSO structure)
             {
@@ -95,9 +95,9 @@ public class CardSelectFusionUI : PopupUIBase
                 cardGrade = structure.cardGrade.ToString();
                 stSO = structure;
             }
-            else if (scObj is BaseWeaponSO weapon)
+            else if (scObj is WeaponDataSO weapon)
             {
-                textDecription = weapon.Desciption;
+                textDecription = weapon.Description;
                 cardGrade = weapon.cardGrade.ToString();
                 baSO = weapon;
             }
@@ -335,7 +335,7 @@ public class CardSelectFusionUI : PopupUIBase
                 else if (structure.cardGrade == CardGrade.Common) { no++; cardData["C"].Add(so); }
 
             }
-            else if (so is BaseWeaponSO weapon)
+            else if (so is WeaponDataSO weapon)
             {
                 if (weapon.cardGrade == CardGrade.Legendary) { le++; cardData["L"].Add(so); }
                 else if (weapon.cardGrade == CardGrade.Epic) { he++; cardData["E"].Add(so); }
@@ -371,18 +371,18 @@ public class CardSelectFusionUI : PopupUIBase
             cardDescriptionText = structures.Desciption;
             soNumber = structures.soNumber;
         }
-        else if (cardData[grade][randomCardGradeValue] is BaseWeaponSO weapons)
+        else if (cardData[grade][randomCardGradeValue] is WeaponDataSO weapons)
         {
-            if (StageManager.data.cardInventory.ContainsKey(weapons.soNumber))
-                StageManager.data.cardInventory[weapons.soNumber]++;
+            if (StageManager.data.cardInventory.ContainsKey(weapons.id))
+                StageManager.data.cardInventory[weapons.id]++;
             else
             {
-                StageManager.data.cardInventory[weapons.soNumber] = new();
-                StageManager.data.cardInventory[weapons.soNumber]++;
+                StageManager.data.cardInventory[weapons.id] = new();
+                StageManager.data.cardInventory[weapons.id]++;
                 newCard = true;
             }
-            cardDescriptionText = weapons.Desciption;
-            soNumber = weapons.soNumber;
+            cardDescriptionText = weapons.Description;
+            soNumber = weapons.id;
         }
         else { cardDescriptionText = null; soNumber = 0; }
 

@@ -20,4 +20,14 @@ public class BaseStatusSO : ScriptableObject
     {
         return cardGrade;
     }
+
+    public void GetStatusData(int level, out StatusData data)
+    {
+        var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(upgradeDataID);
+
+        data.maxHealth = maxHealth;
+        data.moveSpeed = moveSpeed;
+        data.maxHealth += (level - 1) * upgrade.maxHealthIncrease;
+        data.currentHealth = data.maxHealth;
+    }
 }

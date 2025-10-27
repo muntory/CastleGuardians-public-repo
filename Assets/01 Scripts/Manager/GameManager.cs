@@ -156,11 +156,11 @@ public class GameManager : Singleton<GameManager>
                     cardDatas.Add(structure);
                 else
                     StartCardSetting(structure.soNumber);
-            else if (data is BaseWeaponSO weapon)
+            else if (data is WeaponDataSO weapon)
                 if(addData)
                     cardDatas.Add(weapon);
                 else
-                    StartCardSetting(weapon.soNumber);
+                    StartCardSetting(weapon.id);
 
             yield return null; 
         }

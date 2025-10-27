@@ -9,42 +9,71 @@ using UnityEngine.InputSystem;
 public abstract class BaseWeapon : MonoBehaviour
 {
 
-    [SerializeField] protected BaseWeaponSO weaponData;
+    //[SerializeField] protected WeaponDataSO weaponData;
+    [SerializeField] protected WeaponDataSO weaponData;
     protected float lastAttackTime;
 
-    [SerializeField] protected WeaponData Data;
+    [SerializeField] protected WeaponData Data; // 레벨업까지 적용된 실제 게임 내에 데이터
 
-    protected EnemyScanner scanner;
+    //[SerializeField] protected EnemyScanner scanner;
     public Transform InstigatorTrans;
 
-    public BaseWeaponSO GetWeaponData()
+    //public WeaponDataSO GetWeaponData()
 
+    //{
+    //    return weaponData;
+    //}
+
+    public WeaponDataSO GetWeaponData()
     {
         return weaponData;
     }
 
+    // 추가 수정 (정진규, 10/27)
     public virtual void SetWeaponLevelStatus(int level)
     {
-        var upgradeSO = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(weaponData.upgradeDataID);
-        if (upgradeSO == null) return;
+        // 데미지 외 모든 스탯은 원본 SO 값으로 먼저 초기화
+        Data.ScanRange = weaponData.ScanRange;
+        Data.AttackRate = weaponData.AttackCooldown;
+        Data.AoeRadius = weaponData.aoeRadius;
+        Data.HitCount = weaponData.hitCount;
+        Data.PierceCount = weaponData.pierceCount;
+        Data.ProjectileSpeed = weaponData.ProjectileSpeed;
 
-        Data.ScanRange = weaponData.ScanRange + upgradeSO.increaseScanrange * (level - 1);
-        Data.AttackRate = weaponData.AttackCooldown - upgradeSO.decreaseAttackCD * (level - 1);
-        Data.Damage = weaponData.Damage + upgradeSO.increaseDamage * (level - 1);
+        // 데미지는 레벨업 공식 적용
+        var upgradeSO = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(weaponData.upgradeDataID);
+        if (upgradeSO == null)
+        {
+            // 업그레이드 SO가 없으면 1레벨(원본)로 데이터 초기화
+            Data.ScanRange = weaponData.ScanRange;          // 기획상 포함은 안됨
+            Data.AttackRate = weaponData.AttackCooldown;    // 위와 동일
+            Data.Damage = weaponData.Damage;
+            return;
+        }
+        else
+        {
+            // 업그레이드 공식으로 추가 계산
+            Data.ScanRange = weaponData.ScanRange + upgradeSO.increaseScanrange * (level - 1);
+            Data.AttackRate = weaponData.AttackCooldown - upgradeSO.decreaseAttackCD * (level - 1);
+            Data.Damage = weaponData.Damage + upgradeSO.increaseDamage * (level - 1);
+        }
     }
 
-
-    public void SetWeapon(BaseWeaponSO weapon, Transform originTrans)
+    // BaseWeaponSO에서 WeaponDataSO로 변경 (정진규, 10/27)
+    // 무기 장착 및 초기화
+    public virtual void SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
     {
         this.weaponData = weapon;
         InstigatorTrans = originTrans;
+
+        SetWeaponLevelStatus(currentLevel);
     }
 
     public void Attack(Transform target)
 
     {
         // 1단계 공격 쿨타임 확인
-        if (Time.time < lastAttackTime + weaponData.AttackCooldown)
+        if (Time.time < lastAttackTime + /* weaponData.AttackCooldown */ Data.AttackRate)
         {
             return;
         }
@@ -88,4 +117,10 @@ public struct WeaponData
     public float Damage;
     public float ScanRange;
     public float AttackRate;
+
+    // 추가 (정진규, 10/27)
+    public float AoeRadius;
+    public int HitCount;
+    public int PierceCount;
+    public float ProjectileSpeed;
 }
