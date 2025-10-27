@@ -14,6 +14,7 @@ public class TutorialPageData
 {
     public TutorialType TutorialType;
     public string Dialogue;
+    public string ShouldOpenUIName;
     public string TargetUIElementName;
     public Vector3 DestinationPosition;
 }
