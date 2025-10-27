@@ -148,11 +148,10 @@ public class CardDrawEndUI : PopupUIBase
 
         Time.timeScale = 1.0f;
 
-        var drawUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        
         
         for (int i = 0; i < set; i++)
         {
-            drawUI.animationPlay = false;
 
             //yield return new WaitForSeconds(0.02f);
             //카드 확률
@@ -200,15 +199,16 @@ public class CardDrawEndUI : PopupUIBase
                 yield return new WaitForSeconds(0.1f);
 
                 //전설 또는 영웅일경우
-                
-                drawUI.cardGrade = grade;
-                drawUI.animationPlay = false;
-                drawUI.fusionAnimation = false;
-                drawUI.cardDesciption = cardDecriptionText;
-                drawUI.soNumber = cardObjCardData.soNumber;
+                var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
+
+                cardFusionUI.uiLoad.cardGrade = grade;
+                cardFusionUI.uiLoad.animationPlay = false;
+                cardFusionUI.uiLoad.fusionAnimation = false;
+                cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
+                cardFusionUI.uiLoad.soNumber = cardObjCardData.soNumber;
                 
                 UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
-                yield return new WaitUntil(() => drawUI.animationPlay == true);
+                yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
 
                 drawUIDarkImage.enabled = false;
                 darkImage.enabled = false;

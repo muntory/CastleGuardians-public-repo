@@ -24,7 +24,10 @@ public class CardSelectDustFusionUI : PopupUIBase
     {
         base.OnOpen();
 
-        CardCheck();
+        CardCheck(); 
+
+        closeButton.onClick.RemoveAllListeners();
+        fusionButton.onClick.RemoveAllListeners();
         // 버튼에 기능 연결
         closeButton.onClick.AddListener(OnInteractionFinished);
         fusionButton.onClick.AddListener(FusionDust);
@@ -47,6 +50,7 @@ public class CardSelectDustFusionUI : PopupUIBase
     private void FusionDust()
     {
         if (StageManager.data.cardDust < 10 && !checkButton) return;
+        Debug.Log("asdsad");
         StageManager.data.cardDust -= 10;
         checkButton = true;
 
@@ -70,14 +74,14 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         yield return new WaitForSeconds(0.1f);
 
-        var drawUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
-        drawUI.animationPlay = false;
-        drawUI.fusionAnimation = true;
-        drawUI.soNumber = soNum;
-        drawUI.cardDesciption = cardDecriptionText;
+        var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
+        cardFusionUI.uiLoad.animationPlay = false;
+        cardFusionUI.uiLoad.fusionAnimation = true;
+        cardFusionUI.uiLoad.soNumber = soNum;
+        cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
         UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
-        yield return new WaitUntil(() => drawUI.animationPlay == true);
+        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
 
         isPlaying = false; 
 
@@ -112,9 +116,12 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         foreach (ScriptableObject so in soData)
         {
-            if (so is StructureSO st) 
-                if(st.cardGrade == CardGrade.Legendary)
+            if (so is StructureSO st)
+                if (st.cardGrade == CardGrade.Legendary)
+                {
                     legenData.Add(st.soNumber);
+                    StageManager.data.cardInventory[st.soNumber]++;
+                }
         }
 
         //카드 확률

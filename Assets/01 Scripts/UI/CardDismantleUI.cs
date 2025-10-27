@@ -13,8 +13,10 @@ public class CardDismantleUI : PopupUIBase
     [SerializeField] private Button CardManagementPanelButton;
     [SerializeField] private Button CardFusionPanelButton;
 
-    private void Start()
+    protected override void OnOpen()
     {
+        base.OnOpen();
+        
         closeButton.onClick.AddListener(OnInteractionFinished);
         cardSelectDismantleButton.onClick.AddListener(cardSelectDismantleButtonCliked);
         CardManagementPanelButton.onClick.AddListener(CardManagementUIButtonClicked);
