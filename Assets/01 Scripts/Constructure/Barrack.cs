@@ -21,7 +21,6 @@ public class Barrack : StructureBase
     [SerializeField] private List<Vector3> savePosition = new List<Vector3>();
 
 
-    private int lastLevel = 1;
 
     public override void SetDataSO(StructureSO data)
     {

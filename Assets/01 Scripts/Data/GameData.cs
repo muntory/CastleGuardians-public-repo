@@ -23,6 +23,7 @@ public class GameData
 
     public float AddGoldDropRate;
     public float AddGoldGetRate;
+    public float AddClearGoldP;
 
     public int Coin;
     public int CollectedCoins; // 획득한 총 코인

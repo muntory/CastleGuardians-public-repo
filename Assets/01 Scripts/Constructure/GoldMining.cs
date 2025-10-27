@@ -13,6 +13,7 @@ public class GoldMining : StructureBase
         GoldMiningSO so = statData as GoldMiningSO;
         goldMiningdata.AddGoldDropRate = so.AddGoldDropRate;
         goldMiningdata.AddGoldGetRate = so.AddGoldGetRate;
+        goldMiningdata.AddClearGoldP = so.AddClearGoldP;
     }
 
     public override void SetDataSO(StructureSO statData)
@@ -51,12 +52,14 @@ public class GoldMining : StructureBase
     {
         StageManager.data.AddGoldDropRate += goldMiningdata.AddGoldDropRate;
         StageManager.data.AddGoldGetRate += goldMiningdata.AddGoldGetRate;
+        StageManager.data.AddClearGoldP += goldMiningdata.AddClearGoldP;
     }
 
     private void RemoveGoldStat()
     {
         StageManager.data.AddGoldDropRate -= goldMiningdata.AddGoldDropRate;
         StageManager.data.AddGoldGetRate -= goldMiningdata.AddGoldGetRate;
+        StageManager.data.AddClearGoldP -= goldMiningdata.AddClearGoldP;
     }
 
     public override void UpgradeApplyConcreteStructure()
@@ -66,7 +69,25 @@ public class GoldMining : StructureBase
 
     public override void SetLevelStatus(int level)
     {
+        var upgradeSO = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(statData.upgradeDataID);
+        if (upgradeSO == null) return;
 
+        int increaseLevels = level - lastLevel;
+        if (increaseLevels <= 0) return;
+
+        float totalIncrease = 0f;
+
+        for (int i = lastLevel + 1; i <= level; i++)
+        {
+            int tier = (i - 1) / 10; // 0, 1, 2, 3 ...
+                                     // 10레벨마다 증가량이 선형적으로 커짐
+            float tieredIncrease = upgradeSO.IncreaseClearGoldP + upgradeSO.Level10IncreaseClearGoldP * tier;
+
+            totalIncrease += tieredIncrease;
+        }
+
+        goldMiningdata.AddClearGoldP += (int)totalIncrease;
+        lastLevel = level;
     }
 }
 
@@ -75,4 +96,5 @@ public struct GoldMiningData
 {
     public float AddGoldDropRate;
     public float AddGoldGetRate;
+    public float AddClearGoldP;
 }
