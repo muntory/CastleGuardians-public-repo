@@ -38,6 +38,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - cardSO
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0bf3716b0b27a8848949504cf00ed5a9
+    m_Address: SO_360000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1073e6e6ec92b7249b80ee237e7fc2f9
     m_Address: SO_330001
     m_ReadOnly: 0
