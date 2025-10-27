@@ -7,4 +7,6 @@ public class GoldMiningSO : StructureSO
 {
     public float AddGoldDropRate;
     public float AddGoldGetRate;
+
+    public float AddClearGoldP;
 }
