@@ -98,7 +98,7 @@ public class CardDrawSpecialUI : PopupUIBase
 
         // UIManager에게 팝업을 닫아달라고 요청
         animationPlay = true;
-        CloseUI();
+        UIManager.Instance.ClosePopupUI();
     }
 
     private void StartShaking()
