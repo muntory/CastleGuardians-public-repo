@@ -1,3 +1,4 @@
+using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -6,6 +7,7 @@ public class PlayerChangeWeapon : MonoBehaviour
     //무기 생성 위치
     [SerializeField] private GameObject weaponPrefab;
     public Transform throwObjects;
+    Animator animator;
 
     private void Awake()
     {
@@ -19,7 +21,10 @@ public class PlayerChangeWeapon : MonoBehaviour
 
         ObjectPoolManager.Instance.CreatePool("Pref_510001", weaponPrefab.transform);
 
-
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
     }
     /*
     public void Update()
@@ -75,6 +80,19 @@ public class PlayerChangeWeapon : MonoBehaviour
             BaseWeapon changeWeapon = weaponGameobject.GetComponent<BaseWeapon>();
             playerAttack.EquipNewWeapon(changeWeapon);
 
+            switch(changeWeapon.GetWeaponData().category)
+            {
+                case WeaponCategory.Melee:
+                    animator.runtimeAnimatorController = ResourceManager.Instance.Load<AnimatorController>("AnimControllerMelee");
+                    break;
+                case WeaponCategory.Ranged:
+                    animator.runtimeAnimatorController = ResourceManager.Instance.Load<AnimatorOverrideController>("AnimControllerRange");
+                    break;
+                case WeaponCategory.Magic:
+                    animator.runtimeAnimatorController = ResourceManager.Instance.Load<AnimatorOverrideController>("AnimControllerMage");
+                    break;
+
+            }
         }
     }
 

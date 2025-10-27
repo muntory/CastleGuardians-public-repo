@@ -33,5 +33,5 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   upgradeDataID: 0
-  impact_fx: 
-  sound_fx: 
+  impact_fx: {fileID: 8300000, guid: 90b8edb4521cd4c68921c3b1e87f2da3, type: 3}
+  sound_fx: {fileID: 0}
