@@ -27,6 +27,36 @@ public class BaseWeaponSO : ScriptableObject
     {
         return cardGrade;
     }
+
+    public string GetWeaponTypeText()
+    {
+        switch (Type)
+        {
+            case WeaponType.Ranged:
+                return "원거리";
+            case WeaponType.Melee:
+                return "근거리";
+        }
+        return "";
+    }
+
+    public WeaponData GetLevelData(int level)
+    {
+        WeaponData data;
+        data.AttackRate = AttackCooldown;
+        data.Damage = Damage;
+        data.ScanRange = ScanRange;
+
+        var upgradeData = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(upgradeDataID);
+        if (upgradeData != null)
+        {
+            data.Damage += (level - 1) * upgradeData.increaseDamage;
+            data.AttackRate -= (level - 1) * upgradeData.decreaseAttackCD;
+            data.ScanRange += (level - 1) * upgradeData.increaseScanrange;
+        }
+
+        return data;
+    }
 }
 
 
