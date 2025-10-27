@@ -92,9 +92,9 @@ public class GoldMining : StructureBase
         lastLevel = level;
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
-        base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
+        base.DrawDescriptText(descPanel, so, cardDescTxt, tipsTxt);
 
         StringBuilder[] builders = new StringBuilder[3];
         for (int i = 0; i < builders.Length; i++)

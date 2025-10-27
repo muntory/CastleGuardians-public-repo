@@ -225,9 +225,9 @@ public class Barrack : StructureBase
         }
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
-        base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
+        base.DrawDescriptText(descPanel, so, cardDescTxt, tipsTxt);
         StringBuilder[] builders = new StringBuilder[3];
         for (int i = 0; i < builders.Length; i++)
         {
@@ -242,7 +242,7 @@ public class Barrack : StructureBase
             weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID + 50000);
 
             if (weaponDataSO == null) return;
-            var weaponData = weaponDataSO.GetLevelData(structureData.CurrentLevel);
+            weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData weaponData);
 
             SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{data.maxHealth}");
             SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 수", $"{barrackData.spawnCount}");
@@ -260,7 +260,9 @@ public class Barrack : StructureBase
                 builders[0].AppendLine("다음 업그레이드 수치");
                 builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
 
-                var increaseValue = weaponDataSO.GetLevelData(structureData.CurrentLevel + 1).Damage - weaponData.Damage;
+                weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData newWeapnonData);
+
+                var increaseValue = newWeapnonData.Damage - weaponData.Damage;
 
                 builders[0].AppendLine($"무기 공격력 : {weaponData.Damage + increaseValue} (+ {increaseValue})");
 

@@ -148,9 +148,9 @@ public class Tower : StructureBase
 
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
-        base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
+        base.DrawDescriptText(descPanel, so, cardDescTxt, tipsTxt);
 
         StringBuilder[] builders = new StringBuilder[3];
         for (int i = 0; i < builders.Length; i++)
@@ -169,7 +169,7 @@ public class Tower : StructureBase
             SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
             SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{data.maxHealth}");
 
-            var weaponData = weaponDataSO.GetLevelData(structureData.CurrentLevel);
+            weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData weaponData);
             SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.weaponName);
             SetDescLine(builders[0], builders[1], builders[2], "무기 공격력", $"{weaponData.Damage}");
             SetDescLine(builders[0], builders[1], builders[2], "공격 속도", $"{weaponData.AttackRate}");
@@ -183,7 +183,9 @@ public class Tower : StructureBase
                 builders[0].AppendLine("다음 업그레이드 수치");
                 builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
 
-                var increaseValue = weaponDataSO.GetLevelData(structureData.CurrentLevel + 1).Damage - weaponData.Damage;
+                weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData newWeapnonData);
+
+                var increaseValue = newWeapnonData.Damage - weaponData.Damage;
 
                 builders[0].AppendLine($"무기 공격력 : {weaponData.Damage + increaseValue} (+ {increaseValue})");
 

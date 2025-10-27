@@ -29,4 +29,5 @@ public class StructureSO : BaseStatusSO
         // 생성된 LevelData 만큼 최대 레벨 증가
         return levelProgressionData.Count + 1;
     }*/
+
 }

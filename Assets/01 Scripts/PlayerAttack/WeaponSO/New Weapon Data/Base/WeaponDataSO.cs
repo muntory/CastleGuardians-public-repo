@@ -51,9 +51,9 @@ public class WeaponDataSO : ScriptableObject
 
 
 
-    public WeaponData GetLevelData(int level)
+    public void GetLevelData(int level, out WeaponData data)
     {
-        WeaponData data = new();
+        data = new();
         data.AttackRate = AttackCooldown;
         data.Damage = Damage;
         data.ScanRange = ScanRange;
@@ -66,6 +66,5 @@ public class WeaponDataSO : ScriptableObject
             data.ScanRange += (level - 1) * upgradeData.increaseScanrange;
         }
 
-        return data;
     }
 }

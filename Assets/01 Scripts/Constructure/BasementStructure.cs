@@ -87,9 +87,9 @@ public class BasementStructure : StructureBase
         
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
-        base.DrawDescriptText(descPanel, cardDescTxt, tipsTxt);
+        base.DrawDescriptText(descPanel, so, cardDescTxt, tipsTxt);
 
         StringBuilder[] builders = new StringBuilder[3];
         for (int i = 0; i < builders.Length; i++)
@@ -99,16 +99,24 @@ public class BasementStructure : StructureBase
 
         WeaponDataSO weaponDataSO = null;
 
-        if (int.TryParse(((statData as BasementSO).WeaponID).Replace("Pref_", ""), out int ID))
+        if(so == null)
+        {
+            so = statData;
+        }
+
+        if (int.TryParse(((so as BasementSO).WeaponID).Replace("Pref_", ""), out int ID))
         {
             weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID+50000);
 
             if (weaponDataSO == null) return;
 
-            SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
-            SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{data.maxHealth}");
+            so.GetStatusData(structureData.CurrentLevel,out StatusData uiData);
 
-            var weaponData = weaponDataSO.GetLevelData(structureData.CurrentLevel);
+            SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
+            SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
+
+            weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData weaponData);
+
 
             SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.weaponName);
             SetDescLine(builders[0], builders[1], builders[2], "무기 공격력", $"{weaponData.Damage}");
@@ -116,22 +124,26 @@ public class BasementStructure : StructureBase
             SetDescLine(builders[0], builders[1], builders[2], "무기 사거리", $"{weaponData.ScanRange}");
 
 
-
-
-
-            var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
-
-            if (weaponDataSO != null && upgrade != null)
+            if (cardDescTxt != null)
             {
-                builders[0].AppendLine("");
-                builders[0].AppendLine("다음 업그레이드 수치");
-                builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+                var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(so.upgradeDataID);
 
-                var increaseValue = weaponDataSO.GetLevelData(structureData.CurrentLevel + 1).Damage - weaponData.Damage;
+                if (weaponDataSO != null && upgrade != null)
+                {
+                    builders[0].AppendLine("");
+                    builders[0].AppendLine("다음 업그레이드 수치");
+                    builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
 
-                builders[0].AppendLine($"무기 공격력 : {weaponData.Damage + increaseValue} (+ {increaseValue})");
+                    weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData newWeapnonData);
 
+                    var increaseValue = newWeapnonData.Damage - weaponData.Damage;
+
+                    builders[0].AppendLine($"무기 공격력 : {weaponData.Damage + increaseValue} (+ {increaseValue})");
+
+                }
             }
+
+
         }
 
 
