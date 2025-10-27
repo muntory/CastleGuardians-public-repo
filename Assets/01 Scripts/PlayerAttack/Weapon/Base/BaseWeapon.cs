@@ -15,7 +15,7 @@ public abstract class BaseWeapon : MonoBehaviour
 
     [SerializeField] protected WeaponData Data; // 레벨업까지 적용된 실제 게임 내에 데이터
 
-    [SerializeField] protected EnemyScanner scanner;
+    //[SerializeField] protected EnemyScanner scanner;
     public Transform InstigatorTrans;
 
     //public WeaponDataSO GetWeaponData()
