@@ -110,8 +110,7 @@ public class BasementStructure : StructureBase
 
             var weaponData = weaponDataSO.GetLevelData(structureData.CurrentLevel);
 
-            // 이거 현재 데이터로 컨버팅 하는거 필요함
-            SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.name);
+            SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.Name);
             SetDescLine(builders[0], builders[1], builders[2], "무기 공격력", $"{weaponData.Damage}");
             SetDescLine(builders[0], builders[1], builders[2], "공격 속도", $"{weaponData.AttackRate}");
             SetDescLine(builders[0], builders[1], builders[2], "무기 사거리", $"{weaponData.ScanRange}");

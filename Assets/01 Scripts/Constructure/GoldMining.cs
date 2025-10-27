@@ -101,6 +101,32 @@ public class GoldMining : StructureBase
         {
             builders[i] = new();
         }
+
+        SetDescLine(builders[0], builders[1], builders[2], "", "", false);
+
+        SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{data.maxHealth}");
+
+        SetDescLine(builders[0], builders[1], builders[2], "추가 골드 확률", $"{goldMiningdata.AddGoldDropRate}");
+        SetDescLine(builders[0], builders[1], builders[2], "골드 획득량", $"{goldMiningdata.AddGoldGetRate}");
+        SetDescLine(builders[0], builders[1], builders[2], "추가 클리어 보상", $"{goldMiningdata.AddClearGoldP}");
+
+
+        var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(statData.upgradeDataID);
+
+        if (upgrade != null)
+        {
+            builders[0].AppendLine("");
+            builders[0].AppendLine("다음 업그레이드 수치");
+            builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+
+            builders[0].AppendLine($"추가 클리어 보상 : {goldMiningdata.AddClearGoldP + upgrade.IncreaseClearGoldP} (+ {upgrade.IncreaseClearGoldP})");
+
+            descPanel.cardDesc1Left.text = builders[0].ToString();
+            descPanel.cardDesc1Center.text = builders[1].ToString();
+            descPanel.cardDesc1Right.text = builders[2].ToString();
+
+            tipsTxt.text = $"Tips : 집의 레벨이 증가하면 획득 골드가 증가합니다.";
+        }
     }
 }
 
