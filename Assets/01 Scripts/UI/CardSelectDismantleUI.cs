@@ -166,7 +166,6 @@ public class CardSelectDismantleUI : PopupUIBase
                     else
                         gameObjCardData.cardCount.enabled = false;
 
-                    Debug.Log(gameObjCardData.count);
                     cardSearch = true;
                     break;
                 }
