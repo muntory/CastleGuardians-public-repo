@@ -18,6 +18,7 @@ public class CardSelectDustFusionUI : PopupUIBase
     [SerializeField] private Image shadowImage;
 
     private bool checkButton;
+    private bool isPlaying;
 
     protected override void OnOpen()
     {
@@ -55,8 +56,8 @@ public class CardSelectDustFusionUI : PopupUIBase
 
     private IEnumerator DrawRandomCard(int soNum)
     {
-        
-        yield return true;
+        if (isPlaying) yield break;
+        isPlaying = true;
 
         shadowImage.enabled = true;
 
@@ -65,7 +66,6 @@ public class CardSelectDustFusionUI : PopupUIBase
         string cardDecriptionText;
 
         if (data is StructureSO structure) cardDecriptionText = structure.Desciption;
-        else if (data is BaseWeaponSO weapons) cardDecriptionText = weapons.Desciption;
         else cardDecriptionText = "";
 
         yield return new WaitForSeconds(0.1f);
@@ -78,7 +78,9 @@ public class CardSelectDustFusionUI : PopupUIBase
         UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
         yield return new WaitUntil(() => drawUI.animationPlay == true);
-        Debug.Log("??");
+
+        isPlaying = false; 
+
         shadowImage.enabled = false;
 
         CardCheck();
@@ -113,9 +115,6 @@ public class CardSelectDustFusionUI : PopupUIBase
             if (so is StructureSO st) 
                 if(st.cardGrade == CardGrade.Legendary)
                     legenData.Add(st.soNumber);
-            else if (so is BaseWeaponSO we)
-                    if (we.cardGrade == CardGrade.Legendary)
-                        legenData.Add(we.soNumber); 
         }
 
         //카드 확률

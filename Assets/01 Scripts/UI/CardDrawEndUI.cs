@@ -148,9 +148,12 @@ public class CardDrawEndUI : PopupUIBase
 
         Time.timeScale = 1.0f;
 
+        var drawUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        
         for (int i = 0; i < set; i++)
         {
-            
+            drawUI.animationPlay = false;
+
             //yield return new WaitForSeconds(0.02f);
             //카드 확률
             float raw = Random.Range(0, 10001); // 0 ~ 9999 정수
@@ -197,15 +200,15 @@ public class CardDrawEndUI : PopupUIBase
                 yield return new WaitForSeconds(0.1f);
 
                 //전설 또는 영웅일경우
-                var drawUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+                
                 drawUI.cardGrade = grade;
                 drawUI.animationPlay = false;
                 drawUI.fusionAnimation = false;
                 drawUI.cardDesciption = cardDecriptionText;
                 drawUI.soNumber = cardObjCardData.soNumber;
+                
                 UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
-                Debug.Log("End" + cardDecriptionText);
-                yield return new WaitUntil(() => UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay == true);
+                yield return new WaitUntil(() => drawUI.animationPlay == true);
 
                 drawUIDarkImage.enabled = false;
                 darkImage.enabled = false;
