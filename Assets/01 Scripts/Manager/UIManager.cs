@@ -347,7 +347,6 @@ public class UIManager : Singleton<UIManager>
         {
             button.enabled = true;
         }
-        button.onClick.RemoveAllListeners();
         button.onClick.AddListener(() =>
         {
             TutorialManager.Instance.doNextTutorial = true;
@@ -359,6 +358,7 @@ public class UIManager : Singleton<UIManager>
     {
         foreach (RectTransform rect in _uiRoot)
         {
+            if (rect.name == name) return rect;
             RectTransform target = FindChildByName(rect, name);
             if (target != null)
             {

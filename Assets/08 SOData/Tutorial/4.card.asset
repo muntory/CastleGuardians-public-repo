@@ -34,7 +34,7 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: 
-    DestinationPosition: {x: -4, y: 0, z: -6}
+    DestinationPosition: {x: 16, y: -12, z: 10}
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
@@ -43,14 +43,14 @@ MonoBehaviour:
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
-    TargetUIElementName: CardFusionPanel
+    TargetUIElementName: CardFusionPanelManagement
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 2
     Dialogue: 
-    ShouldOpenUIName: CardFusionUI
+    ShouldOpenUIName: CardFusionUI(Clone)
     TargetUIElementName: gachaButton
     DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
+  - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: Gold_Btn
@@ -59,6 +59,11 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: DrawButton
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 2
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: Exit_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uC798\uD588\uC5B4\uC694!"
@@ -97,17 +102,27 @@ MonoBehaviour:
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
-    TargetUIElementName: CardManagementPanel
+    TargetUIElementName: CloseDraw
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
-    TargetUIElementName: changeButton
+    TargetUIElementName: CloseMenu
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
-    TargetUIElementName: changeButton
+    TargetUIElementName: CardManagementPanelFusion
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 2
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: ChangeCardBtn
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 2
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: ChangeConfirmButton
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uC774 \uC678\uC5D0\uB3C4 \uCE74\uB4DC\uB85C \uB9CE\uC740 \uAC83\uC744
@@ -123,7 +138,12 @@ MonoBehaviour:
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
-    TargetUIElementName: CloseBtn
+    TargetUIElementName: BackConfirmButton
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 2
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: CloseManagement
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 2
     Dialogue: 
