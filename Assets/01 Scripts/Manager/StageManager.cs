@@ -210,7 +210,7 @@ public class StageManager : Singleton<StageManager>
         string enemies = enemiesBuilder.ToString();
         string time = $"소요 시간: {FormatTime(timeTaken)}";
 
-        int clearGold = (int)((data.Gold - data.getGoldCurrentStage) * data.AddClearGoldP);
+        int clearGold = (int)((data.Gold - data.getGoldCurrentStage) * data.AddClearGoldP * 0.01);
 
         string rewards = $"스테이지 보상: {data.getGoldCurrentStage + clearGold} G";
 
