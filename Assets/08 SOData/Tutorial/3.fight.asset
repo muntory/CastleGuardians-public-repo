@@ -57,10 +57,9 @@ MonoBehaviour:
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uB2F9\uC2E0\uC740 \uC790\uC720\uB86D\uAC8C \uB2E4\uB2C8\uBA74\uC11C
-      \uACF5\uACA9\uC801\uC73C\uB85C \uC801\uC744 \uCC98\uCE58\uD558\uAE30\uB3C4,
-      \uBC29\uC5B4\uC801\uC73C\uB85C \uBCF8\uC131\uC744 \uC9C0\uD0AC \uC218\uB3C4
-      \uC788\uC5B4\uC694."
+    Dialogue: "\uC790\uC720\uB86D\uAC8C \uB2E4\uB2C8\uBA74\uC11C \uACF5\uACA9\uC801\uC73C\uB85C
+      \uC801\uC744 \uCC98\uCE58\uD558\uAE30\uB3C4, \uBC29\uC5B4\uC801\uC73C\uB85C
+      \uBCF8\uC131\uC744 \uC9C0\uD0AC \uC218\uB3C4 \uC788\uC5B4\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
