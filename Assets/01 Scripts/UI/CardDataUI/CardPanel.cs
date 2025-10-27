@@ -25,7 +25,12 @@ public class CardPanel : MonoBehaviour
             cardImg.sprite = null; // 기본 이미지 추가해서 변경해주기
             cardImg.color = Color.gray;
             cardName.text = "";
-//            cardDescription.text = "";
+            cardDesc1Center.text = "";
+            cardDesc1Left.text = "";
+            cardDesc1Right.text = "";
+
+            if (cardDescription2 != null)
+                cardDescription2.text = structure.Desciption;
         }
         else
         {

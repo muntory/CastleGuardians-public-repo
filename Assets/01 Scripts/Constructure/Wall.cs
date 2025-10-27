@@ -52,17 +52,21 @@ public class Wall : StructureBase
 
         SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
 
-        var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(so.upgradeDataID);
 
-        if (upgrade != null)
+        if(cardDescTxt != null)
         {
-            builders[0].AppendLine("");
-            builders[0].AppendLine("다음 업그레이드 수치");
-            builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+            var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(so.upgradeDataID);
 
-            tipsTxt.text = $"Tips : 집의 레벨이 증가하면 획득 골드가 증가합니다.";
+            if (upgrade != null)
+            {
+                builders[0].AppendLine("");
+                builders[0].AppendLine("다음 업그레이드 수치");
+                builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+
+                tipsTxt.text = $"Tips : 집의 레벨이 증가하면 획득 골드가 증가합니다.";
+            }
+
         }
-
         descPanel.cardDesc1Left.text = builders[0].ToString();
         descPanel.cardDesc1Center.text = builders[1].ToString();
         descPanel.cardDesc1Right.text = builders[2].ToString();
