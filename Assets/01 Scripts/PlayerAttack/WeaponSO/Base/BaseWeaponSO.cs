@@ -19,6 +19,7 @@ public class BaseWeaponSO : ScriptableObject
     public float ScanRange;         // 공격 범위(반지름)
     public float AttackCooldown;    // 공격 주기
     public WeaponType Type;
+    public AudioClip SoundEffect;
 
     [Header("업그레이드 정보")]
     public int upgradeDataID;
