@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,7 +16,7 @@ public class Projectile : MonoBehaviour
 
     // 데이터 변수
     private string poolKey; // 풀링 키
-    private float speed; 
+    private float speed;
     private float arcHeight;
     private float damage;
     public Transform Instigator;
@@ -25,11 +26,18 @@ public class Projectile : MonoBehaviour
     private float aoeRadius;            // 폭발 또는 범위 반경
     private LayerMask targetLayer;      // 공격해야 할 타겟 레이더
 
-    
+
     // 궤적 계산용 변수
     private float flightDuration;            // 전체 이동해야 할 거리
     private float timeElapsed;
     private Vector3 lastPosition;
+
+    // 폭발용 콜라이더
+    [SerializeField] private SphereCollider explosionCollider;
+
+    // 폭발 중복 타격 방지
+    private List<Collider> explosionTargetsHit;
+    private bool isExploding = false; // 현재 폭발 콜라이더가 활성화 상태인지
 
     // 매개변수 변경(정진규, 10.27)
     //public void Initialize(Transform start, Transform target, float spd, float dmg, float scanRange, float arcHeight, Transform instigator, string key)
@@ -62,6 +70,15 @@ public class Projectile : MonoBehaviour
 
         // 궤적 계산용 변수 초기화
         this.lastPosition = transform.position;
+
+        if (explosionTargetsHit == null)
+            explosionTargetsHit = new List<Collider>();
+        else
+            explosionTargetsHit.Clear();
+
+        // 폭발 콜라이더 비활성화 확인 (안전 코드)
+        if (explosionCollider != null)
+            explosionCollider.enabled = false;
 
         if (instigator.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
@@ -182,7 +199,43 @@ public class Projectile : MonoBehaviour
     // 폭발 공격 로직
     private void PerformExplosion()
     {
-        Debug.Log($"폭발 발생! (반경: ?)"); // (아직 aoeRadius 못 읽어옴)
+        if (isExploding) return;
+
+        // 1. explosionCollider 참조 및 활성화 상태 확인
+        if (explosionCollider != null && !explosionCollider.enabled)
+        {
+            isExploding = true; // 폭발 시작 플래그
+            explosionTargetsHit.Clear(); // 맞은 타겟 리스트 초기화
+
+            // 2. 콜라이더 위치 설정 (선택 사항, 자식이면 불필요)
+            // explosionCollider.transform.position = transform.position; 
+
+            // 3. ★ 콜라이더 반경 설정 및 활성화! ★
+            explosionCollider.radius = aoeRadius;
+            explosionCollider.enabled = true;
+
+            Debug.Log($"폭발 콜라이더 활성화! (반경: {aoeRadius})");
+
+            // 4. (여기에 폭발 이펙트/사운드 재생 로직 추가)
+
+            // 5. ★ 짧은 시간(예: 0.1초) 후에 콜라이더 비활성화 및 오브젝트 반환 예약 ★
+            Invoke(nameof(FinishExplosion), 0.1f);
+        }
+        else if (explosionCollider == null && mechanic == AttackMechainc.Explosion)
+        {
+            Debug.LogError("폭발 무기인데 explosionCollider가 연결되지 않았습니다!", this.gameObject);
+            ReturnToPool(); // 폭발 못하면 즉시 반환
+        }
+    }
+
+    private void FinishExplosion()
+    {
+        if (explosionCollider != null)
+        {
+            explosionCollider.enabled = false;
+        }
+        isExploding = false; // 폭발 종료 플래그
+        ReturnToPool(); // ★ 폭발 처리 후 오브젝트 반환
     }
 
     // 살아있는 타겟 공격시 발동
@@ -194,38 +247,52 @@ public class Projectile : MonoBehaviour
             return;
         }
 
+
         // 부딪힌 상대가 지정한 타겟이 맞는지 확인
-        if ((targetLayer.value & (1 << collision.gameObject.layer)) > 0 )
+        if ((targetLayer.value & (1 << collision.gameObject.layer)) > 0)
         {
             // 데미지를 받을 수 있는 대상인지
             if (collision.gameObject.TryGetComponent<CharacterStats>(out var status))
             {
-                // Todo: (아군 오폭 방지 로직은 여기에 추가)
-                switch (mechanic)
+                if (isExploding)
                 {
-                    case AttackMechainc.Explosion:
-                        // 폭발이면, 적중 즉시 폭발하고 사라짐
-                        PerformExplosion();
-                        ReturnToPool();
-                        break;
-
-                    case AttackMechainc.Pierce:
-                        // 관통이면, 데미지를 주고 관통 횟수 차감
+                    // --- 폭발 중일 때 ---
+                    // 이미 이번 폭발에서 맞은 대상인지 확인
+                    if (!explosionTargetsHit.Contains(collision))
+                    {
+                        Debug.Log($"폭발 중 충돌 감지: {collision.name} (레이어: {LayerMask.LayerToName(collision.gameObject.layer)})");
                         status.TakeDamage(Instigator, damage);
-                        pierceLeft--;
-                        if (pierceLeft <= 0)
-                        {
-                            ReturnToPool(); // 관통 횟수 다 썼으면 소멸
-                        }
-                        // (0보다 크면 소멸 안 함)
-                        break;
+                        explosionTargetsHit.Add(collision); // 맞은 목록에 추가 (중복 방지)
+                    }
+                    // (폭발 중에는 ReturnToPool 호출 안 함 - FinishExplosion에서 처리)
+                }
+                else
+                {
+                    switch (mechanic)
+                    {
+                        case AttackMechainc.Explosion:
+                            // 폭발이면, 적중 즉시 폭발하고 사라짐
+                            PerformExplosion();
+                            break;
 
-                    case AttackMechainc.Single:
-                    default:
-                        // 단일이면, 데미지를 주고 즉시 소멸
-                        status.TakeDamage(Instigator, damage);
-                        ReturnToPool();
-                        break;
+                        case AttackMechainc.Pierce:
+                            // 관통이면, 데미지를 주고 관통 횟수 차감
+                            status.TakeDamage(Instigator, damage);
+                            pierceLeft--;
+                            if (pierceLeft <= 0)
+                            {
+                                ReturnToPool(); // 관통 횟수 다 썼으면 소멸
+                            }
+                            // (0보다 크면 소멸 안 함)
+                            break;
+
+                        case AttackMechainc.Single:
+                        default:
+                            // 단일이면, 데미지를 주고 즉시 소멸
+                            status.TakeDamage(Instigator, damage);
+                            ReturnToPool();
+                            break;
+                    }
                 }
             }
         }

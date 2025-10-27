@@ -150,11 +150,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8a43077a5bc4f04997492f253fc67c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponData: {fileID: 11400000, guid: c667bc405ed0ef64f99f9b3564ddde11, type: 2}
+  weaponData: {fileID: 11400000, guid: 50b201eefacf9f6429495f92e7c6bfde, type: 2}
   Data:
     Damage: 0
     ScanRange: 0
     AttackRate: 0
+    AoeRadius: 0
+    HitCount: 0
+    PierceCount: 0
+    ProjectileSpeed: 0
   InstigatorTrans: {fileID: 0}
   transitionCount: 5
   segmentCount: 10
