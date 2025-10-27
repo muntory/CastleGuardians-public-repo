@@ -15,36 +15,44 @@ MonoBehaviour:
   Data:
   - TutorialType: 0
     Dialogue: "\uC774\uBC88\uC5D4 \uAC74\uCD95\uC5D0 \uB300\uD574 \uC54C\uB824\uB4DC\uB9B4\uAC8C\uC694."
+    ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uBC14\uB2E5\uC5D0 \uC788\uB294 \uB3C4\uD615\uB4E4\uC740 \uAC74\uBB3C\uC744
       \uAC74\uC124\uD560 \uC218 \uC788\uB294 \uACF5\uAC04\uC744 \uC758\uBBF8\uD574\uC694."
+    ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uB3C4\uD615\uC5D0 \uAC00\uAE4C\uC774 \uB2E4\uAC00\uAC00\uAC8C \uB418\uBA74
       \uAC74\uC124\uD560 \uC218 \uC788\uC5B4\uC694."
+    ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uC77C\uB2E8 \uBC30\uB7ED \uAC74\uBB3C\uC744 \uAC74\uC124\uD574\uBCFC\uAE4C\uC694?"
+    ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 1
     Dialogue: 
+    ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: -4.76, y: 0, z: 5}
   - TutorialType: 2
     Dialogue: 
+    ShouldOpenUIName: Upgrade_Panel
     TargetUIElementName: Confirm_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uC798\uD588\uC5B4\uC694!"
+    ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uCC38\uACE0\uB85C \uAC74\uBB3C \uC885\uB958\uC5D0\uB294 \uD0C0\uC6CC,
       \uBC30\uB7ED, \uC131\uBCBD\uC774 \uC788\uB2F5\uB2C8\uB2E4."
+    ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
