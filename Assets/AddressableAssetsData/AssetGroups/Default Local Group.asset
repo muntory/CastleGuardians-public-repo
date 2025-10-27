@@ -38,6 +38,13 @@ MonoBehaviour:
     m_SerializedLabels:
     - cardSO
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0bf3716b0b27a8848949504cf00ed5a9
+    m_Address: SO_360000
+  - m_GUID: 079997dcaf376bb4b85aea838b7e8a8b
+    m_Address: Tutorial2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1073e6e6ec92b7249b80ee237e7fc2f9
     m_Address: SO_330001
     m_ReadOnly: 0
@@ -252,7 +259,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6bfbc0aec17cde94a8b165856f9faf57
-    m_Address: Tutorial01
+    m_Address: Tutorial1
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -309,6 +316,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8e87d4a82bbd1fa40be3f6dc617d8f7a
     m_Address: SO_399999
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 921962ba03f857c4a9d54bf9e5022fb8
+    m_Address: Tutorial01
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -412,6 +424,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b54014973b5d4c94996d24f0537d9aee
     m_Address: UI/Elements/CardSelectFusionUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b96d67bf461fa1c4f9c64ab9bcc75d00
+    m_Address: Tutorial3
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -530,6 +547,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f9bd7fe5e50755348a8afe714ccbb227
     m_Address: GoldMining
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9ea41df8b775e444a54327208b3a692
+    m_Address: Tutorial05
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
