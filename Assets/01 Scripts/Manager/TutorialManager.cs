@@ -38,6 +38,14 @@ public class TutorialManager : Singleton<TutorialManager>
     {
         for (int i = 0; i < tutorialData.Data.Count; ++i)
         {
+            if (tutorialData.Data[i].TutorialType == TutorialType.ClickUI && tutorialData.Data[i].ShouldOpenUIName.Length > 0)
+            {
+                while (UIManager.Instance.FindChildByNameInRoot(tutorialData.Data[i].ShouldOpenUIName) == null)
+                {
+                    yield return null;
+                }
+            }
+
             ProcessTutorialData(tutorialData.Data[i]);
             while (!doNextTutorial) yield return null;
         }
@@ -64,7 +72,7 @@ public class TutorialManager : Singleton<TutorialManager>
         if (tutorialData.TutorialType == TutorialType.ClickUI)
         {
             UIManager.Instance.HighlightUIElement(tutorialData.TargetUIElementName);
-            
+            return;
         }
     }
     

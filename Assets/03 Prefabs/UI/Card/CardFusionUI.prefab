@@ -1632,7 +1632,7 @@ GameObject:
   - component: {fileID: 2199967182664788257}
   - component: {fileID: 6251700422398130856}
   m_Layer: 5
-  m_Name: Button
+  m_Name: gachaButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

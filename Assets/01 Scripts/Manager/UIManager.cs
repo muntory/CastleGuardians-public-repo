@@ -295,11 +295,38 @@ public class UIManager : Singleton<UIManager>
 
     public void HighlightUIElement(string name) 
     {
-        RectTransform target = FindChildByName(_uiRoot.GetChild(0).transform as RectTransform, name);
+        RectTransform target = null;
+        RectTransform parent = null;
+
+        foreach (RectTransform rect in _uiRoot)
+        {
+            target = FindChildByName(rect, name);
+            if (target != null)
+            {
+                parent = rect;
+                break;
+            }
+        }
+
+        if (target == null)
+        {
+            Debug.Log("target find fail");
+        }
         UnmaskedPanel unmaskedPanel = GetUI<UnmaskedPanel>();
-        unmaskedPanel.transform.SetParent(_uiRoot.GetChild(0).transform, false);
-        unmaskedPanel.SetTarget(target);
-        unmaskedPanel.OpenUI();
+        
+        if (target != null && unmaskedPanel != null)
+        {
+            if (!target.gameObject.activeInHierarchy)
+            {
+                target.gameObject.SetActive(true);
+            }
+            unmaskedPanel.transform.SetParent(parent, false);
+            unmaskedPanel.SetTarget(target);
+            unmaskedPanel.OpenUI();
+        }
+        
+        
+        
 
         //if (!target.TryGetComponent<UIEffect>(out var uiEffect))
         //{
@@ -328,7 +355,21 @@ public class UIManager : Singleton<UIManager>
         });
     }
 
-    RectTransform FindChildByName(RectTransform parent, string name)
+    public RectTransform FindChildByNameInRoot(string name)
+    {
+        foreach (RectTransform rect in _uiRoot)
+        {
+            RectTransform target = FindChildByName(rect, name);
+            if (target != null)
+            {
+                return target;
+            }
+        }
+
+        return null;
+    }
+
+    private RectTransform FindChildByName(RectTransform parent, string name)
     {
         foreach (RectTransform child in parent)
         {
