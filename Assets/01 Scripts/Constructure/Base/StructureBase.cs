@@ -230,7 +230,7 @@ public abstract class StructureBase : CharacterStats
         {
             Destroy(currentModelInstance); // 오브젝트 풀로 교체 필요?
         }
-        string modelKey = statData.levelProgressionData[structureData.CurrentLevel - 1].modelAddressableKey;
+        string modelKey = statData.levelProgressionData[((structureData.CurrentLevel - 1) / 10)].modelAddressableKey;
 
 
         if (!string.IsNullOrEmpty(modelKey))
@@ -264,7 +264,7 @@ public abstract class StructureBase : CharacterStats
             return false;
 
         if (table == null)
-            table = DataManager.Instance.GetSOData<StructureTableSO>(399999);
+            table = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeSOID);
         if (this is not BasementStructure)
         {
             if (structureData.CurrentLevel >= StageManager.Instance.Basement.structureData.CurrentLevel)
