@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Weapon Data", menuName = "WeaponSO/Bow")]
-public class RangedWeaponSO : BaseWeaponSO
+public class RangedWeaponSO : WeaponDataSO
 {
     [Header("Projectile Data")]
     public string ProjectilID; // 어드레서블 ID

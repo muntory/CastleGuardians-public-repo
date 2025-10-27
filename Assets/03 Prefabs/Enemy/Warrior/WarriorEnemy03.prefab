@@ -229,7 +229,7 @@ MonoBehaviour:
   gaugebarUI: {fileID: 0}
   hitEffectTime: 1
   body: {fileID: 0}
-  weaponTrans: {fileID: 0}
+  weaponTrans: {fileID: 1734127362618066402}
   spawnWaveIndex: 0
 --- !u!114 &686480699444053981
 MonoBehaviour:
@@ -314,6 +314,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8e97b57d58ed3904dba4e114ab20aa72, type: 3}
+--- !u!4 &1734127362618066402 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3677571719344272484, guid: 8e97b57d58ed3904dba4e114ab20aa72,
+    type: 3}
+  m_PrefabInstance: {fileID: 3105654535568961926}
+  m_PrefabAsset: {fileID: 0}
 --- !u!137 &1833441642292099394 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3632207172417456324, guid: 8e97b57d58ed3904dba4e114ab20aa72,

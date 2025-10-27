@@ -57,10 +57,16 @@ public class CardSelectUI : PopupUIBase
     public void UpdateSelectCard(StructureSO before, StructureSO after = null)
     {
         beforeCard.UpdateUI(before);
+        targetStructure.DrawDescriptText(beforeCard, before);
         if (after == null)
+        {
             afterCard.UpdateUI(null);
+        }
         else
+        {
             afterCard.UpdateUI(after);
+            targetStructure.DrawDescriptText(afterCard, after);
+        }
     }
 
     void OnInteractionFinished()
