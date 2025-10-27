@@ -13,9 +13,13 @@ public class Tower : StructureBase
     public override void CopyStatusData(BaseStatusSO statData)
     {
         TowerSO so = statData as TowerSO;
-        
-        towerdata.weaponData = DataManager.Instance.GetSOData<BaseWeaponSO>(so.weaponDataID);
-        SetWeaponData(towerdata.weaponData);
+
+        towerdata.weaponData = DataManager.Instance.GetSOData<WeaponDataSO>(so.weaponDataID);
+
+        if (towerdata.weaponData != null)
+        {
+            SetWeaponData(towerdata.weaponData);
+        }
     }
 
     public override void SetDataSO(StructureSO statData)
@@ -25,29 +29,75 @@ public class Tower : StructureBase
 
         // 새로운 정보 설정
         base.SetDataSO(statData);
+
+        if (towerdata.weaponData != null)
+        {
+            // 타워 레벨에 맞춰 무기 초기화
+            InitializeCurrentWeapon();
+            // 타워 스캐너 범위 변경
+            UpdateScannerRange();
+        }
+
         BuildEffect();
     }
 
-    public void SetWeaponData(BaseWeaponSO weapon)
+    // WeaponDataSO로 변경 (정진규, 10/27)
+    public void SetWeaponData(WeaponDataSO weapon)
     {
+        towerdata.weaponData = weapon;
+
         if (currentWeapon == null)
             currentWeapon = GetComponentInChildren<BaseWeapon>();
-        currentWeapon.SetWeapon(weapon, transform);
+        //currentWeapon.SetWeapon(weapon, transform);
 
-        if(scanner == null)
+        if (scanner == null)
             scanner = GetComponentInChildren<EnemyScanner>();
 
-        scanner.scanRange = currentWeapon.GetWeaponData().ScanRange;
-        scanner.detectCollider.radius = scanner.scanRange;
-        if (weapon.Type == WeaponType.Ranged)
+        InitializeCurrentWeapon();
+        UpdateScannerRange();
+    }
+
+    // 현재 타워에 적용된 무기를 초기화
+    private void InitializeCurrentWeapon()
+    {
+        if (currentWeapon == null || towerdata.weaponData == null) return;
+
+        // 타워 레벨 가져오기
+        int currentLevel = structureData.CurrentLevel;
+
+        // 무기 컴포넌트에 타워 데이터와 레벨을 전달하여 초기화
+        currentWeapon.SetWeapon(towerdata.weaponData, transform, currentLevel);
+    }
+
+    private void UpdateScannerRange()
+    {
+        if (scanner == null)
+            scanner = GetComponentInChildren<EnemyScanner>(); // 방어 코드 스캐너 다시 찾아보기
+
+        if(scanner != null && towerdata.weaponData != null)
         {
-            scanner.detectCollider.height = 40;
+            WeaponDataSO weaponSO = towerdata.weaponData;
+
+            // 반지름 설정
+            if (scanner.detectCollider != null)
+            {
+                scanner.detectCollider.radius = weaponSO.ScanRange;
+            }
+            scanner.scanRange = weaponSO.ScanRange; // 스캐너 내부 변수
+
+            // 높이 설정
+            if (scanner.detectCollider != null)
+            {
+                if (weaponSO.category == WeaponCategory.Ranged)
+                {
+                    scanner.detectCollider.height = 40; // (원거리)
+                }
+                else // Melee
+                {
+                    scanner.detectCollider.height = scanner.scanRange;
+                }
+            }
         }
-        else
-        {
-            scanner.detectCollider.height = scanner.scanRange;
-        }
-        currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
     }
 
     protected override void BuildEffect()
@@ -78,9 +128,10 @@ public class Tower : StructureBase
 
     private void RemoveCurrWeapon()
     {
-        if(currentWeapon != null)
+        if (currentWeapon != null)
         {
             Destroy(currentWeapon);
+            currentWeapon = null;
         }
     }
 
@@ -92,7 +143,7 @@ public class Tower : StructureBase
 
     public override void SetLevelStatus(int level)
     {
-        
+
     }
 }
 
@@ -100,5 +151,7 @@ public class Tower : StructureBase
 [Serializable]
 public struct TowerData
 {
-    public BaseWeaponSO weaponData;
+    // 바꾼 무기 데이터로 변경 (정진규, 10/27)
+    //public BaseWeaponSO weaponData;
+    public WeaponDataSO weaponData;
 }

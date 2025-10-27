@@ -1,0 +1,49 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public enum WeaponCategory { Melee, Ranged, Magic }
+public enum AttackMechainc { Single, Chain, AoE, Pierce, Explosion }
+public enum ElementType { None, Fire, Ice }
+
+[CreateAssetMenu(fileName = "WeaponDataSO", menuName = "SO/Weapon Data")]
+public class WeaponDataSO : ScriptableObject 
+{
+    [Header("기본 정보")]
+    public int id;
+    public string weaponName;
+    public CardGrade cardGrade = CardGrade.Common;
+    [TextArea] public string Description;
+
+    [Header("핵심 정보")]
+    public WeaponCategory category; // 근거리, 원거리, 마법 무기
+    public AttackMechainc mechainc; // 단일, 연쇄, 범위(범위 내 전부), 관통(최대 N명 관통), 폭발
+    public ElementType element = ElementType.None;
+
+    [Header("공통 스탯")]
+    public float Damage;            // atk_base
+    public float AttackCooldown;    // atk_spd
+    public float ScanRange;         // range
+
+    [Header("매커니즘별 스탯")]
+    public float aoeRadius = 1.0f;  // 범위, 폭발 반경
+    public int hitCount = 1;        // 연쇄 횟수
+    public int pierceCount = 1;     // 관통 횟수(1이면 비 관통)
+
+    [Header("투사체 스탯 (Ranged/Magic 용)")]
+    public string ProjectileID;     // 어드레서블 ID
+    public float ProjectileSpeed;   // 투사체 속도
+    public float ProjectileArcHeight;   // 0이면 직선으로, 0 이상이면 포물선으로 날아감
+
+    [Header("근접 스탯 (Melee 용)")]
+    public float hitboxActiveDuration = 0.3f;   // 히트박스 활성화 시간
+    public LayerMask targetLayer;               // Melee 용 타겟 레이어
+
+    [Header("레벨업 정보")]
+    public int upgradeDataID;   // WeaponLevelStatusSO의 ID
+
+    [Header("리소스")]
+    public string impact_fx;    // 타격 이펙트
+    public string sound_fx;     // 타격음
+
+}
