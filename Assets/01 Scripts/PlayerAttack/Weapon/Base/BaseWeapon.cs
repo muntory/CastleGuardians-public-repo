@@ -18,7 +18,6 @@ public abstract class BaseWeapon : MonoBehaviour
     public Transform InstigatorTrans;
 
     public BaseWeaponSO GetWeaponData()
-
     {
         return weaponData;
     }
@@ -57,6 +56,7 @@ public abstract class BaseWeapon : MonoBehaviour
 
         TargetView(target);
         PerformAttack(target);
+        SoundManager.Instance.PlaySFX(weaponData.SoundEffect);
         // 마지막 공격 시간 갱신
         lastAttackTime = Time.time;
     }
