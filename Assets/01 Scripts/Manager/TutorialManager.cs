@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 public class TutorialManager : Singleton<TutorialManager>
 {
@@ -94,7 +96,15 @@ public class TutorialManager : Singleton<TutorialManager>
         GameObject go = ResourceManager.Instance.Create<GameObject>("Destination");
         Destination dest = go.GetComponent<Destination>();
         dest.transform.position = pos;
-        dest.InitDestination(() => { doNextTutorial = true; }, Vector3.one * 0.3f);
-        
+        dest.InitDestination(() => { 
+            doNextTutorial = true;
+            GameManager.Instance.Player.GetComponent<PlayerInput>().enabled = true;
+            GameManager.Instance.Player.GetComponent<NavMeshAgent>().ResetPath();
+
+        }, Vector3.one * 0.3f);
+
+        GameManager.Instance.Player.GetComponent<PlayerInput>().enabled = false;
+        GameManager.Instance.Player.GetComponent<NavMeshAgent>().SetDestination(pos);
+
     }
 }
