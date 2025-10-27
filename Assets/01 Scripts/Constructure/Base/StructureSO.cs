@@ -22,6 +22,7 @@ public class StructureSO : BaseStatusSO
     [Header("건물 업그레이드 정보")]
     public List<LevelData> levelProgressionData = new(); // 성장 조건(레벨업에 필요한 코스트)
 
+    public int upgradeSOID = 399999;
 /*
     public int GetMaxLevel()
     {
