@@ -36,6 +36,7 @@ public class CardManagementUI : PopupUIBase
     public void Initialize(UpgradeableObject targetObject)
     {
         currentObject = targetObject;
+        
 
     }
 
@@ -47,6 +48,7 @@ public class CardManagementUI : PopupUIBase
 
         CardFusionPanelButton.onClick.AddListener(CardFusionUIButtonClicked);
         CardDismantlePanelButton.onClick.AddListener(CardDismantleUIButtonClicked);
+      
     }
 
     void OnInteractionFinished()
@@ -132,11 +134,6 @@ public class CardManagementUI : PopupUIBase
 
 
         consumeGoldText.text = $"{targetSTructure.table.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
-
-        if (type.Name != "BasementStructure")
-        {
-
-        }
 
         if (targetSTructure.IsCanUpgrade())
         {

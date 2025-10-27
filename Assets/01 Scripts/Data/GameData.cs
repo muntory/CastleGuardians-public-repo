@@ -33,6 +33,8 @@ public class GameData
     public float AddCoinDropRate;
     public float AddCoinGetRate;
 
+    public int cardDust; //카드가루
+
     public Dictionary<int, int> structureCards = new();
     public Dictionary<int, int> structureLevels = new();
     public Dictionary<int, int> cardInventory = new();
