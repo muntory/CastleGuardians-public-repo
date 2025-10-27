@@ -22,7 +22,7 @@ public class CardSelectFusionUI : PopupUIBase
 
     private bool createPool;
     private bool newCard;
-
+    private bool isPlaying;
     private Dictionary<string, List<ScriptableObject>> cardData = new();
     private CardDrawSpecialUI cardDrawSpecialUI;
 
@@ -307,6 +307,9 @@ public class CardSelectFusionUI : PopupUIBase
 
     private IEnumerator CardSet()
     {
+        if (isPlaying) yield break;
+        isPlaying = true;
+
         yield return null;
 
         //딕셔너리 초기화
@@ -409,6 +412,7 @@ public class CardSelectFusionUI : PopupUIBase
 
         yield return new WaitUntil(() => cardDrawSpecialUI.animationPlay == true);
 
+        isPlaying = false;
         shadowImage.enabled = false;
         //카드 원복
 
