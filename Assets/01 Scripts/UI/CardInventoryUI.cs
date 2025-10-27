@@ -118,10 +118,10 @@ public class CardInventoryUI : PopupUIBase
                 textDecription = structure.Desciption;
                 cardGrade = structure.cardGrade.ToString();
             }
-            else if (soObj is BaseWeaponSO weapon)
+            else if (soObj is WeaponDataSO weapon)
             {
-                checkSoNumber = weapon.soNumber;
-                textDecription = weapon.Desciption;
+                checkSoNumber = weapon.id;
+                textDecription = weapon.Description;
                 cardGrade = weapon.cardGrade.ToString();
             }
 
