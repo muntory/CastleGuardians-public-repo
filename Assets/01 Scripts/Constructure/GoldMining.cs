@@ -121,12 +121,12 @@ public class GoldMining : StructureBase
 
             builders[0].AppendLine($"추가 클리어 보상 : {goldMiningdata.AddClearGoldP + upgrade.IncreaseClearGoldP} (+ {upgrade.IncreaseClearGoldP})");
 
-            descPanel.cardDesc1Left.text = builders[0].ToString();
-            descPanel.cardDesc1Center.text = builders[1].ToString();
-            descPanel.cardDesc1Right.text = builders[2].ToString();
-
-            tipsTxt.text = $"Tips : 집의 레벨이 증가하면 획득 골드가 증가합니다.";
         }
+        descPanel.cardDesc1Left.text = builders[0].ToString();
+        descPanel.cardDesc1Center.text = builders[1].ToString();
+        descPanel.cardDesc1Right.text = builders[2].ToString();
+
+        tipsTxt.text = $"Tips : 집의 레벨이 증가하면 획득 골드가 증가합니다.";
     }
 }
 

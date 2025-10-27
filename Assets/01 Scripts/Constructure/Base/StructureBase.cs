@@ -273,7 +273,7 @@ public abstract class StructureBase : CharacterStats
             return false;
 
         if (table == null)
-            table = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeSOID);
+            table = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);
         if (this is not BasementStructure)
         {
             if (structureData.CurrentLevel >= StageManager.Instance.Basement.structureData.CurrentLevel)
