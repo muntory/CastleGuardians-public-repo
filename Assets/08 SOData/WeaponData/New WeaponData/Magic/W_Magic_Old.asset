@@ -17,7 +17,7 @@ MonoBehaviour:
   cardGrade: 3
   Description: 
   category: 2
-  mechainc: 2
+  mechainc: 4
   element: 0
   Damage: 22
   AttackCooldown: 1.6
@@ -25,13 +25,13 @@ MonoBehaviour:
   aoeRadius: 0.6
   hitCount: 1
   pierceCount: 1
-  ProjectileID: 
-  ProjectileSpeed: 0
+  ProjectileID: Pref_440001
+  ProjectileSpeed: 20
   ProjectileArcHeight: 0
   hitboxActiveDuration: 0.3
   targetLayer:
     serializedVersion: 2
-    m_Bits: 0
-  upgradeDataID: 0
+    m_Bits: 1024
+  upgradeDataID: 580000
   impact_fx: 
   sound_fx: 

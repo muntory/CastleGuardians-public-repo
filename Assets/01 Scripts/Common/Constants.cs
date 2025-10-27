@@ -11,7 +11,8 @@ public enum WeaponTypes
     Sword,
     Bow,
     ChainLightning,
-    Spear
+    Spear,
+    Magic
 }
 
 public enum AISearchType

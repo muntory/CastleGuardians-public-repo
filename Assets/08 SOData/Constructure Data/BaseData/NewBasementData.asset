@@ -27,4 +27,5 @@ MonoBehaviour:
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000
-  WeaponID: Pref_500000
+  upgradeSOID: 399999
+  WeaponID: Pref_510002

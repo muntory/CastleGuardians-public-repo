@@ -19,7 +19,7 @@ public class PlayerChangeWeapon : MonoBehaviour
 
         ObjectPoolManager.Instance.CreatePool("Pref_510001", weaponPrefab.transform);
 
-
+        ObjectPoolManager.Instance.CreatePool("Pref_510002", weaponPrefab.transform);
     }
     /*
     public void Update()
@@ -91,6 +91,8 @@ public class PlayerChangeWeapon : MonoBehaviour
                 return "Pref_510000";
             case WeaponTypes.ChainLightning:
                 return "Pref_510001";
+            case WeaponTypes.Magic:
+                return "Pref_510002";
         }    
         return keyValue;
     }
