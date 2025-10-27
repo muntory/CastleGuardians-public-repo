@@ -41,7 +41,7 @@ public class CardData : MonoBehaviour, IPointerClickHandler
         {
             return baseStatus.GetRank();
         }
-        else if (cardScriptableObject is BaseWeaponSO baseWeapon)
+        else if (cardScriptableObject is WeaponDataSO baseWeapon)
         {
             return baseWeapon.GetRank();
         }

@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 public abstract class BaseWeapon : MonoBehaviour
 {
 
-    //[SerializeField] protected BaseWeaponSO weaponData;
+    //[SerializeField] protected WeaponDataSO weaponData;
     [SerializeField] protected WeaponDataSO weaponData;
     protected float lastAttackTime;
 
@@ -18,7 +18,7 @@ public abstract class BaseWeapon : MonoBehaviour
     [SerializeField] protected EnemyScanner scanner;
     public Transform InstigatorTrans;
 
-    //public BaseWeaponSO GetWeaponData()
+    //public WeaponDataSO GetWeaponData()
 
     //{
     //    return weaponData;

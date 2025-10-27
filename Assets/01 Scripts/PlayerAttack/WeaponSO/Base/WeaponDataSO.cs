@@ -1,6 +1,6 @@
 using UnityEngine;
-
-public class BaseWeaponSO : ScriptableObject
+/*
+public class WeaponDataSO : ScriptableObject
 {
     [Header("카드 등급")]
     public CardGrade cardGrade = CardGrade.Common;
@@ -58,7 +58,7 @@ public class BaseWeaponSO : ScriptableObject
         return data;
     }
 }
-
+*/
 
 public enum WeaponType
 {

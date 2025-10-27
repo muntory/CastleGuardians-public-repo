@@ -86,7 +86,7 @@ public class PlayerAttack : MonoBehaviour
         if (currentWeapon != null && scanner != null)
         {
             // 1. 무기로부터 WeaponSO 데이터를 가져옵니다.
-            BaseWeaponSO data = currentWeapon.GetWeaponData();
+            WeaponDataSO data = currentWeapon.GetWeaponData();
             // 2. 스캐너의 탐지 범위를 SO에 있는 값으로 설정합니다.
             scanner.scanRange = data.ScanRange;
             scanner.detectCollider.radius = scanner.scanRange;

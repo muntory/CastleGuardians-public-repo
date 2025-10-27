@@ -135,7 +135,7 @@ public class CardDrawEndUI : PopupUIBase
                 else if (structure.cardGrade == CardGrade.Common) { no++; cardData["C"].Add(so); }
 
             }
-            else if (so is BaseWeaponSO weapon)
+            else if (so is WeaponDataSO weapon)
             {
                 if (weapon.cardGrade == CardGrade.Legendary) { le++; cardData["L"].Add(so); }
                 else if (weapon.cardGrade == CardGrade.Epic)  { he++; cardData["E"].Add(so); }
@@ -182,10 +182,10 @@ public class CardDrawEndUI : PopupUIBase
                 cardObjCardData.soNumber = structure.soNumber;
                 cardDecriptionText = structure.Desciption;
             }
-            else if (cardData[grade][randomCardGradeValue] is BaseWeaponSO weapon)
+            else if (cardData[grade][randomCardGradeValue] is WeaponDataSO weapon)
             {
-                cardObjCardData.soNumber = weapon.soNumber;
-                cardDecriptionText = weapon.Desciption;
+                cardObjCardData.soNumber = weapon.id;
+                cardDecriptionText = weapon.Description;
             }
             else cardDecriptionText = "";
 

@@ -152,6 +152,6 @@ public class Tower : StructureBase
 public struct TowerData
 {
     // 바꾼 무기 데이터로 변경 (정진규, 10/27)
-    //public BaseWeaponSO weaponData;
+    //public WeaponDataSO weaponData;
     public WeaponDataSO weaponData;
 }
