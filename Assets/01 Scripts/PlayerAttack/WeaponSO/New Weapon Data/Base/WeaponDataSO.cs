@@ -26,8 +26,11 @@ public class WeaponDataSO : ScriptableObject
     public float ScanRange;         // range
 
     [Header("매커니즘별 스탯")]
+    [Tooltip("AoE/Explosion: 공격/폭발 반경 \n Chain: 다음 대상 탐지 범위")]
     public float aoeRadius = 1.0f;  // 범위, 폭발 반경
+    [Tooltip("Chain: 총 타격 횟수(첫 타격 포함)")]
     public int hitCount = 1;        // 연쇄 횟수
+    [Tooltip("Pierce: 최대 관통 횟수 (1 = 비관통)")]
     public int pierceCount = 1;     // 관통 횟수(1이면 비 관통)
 
     [Header("투사체 스탯 (Ranged/Magic 용)")]
