@@ -22,8 +22,8 @@ MonoBehaviour:
   Damage: 22
   AttackCooldown: 1.6
   ScanRange: 3.8
-  aoeRadius: 1
-  hitCount: 5
+  aoeRadius: 0.6
+  hitCount: 1
   pierceCount: 1
   ProjectileID: 
   ProjectileSpeed: 0
