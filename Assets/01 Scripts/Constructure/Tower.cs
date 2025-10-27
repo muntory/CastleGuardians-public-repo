@@ -15,13 +15,7 @@ public class Tower : StructureBase
     public override void CopyStatusData(BaseStatusSO statData)
     {
         TowerSO so = statData as TowerSO;
-
-        towerdata.weaponData = DataManager.Instance.GetSOData<WeaponDataSO>(so.weaponDataID);
-
-        if (towerdata.weaponData != null)
-        {
-            SetWeaponData(towerdata.weaponData);
-        }
+        SetWeaponData(so.weaponID);
     }
 
     public override void SetDataSO(StructureSO statData)
@@ -55,14 +49,37 @@ public class Tower : StructureBase
         if (scanner == null)
             scanner = GetComponentInChildren<EnemyScanner>();
 
+
         InitializeCurrentWeapon();
         UpdateScannerRange();
     }
 
+    public void SetWeaponData(string WeaponID)
+    {
+        if(currentWeapon != null)
+        {
+            Destroy(currentWeapon.gameObject);
+        }
+        var obj = ResourceManager.Instance.Create<GameObject>(WeaponID, transform);
+        if(obj != null)
+        {
+            currentWeapon = obj.GetComponent<BaseWeapon>();
+            
+        }
+
+        if (scanner == null)
+            scanner = GetComponentInChildren<EnemyScanner>();
+
+        InitializeCurrentWeapon();
+        UpdateScannerRange();
+    }
+
+
     // 현재 타워에 적용된 무기를 초기화
     private void InitializeCurrentWeapon()
     {
-        if (currentWeapon == null || towerdata.weaponData == null) return;
+        if (currentWeapon == null) return;
+        towerdata.weaponData = currentWeapon.GetWeaponData();
 
         // 타워 레벨 가져오기
         int currentLevel = structureData.CurrentLevel;
