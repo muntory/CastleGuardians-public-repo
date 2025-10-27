@@ -145,6 +145,8 @@ public class CardManagementUI : PopupUIBase
             upgradeButtonImage.color = new Color32(125, 125, 125, 255);
             upgradeButton.enabled = false;
         }
+
+        targetSTructure.DrawDescriptText(panel, panel.cardDescription2);
     }
 
 }
