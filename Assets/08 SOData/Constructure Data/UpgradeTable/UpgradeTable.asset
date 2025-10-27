@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startGold: 10
   levelIncreaseGold: 5
+  level10IncreaseGold: 500
