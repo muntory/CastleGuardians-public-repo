@@ -6,7 +6,7 @@ using UnityEngine;
 public class BarrackUpgradeSO : UpgradeDataSO
 {
     // 소환 관련 증가 수치
-    public float increaseSpawnCount;
+    public float increase20LvSpawnCount;
     public float decreaseSpawnRate;
 
 }

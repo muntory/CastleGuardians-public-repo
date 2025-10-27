@@ -275,7 +275,7 @@ GameObject:
   - component: {fileID: 4144776065769200421}
   - component: {fileID: 5747383320261057411}
   m_Layer: 5
-  m_Name: ChangeBtn
+  m_Name: ChangeCardBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -502,7 +502,7 @@ GameObject:
   - component: {fileID: 6037584815906992412}
   - component: {fileID: 2057133172997789459}
   m_Layer: 5
-  m_Name: CardManagementPanel
+  m_Name: CardManagementPanelManagement
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -834,7 +834,7 @@ GameObject:
   - component: {fileID: 2997558214943402733}
   - component: {fileID: 846411120009864429}
   m_Layer: 5
-  m_Name: CloseBtn
+  m_Name: CloseManagement
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1661,7 +1661,7 @@ GameObject:
   - component: {fileID: 8161304827251803838}
   - component: {fileID: 587733688819319663}
   m_Layer: 5
-  m_Name: CardFusionPanel
+  m_Name: CardFusionPanelManagement
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2091,7 +2091,7 @@ GameObject:
   - component: {fileID: 6130191020978018049}
   - component: {fileID: 288971588344759446}
   m_Layer: 5
-  m_Name: CardDismantlePanel
+  m_Name: CardDismantlePanelManagement
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

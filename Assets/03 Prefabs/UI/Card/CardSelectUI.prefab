@@ -1911,7 +1911,7 @@ GameObject:
   - component: {fileID: 4122353393202178633}
   - component: {fileID: 2831311480002482952}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: BackConfirmButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2286,7 +2286,7 @@ GameObject:
   - component: {fileID: 8697906709676144241}
   - component: {fileID: 8159689479570793009}
   m_Layer: 5
-  m_Name: Button
+  m_Name: ChangeConfirmButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

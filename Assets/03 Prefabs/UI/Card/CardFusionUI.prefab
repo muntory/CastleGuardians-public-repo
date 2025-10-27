@@ -346,7 +346,7 @@ GameObject:
   - component: {fileID: 6037584815906992412}
   - component: {fileID: 2057133172997789459}
   m_Layer: 5
-  m_Name: CardManagementPanel
+  m_Name: CardManagementPanelFusion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1082,7 +1082,7 @@ GameObject:
   - component: {fileID: 8161304827251803838}
   - component: {fileID: 587733688819319663}
   m_Layer: 5
-  m_Name: CardFusionPanel
+  m_Name: CardFusionPanelFusion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1436,7 +1436,7 @@ GameObject:
   - component: {fileID: 6130191020978018049}
   - component: {fileID: 288971588344759446}
   m_Layer: 5
-  m_Name: CardDismantlePanel
+  m_Name: CardDismantlePanelFusion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1632,7 +1632,7 @@ GameObject:
   - component: {fileID: 2199967182664788257}
   - component: {fileID: 6251700422398130856}
   m_Layer: 5
-  m_Name: Button
+  m_Name: gachaButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
