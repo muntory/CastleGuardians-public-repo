@@ -105,7 +105,7 @@ public class PlayerAttack : MonoBehaviour
     // 무기 교체시 현재 무기의 스캔 범위 변경 메서드
     public void EquipNewWeapon(BaseWeapon newWeaponData)
     {
-        if (currentWeapon == null) return;
+        if (newWeaponData == null) return;
 
         currentWeapon = newWeaponData;
 
@@ -129,16 +129,21 @@ public class PlayerAttack : MonoBehaviour
         {
             WeaponDataSO weaponSO = currentWeapon.GetWeaponData();
 
-            scanner.detectCollider.radius = weaponSO.ScanRange;
-            scanner.scanRange = weaponSO.ScanRange;
+            CapsuleCollider capsuleCollider = scanner.detectCollider as CapsuleCollider;
 
-            if (weaponSO.category == WeaponCategory.Ranged)
+            if (capsuleCollider != null)
             {
-                scanner.detectCollider.height = 40;
-            }
-            else // Melee
-            {
-                scanner.detectCollider.height = scanner.scanRange;
+                capsuleCollider.radius = weaponSO.ScanRange;
+                scanner.scanRange = weaponSO.ScanRange;
+
+                if (weaponSO.category == WeaponCategory.Ranged || weaponSO.category == WeaponCategory.Magic)
+                {
+                    capsuleCollider.height = 40;
+                }
+                else // Melee
+                {
+                    capsuleCollider.height = weaponSO.ScanRange;
+                }
             }
         }
     }
