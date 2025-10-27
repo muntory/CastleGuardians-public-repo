@@ -59,10 +59,12 @@ public class CardFusionUI : PopupUIBase
     }
     private void CardManagementUIButtonClicked()
     {
+        UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardManagementUI>();
     }
     private void CardDismantleUIButtonClicked()
     {
+        UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardDismantleUI>();
     }
     private void CardSelectFusionUIButtonClicked()
