@@ -9,4 +9,5 @@ public class TowerSO : StructureSO
     //public WeaponDataSO weaponData;
     public WeaponDataSO weaponData;
     public int weaponDataID;
+    public string weaponID;
 }
