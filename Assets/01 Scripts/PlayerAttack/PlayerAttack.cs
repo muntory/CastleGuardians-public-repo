@@ -17,9 +17,6 @@ public class PlayerAttack : MonoBehaviour
     public bool isAttacking { get; private set; }
     private void Start()
     {
-        // 게임 시작 시, 현재 무기의 데이터에 맞춰 스캐너 범위 설정
-        ApplyWeaponScanRange();
-
         if(controller == null)
         {
             controller = GetComponent<PlayerController>();
@@ -29,6 +26,16 @@ public class PlayerAttack : MonoBehaviour
         {
             animInstance = GetComponent<AnimInstanceGround>();
         }
+
+        if(currentWeapon != null)
+        {
+            InitializeCurrentWeapon();
+        }
+
+        if(scanner == null)
+        {
+            scanner = GetComponentInChildren<EnemyScanner>();
+        }
     }
 
     private void FixedUpdate()
@@ -37,7 +44,7 @@ public class PlayerAttack : MonoBehaviour
         {
             return;
         }
-        if (isAttacking && scanner.nearestTarget != null)
+        if (isAttacking && scanner != null && scanner.nearestTarget != null)
         {
             Vector3 dir = scanner.nearestTarget.position - transform.position;
 
@@ -72,7 +79,8 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-    // 무기별 탐지 범위 가져오기
+    // 무기별 탐지 범위 가져오기 (무기에 적 탐지기가 있어서 이제 필요 없어요)
+    /*
     private void ApplyWeaponScanRange()
     {
         if (currentWeapon != null && scanner != null)
@@ -92,12 +100,62 @@ public class PlayerAttack : MonoBehaviour
             }
         }
     }
+    */
 
     // 무기 교체시 현재 무기의 스캔 범위 변경 메서드
-    public void EquipNewWeapon(BaseWeapon newWeapon)
+    public void EquipNewWeapon(BaseWeapon newWeaponData)
     {
-        currentWeapon = newWeapon;
-        currentWeapon.InstigatorTrans = transform;
-        ApplyWeaponScanRange();
+        if (newWeaponData == null) return;
+
+        currentWeapon = newWeaponData;
+
+        InitializeCurrentWeapon();
+    }
+
+    private void InitializeCurrentWeapon()
+    {
+        if (currentWeapon == null) return;
+
+        int basementLevel = GetCurrentBasementLevel();
+
+        currentWeapon.SetWeapon(currentWeapon.GetWeaponData(), transform, basementLevel);
+
+        UpdateScannerRange();
+    }
+
+    private void UpdateScannerRange()
+    {
+        if(scanner != null && currentWeapon != null && currentWeapon.GetWeaponData() != null)
+        {
+            WeaponDataSO weaponSO = currentWeapon.GetWeaponData();
+
+            CapsuleCollider capsuleCollider = scanner.detectCollider as CapsuleCollider;
+
+            if (capsuleCollider != null)
+            {
+                capsuleCollider.radius = weaponSO.ScanRange;
+                scanner.scanRange = weaponSO.ScanRange;
+
+                if (weaponSO.category == WeaponCategory.Ranged || weaponSO.category == WeaponCategory.Magic)
+                {
+                    capsuleCollider.height = 40;
+                }
+                else // Melee
+                {
+                    capsuleCollider.height = weaponSO.ScanRange;
+                }
+            }
+        }
+    }
+
+    // 현재 베이스 건물의 레벨 가져오기(무기 레벨)
+    private int GetCurrentBasementLevel()
+    {
+        if (StageManager.Instance != null && StageManager.Instance.Basement != null)
+            return StageManager.Instance.Basement.structureData.CurrentLevel;
+        else
+        {
+            return 1; // 기본값 1로 설정하기
+        }
     }
 }

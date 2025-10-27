@@ -27,11 +27,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 02fb83223aff784429d6ad080e5a3586
-    m_Address: SO_550002
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0619f45f4be3dd54398090522874b23b
     m_Address: SO_320000
     m_ReadOnly: 0
@@ -114,6 +109,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 23e031ca8aaa334419eee3abbfe14688
+    m_Address: Pref_410001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 254a686ec86052646b0c3b447c35f881
     m_Address: Barrack
     m_ReadOnly: 0
@@ -140,8 +140,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3796789cd6ef83544bc2b28ffd8117cd
-    m_Address: SO_580000
+  - m_GUID: 368d85561d6983d40acd8fc09beaf7bb
+    m_Address: Pref_410004
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -190,6 +190,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50b201eefacf9f6429495f92e7c6bfde
+    m_Address: SO_560001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5170f6aa3d0a7dc4b83509f1339cbc9c
     m_Address: Pref_4000020
     m_ReadOnly: 0
@@ -215,6 +220,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5a506a1fe2b95d149a0fe07b56247c9e
+    m_Address: Pref_410003
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5b27a1173e7bdc744928a64b266c3ba2
     m_Address: Assets/01 Scripts/PlayerAttack/WeaponData/EnemySword.asset
     m_ReadOnly: 0
@@ -233,6 +243,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5f3e3b4ec63575e4db2cd10370c1f04f
     m_Address: Pref_500000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60ecbc5dc3501b141a21ef4efd0f8710
+    m_Address: Pref_410002
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -415,8 +430,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - cardSO
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4f54f22e3ca83846837486da8a91248
+    m_Address: Pref_410000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b54014973b5d4c94996d24f0537d9aee
     m_Address: UI/Elements/CardSelectFusionUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b6e56ea1d48e399459f84f668f672dec
+    m_Address: SO_580000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -440,16 +465,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c36372a87dd33194eb82a555386c8387
+    m_Address: SO_560501
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c5bae5156ed75844084f4382eb60ce29
     m_Address: SO_302000
     m_ReadOnly: 0
     m_SerializedLabels:
     - cardSO
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c667bc405ed0ef64f99f9b3564ddde11
-    m_Address: SO_560001
-    m_ReadOnly: 0
-    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c7e2492ce8ec51648956b86496a93655
     m_Address: Legendary
@@ -473,6 +498,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d95d511f73be0d04c826a010948686a9
     m_Address: R_Card
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da8ef12c6f0e09c4194e5e9d0be9dbbc
+    m_Address: SO_550002
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
