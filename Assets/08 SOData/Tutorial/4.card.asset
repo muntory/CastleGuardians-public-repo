@@ -14,19 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Data:
   - TutorialType: 0
-    Dialogue: "\uCF54\uC778\uC744 \uD68D\uB4DD\uD558\uC168\uAD70\uC694. \uADF8 \uCF54\uC778\uC758
-      \uC0AC\uC6A9 \uBC29\uBC95\uC744 \uC54C\uB824\uB4DC\uB9B4\uAC8C\uC694."
+    Dialogue: "\uCF54\uC778\uC744 \uD68D\uB4DD\uD558\uC168\uB124\uC694. \uC774\uBC88\uC5D4
+      \uCF54\uC778\uC758 \uC0AC\uC6A9 \uBC29\uBC95\uC744 \uC54C\uB824\uB4DC\uB9B4\uAC8C\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uD68D\uB4DD\uD55C \uCF54\uC778\uC740 \uC774\uACF3\uC5D0\uC11C \uC0AC\uC6A9\uD560
+    Dialogue: "\uD68D\uB4DD\uD55C \uCF54\uC778\uC740 \uC5EC\uB7EC \uACF3\uC5D0 \uC0AC\uC6A9\uD560
       \uC218 \uC788\uC5B4\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uD55C \uBC88 \uBF51\uAE30\uB97C \uD574\uBCFC\uAE4C\uC694?"
+    Dialogue: "\uADF8 \uC911 \uCE74\uB4DC \uBF51\uAE30\uB3C4 \uC788\uB2F5\uB2C8\uB2E4!"
+    ShouldOpenUIName: 
+    TargetUIElementName: 
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: "\uD55C \uBC88 \uBCFC\uAE4C\uC694?"
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
@@ -34,7 +39,7 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: 
-    DestinationPosition: {x: 16, y: -12, z: 10}
+    DestinationPosition: {x: 18, y: -12, z: 3}
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
@@ -49,6 +54,16 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: CardFusionUI(Clone)
     TargetUIElementName: gachaButton
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: "\uC5EC\uAE30\uC11C \uCE74\uB4DC\uB97C \uBF51\uC744 \uC218 \uC788\uC5B4\uC694."
+    ShouldOpenUIName: 
+    TargetUIElementName: 
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: "\uC77C\uB2E8 1\uC7A5\uB9CC \uBF51\uC544\uBCFC\uAE4C\uC694?"
+    ShouldOpenUIName: 
+    TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 2
     Dialogue: 
@@ -77,25 +92,14 @@ MonoBehaviour:
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uADF8\uB798\uC57C \uC801\uB4E4\uC5D0\uAC8C\uC11C \uC131\uC744 \uB354
-      \uC27D\uAC8C \uC9C0\uD0AC \uC218 \uC788\uC5B4\uC694."
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
-    Dialogue: "\uC774\uC81C \uBF51\uC740 \uCE74\uB4DC\uB97C \uD55C \uBC88 \uC0AC\uC6A9\uD574\uBCFC\uAE4C\uC694?"
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
-    Dialogue: "\uAC74\uBB3C \uCE74\uB4DC\uB294 \uC6D0\uD558\uB294 \uAC74\uBB3C\uC5D0
+    Dialogue: "\uADF8 \uC911 \uAC74\uBB3C \uCE74\uB4DC\uB294 \uC6D0\uD558\uB294 \uAC74\uBB3C\uC5D0
       \uAC00\uAE4C\uC774 \uAC00\uC11C \uC0C1\uD638\uC791\uC6A9\uC744 \uD558\uBA74
       \uCE74\uB4DC\uB97C \uBD80\uC5EC\uD560 \uC218 \uC788\uC5B4\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uC77C\uB2E8 \uBC30\uB7ED\uC5D0 \uC0AC\uC6A9\uD574\uBCFC\uAE4C\uC694?"
+    Dialogue: "\uD55C \uBC88 \uD655\uC778\uC744 \uD574\uBCFC\uAE4C\uC694?"
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
@@ -114,39 +118,15 @@ MonoBehaviour:
     ShouldOpenUIName: 
     TargetUIElementName: CardManagementPanelFusion
     DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
+  - TutorialType: 0
+    Dialogue: "\uC5EC\uAE30\uC11C \uCE74\uB4DC\uB97C \uBCC0\uACBD \uB610\uB294 \uC5C5\uADF8\uB808\uC774\uB4DC\uD560
+      \uC218 \uC788\uC5B4\uC694."
     ShouldOpenUIName: 
-    TargetUIElementName: ChangeCardBtn
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
-    ShouldOpenUIName: 
-    TargetUIElementName: ChangeConfirmButton
+    TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uC774 \uC678\uC5D0\uB3C4 \uCE74\uB4DC\uB85C \uB9CE\uC740 \uAC83\uC744
       \uD560 \uC218 \uC788\uB2F5\uB2C8\uB2E4!"
     ShouldOpenUIName: 
     TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
-    Dialogue: "\uC774\uC81C \uC5BC\uB9C8\uB098 \uAC15\uD574\uC84C\uB294\uC9C0 \uC2DC\uD5D8\uD574\uBCFC\uAE4C\uC694."
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
-    ShouldOpenUIName: 
-    TargetUIElementName: BackConfirmButton
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
-    ShouldOpenUIName: 
-    TargetUIElementName: CloseManagement
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
-    ShouldOpenUIName: 
-    TargetUIElementName: NextStage_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}
