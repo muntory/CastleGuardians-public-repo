@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.Audio;
-using System.Collections.Generic;
 using System.Collections;
 
 public class SoundManager : Singleton<SoundManager>
@@ -15,6 +14,7 @@ public class SoundManager : Singleton<SoundManager>
     [Header("Audio Sources")]
     [SerializeField] private AudioSource bgmSource;
 
+    Transform soundRoot;
 
     private readonly string MixerPath = "AudioMixer";
 
@@ -34,8 +34,8 @@ public class SoundManager : Singleton<SoundManager>
     protected void Awake()
     {
         audioMixer = ResourceManager.Instance.Load<AudioMixer>(MixerPath);
-
-        ObjectPoolManager.Instance.CreatePool("Pref_SFX", transform,10);
+        soundRoot = new GameObject("@SoundRoot").transform;
+        ObjectPoolManager.Instance.CreatePool("Pref_SFX", soundRoot, 10);
     }
 
     public void SetVolume(float volume, VolumeType type = VolumeType.Master)
@@ -133,10 +133,20 @@ public class SoundManager : Singleton<SoundManager>
         StartCoroutine(DisableWhenDone(source));
     }
 
+    public void PlaySFXRandom(AudioClip clip, float volume = 1f)
+    {
+        AudioSource source = GetAvailableSFXSource();
+        source.clip = clip;
+        source.pitch = UnityEngine.Random.Range(0.9f, 1.1f);
+        source.volume = UnityEngine.Random.Range(volume * 0.8f, volume);
+        source.Play();
+        StartCoroutine(DisableWhenDone(source));
+    }
+
 
     private AudioSource GetAvailableSFXSource()
     {
-        GameObject obj = ObjectPoolManager.Instance.GetPool("Pref_SFX");
+        GameObject obj = ObjectPoolManager.Instance.GetPool("Pref_SFX", soundRoot);
 
         return obj.GetComponent<AudioSource>();
 

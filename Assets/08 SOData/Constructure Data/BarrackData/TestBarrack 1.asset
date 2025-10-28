@@ -29,6 +29,8 @@ MonoBehaviour:
   - modelAddressableKey: Pref_230000
   - modelAddressableKey: Pref_230000
   - modelAddressableKey: Pref_230000
+  upgradeGoldTableSOID: 399999
   spawnUnitKey: Pref_470000
+  unitUseWeaponKey: Pref_500000
   spawnCount: 4
   spawnRate: 10

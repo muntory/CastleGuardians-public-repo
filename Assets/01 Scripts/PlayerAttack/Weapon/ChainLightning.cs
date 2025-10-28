@@ -29,17 +29,9 @@ public class ChainLightning : BaseWeapon
         
     }
 
-
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Alpha5))
-        {
-            PerformAttack(testTarget);
-        }
-    }
     protected override void PerformAttack(Transform target)
     {
+        base.PerformAttack(target);
         StartCoroutine(ChannelLightning(target));
     }
 

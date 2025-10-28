@@ -46,7 +46,26 @@ public class WeaponDataSO : ScriptableObject
     public int upgradeDataID;   // WeaponLevelStatusSO의 ID
 
     [Header("리소스")]
-    public string impact_fx;    // 타격 이펙트
-    public string sound_fx;     // 타격음
+    public AudioClip impact_fx;    // 타격 이펙트
+    public AudioClip sound_fx;     // 타격음
 
+
+
+    public void GetLevelData(int level, out WeaponData data)
+    {
+        data = new();
+        data.AttackRate = AttackCooldown;
+        data.Damage = Damage;
+        data.ScanRange = ScanRange;
+
+        var upgradeData = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(upgradeDataID);
+        if (upgradeData != null)
+        {
+            data.Damage += (level - 1) * upgradeData.increaseDamage;
+            data.AttackRate -= (level - 1) * upgradeData.decreaseAttackCD;
+            data.ScanRange += (level - 1) * upgradeData.increaseScanrange;
+        }
+
+        data.AttackRate = Mathf.Max(.1f, data.AttackRate);
+    }
 }
