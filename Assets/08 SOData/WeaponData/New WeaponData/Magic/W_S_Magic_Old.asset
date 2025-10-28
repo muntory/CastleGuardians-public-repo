@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48894f68584d49846b34a90ee6d0d741, type: 3}
-  m_Name: W_Magic_Old
+  m_Name: W_S_Magic_Old
   m_EditorClassIdentifier: 
   id: 560501
   weaponName: "\uB0A1\uC740 \uB9C8\uBC95\uBD09"
