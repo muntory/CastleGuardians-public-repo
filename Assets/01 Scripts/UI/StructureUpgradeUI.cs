@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class StructureUpgradeUI : PopupUIBase
@@ -32,6 +34,7 @@ public class StructureUpgradeUI : PopupUIBase
 
     private int currentUpgradeCost; // 업그레이드에 필요한 재료
     private int currentPlayerGold;  // 현재 플레이어가 가진 재료
+    [SerializeField] private Button backgroundClosePanelButton;
 
     protected override void OnOpen()
     {
@@ -42,6 +45,18 @@ public class StructureUpgradeUI : PopupUIBase
             StageManager.Instance.OnGoldChanged -= OnPlayerGoldChanged;
             OnPlayerGoldChanged(StageManager.data.Gold);
         }
+        if (backgroundClosePanelButton != null)
+        {
+            backgroundClosePanelButton.onClick.AddListener(HidePanel);
+        }
+    }
+    public void HidePanel()
+    {
+        UIManager.Instance.ClosePopupUI();
+        /*
+        if (interactionPanel != null) interactionPanel.SetActive(false);
+        if (backgroundClosePanelButton != null) backgroundClosePanelButton.gameObject.SetActive(false);
+        currentInteractable = null;*/
     }
 
     protected override void OnClose()
@@ -52,6 +67,8 @@ public class StructureUpgradeUI : PopupUIBase
         {
             StageManager.Instance.OnGoldChanged -= OnPlayerGoldChanged;
         }
+        if(backgroundClosePanelButton != null)
+            backgroundClosePanelButton.onClick.RemoveAllListeners();
     }
     // ----- 기능 구현 -----
     // 외부에서 호출할 메인 메서드
@@ -81,4 +98,42 @@ public class StructureUpgradeUI : PopupUIBase
     }
 
     // ----- 
+    private IInteractable currentInteractable;
+    [SerializeField] private TextMeshProUGUI titleText;
+    [SerializeField] private TextMeshProUGUI descriptionText;
+    [SerializeField] private List<ButtonAnimator> actionButtons;
+
+    public void ShowPanel(IInteractable interactable)
+    {
+        currentInteractable = interactable;
+        var data = currentInteractable.GetInteractionData();
+
+        if (titleText != null) titleText.text = data.Title;
+        if (descriptionText != null) descriptionText.text = data.Description;
+
+        foreach (ButtonAnimator button in actionButtons)
+        {
+            if (button != null)
+            {
+                button.OnClickAnimationComplete.RemoveAllListeners();
+                button.gameObject.SetActive(false);
+            }
+        }
+
+        for (int i = 0; i < data.ButtonActions.Count; i++)
+        {
+            if (i >= actionButtons.Count || actionButtons[i] == null) continue;
+
+            ButtonAnimator currentButton = actionButtons[i];
+            currentButton.gameObject.SetActive(true);
+
+            TextMeshProUGUI btnText = currentButton.GetComponentInChildren<TextMeshProUGUI>();
+            if (btnText != null) btnText.text = data.ButtonActions[i].buttonText;
+
+            UnityAction action = data.ButtonActions[i].action;
+            if (action != null) currentButton.OnClickAnimationComplete.AddListener(action);
+        }
+
+    }
+
 }

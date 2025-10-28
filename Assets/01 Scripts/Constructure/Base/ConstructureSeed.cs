@@ -40,6 +40,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
         {
             if (InteractionUI.Instance != null)
             {
+                Debug.Log("Seed 호출");
                 InteractionUI.Instance.ShowPanel(this);
             }
             else

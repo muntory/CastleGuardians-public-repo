@@ -14,6 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Data:
   - TutorialType: 0
+    Dialogue: "\uC798\uD588\uC5B4\uC694!"
+    ShouldOpenUIName: 
+    TargetUIElementName: 
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: "\uCC38\uACE0\uB85C \uAC74\uBB3C \uC885\uB958\uC5D0\uB294 \uD0C0\uC6CC,
+      \uBC30\uB7ED, \uC131\uBCBD\uC774 \uC788\uB2F5\uB2C8\uB2E4."
+    ShouldOpenUIName: 
+    TargetUIElementName: 
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
     Dialogue: "\uC9C0\uAE08\uBD80\uD134 \uC804\uD22C\uC5D0 \uB300\uD574 \uC124\uBA85\uB4DC\uB9B4\uAC8C\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
@@ -44,7 +55,7 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 15}
+    DestinationPosition: {x: 0, y: -12, z: 15}
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
