@@ -22,7 +22,7 @@ MonoBehaviour:
   Damage: 22
   AttackCooldown: 1.6
   ScanRange: 3.8
-  aoeRadius: 0.6
+  aoeRadius: 1.2
   hitCount: 1
   pierceCount: 1
   ProjectileID: Pref_440001
