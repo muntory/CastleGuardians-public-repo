@@ -22,17 +22,17 @@ MonoBehaviour:
   element: 0
   Damage: 10
   AttackCooldown: 1
-  ScanRange: 3
-  aoeRadius: 3
+  ScanRange: 3.75
+  aoeRadius: 3.75
   hitCount: 1
   pierceCount: 1
   ProjectileID: 
   ProjectileSpeed: 0
   ProjectileArcHeight: 0
-  hitboxActiveDuration: 0.3
+  hitboxActiveDuration: 0.1
   targetLayer:
     serializedVersion: 2
     m_Bits: 1024
   upgradeDataID: 580000
-  impact_fx: 
-  sound_fx: 
+  impact_fx: {fileID: 0}
+  sound_fx: {fileID: 0}

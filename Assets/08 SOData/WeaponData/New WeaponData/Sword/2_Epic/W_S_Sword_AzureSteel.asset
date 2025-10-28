@@ -28,10 +28,10 @@ MonoBehaviour:
   ProjectileID: 
   ProjectileSpeed: 0
   ProjectileArcHeight: 0
-  hitboxActiveDuration: 0.3
+  hitboxActiveDuration: 0.1
   targetLayer:
     serializedVersion: 2
     m_Bits: 1024
   upgradeDataID: 582000
-  impact_fx: 
-  sound_fx: 
+  impact_fx: {fileID: 0}
+  sound_fx: {fileID: 0}

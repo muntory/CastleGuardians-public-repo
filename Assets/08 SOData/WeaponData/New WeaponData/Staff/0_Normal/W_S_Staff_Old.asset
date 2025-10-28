@@ -23,7 +23,7 @@ MonoBehaviour:
   Damage: 22
   AttackCooldown: 1.6
   ScanRange: 7.6
-  aoeRadius: 1.2
+  aoeRadius: 1.5
   hitCount: 1
   pierceCount: 1
   ProjectileID: Pref_440001
@@ -34,5 +34,5 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   upgradeDataID: 580000
-  impact_fx: 
-  sound_fx: 
+  impact_fx: {fileID: 0}
+  sound_fx: {fileID: 0}
