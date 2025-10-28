@@ -42,8 +42,8 @@ MonoBehaviour:
     DestinationPosition: {x: 11.18, y: -13, z: 20.34}
   - TutorialType: 2
     Dialogue: 
-    ShouldOpenUIName: StructureUpgradeUI
-    TargetUIElementName: Confirm_Btn
+    ShouldOpenUIName: StructureUpgradeUI(Clone)
+    TargetUIElementName: Accept_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uC798\uD588\uC5B4\uC694!"
