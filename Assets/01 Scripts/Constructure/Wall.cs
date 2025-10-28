@@ -30,7 +30,7 @@ public class Wall : StructureBase
 
     public override void SetLevelStatus(int level)
     {
-
+        base.SetLevelStatus(level);
     }
 
     public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
