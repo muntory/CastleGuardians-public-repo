@@ -30,7 +30,7 @@ public class Stage : MonoBehaviour
 
     private void Start()
     {
-        StartMeshBuild();
+//        StartMeshBuild();
     }
 
     private void StartMeshBuild()
