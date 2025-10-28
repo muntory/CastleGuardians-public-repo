@@ -26,9 +26,9 @@ public class SoundManager : Singleton<SoundManager>
     public float masterVolume { get; private set; }
     public float bgmVolume { get; private set; }
     public float sfxVolume { get; private set; }    
-    private float SetMasterVolume(float volume) => masterVolume = Mathf.Log10(Mathf.Clamp01(volume)) * 20f;
-    private float SetBGMVolume(float volume) => bgmVolume = Mathf.Log10(Mathf.Clamp01(volume)) * 20f;
-    private float SetSFXVolume(float volume) => sfxVolume = Mathf.Log10(Mathf.Clamp01(volume)) * 20f;
+    private float SetMasterVolume(float volume) => masterVolume = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
+    private float SetBGMVolume(float volume) => bgmVolume = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
+    private float SetSFXVolume(float volume) => sfxVolume = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
 
 
     protected void Awake()
@@ -36,6 +36,7 @@ public class SoundManager : Singleton<SoundManager>
         audioMixer = ResourceManager.Instance.Load<AudioMixer>(MixerPath);
         soundRoot = new GameObject("@SoundRoot").transform;
         ObjectPoolManager.Instance.CreatePool("Pref_SFX", soundRoot, 10);
+        bgmSource = ResourceManager.Instance.Create<GameObject>("Pref_BGM", soundRoot).GetComponent<AudioSource>();
     }
 
     public void SetVolume(float volume, VolumeType type = VolumeType.Master)
@@ -63,7 +64,11 @@ public class SoundManager : Singleton<SoundManager>
 
     public void PlayBGM(string path, bool loop = true, float fadeDuration = 1f)
     {
-        AudioClip clip = Resources.Load<AudioClip>(path);
+        AudioClip clip = ResourceManager.Instance.Load<AudioClip>(path);
+        if (clip == null)
+        {
+            Debug.Log("clip load failed.");
+        }
         PlayBGM(clip, loop, fadeDuration);
     }
 
