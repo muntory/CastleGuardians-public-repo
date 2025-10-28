@@ -58,6 +58,10 @@ public class GameManager : Singleton<GameManager>
     private void Start()
     {
         UIManager.Instance.OpenUI<GameplayUI>();
+        // 볼륨 설정값 반영위해서 열었다 닫기
+        UIManager.Instance.GetUI<SettingUI>().OpenUI();
+        UIManager.Instance.GetUI<SettingUI>().CloseUI();
+
         SoundManager.Instance.PlayBGM("MainBGM");
         TutorialManager test = TutorialManager.Instance;
         //so라벨화 로드
