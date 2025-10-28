@@ -13,31 +13,15 @@ public class CardDismantleUI : PopupUIBase
     [SerializeField] private Button CardManagementPanelButton;
     [SerializeField] private Button CardFusionPanelButton;
 
-    private void Start()
+    protected override void OnOpen()
     {
+        base.OnOpen();
+        
         closeButton.onClick.AddListener(OnInteractionFinished);
         cardSelectDismantleButton.onClick.AddListener(cardSelectDismantleButtonCliked);
         CardManagementPanelButton.onClick.AddListener(CardManagementUIButtonClicked);
         CardFusionPanelButton.onClick.AddListener(CardFusionPanelUIButton);
     }
-    void OnInteractionFinished()
-    {
-        UIManager.Instance.CloseAllPopupUI();
-    }
-
-    private void cardSelectDismantleButtonCliked()
-    {
-        UIManager.Instance.OpenPopupUI<CardSelectDismantleUI>();
-    }
-    private void CardManagementUIButtonClicked()
-    {
-        UIManager.Instance.OpenPopupUI<CardManagementUI>();
-    }
-    private void CardFusionPanelUIButton()
-    {
-        UIManager.Instance.OpenPopupUI<CardFusionUI>();
-    }
-
     protected override void OnClose()
     {
         base.OnClose();
@@ -49,4 +33,27 @@ public class CardDismantleUI : PopupUIBase
         CardManagementPanelButton.onClick.RemoveAllListeners();
         CardFusionPanelButton.onClick.RemoveAllListeners();
     }
+
+    void OnInteractionFinished()
+    {
+        UIManager.Instance.CloseAllPopupUI();
+    }
+
+    private void cardSelectDismantleButtonCliked()
+    {
+        UIManager.Instance.OpenPopupUI<CardSelectDismantleUI>();
+
+    }
+    private void CardManagementUIButtonClicked()
+    {
+        UIManager.Instance.ClosePopupUI();
+        UIManager.Instance.OpenPopupUI<CardManagementUI>();
+    }
+    private void CardFusionPanelUIButton()
+    {
+        UIManager.Instance.ClosePopupUI();
+        UIManager.Instance.OpenPopupUI<CardFusionUI>();
+    }
+
+
 }

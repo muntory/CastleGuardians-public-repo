@@ -1,6 +1,8 @@
 using DG.Tweening;
 using System;
 using System.Collections;
+using System.Text;
+using TMPro;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
@@ -253,6 +255,7 @@ public abstract class StructureBase : CharacterStats
             if(interactionZone != null)
             {
                 interactionZone.transform.localScale = Vector3.one;
+                interactionZone.transform.rotation = transform.rotation;
             }
             if (meshRender != null && interactionZone != null)
             {
@@ -270,7 +273,7 @@ public abstract class StructureBase : CharacterStats
             return false;
 
         if (table == null)
-            table = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeSOID);
+            table = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);
         if (this is not BasementStructure)
         {
             if (structureData.CurrentLevel >= StageManager.Instance.Basement.structureData.CurrentLevel)
@@ -294,6 +297,24 @@ public abstract class StructureBase : CharacterStats
         modelHitCoroutine = StartCoroutine(meshRender.HitEffect(t, hitColor));
         yield return null;
     }
+
+    public virtual void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    {
+        if(cardDescTxt != null)
+            cardDescTxt.text = statData.CardDesc;
+    }
+
+    protected void SetDescLine(StringBuilder left, StringBuilder center, StringBuilder right,
+        string lefttxt, string righttxt, bool isCenterColon = true)
+    {
+        left.AppendLine(lefttxt);
+        if(isCenterColon)
+            center.AppendLine(":");
+        else
+            center.AppendLine("");
+        right.AppendLine(righttxt);
+    }
+
 }
 [Serializable]
 public struct StructureData

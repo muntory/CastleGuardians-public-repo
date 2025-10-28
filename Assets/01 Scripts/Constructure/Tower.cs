@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
+using TMPro;
 using UnityEngine;
 
 public class Tower : StructureBase
@@ -13,13 +15,7 @@ public class Tower : StructureBase
     public override void CopyStatusData(BaseStatusSO statData)
     {
         TowerSO so = statData as TowerSO;
-
-        towerdata.weaponData = DataManager.Instance.GetSOData<WeaponDataSO>(so.weaponDataID);
-
-        if (towerdata.weaponData != null)
-        {
-            SetWeaponData(towerdata.weaponData);
-        }
+        SetWeaponData(so.weaponID);
     }
 
     public override void SetDataSO(StructureSO statData)
@@ -53,14 +49,37 @@ public class Tower : StructureBase
         if (scanner == null)
             scanner = GetComponentInChildren<EnemyScanner>();
 
+
         InitializeCurrentWeapon();
         UpdateScannerRange();
     }
 
+    public void SetWeaponData(string WeaponID)
+    {
+        if(currentWeapon != null)
+        {
+            Destroy(currentWeapon.gameObject);
+        }
+        var obj = ResourceManager.Instance.Create<GameObject>(WeaponID, transform);
+        if(obj != null)
+        {
+            currentWeapon = obj.GetComponent<BaseWeapon>();
+            
+        }
+
+        if (scanner == null)
+            scanner = GetComponentInChildren<EnemyScanner>();
+
+        InitializeCurrentWeapon();
+        UpdateScannerRange();
+    }
+
+
     // 현재 타워에 적용된 무기를 초기화
     private void InitializeCurrentWeapon()
     {
-        if (currentWeapon == null || towerdata.weaponData == null) return;
+        if (currentWeapon == null) return;
+        towerdata.weaponData = currentWeapon.GetWeaponData();
 
         // 타워 레벨 가져오기
         int currentLevel = structureData.CurrentLevel;
@@ -145,6 +164,71 @@ public class Tower : StructureBase
     {
 
     }
+
+    public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    {
+        base.DrawDescriptText(descPanel, so, cardDescTxt, tipsTxt);
+
+        StringBuilder[] builders = new StringBuilder[3];
+        for (int i = 0; i < builders.Length; i++)
+        {
+            builders[i] = new();
+        }
+
+        WeaponDataSO weaponDataSO = null;
+
+        if (so == null)
+            so = statData;
+
+        TowerSO towerso = so as TowerSO;
+
+        if (int.TryParse((towerso.weaponID).Replace("Pref_", ""), out int ID))
+        {
+            weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(towerso.weaponDataID);
+
+            so.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
+
+
+            if (weaponDataSO == null) return;
+
+            SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
+            SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
+
+            weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData weaponData);
+            SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.weaponName);
+            SetDescLine(builders[0], builders[1], builders[2], "무기 공격력", $"{weaponData.Damage}");
+            SetDescLine(builders[0], builders[1], builders[2], "공격 속도", $"{weaponData.AttackRate}");
+            SetDescLine(builders[0], builders[1], builders[2], "무기 사거리", $"{weaponData.ScanRange}");
+
+
+            if (cardDescTxt != null)
+            {
+                var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(so.upgradeDataID);
+
+                if (weaponDataSO != null && upgrade != null)
+                {
+                    builders[0].AppendLine("");
+                    builders[0].AppendLine("다음 업그레이드 수치");
+                    builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+
+                    weaponDataSO.GetLevelData(structureData.CurrentLevel + 1, out WeaponData newWeapnonData);
+
+                    var increaseValue = newWeapnonData.Damage - weaponData.Damage;
+
+                    builders[0].AppendLine($"무기 공격력 : {weaponData.Damage + increaseValue} (+ {increaseValue})");
+
+                }
+            }
+        }
+
+
+        descPanel.cardDesc1Left.text = builders[0].ToString();
+        descPanel.cardDesc1Center.text = builders[1].ToString();
+        descPanel.cardDesc1Right.text = builders[2].ToString();
+
+        if(tipsTxt != null)
+            tipsTxt.text = $"Tips : 타워의 카드를 변경 시 타워의 무기가 변경됩니다.";
+    }
 }
 
 
@@ -152,6 +236,6 @@ public class Tower : StructureBase
 public struct TowerData
 {
     // 바꾼 무기 데이터로 변경 (정진규, 10/27)
-    //public BaseWeaponSO weaponData;
+    //public WeaponDataSO weaponData;
     public WeaponDataSO weaponData;
 }

@@ -22,9 +22,8 @@ public class CardSelectFusionUI : PopupUIBase
 
     private bool createPool;
     private bool newCard;
-
+    private bool isPlaying;
     private Dictionary<string, List<ScriptableObject>> cardData = new();
-    private CardDrawSpecialUI cardDrawSpecialUI;
 
     protected override void OnOpen()
     {
@@ -43,11 +42,12 @@ public class CardSelectFusionUI : PopupUIBase
             ObjectPoolManager.Instance.CreatePool("R_Card", cardSelect, 20);
             ObjectPoolManager.Instance.CreatePool("C_Card", cardSelect, 20);
 
-            cardDrawSpecialUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
-            cardDrawSpecialUI.CloseUI();
         }
 
         // 버튼에 기능 연결
+        closeButton.onClick.RemoveAllListeners();
+        fusionButton.onClick.RemoveAllListeners();
+
         closeButton.onClick.AddListener(OnInteractionFinished);
         fusionButton.onClick.AddListener(() => FusionCard(cardCount));
 
@@ -59,10 +59,6 @@ public class CardSelectFusionUI : PopupUIBase
     protected override void OnClose()
     {
         base.OnClose();
-
-        // 버튼 리스너를 제거하여 메모리 누수 방지
-        closeButton.onClick.RemoveAllListeners();
-        fusionButton.onClick.RemoveAllListeners();
         AllResivePool();
     }
 
@@ -307,6 +303,9 @@ public class CardSelectFusionUI : PopupUIBase
 
     private IEnumerator CardSet()
     {
+        if (isPlaying) yield break;
+        isPlaying = true;
+
         yield return null;
 
         //딕셔너리 초기화
@@ -401,14 +400,18 @@ public class CardSelectFusionUI : PopupUIBase
         shadowImage.enabled = true;
         
         yield return new WaitForSeconds(0.1f);
-        
-        cardDrawSpecialUI.cardGrade = grade;
-        cardDrawSpecialUI.animationPlay = false;
-        cardDrawSpecialUI.cardDesciption = cardDescriptionText;
+
+        var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
+
+        cardFusionUI.uiLoad.cardGrade = grade;
+        cardFusionUI.uiLoad.cardGrade = grade;
+        cardFusionUI.uiLoad.animationPlay = false;
+        cardFusionUI.uiLoad.cardDesciption = cardDescriptionText;
         UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
-        yield return new WaitUntil(() => cardDrawSpecialUI.animationPlay == true);
+        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
 
+        isPlaying = false;
         shadowImage.enabled = false;
         //카드 원복
 
