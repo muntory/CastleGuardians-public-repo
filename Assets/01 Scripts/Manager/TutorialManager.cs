@@ -18,7 +18,7 @@ public class TutorialManager : Singleton<TutorialManager>
     {
         if (Input.GetKeyDown(KeyCode.Alpha5))
         {
-            tutorialData = ResourceManager.Instance.Load<SO_TutorialData>("Tutorial01");
+            tutorialData = ResourceManager.Instance.Load<SO_TutorialData>("Tutorial2");
             Debug.Log($"tutorial data count : {tutorialData.Data.Count}");
             StartTutorial(tutorialData);
         }

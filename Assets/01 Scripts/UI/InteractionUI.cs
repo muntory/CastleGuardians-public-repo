@@ -48,6 +48,11 @@ public class InteractionUI : MonoBehaviour
 
     public void ShowPanel(IInteractable interactable)
     {
+        Debug.Log("호출");
+        UIManager.Instance.OpenPopupUI<StructureUpgradeUI>();
+        var ui = UIManager.Instance.GetUI<StructureUpgradeUI>();
+        ui.ShowPanel(interactable);
+        /*
         if (interactionPanel == null) { Debug.LogError("[InteractionUI] Interaction Panel 미연결!"); return; }
         if (interactable == null) { Debug.LogError("[InteractionUI] 상호작용 대상(interactable) null!"); return; }
 
@@ -81,13 +86,15 @@ public class InteractionUI : MonoBehaviour
         }
 
         interactionPanel.SetActive(true);
-        if (backgroundClosePanelButton != null) backgroundClosePanelButton.gameObject.SetActive(true);
+        if (backgroundClosePanelButton != null) backgroundClosePanelButton.gameObject.SetActive(true);*/
     }
 
     public void HidePanel()
     {
+        UIManager.Instance.ClosePopupUI();
+        /*
         if (interactionPanel != null) interactionPanel.SetActive(false);
         if (backgroundClosePanelButton != null) backgroundClosePanelButton.gameObject.SetActive(false);
-        currentInteractable = null;
+        currentInteractable = null;*/
     }
 }
