@@ -40,7 +40,7 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: 
-    DestinationPosition: {x: 4, y: 0, z: 10}
+    DestinationPosition: {x: 14, y: -13, z: 35}
   - TutorialType: 0
     Dialogue: "\uC798\uD588\uC5B4\uC694!"
     ShouldOpenUIName: 
