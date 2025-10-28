@@ -193,7 +193,7 @@ public abstract class StructureBase : CharacterStats
     public void TryStartUpgrade()
     {
 
-        var UpgradeTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
+        var UpgradeTable = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);
         var requireGold = UpgradeTable.GetUpgradeGold(structureData.CurrentLevel);
 
         if (IsCanUpgrade())

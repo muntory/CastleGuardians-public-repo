@@ -94,7 +94,7 @@ public class CardSelectDismantleUI : PopupUIBase
 
             if (scObj is StructureSO structure)
             {
-                textDecription = structure.Desciption;
+                textDecription = structure.CardDesc;
                 cardGrade = structure.cardGrade.ToString();
                 stSO = structure;
             }

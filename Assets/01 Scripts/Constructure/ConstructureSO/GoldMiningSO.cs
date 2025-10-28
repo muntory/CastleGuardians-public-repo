@@ -12,7 +12,9 @@ public class GoldMiningSO : StructureSO
 
     public void GetGoldData(int level, out GoldMiningData data)
     {
-        data = new();
+        data.AddClearGoldP = AddClearGoldP;
+        data.AddGoldDropRate = AddGoldDropRate;
+        data.AddGoldGetRate = AddGoldGetRate;
         var upgradeSO = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(upgradeDataID);
         if (upgradeSO == null) return;
 
@@ -20,8 +22,7 @@ public class GoldMiningSO : StructureSO
         if (increaseLevels <= 0) return;
 
         float totalIncrease = 0f;
-
-        for (int i = 12; i <= level; i++)
+        for (int i = 2; i <= level; i++)
         {
             int tier = (i - 1) / 10; // 0, 1, 2, 3 ...
                                      // 10레벨마다 증가량이 선형적으로 커짐

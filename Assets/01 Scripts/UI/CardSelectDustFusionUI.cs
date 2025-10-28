@@ -69,7 +69,7 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         string cardDecriptionText;
 
-        if (data is StructureSO structure) cardDecriptionText = structure.Desciption;
+        if (data is StructureSO structure) cardDecriptionText = structure.CardDesc;
         else cardDecriptionText = "";
 
         yield return new WaitForSeconds(0.1f);

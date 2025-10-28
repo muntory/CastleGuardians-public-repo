@@ -87,7 +87,7 @@ public class CardSelectFusionUI : PopupUIBase
 
             if (scObj is StructureSO structure)
             {
-                textDecription = structure.Desciption;
+                textDecription = structure.CardDesc;
                 cardGrade = structure.cardGrade.ToString();
                 stSO = structure;
             }
@@ -367,7 +367,7 @@ public class CardSelectFusionUI : PopupUIBase
                 StageManager.data.cardInventory[structures.soNumber] = new();
                 StageManager.data.cardInventory[structures.soNumber]++;
             }
-            cardDescriptionText = structures.Desciption;
+            cardDescriptionText = structures.CardDesc;
             soNumber = structures.soNumber;
         }
         else if (cardData[grade][randomCardGradeValue] is WeaponDataSO weapons)

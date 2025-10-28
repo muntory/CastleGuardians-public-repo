@@ -25,7 +25,7 @@ public class GameManager : Singleton<GameManager>
     private void Awake()
     {
         //테스트용 더미 카드 생성
-        TestData();
+//        TestData();
         
 
         // 인스펙터용 리스트로 복사
@@ -58,6 +58,11 @@ public class GameManager : Singleton<GameManager>
     private void Start()
     {
         UIManager.Instance.OpenUI<GameplayUI>();
+        // 볼륨 설정값 반영위해서 열었다 닫기
+        UIManager.Instance.GetUI<SettingUI>().OpenUI();
+        UIManager.Instance.GetUI<SettingUI>().CloseUI();
+
+        SoundManager.Instance.PlayBGM("MainBGM");
         TutorialManager test = TutorialManager.Instance;
         //so라벨화 로드
         StartCoroutine(SODataLoad("cardSO", true));
