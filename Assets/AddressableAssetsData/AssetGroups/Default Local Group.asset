@@ -323,11 +323,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a382fab06a7ce9c41bc7e28cfcdcefff
-    m_Address: Pref_400004
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a58aa9a78f2b45b45bb0f3e2e1e3ad3c
     m_Address: Pref_Debuff
     m_ReadOnly: 0
@@ -383,6 +378,7 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - cardSO
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4f54f22e3ca83846837486da8a91248
     m_Address: Pref_410000
     m_ReadOnly: 0
