@@ -132,7 +132,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
 
             case ConstructureType.Tower:
                 keyName = "Tower";
-                so = DataManager.Instance.GetSOData<TowerSO>(320000);
+                so = DataManager.Instance.GetSOData<TowerSO>(320005);
                 break;
 
             case ConstructureType.Wall:

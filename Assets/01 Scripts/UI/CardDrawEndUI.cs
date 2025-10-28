@@ -182,7 +182,7 @@ public class CardDrawEndUI : PopupUIBase
             if (cardData[grade][randomCardGradeValue] is StructureSO structure)
             {
                 cardObjCardData.soNumber = structure.soNumber;
-                cardDecriptionText = structure.Desciption;
+                cardDecriptionText = structure.CardDesc;
             }
             else if (cardData[grade][randomCardGradeValue] is WeaponDataSO weapon)
             {

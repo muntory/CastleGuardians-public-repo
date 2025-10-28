@@ -18,8 +18,6 @@ MonoBehaviour:
   moveSpeed: 0
   upgradeDataID: 360000
   soNumber: 310000
-  prefabKey: 
-  Desciption: 
   SpriteID: 
   CardName: 
   CardDesc: 
@@ -27,7 +25,14 @@ MonoBehaviour:
   - modelAddressableKey: Pref_210000
   - modelAddressableKey: Pref_210000
   - modelAddressableKey: Pref_210000
-  upgradeSOID: 399900
+  - modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_210000
+  - modelAddressableKey: Pref_210000
+  upgradeGoldTableSOID: 399900
   AddGoldDropRate: 0.05
   AddGoldGetRate: 0
   AddClearGoldP: 10
