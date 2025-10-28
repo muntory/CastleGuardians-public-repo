@@ -71,6 +71,10 @@ public class CharacterStats : MonoBehaviour
 
     public void TakeDamage(Transform instigator, float damageAmount)
     {
+        if (instigator.TryGetComponent<BaseWeapon>(out var weapon))
+        {
+            SoundManager.Instance.PlaySFXRandom(weapon.GetWeaponData().impact_fx);
+        }
         if (hitCoroutine != null)
         {
             StopCoroutine(hitCoroutine);
@@ -106,7 +110,6 @@ public class CharacterStats : MonoBehaviour
     }
     protected virtual IEnumerator HitEffect(float duration)
     {
-
         var skinnedRenderer = model.GetComponent<SkinnedMeshRenderer>();
         if (skinnedRenderer == null)
             yield break;
@@ -136,6 +139,8 @@ public class CharacterStats : MonoBehaviour
         // 원래 색으로 복원
         for (int i = 0; i < materials.Length; i++)
             materials[i].color = Color.white;
+
+        
     }
 
     protected virtual void Death()

@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 public abstract class BaseWeapon : MonoBehaviour
 {
 
-    //[SerializeField] protected BaseWeaponSO weaponData;
+    //[SerializeField] protected WeaponDataSO weaponData;
     [SerializeField] protected WeaponDataSO weaponData;
     protected float lastAttackTime;
 
@@ -18,7 +18,7 @@ public abstract class BaseWeapon : MonoBehaviour
     //[SerializeField] protected EnemyScanner scanner;
     public Transform InstigatorTrans;
 
-    //public BaseWeaponSO GetWeaponData()
+    //public WeaponDataSO GetWeaponData()
 
     //{
     //    return weaponData;
@@ -57,6 +57,8 @@ public abstract class BaseWeapon : MonoBehaviour
             Data.AttackRate = weaponData.AttackCooldown - upgradeSO.decreaseAttackCD * (level - 1);
             Data.Damage = weaponData.Damage + upgradeSO.increaseDamage * (level - 1);
         }
+
+        Data.AttackRate = Mathf.Max(.1f, Data.AttackRate);
     }
 
     // BaseWeaponSO에서 WeaponDataSO로 변경 (정진규, 10/27)
@@ -85,13 +87,26 @@ public abstract class BaseWeapon : MonoBehaviour
         }
 
         TargetView(target);
+        if (weaponData.sound_fx)
+        {
+            SoundManager.Instance.PlaySFXRandom(weaponData.sound_fx);
+
+        }
+
         PerformAttack(target);
         // 마지막 공격 시간 갱신
         lastAttackTime = Time.time;
     }
 
     // 추가 필요 (플레이어 위치, 방향에 따라 활의 위치 변경?)
-    protected abstract void PerformAttack(Transform target);
+    protected virtual void PerformAttack(Transform target)
+    {
+        if (weaponData.impact_fx)
+        {
+            SoundManager.Instance.PlaySFXRandom(weaponData.impact_fx);
+
+        }
+    }
 
     //방향 전환
     private void TargetView(Transform target)

@@ -166,7 +166,6 @@ public class CardSelectDismantleUI : PopupUIBase
                     else
                         gameObjCardData.cardCount.enabled = false;
 
-                    Debug.Log(gameObjCardData.count);
                     cardSearch = true;
                     break;
                 }
@@ -176,7 +175,6 @@ public class CardSelectDismantleUI : PopupUIBase
         //풀 가져오기
         if (!cardSearch)
         {
-            Debug.Log("카드 생성");
             GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
             CardData cd = gameObj.GetComponent<CardData>();
             gameObj.name = gameObj.name.Replace("(Clone)", "");

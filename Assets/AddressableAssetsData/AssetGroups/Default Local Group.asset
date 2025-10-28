@@ -27,11 +27,10 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0619f45f4be3dd54398090522874b23b
-    m_Address: SO_320000
+  - m_GUID: 02fb83223aff784429d6ad080e5a3586
+    m_Address: SO_550000
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 079997dcaf376bb4b85aea838b7e8a8b
     m_Address: Tutorial2
@@ -59,8 +58,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - cardSO
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 10e6467309d865249af1106bd0d74c77
-    m_Address: SO_553201
+  - m_GUID: 10d951454c279c245a2bee54b83d34fc
+    m_Address: Pref_BGM
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -134,21 +133,10 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 23e031ca8aaa334419eee3abbfe14688
-    m_Address: Pref_410001
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 254a686ec86052646b0c3b447c35f881
     m_Address: Barrack
     m_ReadOnly: 0
     m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 32ec5dbfb76b3e14494ae37cb4008900
-    m_Address: SO_300002
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 35273acf2ae89be418148a819b8a5290
     m_Address: FlibCard_L
@@ -165,13 +153,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 368d85561d6983d40acd8fc09beaf7bb
-    m_Address: Pref_410004
+  - m_GUID: 3905bcdf17b9bda43b2ad51aa82e1d51
+    m_Address: SO_380000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3905bcdf17b9bda43b2ad51aa82e1d51
-    m_Address: SO_380000
+  - m_GUID: 3d6f6c53206a73a47b6b5b87f1cba9ce
+    m_Address: AnimControllerRange
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -255,6 +243,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 582f5e6393d80ca47ab97d1a3cb0de46
+    m_Address: Pref_SFX
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 58eaa46f5572d76439574a23fda5bf12
     m_Address: E_Card
     m_ReadOnly: 0
@@ -279,12 +272,6 @@ MonoBehaviour:
     m_Address: Assets/01 Scripts/PlayerAttack/WeaponData/EnemySword.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5b34a610fe65b8543a2f611527820cc6
-    m_Address: SO_340000
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5de8b7fc3b3395446b72e64ddb9998e1
     m_Address: Pref_110000
@@ -391,14 +378,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8c43c88590fe0f845873ab8070025108
-    m_Address: SO_303000
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8e87d4a82bbd1fa40be3f6dc617d8f7a
-    m_Address: SO_399999
+  - m_GUID: 87bb681130b5d7d478d9c7cbf07d98aa
+    m_Address: SI_370000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -442,12 +423,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9a7c62b802bfb7d4b9eab8f7aa396f80
-    m_Address: SO_301000
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9abfee0c1c3423143829269723e4cc20
     m_Address: UI/Elements/PauseUI
     m_ReadOnly: 0
@@ -478,11 +453,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a382fab06a7ce9c41bc7e28cfcdcefff
-    m_Address: Pref_400004
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a58aa9a78f2b45b45bb0f3e2e1e3ad3c
     m_Address: Pref_Debuff
     m_ReadOnly: 0
@@ -503,11 +473,10 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ab11e458040aea6469b84afdd86eaf9c
-    m_Address: SO_300000
+  - m_GUID: ac00256cbaf3d994a8ff1796e00c7fd4
+    m_Address: 390000
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ac22a884c3a9c0447852a971e6abbf3a
     m_Address: Pref_410003
@@ -601,6 +570,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - cardSO
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c679d5717bfa0784a96d79490233c1dc
+    m_Address: AnimControllerMelee
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c7e2492ce8ec51648956b86496a93655
     m_Address: Legendary
     m_ReadOnly: 0
@@ -649,6 +623,11 @@ MonoBehaviour:
   - m_GUID: db73ab11eac72fb43b0492d7ddc93d65
     m_Address: Assets/06 Externals/2D Pixel Quest Vol.3 - The UI-GUI/Sprites/Skill
       Cards- Flip Animations/Skills face flip - Blank/F_U_Blank Aquamarine Card_Flip01.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dca7a2c7e46919c47a140533957446c5
+    m_Address: AnimControllerMage
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -732,12 +711,6 @@ MonoBehaviour:
     m_Address: Tutorial05
     m_ReadOnly: 0
     m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: fb6d53f31b0850a4bad7061f98727a84
-    m_Address: SO_330000
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - cardSO
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fecd978fb1e38e948b6d11af09000070
     m_Address: TestUnit

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardGrade: 3
   currentHealth: 0
-  maxHealth: 1000
+  maxHealth: 1200
   moveSpeed: 0
   upgradeDataID: 350000
   soNumber: 300001
@@ -27,4 +27,5 @@ MonoBehaviour:
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000
   - modelAddressableKey: Pref_200000
+  upgradeGoldTableSOID: 399999
   WeaponID: Pref_500000

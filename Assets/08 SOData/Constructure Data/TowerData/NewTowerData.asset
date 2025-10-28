@@ -19,6 +19,7 @@ MonoBehaviour:
   upgradeDataID: 370000
   soNumber: 320000
   prefabKey: 
+  Desciption: 
   SpriteID: 
   CardName: 
   CardDesc: 
@@ -26,5 +27,5 @@ MonoBehaviour:
   - modelAddressableKey: Pref_220000
   - modelAddressableKey: Pref_220000
   - modelAddressableKey: Pref_220000
-  weaponData: {fileID: 11400000, guid: c667bc405ed0ef64f99f9b3564ddde11, type: 2}
-  weaponDataID: 560001
+  upgradeGoldTableSOID: 399999
+  weaponID: Pref_510000

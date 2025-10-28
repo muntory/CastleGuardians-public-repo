@@ -20,6 +20,7 @@ public class Bow : BaseWeapon
 
     protected override void PerformAttack(Transform target)
     {
+        base.PerformAttack(target);
         // 발사체 방어 코드
         if (string.IsNullOrEmpty(weaponData.ProjectileID))
         {
