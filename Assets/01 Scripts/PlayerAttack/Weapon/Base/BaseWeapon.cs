@@ -57,6 +57,8 @@ public abstract class BaseWeapon : MonoBehaviour
             Data.AttackRate = weaponData.AttackCooldown - upgradeSO.decreaseAttackCD * (level - 1);
             Data.Damage = weaponData.Damage + upgradeSO.increaseDamage * (level - 1);
         }
+
+        Data.AttackRate = Mathf.Max(.1f, Data.AttackRate);
     }
 
     // BaseWeaponSO에서 WeaponDataSO로 변경 (정진규, 10/27)
