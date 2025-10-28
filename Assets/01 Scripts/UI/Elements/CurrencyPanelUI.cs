@@ -23,8 +23,8 @@ public class CurrencyPanelUI : MonoBehaviour
         if (StageManager.IsCreatedInstance())
         {
             StageManager.Instance.OnGoldChanged += UpdateGold;
-            //StageManager.Instance.OnSoulCoinChanged += UpdateSoulCoin;
-            //StageManager.Instance.OnLegendaryDustChanged += UpdateLegendaryDust;
+            StageManager.Instance.OnCoinChanged += UpdateSoulCoin;
+            StageManager.Instance.OnCardDustChanged += UpdateLegendaryDust;
         }
     }
 
@@ -33,8 +33,8 @@ public class CurrencyPanelUI : MonoBehaviour
         if (StageManager.IsCreatedInstance())
         {
             StageManager.Instance.OnGoldChanged -= UpdateGold;
-            //StageManager.Instance.OnSoulCoinChanged -= UpdateSoulCoin;
-            //StageManager.Instance.OnLegendaryDustChanged -= UpdateLegendaryDust;
+            StageManager.Instance.OnCoinChanged -= UpdateSoulCoin;
+            StageManager.Instance.OnCardDustChanged -= UpdateLegendaryDust;
         }
     }
 
@@ -49,8 +49,8 @@ public class CurrencyPanelUI : MonoBehaviour
 
         // 일단 재화 3개
         goldSlot = CreateSlot(goldIcon, StageManager.data.Gold);
-        soulCoinSlot = CreateSlot(soulCoinIcon, StageManager.data.Gold); // 일단 임시
-        legendaryDustSlot = CreateSlot(legendaryDustIcon, StageManager.data.Gold); // 일단 임시
+        soulCoinSlot = CreateSlot(soulCoinIcon, StageManager.data.Coin); // 일단 임시
+        legendaryDustSlot = CreateSlot(legendaryDustIcon, StageManager.data.cardDust); // 일단 임시
     }
 
     private CurrencySlotUI CreateSlot(Sprite icon, int initialAmount)
