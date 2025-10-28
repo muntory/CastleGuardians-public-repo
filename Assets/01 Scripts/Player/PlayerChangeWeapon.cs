@@ -13,15 +13,14 @@ public class PlayerChangeWeapon : MonoBehaviour
     {
         //모든 무기 생성
 
-        //검
+        // 검
         ObjectPoolManager.Instance.CreatePool("Pref_500000", weaponPrefab.transform);
 
-        //활
-        ObjectPoolManager.Instance.CreatePool("Pref_510000", weaponPrefab.transform);
+        // 활
+        ObjectPoolManager.Instance.CreatePool("Pref_500100", weaponPrefab.transform);
 
-        ObjectPoolManager.Instance.CreatePool("Pref_510001", weaponPrefab.transform);
-
-        ObjectPoolManager.Instance.CreatePool("Pref_510002", weaponPrefab.transform);
+        // 스태프
+        ObjectPoolManager.Instance.CreatePool("Pref_500200", weaponPrefab.transform);
 		
         if (animator == null)
         {
