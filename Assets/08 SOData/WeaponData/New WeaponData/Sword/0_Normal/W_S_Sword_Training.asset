@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48894f68584d49846b34a90ee6d0d741, type: 3}
-  m_Name: W_S_Sword_Training 1
+  m_Name: W_S_Sword_Training
   m_EditorClassIdentifier: 
   id: 550000
   weaponName: "\uD6C8\uB828\uC6A9 \uAC80"
