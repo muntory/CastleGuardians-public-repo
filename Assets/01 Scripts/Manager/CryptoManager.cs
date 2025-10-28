@@ -17,21 +17,26 @@ public class CryptoManager
 
     public CryptoManager()
     {
-        if (File.Exists(keyPath) && File.Exists(ivPath)) // 키와 IV가 존재하는 지 확인
+#if UNITY_WEBGL
+        //  WebGL 환경에서는 파일 접근 불가하므로 고정 Key/IV 사용
+        key = Encoding.UTF8.GetBytes("1234567890abcdef1234567890abcdef"); // 32 bytes
+        iv  = Encoding.UTF8.GetBytes("abcdef1234567890");                 // 16 bytes
+#else
+        // 🔹 데스크톱/모바일 환경에서는 기존 파일 기반 키 관리
+        if (File.Exists(keyPath) && File.Exists(ivPath))
         {
-            // 존재한다면 해당 키와 IV를 읽어옴
             key = File.ReadAllBytes(keyPath);
             iv = File.ReadAllBytes(ivPath);
         }
         else
         {
-            // 없다면 다시 생성
             key = GenerateRandomBytes(32); // 256-bit key
             iv = GenerateRandomBytes(16);  // 128-bit IV
 
             File.WriteAllBytes(keyPath, key);
             File.WriteAllBytes(ivPath, iv);
         }
+#endif
     }
 
     private byte[] GenerateRandomBytes(int length)
@@ -94,17 +99,38 @@ public class CryptoManager
         catch (CryptographicException ex)
         {
             Debug.LogError($"[DecryptString] 복호화 실패 (키/IV 불일치 가능성): {ex.Message}");
+            DeleteCorruptedSave();
         }
         catch (FormatException ex)
         {
             Debug.LogError($"[DecryptString] Base64 포맷 오류: {ex.Message}");
+            DeleteCorruptedSave();
         }
         catch (Exception ex)
         {
             Debug.LogError($"[DecryptString] 일반 예외 발생: {ex.Message}");
+            DeleteCorruptedSave();
         }
 
         return null;
+    }
+    private void DeleteCorruptedSave()
+    {
+#if UNITY_WEBGL
+        if (PlayerPrefs.HasKey("SaveData"))
+        {
+            PlayerPrefs.DeleteKey("SaveData");
+            PlayerPrefs.Save();
+            Debug.LogWarning("[CryptoManager] 손상된 SaveData 삭제 완료 (WebGL)");
+        }
+#else
+        string path = string.Concat(Application.persistentDataPath, "/save.dat");
+        if (File.Exists(path))
+        {
+            File.Delete(path);
+            Debug.LogWarning("[CryptoManager] 손상된 save.dat 삭제 완료");
+        }
+#endif
     }
 }
 

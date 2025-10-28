@@ -138,6 +138,12 @@ MonoBehaviour:
   backBtn: {fileID: 5330831371784342689}
   cancelBtn: {fileID: 7636159244555975032}
   acceptBtn: {fileID: 313901794314752966}
+  backgroundClosePanelButton: {fileID: 7014831539182984933}
+  titleText: {fileID: 4016855230038860092}
+  descriptionText: {fileID: 5664513626284783132}
+  actionButtons:
+  - {fileID: 313901794314752966}
+  - {fileID: 5330831371784342689}
 --- !u!114 &4728321604446227833
 MonoBehaviour:
   m_ObjectHideFlags: 0
