@@ -70,13 +70,13 @@ public class BasementStructure : StructureBase
     }
     public override void UpgradeApplyConcreteStructure()
     {
-        SetLevelStatus(structureData.CurrentLevel);
         GameManager.Instance.Player.GetComponent<PlayerAttack>().currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
     }
 
     public override void SetLevelStatus(int level)
     {
         base.SetLevelStatus(level);
+        lastLevel = level;
     }
 
 
@@ -133,7 +133,10 @@ public class BasementStructure : StructureBase
                 {
                     builders[0].AppendLine("");
                     builders[0].AppendLine("다음 업그레이드 수치");
-                    builders[0].AppendLine($"건물 체력 : {data.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+
+                    so.GetStatusData(structureData.CurrentLevel+1, out StatusData newUIData);
+
+                    builders[0].AppendLine($"건물 체력 : {newUIData.maxHealth} (+ {newUIData.maxHealth - uiData.maxHealth})");
 
                     weaponDataSO.GetLevelData(structureData.CurrentLevel+1, out WeaponData newWeapnonData);
 

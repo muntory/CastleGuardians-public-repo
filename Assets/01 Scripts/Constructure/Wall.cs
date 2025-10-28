@@ -61,7 +61,9 @@ public class Wall : StructureBase
             {
                 builders[0].AppendLine("");
                 builders[0].AppendLine("다음 업그레이드 수치");
-                builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+                so.GetStatusData(structureData.CurrentLevel + 1, out StatusData newUIData);
+
+                builders[0].AppendLine($"건물 체력 : {newUIData.maxHealth} (+ {newUIData.maxHealth - uiData.maxHealth})");
 
                 tipsTxt.text = $"Tips : 집의 레벨이 증가하면 획득 골드가 증가합니다.";
             }
