@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 7365781287275157151}
   - component: {fileID: 8403000294379374501}
   m_Layer: 0
-  m_Name: Bow
+  m_Name: TestBow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
