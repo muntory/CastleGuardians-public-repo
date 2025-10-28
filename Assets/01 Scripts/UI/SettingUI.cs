@@ -123,8 +123,8 @@ public class SettingUI : PopupUIBase
     {
         // 일단 저장 기능이 없으니 계속 On 상태로 시작하도록 설정
         isHapticsOn = true;
-        bgmSlider.value = 10;
-        sfxSlider.value = 10;
+        bgmSlider.value = 0.5f;
+        sfxSlider.value = 0.5f;
         currentFrameIndex = 1; // 60프레임
 
         UpdateBgmVisuals(false);
@@ -140,12 +140,13 @@ public class SettingUI : PopupUIBase
     {
         if(isTogglingMute)
         {
-            bgmSlider.value = (bgmSlider.value > 0) ? 0 : 10;
+            bgmSlider.value = (bgmSlider.value > 0) ? 0 : 1;
         }
 
         bgmMuteIcon.sprite = bgmSlider.value > 0 ? bgmOnIcon : bgmOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
-        float volume = bgmSlider.value > 0 ? Mathf.Lerp(-40f, 0f, bgmSlider.value / 10f ) : -80f;
-        mainMixer.SetFloat("BGMVolume", volume);
+        SoundManager.Instance.SetVolume(bgmSlider.value, SoundManager.VolumeType.Music);
+        //float volume = bgmSlider.value > 0 ? Mathf.Lerp(-40f, 0f, bgmSlider.value / 10f ) : -80f;
+        //mainMixer.SetFloat("BGMVolume", volume);
     }
 
     // ----- 효과음 -----
@@ -155,12 +156,13 @@ public class SettingUI : PopupUIBase
     {
         if (isTogglingMute)
         {
-            sfxSlider.value = (sfxSlider.value > 0) ? 0 : 10;
+            sfxSlider.value = (sfxSlider.value > 0) ? 0 : 1;
         }
 
         sfxMuteIcon.sprite = sfxSlider.value > 0 ? sfxOnIcon : sfxOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
-        float volume = sfxSlider.value > 0 ? Mathf.Lerp(-40f, 0f, sfxSlider.value / 10f) : -80f;
-        mainMixer.SetFloat("SFXVolume", volume);
+        SoundManager.Instance.SetVolume(sfxSlider.value, SoundManager.VolumeType.SFX);
+        //float volume = sfxSlider.value > 0 ? Mathf.Lerp(-40f, 0f, sfxSlider.value / 10f) : -80f;
+        //mainMixer.SetFloat("SFXVolume", volume);
     }
 
     // ----- 진동 -----
