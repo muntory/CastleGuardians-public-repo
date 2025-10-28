@@ -96,17 +96,36 @@ public class GameManager : Singleton<GameManager>
         var data = JsonConvert.SerializeObject(StageManager.data);
         Debug.Log(data);
 
-        string path = string.Concat(Application.persistentDataPath, "/save.dat");
-
         CryptoManager crypt = new();
         var encrypted = crypt.EncryptString(data);
 
+#if UNITY_WEBGL
+        PlayerPrefs.SetString("SaveData", encrypted);
+        PlayerPrefs.Save();
+#else
+        string path = string.Concat(Application.persistentDataPath, "/save.dat");
 
         File.WriteAllText(path, encrypted);
+
+#endif
     }
 
     public void GameLoad()
     {
+
+        string encryptedData = "";
+        string json = "";
+        CryptoManager crypt = new();
+
+#if UNITY_WEBGL
+
+        if (PlayerPrefs.HasKey("SaveData"))
+        {
+            encryptedData = PlayerPrefs.GetString("SaveData");
+        }
+        else
+            return;
+#else
         string path = string.Concat(Application.persistentDataPath, "/save.dat");
 
         if (!File.Exists(path))
@@ -115,12 +134,16 @@ public class GameManager : Singleton<GameManager>
             return;
         }
 
-        string encryptedData = File.ReadAllText(path);
+        encryptedData = File.ReadAllText(path);
+#endif
 
-        CryptoManager crypt = new();
+        if (string.IsNullOrEmpty(encryptedData))
+        {
+            Debug.LogWarning("No valid encrypted data found.");
+            return;
+        }
 
-        string json = crypt.DecryptString(encryptedData);
-
+        json = crypt.DecryptString(encryptedData);
         Debug.Log(json);
 
         try
