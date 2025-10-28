@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48894f68584d49846b34a90ee6d0d741, type: 3}
-  m_Name: W_S_Sword_Training
+  m_Name: W_S_Sword_Test
   m_EditorClassIdentifier: 
   id: 550002
-  weaponName: "\uD6C8\uB828\uC6A9 \uAC80"
+  weaponName: "\uD14C\uC2A4\uD2B8 \uAC80"
   cardGrade: 3
   Description: 
   category: 0
