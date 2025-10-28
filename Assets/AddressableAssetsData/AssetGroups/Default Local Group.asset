@@ -18,7 +18,7 @@ MonoBehaviour:
   m_GUID: 17cefe0c33b178a4eadac85b75915d96
   m_SerializeEntries:
   - m_GUID: 0163cde411a49f24d921a3c6c67ac7fe
-    m_Address: Pref_500001
+    m_Address: Pref_50000100
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -109,6 +109,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 20857914b8a4c1c4eb65807660ea048c
     m_Address: UI/Elements/CardSelectUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20f015e07877a954db1fa48641b0eb6b
+    m_Address: Pref_480001
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -272,11 +277,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 614bab1dc723ed54592c3f44a2a38d76
-    m_Address: Pref_501000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 642622ae9dadc1745a22395b379d2701
     m_Address: UI/Elements/CardManagementUI
     m_ReadOnly: 0
@@ -299,11 +299,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6a62b92c444a2b04eabb5d3b99b3fbda
     m_Address: UI/Elements/CardDrawUI
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6b7b7c65174016741b247d44cd27dc46
-    m_Address: Pref_500000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
