@@ -129,6 +129,9 @@ MonoBehaviour:
   CardDismantlePanelButton: {fileID: 288971588344759446}
   TipsText: {fileID: 6536652707743740066}
   upgradeButtonImage: {fileID: 8892231725250516002}
+  onClickButtonSound: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
+  onClickButtonFailSound: {fileID: 8300000, guid: b43d102aac6b145468dcaa94a5cccae1,
+    type: 3}
 --- !u!1 &870295687574036102
 GameObject:
   m_ObjectHideFlags: 0

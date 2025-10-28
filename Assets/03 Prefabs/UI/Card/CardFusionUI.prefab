@@ -198,6 +198,8 @@ MonoBehaviour:
   cardDustButton: {fileID: 920311321027385039}
   CardManagementPanelButton: {fileID: 2057133172997789459}
   CardDismantlePanelButton: {fileID: 288971588344759446}
+  onClickButtonSound: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
+  uiLoad: {fileID: 0}
 --- !u!1 &1048911688068239500
 GameObject:
   m_ObjectHideFlags: 0
@@ -1421,7 +1423,9 @@ MonoBehaviour:
   cardImg: {fileID: 0}
   cardImg2: {fileID: 0}
   cardName: {fileID: 0}
-  cardDescription: {fileID: 0}
+  cardDesc1Left: {fileID: 0}
+  cardDesc1Center: {fileID: 0}
+  cardDesc1Right: {fileID: 0}
   cardDescription2: {fileID: 0}
 --- !u!1 &6160727907739842648
 GameObject:

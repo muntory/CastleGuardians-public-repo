@@ -129,6 +129,12 @@ public class SoundManager : Singleton<SoundManager>
 
     #region SFX
 
+    public void PlaySFX(string id, float volume = 1f)
+    {
+        AudioClip clip = ResourceManager.Instance.Load<AudioClip>(id);
+        PlaySFX(clip, volume);
+    }
+
     public void PlaySFX(AudioClip clip, float volume = 1f)
     {
         AudioSource source = GetAvailableSFXSource();
