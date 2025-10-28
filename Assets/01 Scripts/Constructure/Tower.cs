@@ -156,13 +156,13 @@ public class Tower : StructureBase
 
     public override void UpgradeApplyConcreteStructure()
     {
-        SetLevelStatus(structureData.CurrentLevel);
         currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
     }
 
     public override void SetLevelStatus(int level)
     {
         base.SetLevelStatus(level);
+        lastLevel = level;
     }
 
     public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
