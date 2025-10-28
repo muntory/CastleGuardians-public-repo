@@ -48,11 +48,21 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0edf1801f5396344d8f88851fb07e7c2
+    m_Address: Pref_500100
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1073e6e6ec92b7249b80ee237e7fc2f9
     m_Address: SO_330001
     m_ReadOnly: 0
     m_SerializedLabels:
     - cardSO
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10e6467309d865249af1106bd0d74c77
+    m_Address: SO_553201
+    m_ReadOnly: 0
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1245b8d2997d5b34fb1637be70a7eb05
     m_Address: Pref_Healing
@@ -79,8 +89,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1bc44562024adb744aa49414a1538096
+    m_Address: SO_552200
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1c07fba9769fa53478216a6fe9280e82
     m_Address: Pref_4000010
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1cbbe8d39c4aed740a1343f6a0c4d95c
+    m_Address: SO_550400
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -150,6 +170,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b6e284214cf2824885efa2c043d54f6
+    m_Address: SO_552100
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3db6ec9a3dee56342a887eff3bac50b4
+    m_Address: SO_553000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3e722710289595d468476dd1e43e6069
     m_Address: Pref_410004
     m_ReadOnly: 0
@@ -170,6 +200,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 46eaaf7e9a729aa429acf998a35cdaf2
+    m_Address: SO_553200
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 491d5178d094cb94c85126caf277b50c
     m_Address: Pref_400003
     m_ReadOnly: 0
@@ -186,7 +221,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 50b201eefacf9f6429495f92e7c6bfde
-    m_Address: SO_560001
+    m_Address: SO_550100
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -212,6 +247,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5a506a1fe2b95d149a0fe07b56247c9e
     m_Address: Pref_410003
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ab4c3055b943924a891e214a6171304
+    m_Address: SO_553100
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -256,6 +296,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 665830004611f9544b41572a14638e3d
+    m_Address: SO_550000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6a62b92c444a2b04eabb5d3b99b3fbda
     m_Address: UI/Elements/CardDrawUI
     m_ReadOnly: 0
@@ -263,6 +308,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6bfbc0aec17cde94a8b165856f9faf57
     m_Address: Tutorial1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d0ee39100da698448bb97b618168404
+    m_Address: SO_550300
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -301,6 +351,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 83eea69723d646746adfa50e3bfa7b6d
+    m_Address: SO_553500
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 84c4942e724bd6d4982619819f95199b
     m_Address: Pref_4000030
     m_ReadOnly: 0
@@ -327,8 +382,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96288cae79ca61b4993712045f505a32
+    m_Address: SO_552300
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96b06eebf58f0e04f801fad7ef86141c
+    m_Address: SO_582000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 97c43495f80a3244fad1301dfafbe252
     m_Address: Pref_Buff
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 989dbcec6ac72784497118b0a5bbe24f
+    m_Address: SO_551200
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -348,8 +418,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9e694d1e074496f46b95b2acd77431a4
+    m_Address: SO_550200
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f41dc8487c79b34a971d032587f1998
+    m_Address: Pref_501100
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9f8eeaeab4a1a5441ba7ce58704b73fd
     m_Address: SO_600003
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a006b68934436f244ab99988b1187740
+    m_Address: SO_552000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -396,6 +481,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: acfa0899de3782643b14a4fe087f60ed
     m_Address: Pref_400001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad54bc0d1d206bd42b68b447afc02a3a
+    m_Address: SO_551500
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -450,13 +540,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be54a97c926aa71449ca9f23230a1cff
+    m_Address: SO_550500
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bea0c5aa83d0e294f87e2f48ad4763cd
     m_Address: L_Card
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c36372a87dd33194eb82a555386c8387
-    m_Address: SO_560501
+  - m_GUID: c16908a1f9722c048a8d355a756e0fbb
+    m_Address: SO_552500
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2c49259f3b50c6449259f6e7b35964c
+    m_Address: SO_583000
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -471,8 +571,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cafcfa251cd17ec41be29ca6e6299c98
+    m_Address: SO_551000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd29e006f4ac0f444922f1c31a885828
+    m_Address: SO_581000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cd68420fe22e58740bd90b32ccf61d09
     m_Address: Epic
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d30f0311b7b81ca46be12b4700147b51
+    m_Address: SO_551300
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -488,11 +603,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d95d511f73be0d04c826a010948686a9
     m_Address: R_Card
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: da8ef12c6f0e09c4194e5e9d0be9dbbc
-    m_Address: SO_550002
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -514,6 +624,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e66d5f47a22bfed46a0cbb430e588a34
     m_Address: Pref_440001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7066761bb05da94f829e90f3b597b94
+    m_Address: SO_551100
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -539,6 +654,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ec1256fd46d3bdf4aae090be7858f5cd
     m_Address: Pref_4000040
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f41bd33869cedef4e937330998122184
+    m_Address: SO_553300
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
