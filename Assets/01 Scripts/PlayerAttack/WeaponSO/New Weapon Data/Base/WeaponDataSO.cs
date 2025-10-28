@@ -66,5 +66,6 @@ public class WeaponDataSO : ScriptableObject
             data.ScanRange += (level - 1) * upgradeData.increaseScanrange;
         }
 
+        data.AttackRate = Mathf.Max(.1f, data.AttackRate);
     }
 }

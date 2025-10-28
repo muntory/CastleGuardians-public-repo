@@ -7,7 +7,7 @@ using UnityEngine;
 public class BarrackSO : StructureSO
 {
     public string spawnUnitKey;
-    public string unitUseWeaponKey { get; set; }
+    public string unitUseWeaponKey;
 
     public int spawnCount;
     public float spawnRate;
