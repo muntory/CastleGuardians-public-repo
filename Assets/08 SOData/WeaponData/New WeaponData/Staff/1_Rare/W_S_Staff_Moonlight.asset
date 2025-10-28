@@ -12,17 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48894f68584d49846b34a90ee6d0d741, type: 3}
   m_Name: W_S_Staff_Moonlight
   m_EditorClassIdentifier: 
-  id: 551202
-  weaponName: "\uD750\uB974\uB294 \uB9C8\uBC95\uBD09"
+  id: 551203
+  weaponName: "\uB2EC\uBE5B\uC758 \uBD09"
   cardGrade: 2
-  Description: "\uC190\uB05D\uC5D0\uC11C \uD750\uB974\uB294 \uB9C8\uB098\uAC00 \uBD09\uC744
-    \uB530\uB77C \uB9F4\uB3C8\uB2E4."
+  Description: "\uB2EC\uBE5B\uC744 \uD761\uC218\uD574 \uB9C8\uB825\uC744 \uBC29\uCD9C\uD55C\uB2E4."
   category: 2
   mechainc: 4
   element: 0
-  Damage: 43
-  AttackCooldown: 1.7
-  ScanRange: 8.6
+  Damage: 46
+  AttackCooldown: 1.8
+  ScanRange: 9
   aoeRadius: 2.25
   hitCount: 1
   pierceCount: 1
