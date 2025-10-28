@@ -23,6 +23,7 @@ public class StageManager : Singleton<StageManager>
 
     public event Action<int> OnGoldChanged;
     public event Action<int> OnCoinChanged;
+    public event Action<int> OnCardDustChanged;
 
     private class EnemyKillData
     {
