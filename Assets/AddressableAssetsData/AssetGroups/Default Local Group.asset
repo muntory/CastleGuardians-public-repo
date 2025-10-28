@@ -112,6 +112,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20f015e07877a954db1fa48641b0eb6b
+    m_Address: Pref_480001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2166457e4dfd787489a888c9fe21ddd2
     m_Address: InGame
     m_ReadOnly: 0
