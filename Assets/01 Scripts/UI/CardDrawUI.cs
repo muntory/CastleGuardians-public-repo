@@ -16,6 +16,9 @@ public class CardDrawUI : PopupUIBase
     [Header("이미지")]
     [SerializeField] private Image mainImage;
     [SerializeField] private Image drawImage;
+
+    [Header("버튼 사운드")]
+    [SerializeField] private AudioClip onClickButtonSound;
     public Image darkImage;
 
     private CardDrawEndUI endUI;
@@ -88,6 +91,8 @@ public class CardDrawUI : PopupUIBase
 
         //뽑기
         drawButton.onClick.AddListener(() => DrawCard(drawPoint, coinUse));
+        drawButton.onClick.AddListener(() => SoundManager.Instance.PlaySFX(onClickButtonSound));
+
 
     }
 
@@ -104,6 +109,8 @@ public class CardDrawUI : PopupUIBase
     {
         // UIManager에게 팝업을 닫아달라고 요청
         UIManager.Instance.ClosePopupUI();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     private void DrawCard(int set, bool resources = false)

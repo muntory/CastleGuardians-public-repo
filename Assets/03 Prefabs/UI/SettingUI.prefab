@@ -829,6 +829,7 @@ MonoBehaviour:
   frameText: {fileID: 2356911548224699550}
   backButton: {fileID: 4073728312736251880}
   bgBackButton: {fileID: 5840450600233696125}
+  onClickButtonSound: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
 --- !u!225 &7698509386916702380
 CanvasGroup:
   m_ObjectHideFlags: 0

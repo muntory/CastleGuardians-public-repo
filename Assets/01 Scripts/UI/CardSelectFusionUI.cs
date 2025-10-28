@@ -49,7 +49,9 @@ public class CardSelectFusionUI : PopupUIBase
         fusionButton.onClick.RemoveAllListeners();
 
         closeButton.onClick.AddListener(OnInteractionFinished);
+        closeButton.onClick.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
         fusionButton.onClick.AddListener(() => FusionCard(cardCount));
+        fusionButton.onClick.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
 
         //클릭 이미지 어둡게
         fusionImage.color = new Color32(125, 125, 125, 255);

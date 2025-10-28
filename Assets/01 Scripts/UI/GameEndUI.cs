@@ -69,6 +69,7 @@ public class GameEndUI : PopupUIBase
     [Header("패배 시 팁 목록")]
     [SerializeField] private List<string> tipsList = new List<string>();
 
+
     // 배너 초기 상태 저장을 위한 변수
     private Vector3 originalBannerLeftPos;
     private Vector3 originalBannerRightPos;
@@ -117,6 +118,7 @@ public class GameEndUI : PopupUIBase
 
         // 뒤로가기 버튼 리스너 연결
         if (backButton != null) backButton.OnClickAnimationComplete.AddListener(OnBackButtonClicked);
+        if (backButton != null) backButton.OnClickAnimationComplete.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
 
         ShowResultVisuals(lastGameResult);
     }

@@ -23,6 +23,10 @@ public class CardManagementUI : PopupUIBase
     [Header("버튼 이미지")]
     [SerializeField] private Image upgradeButtonImage;
 
+    [Header("버튼 사운드")]
+    [SerializeField] private AudioClip onClickButtonSound;
+    [SerializeField] private AudioClip onClickButtonFailSound;
+
     private UpgradeableObject currentObject;
 
     private StructureBase targetSTructure;
@@ -60,12 +64,23 @@ public class CardManagementUI : PopupUIBase
         }
 
         UIManager.Instance.CloseAllPopupUI();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     public void TryUpgrade()
     {
         if (targetSTructure != null)
         {
+            if (targetSTructure.IsCanUpgrade())
+            {
+                SoundManager.Instance.PlaySFX(onClickButtonSound);
+            }
+            else
+            {
+                SoundManager.Instance.PlaySFX(onClickButtonFailSound);
+
+            }
             //targetSTructure.TryStartUpgrade();
             //UpdateUI(targetSTructure);
             ConfirmCancelUI confirmUI = UIManager.Instance.GetUI<ConfirmCancelUI>();
@@ -80,17 +95,23 @@ public class CardManagementUI : PopupUIBase
         var ui = UIManager.Instance.GetUI<CardSelectUI>();
         Debug.Log(targetSTructure);
         ui.UpdateUI(targetSTructure, targetSTructure.GetSO());
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     private void CardFusionUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardFusionUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
     private void CardDismantleUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardDismantleUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     public void UpdateUI(StructureBase structure)

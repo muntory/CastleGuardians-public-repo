@@ -48,6 +48,7 @@ public class CardSelectDismantleUI : PopupUIBase
         // 버튼에 기능 연결
         closeButton.onClick.AddListener(OnInteractionFinished);
         dismantleButton.onClick.AddListener(() => DismantleCard(cardIn));
+        dismantleButton.onClick.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
 
         //클릭 이미지 색 확인
         CheckCard();
@@ -71,6 +72,7 @@ public class CardSelectDismantleUI : PopupUIBase
     {
 
         UIManager.Instance.ClosePopupUI();
+        SoundManager.Instance.PlaySFX("ClickSound");
     }
 
     private void ViewPlayerCard()

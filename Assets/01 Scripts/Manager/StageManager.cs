@@ -47,28 +47,14 @@ public class StageManager : Singleton<StageManager>
         OnStageFail += ShowGameFailUI;
     }
 
-    // For Test
-    private void Update()
-    {
-        if(Input.GetKeyDown(KeyCode.G) && state == StageState.Ready)
-        {
-            NextStage();
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha8))
-        {
-            FailStage();
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha7))
-        {
-            StageClear();
-        }
-    }
-
     public void FailStage()
     {
         if (state != StageState.InPlay) return;
         state = StageState.None;
 
+        SoundManager.Instance.StopBGM();
+        SoundManager.Instance.PlaySFX("StageFail");
+        SoundManager.Instance.PlayBGM("MainBGM", true, 3f);
         //currentDefeatCause = "실패원인"; // 실패 원인 추가하는 것 필요합니다.
         Debug.Log("스테이지 실패. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageFail, 3f));
@@ -78,6 +64,10 @@ public class StageManager : Singleton<StageManager>
     {
         if (state != StageState.InPlay) return;
         state = StageState.None;
+
+        SoundManager.Instance.StopBGM();
+        SoundManager.Instance.PlaySFX("StageClear");
+        SoundManager.Instance.PlayBGM("MainBGM", true, 3f);
 
         Debug.Log("스테이지 클리어. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageClear, 3f));

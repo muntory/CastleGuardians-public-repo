@@ -710,6 +710,8 @@ MonoBehaviour:
   nextStageBtn: {fileID: 2028139376207709130}
   speedText: {fileID: 3138498559060606653}
   nextStageText: {fileID: 6538798668202242840}
+  onClickButtonSound: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
+  onStartStageSound: {fileID: 8300000, guid: fe3018dbfd00f04429fa5b0feab4ac61, type: 3}
 --- !u!1 &2906577985373086000
 GameObject:
   m_ObjectHideFlags: 0

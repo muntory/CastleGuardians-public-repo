@@ -123,6 +123,7 @@ MonoBehaviour:
   probabilityText: {fileID: 7002806637680761077}
   mainImage: {fileID: 5052504147683864778}
   drawImage: {fileID: 4212115063220793540}
+  onClickButtonSound: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
   darkImage: {fileID: 1439039327596896933}
   specialUI: {fileID: 0}
   coinUse: 0

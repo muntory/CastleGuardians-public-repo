@@ -49,6 +49,10 @@ public class SettingUI : PopupUIBase
     [SerializeField] private ButtonAnimator backButton;
     [SerializeField] private Button bgBackButton;
 
+    [Header("버튼 사운드")]
+    [SerializeField] private AudioClip onClickButtonSound;
+
+
 
     protected override void OnOpen()
     {
@@ -141,6 +145,8 @@ public class SettingUI : PopupUIBase
         if(isTogglingMute)
         {
             bgmSlider.value = (bgmSlider.value > 0) ? 0 : 1;
+            SoundManager.Instance.PlaySFX(onClickButtonSound);
+
         }
 
         bgmMuteIcon.sprite = bgmSlider.value > 0 ? bgmOnIcon : bgmOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
@@ -157,6 +163,8 @@ public class SettingUI : PopupUIBase
         if (isTogglingMute)
         {
             sfxSlider.value = (sfxSlider.value > 0) ? 0 : 1;
+            SoundManager.Instance.PlaySFX(onClickButtonSound);
+
         }
 
         sfxMuteIcon.sprite = sfxSlider.value > 0 ? sfxOnIcon : sfxOffIcon; // 슬라이더가 0보다 크면 아이콘 변경
@@ -184,6 +192,8 @@ public class SettingUI : PopupUIBase
     // ----- 프레임 설정 -----
     private void ChangeFrameRate(int direction)
     {
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
         currentFrameIndex += direction;
         if (currentFrameIndex < 0) currentFrameIndex = frameRates.Length - 1;
         if (currentFrameIndex >= frameRates.Length) currentFrameIndex = 0;
@@ -216,5 +226,7 @@ public class SettingUI : PopupUIBase
     private void OnBackButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 }
