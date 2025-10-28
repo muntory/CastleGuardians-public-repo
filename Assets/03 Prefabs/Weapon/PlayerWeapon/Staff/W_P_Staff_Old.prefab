@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 239674662140926685}
   - component: {fileID: 6201433232209650304}
   m_Layer: 0
-  m_Name: MagicStaff
+  m_Name: W_P_Staff_Old
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
