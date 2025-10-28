@@ -16,7 +16,127 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: d6e92e6f7fa54be49b50f414ba45584a
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 159eefb96fdd73b41bd2a2e95a5bc62f
+    m_Address: UI/Elements/CardFusionUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d69aebc04b1a424d95de327e684d319
+    m_Address: UI/Elements/DialoguePopupUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20857914b8a4c1c4eb65807660ea048c
+    m_Address: UI/Elements/CardSelectUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5a10864b26865bd478d4fb6062b73321
+    m_Address: UI/Elements/StructureUpgradeUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5de8b7fc3b3395446b72e64ddb9998e1
+    m_Address: Pref_110000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 642622ae9dadc1745a22395b379d2701
+    m_Address: UI/Elements/CardManagementUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6564d3eeb4205c245becaba6950a79f3
+    m_Address: UI/Elements/CardInventoryUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a62b92c444a2b04eabb5d3b99b3fbda
+    m_Address: UI/Elements/CardDrawUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 759b148644cf3e54db37bed2b68d256c
+    m_Address: UI/Elements/UnmaskedPanel
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79be5003f49e27643a1c9425b3fefe83
+    m_Address: UI/Elements/CardSelectDismantleUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7fd78291e5d28df4d9802021cbfabe74
+    m_Address: UI/Elements/CardMenuUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8197c84015ea88247be00117bbfe1772
+    m_Address: UI/Elements/CardSelectDustFusionUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 991941e05a575b84ea4fa29783c3a4ab
+    m_Address: UI/Elements/CardDrawSpecialUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9abfee0c1c3423143829269723e4cc20
+    m_Address: UI/Elements/PauseUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6fe8575853e0f747b25eb47d19798ce
+    m_Address: UI/Elements/CardDismantleUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b23816aca95adc343b1fc17ed146872d
+    m_Address: UI/Elements/ConfirmCancelUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b3081da7c20da0540978470a8757521c
+    m_Address: UI/Elements/TitleUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b54014973b5d4c94996d24f0537d9aee
+    m_Address: UI/Elements/CardSelectFusionUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bcc96a0d5d6129a449b033ee002a7cc9
+    m_Address: UI_Card
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e734182fc1a260a4fb3bfe9319a80b86
+    m_Address: UI/Elements/GameplayUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9533c77767e6df4a8410d429ff98790
+    m_Address: UI/Elements/SettingUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ebd24b7fe32e8374b99a314e7dd512fe
+    m_Address: LoadingUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f70588a96097fa94da73e001a026f3d7
+    m_Address: UI/Elements/GameEndUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7714b397443d334b96660a9f4facfd7
+    m_Address: UI/Elements/CardDrawEndUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 4efd53647d131ee4c80040b144c5c629, type: 2}
   m_SchemaSet:
