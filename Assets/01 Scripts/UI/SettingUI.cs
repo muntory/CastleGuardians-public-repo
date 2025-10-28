@@ -123,8 +123,8 @@ public class SettingUI : PopupUIBase
     {
         // 일단 저장 기능이 없으니 계속 On 상태로 시작하도록 설정
         isHapticsOn = true;
-        bgmSlider.value = 1;
-        sfxSlider.value = 1;
+        bgmSlider.value = 0.5f;
+        sfxSlider.value = 0.5f;
         currentFrameIndex = 1; // 60프레임
 
         UpdateBgmVisuals(false);
