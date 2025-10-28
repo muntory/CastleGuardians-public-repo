@@ -30,8 +30,10 @@ public class CardSelectDustFusionUI : PopupUIBase
         fusionButton.onClick.RemoveAllListeners();
         // 버튼에 기능 연결
         closeButton.onClick.AddListener(OnInteractionFinished);
+        closeButton.onClick.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
         fusionButton.onClick.AddListener(FusionDust);
-        
+        fusionButton.onClick.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
+
     }
     protected override void OnClose()
     {
