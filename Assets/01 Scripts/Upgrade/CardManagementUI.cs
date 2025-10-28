@@ -35,7 +35,7 @@ public class CardManagementUI : PopupUIBase
     protected override void OnClose()
     {
         base.OnClose();
-        targetSTructure = null;
+//        targetSTructure = null;
     }
 
     public void Initialize(UpgradeableObject targetObject)
@@ -93,6 +93,7 @@ public class CardManagementUI : PopupUIBase
     {
         UIManager.Instance.OpenPopupUI<CardSelectUI>();
         var ui = UIManager.Instance.GetUI<CardSelectUI>();
+        Debug.Log(targetSTructure);
         ui.UpdateUI(targetSTructure, targetSTructure.GetSO());
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
