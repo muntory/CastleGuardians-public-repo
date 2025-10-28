@@ -22,7 +22,7 @@ MonoBehaviour:
   element: 0
   Damage: 15
   AttackCooldown: 1.2
-  ScanRange: 10.4
+  ScanRange: 13
   aoeRadius: 1
   hitCount: 1
   pierceCount: 1

@@ -48,13 +48,15 @@ public class Sword : BaseWeapon
         // 검의 고유 공격 범위 설정 (일단 무조건 구 콜라이더여야 한다)
         if (attackHitbox is SphereCollider collider)
         {
-            collider.radius = weaponData.aoeRadius;
+            float radiusValue = weaponData.aoeRadius / 2f;
+            collider.radius = radiusValue;
+            collider.center = new Vector3 (0, 0, radiusValue);
         }
     }
 
     protected override void PerformAttack(Transform target)
     {
-        base.PerformAttack(target);
+        //base.PerformAttack(target);
         // 공격 방향으로 플레이어(또는 무기)의 방향을 돌립니다.
 
         // Todo: 애니메이션 시작, 검기 VFX 추가, 사운드 추가
