@@ -36,25 +36,28 @@ public class BasementStructure : StructureBase
         StageManager.Instance.Basement = this;
         StageManager.Instance.OnStageFail += OnFail;
 
-        
+
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
-        StageManager.Instance.OnStageFail -= OnFail;
+        if (StageManager.IsCreatedInstance())
+        {
+            StageManager.Instance.OnStageFail -= OnFail;
+        }
     }
 
     protected override void Update()
     {
         base.Update();
 
-      
+
 
     }
     private void OnFail()
     {
-        
+
     }
 
     public override void ConfirmUpgrade()
@@ -85,7 +88,7 @@ public class BasementStructure : StructureBase
         base.Death();
         Debug.Log("베이스먼트 데스 함수");
         StageManager.Instance.FailStage();
-        
+
     }
 
     public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
@@ -100,18 +103,18 @@ public class BasementStructure : StructureBase
 
         WeaponDataSO weaponDataSO = null;
 
-        if(so == null)
+        if (so == null)
         {
             so = statData;
         }
 
         if (int.TryParse(((so as BasementSO).WeaponID).Replace("Pref_", ""), out int ID))
         {
-            weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID+50000);
+            weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID + 50000);
 
             if (weaponDataSO == null) return;
 
-            so.GetStatusData(structureData.CurrentLevel,out StatusData uiData);
+            so.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
 
             SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
             SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
@@ -134,11 +137,11 @@ public class BasementStructure : StructureBase
                     builders[0].AppendLine("");
                     builders[0].AppendLine("다음 업그레이드 수치");
 
-                    so.GetStatusData(structureData.CurrentLevel+1, out StatusData newUIData);
+                    so.GetStatusData(structureData.CurrentLevel + 1, out StatusData newUIData);
 
                     builders[0].AppendLine($"건물 체력 : {newUIData.maxHealth} (+ {newUIData.maxHealth - uiData.maxHealth})");
 
-                    weaponDataSO.GetLevelData(structureData.CurrentLevel+1, out WeaponData newWeapnonData);
+                    weaponDataSO.GetLevelData(structureData.CurrentLevel + 1, out WeaponData newWeapnonData);
 
                     var increaseValue = newWeapnonData.Damage - weaponData.Damage;
 
@@ -155,7 +158,7 @@ public class BasementStructure : StructureBase
         descPanel.cardDesc1Center.text = builders[1].ToString();
         descPanel.cardDesc1Right.text = builders[2].ToString();
 
-        if(tipsTxt != null)
+        if (tipsTxt != null)
             tipsTxt.text = $"Tips : 베이스의 카드를 변경 시 플레이어의 무기가 변경됩니다.";
     }
 }

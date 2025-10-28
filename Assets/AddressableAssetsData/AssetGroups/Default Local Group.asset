@@ -158,13 +158,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3d6f6c53206a73a47b6b5b87f1cba9ce
-    m_Address: AnimControllerRange
+  - m_GUID: 3b6e284214cf2824885efa2c043d54f6
+    m_Address: SO_552100
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3b6e284214cf2824885efa2c043d54f6
-    m_Address: SO_552100
+  - m_GUID: 3d6f6c53206a73a47b6b5b87f1cba9ce
+    m_Address: AnimControllerRange
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -195,6 +195,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 46eaaf7e9a729aa429acf998a35cdaf2
     m_Address: SO_553200
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4838cc716ab06534b86abe6349dd34ab
+    m_Address: AudioMixer
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

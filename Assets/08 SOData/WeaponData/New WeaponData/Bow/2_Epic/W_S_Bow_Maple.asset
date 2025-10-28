@@ -26,12 +26,12 @@ MonoBehaviour:
   hitCount: 1
   pierceCount: 1
   ProjectileID: Pref_440000
-  ProjectileSpeed: 1
+  ProjectileSpeed: 15
   ProjectileArcHeight: 3
   hitboxActiveDuration: 0.3
   targetLayer:
     serializedVersion: 2
     m_Bits: 1024
   upgradeDataID: 582000
-  impact_fx: 
-  sound_fx: 
+  impact_fx: {fileID: 0}
+  sound_fx: {fileID: 0}

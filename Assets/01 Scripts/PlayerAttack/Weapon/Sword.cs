@@ -28,12 +28,25 @@ public class Sword : BaseWeapon
         // Todo: 플레이어 애니메이터를 가져오는 로직
     }
 
+    private void OnDisable()
+    {
+        // 죽으면 애니메이션 중지
+        transform.DOKill(true);
+
+        // 코루틴도 중지
+        StopAllCoroutines();
+
+        // 히트박스와 트레일도 비활성화
+        if (attackHitbox != null) attackHitbox.enabled = false;
+        if (trailRenderer != null) trailRenderer.enabled = false;
+    }
+
     public override void SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
     {
         base.SetWeapon(weapon, originTrans, currentLevel);
 
         // 검의 고유 공격 범위 설정 (일단 무조건 구 콜라이더여야 한다)
-        if(attackHitbox is SphereCollider collider)
+        if (attackHitbox is SphereCollider collider)
         {
             collider.radius = weaponData.aoeRadius;
         }
@@ -65,8 +78,8 @@ public class Sword : BaseWeapon
         transform.DOLocalRotate(new Vector3(0, -90f, 0), weaponData.hitboxActiveDuration / 3, RotateMode.LocalAxisAdd).SetEase(Ease.OutCubic).
             OnComplete(() =>
             {
-                transform.DOLocalRotate(new Vector3(0, 90f, 0), (weaponData.hitboxActiveDuration / 3)*2, RotateMode.LocalAxisAdd).SetEase(Ease.OutCubic);
-            
+                transform.DOLocalRotate(new Vector3(0, 90f, 0), (weaponData.hitboxActiveDuration / 3) * 2, RotateMode.LocalAxisAdd).SetEase(Ease.OutCubic);
+
             });
 
         trailRenderer.enabled = true;
