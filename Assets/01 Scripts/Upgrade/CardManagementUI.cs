@@ -18,6 +18,7 @@ public class CardManagementUI : PopupUIBase
     [Header("UI")]
     [SerializeField] private Button CardFusionPanelButton;
     [SerializeField] private Button CardDismantlePanelButton;
+    [SerializeField] private TMP_Text TipsText;
 
     [Header("버튼 이미지")]
     [SerializeField] private Image upgradeButtonImage;
@@ -82,10 +83,12 @@ public class CardManagementUI : PopupUIBase
 
     private void CardFusionUIButtonClicked()
     {
+        UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardFusionUI>();
     }
     private void CardDismantleUIButtonClicked()
     {
+        UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardDismantleUI>();
     }
 
@@ -145,6 +148,8 @@ public class CardManagementUI : PopupUIBase
             upgradeButtonImage.color = new Color32(125, 125, 125, 255);
             upgradeButton.enabled = false;
         }
+
+        targetSTructure.DrawDescriptText(panel, null, panel.cardDescription2, TipsText);
     }
 
 }

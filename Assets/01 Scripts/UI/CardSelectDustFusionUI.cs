@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,15 +18,20 @@ public class CardSelectDustFusionUI : PopupUIBase
     [SerializeField] private Image shadowImage;
 
     private bool checkButton;
+    private bool isPlaying;
 
     protected override void OnOpen()
     {
         base.OnOpen();
 
+        CardCheck(); 
+
+        closeButton.onClick.RemoveAllListeners();
+        fusionButton.onClick.RemoveAllListeners();
         // 버튼에 기능 연결
         closeButton.onClick.AddListener(OnInteractionFinished);
         fusionButton.onClick.AddListener(FusionDust);
-        CardCheck();
+        
     }
     protected override void OnClose()
     {
@@ -44,32 +50,46 @@ public class CardSelectDustFusionUI : PopupUIBase
     private void FusionDust()
     {
         if (StageManager.data.cardDust < 10 && !checkButton) return;
+        Debug.Log("asdsad");
         StageManager.data.cardDust -= 10;
         checkButton = true;
 
-        StartCoroutine(DrawRandomCard());
+        if(checkButton)
+            StartCoroutine(DrawRandomCard(RandCardSelect()));
     }
 
-    private IEnumerator DrawRandomCard()
+    private IEnumerator DrawRandomCard(int soNum)
     {
-
-        yield return true;
+        if (isPlaying) yield break;
+        isPlaying = true;
 
         shadowImage.enabled = true;
 
+        ScriptableObject data = DataManager.Instance.GetSOData<ScriptableObject>(soNum);
+
+        string cardDecriptionText;
+
+        if (data is StructureSO structure) cardDecriptionText = structure.Desciption;
+        else cardDecriptionText = "";
+
         yield return new WaitForSeconds(0.1f);
 
-        //cardDrawSpecialUI.cardGrade = grade;
-        //cardDrawSpecialUI.animationPlay = false;
-        //cardDrawSpecialUI.cardDesciption = cardDescriptionText;
+        var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
+        cardFusionUI.uiLoad.animationPlay = false;
+        cardFusionUI.uiLoad.fusionAnimation = true;
+        cardFusionUI.uiLoad.soNumber = soNum;
+        cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
         UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
-        //yield return new WaitUntil(() => cardDrawSpecialUI.animationPlay == true);
+        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
+
+        isPlaying = false; 
 
         shadowImage.enabled = false;
 
-        checkButton = false;
         CardCheck();
+
+        checkButton = false;
     }
 
     private void CardCheck()
@@ -86,9 +106,29 @@ public class CardSelectDustFusionUI : PopupUIBase
             fusionImage.color = new Color32(125, 125, 125, 255);
             dustCountNumText.text = $"10\n(<color=#ED1C24>{StageManager.data.cardDust}</color>)";
         }
+    }
 
-        
-        
+    private int RandCardSelect()
+    {
+        List<ScriptableObject> soData = GameManager.Instance.cardDatas;
+
+        List<int> legenData = new();
+
+        foreach (ScriptableObject so in soData)
+        {
+            if (so is StructureSO st)
+                if (st.cardGrade == CardGrade.Legendary)
+                {
+                    legenData.Add(st.soNumber);
+                    StageManager.data.cardInventory[st.soNumber]++;
+                }
+        }
+
+        //카드 확률
+        int raw = Random.Range(0, legenData.Count);
+
+        return legenData[raw];
+
     }
 }
 

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sword
   m_EditorClassIdentifier: 
   cardGrade: 3
-  soNumber: 550002
+  soNumber: 550000
   Name: "\uBC0B\uBC0B\uD55C \uAC80"
   Desciption: 
   Damage: 1
