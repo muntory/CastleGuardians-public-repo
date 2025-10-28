@@ -227,6 +227,7 @@ public abstract class StructureBase : CharacterStats
         var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
         if (upgrade == null) return;
 
+        Debug.Log("어디서 호출이냐");
 
         int startLevel = lastLevel + 1;
         int endLevel = level;
@@ -235,7 +236,7 @@ public abstract class StructureBase : CharacterStats
         for (int i = startLevel; i <= endLevel; i++)
         {
             // 10레벨 단위로 증가폭이 커짐
-            int tier = (i - 1) / 10;
+            int tier = (i) / 10;
             float increase = upgrade.maxHealthIncrease + (upgrade.maxHealthIncreaseBy10 * tier);
             totalIncrease += increase;
         }
@@ -287,8 +288,8 @@ public abstract class StructureBase : CharacterStats
     public bool IsCanUpgrade()
     {
         // 임시 제한 레벨 10까지만
-        if (structureData.CurrentLevel >= 10)
-            return false;
+//        if (structureData.CurrentLevel >= 10)
+//            return false;
 
         if (table == null)
             table = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);

@@ -209,7 +209,9 @@ public class Tower : StructureBase
                 {
                     builders[0].AppendLine("");
                     builders[0].AppendLine("다음 업그레이드 수치");
-                    builders[0].AppendLine($"건물 체력 : {uiData.maxHealth + upgrade.maxHealthIncrease} (+ {upgrade.maxHealthIncrease})");
+                    so.GetStatusData(structureData.CurrentLevel + 1, out StatusData newUIData);
+
+                    builders[0].AppendLine($"건물 체력 : {newUIData.maxHealth} (+ {newUIData.maxHealth - uiData.maxHealth})");
 
                     weaponDataSO.GetLevelData(structureData.CurrentLevel + 1, out WeaponData newWeapnonData);
 
