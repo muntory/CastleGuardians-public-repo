@@ -30,6 +30,9 @@ public class GameplayUI : UIBase
 
     private StructureBase targetStructure;
 
+    [Header("버튼 사운드")]
+    [SerializeField] private AudioClip onClickButtonSound;
+    [SerializeField] private AudioClip onStartStageSound;
 
     protected override void OnOpen()
     {
@@ -129,6 +132,7 @@ public class GameplayUI : UIBase
     private void OnSettingsButtonClicked()
     {
         UIManager.Instance.OpenPopupUI<SettingUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
     }
 
     // B. 카드 관리
@@ -136,6 +140,8 @@ public class GameplayUI : UIBase
     {
         // Todo : 카드를 보관, 뽑기 등등 팝업 UI 활성화
         UIManager.Instance.OpenPopupUI<CardInventoryUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     // C. 환생
@@ -143,12 +149,16 @@ public class GameplayUI : UIBase
     {
         // Todo : 환생에 대한 팝업 UI 열기 버튼
         StageManager.Instance.PerformRebirth();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     // E. 배속
     private void OnSpeedButtonClicked()
     {
         SpeedManager.Instance.ToggleSpeed();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     // F. 건물 상호작용
@@ -169,6 +179,8 @@ public class GameplayUI : UIBase
         // Todo : 지휘 로직 - 활성화할 때 아이콘 형태 바뀜
         var con = GameManager.Instance.Player.GetComponent<PlayerController>();
         con.ToggleOrderButton();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     // I. 다음 스테이지
@@ -183,6 +195,10 @@ public class GameplayUI : UIBase
         //structureBtn.gameObject.SetActive(false);
         //interactionBtn.gameObject.SetActive(false);
         interactionBtn.HideButton();
+        SoundManager.Instance.StopBGM();
+        SoundManager.Instance.PlaySFX(onStartStageSound);
+        SoundManager.Instance.PlayBGM("BattleBGM", true, 3f);
+
     }
 
     private void OnStageEnd()
@@ -234,5 +250,7 @@ public class GameplayUI : UIBase
         UIManager.Instance.OpenPopupUI<CardManagementUI>();
         var ui = UIManager.Instance.GetUI<CardManagementUI>();
         ui.UpdateUI(targetStructure);
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 }
