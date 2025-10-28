@@ -162,7 +162,7 @@ public class Tower : StructureBase
 
     public override void SetLevelStatus(int level)
     {
-
+        base.SetLevelStatus(level);
     }
 
     public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
@@ -184,7 +184,7 @@ public class Tower : StructureBase
 
         if (int.TryParse((towerso.weaponID).Replace("Pref_", ""), out int ID))
         {
-            weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(towerso.weaponDataID);
+            weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID);
 
             so.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
 

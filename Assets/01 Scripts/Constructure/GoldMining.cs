@@ -71,6 +71,7 @@ public class GoldMining : StructureBase
 
     public override void SetLevelStatus(int level)
     {
+        base.SetLevelStatus(level);
         var upgradeSO = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(statData.upgradeDataID);
         if (upgradeSO == null) return;
 

@@ -211,19 +211,37 @@ public abstract class StructureBase : CharacterStats
 
         StageManager.data.structureLevels[IndexNumber] = structureData.CurrentLevel;
         //var upgrade = statData.upgradeData;
-        var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
-        if (upgrade == null) return;
-
-
-        // 복제된 SO 데이터의 스탯을 직접 수정합니다.
-        data.maxHealth += upgrade.maxHealthIncrease;
-        data.currentHealth = data.maxHealth;
 
         Debug.Log($"{name.Replace("SO", "(Instance)")} 업그레이드! -> Lv.{structureData.CurrentLevel}");
 
         // 레벨에 맞는 외형으로 교체합니다.
+        SetLevelStatus(structureData.CurrentLevel);
         UpdateModel();
         UpgradeApplyConcreteStructure();
+    }
+
+    public override void SetLevelStatus(int level)
+    {
+        base.SetLevelStatus(level);
+
+        var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
+        if (upgrade == null) return;
+
+
+        int startLevel = lastLevel + 1;
+        int endLevel = level;
+        float totalIncrease = 0f;
+
+        for (int i = startLevel; i <= endLevel; i++)
+        {
+            // 10레벨 단위로 증가폭이 커짐
+            int tier = (i - 1) / 10;
+            float increase = upgrade.maxHealthIncrease + (upgrade.maxHealthIncreaseBy10 * tier);
+            totalIncrease += increase;
+        }
+
+        data.maxHealth += totalIncrease;
+        data.currentHealth = data.maxHealth;
     }
 
     public abstract void UpgradeApplyConcreteStructure();

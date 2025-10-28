@@ -20,17 +20,17 @@ public class BarrackUnitStatus : CharacterStats
         body.velocity = Vector3.zero;
     }
 
-    public void Initialize(int lv)
+    public void Initialize(int lv, string weaponKey)
     {
         unitData = originData as EnemyData;
 
         if (weapon != null)
         {
-            ObjectPoolManager.Instance.ResivePool(unitData.WeaponID, weapon.gameObject, weaponTrans);
+            ObjectPoolManager.Instance.ResivePool(weaponKey, weapon.gameObject, weaponTrans);
         }
 
-        ObjectPoolManager.Instance.CreatePool(unitData.WeaponID, weaponTrans, 1);
-        var obj = ObjectPoolManager.Instance.GetPool(unitData.WeaponID, weaponTrans);
+        ObjectPoolManager.Instance.CreatePool(weaponKey, weaponTrans, 1);
+        var obj = ObjectPoolManager.Instance.GetPool(weaponKey, weaponTrans);
         if (obj != null)
         {
             weapon = obj.GetComponent<BaseWeapon>();

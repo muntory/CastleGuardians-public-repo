@@ -39,6 +39,7 @@ public class Barrack : StructureBase
     {
         BarrackSO so = statData as BarrackSO;
         barrackData.spawnRate = so.spawnRate;
+        barrackData.unitWeaponKey = so.unitUseWeaponKey;
         barrackData.spawnUnitKey = so.spawnUnitKey;
         barrackData.spawnCount = so.spawnCount;
     }
@@ -115,7 +116,7 @@ public class Barrack : StructureBase
             unit.spawnIndex = index;
             unit.spawnBarrack = this;
 
-            unit.Initialize(structureData.CurrentLevel);
+            unit.Initialize(structureData.CurrentLevel, barrackData.unitWeaponKey);
             activateSpawnIndex[index] = true;
             currentSpawnCount++;
         }
@@ -149,13 +150,14 @@ public class Barrack : StructureBase
         // 소환된 유닛들 수치 적용
         foreach (var unit in spawnUnits)
         {
-            unit.GetComponent<BarrackUnitStatus>().Initialize(structureData.CurrentLevel);
+            unit.GetComponent<BarrackUnitStatus>().Initialize(structureData.CurrentLevel, barrackData.unitWeaponKey);
         }
 
     }
 
     public override void SetLevelStatus(int level)
     {
+        base.SetLevelStatus(level);
         var upgradeSO = DataManager.Instance.GetSOData<BarrackUpgradeSO>(statData.upgradeDataID);
         if (upgradeSO == null) return;
 
@@ -294,6 +296,7 @@ public class Barrack : StructureBase
 public struct BarrackData
 {
     public string spawnUnitKey;
+    public string unitWeaponKey;
     public int spawnCount;
     public float spawnRate;
 }
