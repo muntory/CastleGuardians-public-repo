@@ -184,7 +184,7 @@ public class Tower : StructureBase
 
         if (int.TryParse((towerso.weaponID).Replace("Pref_", ""), out int ID))
         {
-            weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID);
+            weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID+50000);
 
             so.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
 

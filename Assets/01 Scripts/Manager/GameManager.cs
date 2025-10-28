@@ -25,7 +25,7 @@ public class GameManager : Singleton<GameManager>
     private void Awake()
     {
         //테스트용 더미 카드 생성
-        TestData();
+//        TestData();
         
 
         // 인스펙터용 리스트로 복사
