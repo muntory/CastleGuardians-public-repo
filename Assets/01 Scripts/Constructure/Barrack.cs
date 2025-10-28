@@ -139,7 +139,6 @@ public class Barrack : StructureBase
 //s        Clear();
 
         // 여기서 배럭 수치 조정
-        SetLevelStatus(structureData.CurrentLevel);
 
         var newAry = new bool[barrackData.spawnCount];
         Array.Copy(activateSpawnIndex, newAry, activateSpawnIndex.Length);
@@ -172,6 +171,7 @@ public class Barrack : StructureBase
 
         barrackData.spawnCount = so.spawnCount + (int)((level / 20) * upgradeSO.increase20LvSpawnCount);
 
+        lastLevel = level;
     }
 
     public void UnitDespawn(BarrackUnitStatus unit)
