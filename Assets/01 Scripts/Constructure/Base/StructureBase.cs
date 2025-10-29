@@ -193,7 +193,10 @@ public abstract class StructureBase : CharacterStats
         tag = "IsAlive";
 
         StageManager.Instance.Stage.BuildingUpdate(gameObject);
-        anim?.Play("Idle");
+        if (anim != null && anim.gameObject.activeInHierarchy)
+        {
+            anim.Play("Idle");
+        }
     }
 
     // 업그레이드 시도 메서드
