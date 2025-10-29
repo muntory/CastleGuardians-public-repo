@@ -228,6 +228,7 @@ public class CardDrawEndUI : PopupUIBase
         wordAnimation.enabled = true;
 
         AnalyticsManager.Instance.TryCardDraw(StageManager.data.drawCount, StageManager.data.CurrentStage, StageManager.data.RetryCountCurrentStage);
+        GameManager.Instance.GameSave();
     }
 
     private string CardGrades(float value, bool iscoins)

@@ -429,6 +429,7 @@ public class CardSelectFusionUI : PopupUIBase
         fusionImage.color = new Color32(125, 125, 125, 255);
 
         AnalyticsManager.Instance.CardFusion(StageManager.data.drawCount, rememberGrade, soNumber.ToString());
+        GameManager.Instance.GameSave();
     }
 
     private string CardGrades(float value)
