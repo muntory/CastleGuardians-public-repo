@@ -163,14 +163,17 @@ public class CharacterStats : MonoBehaviour
             StopCoroutine(hitCoroutine);
 
         }
-        var skinnedRenderer = model.GetComponent<SkinnedMeshRenderer>();
+        if(model != null)
+        {
+            var skinnedRenderer = model.GetComponent<SkinnedMeshRenderer>();
 
-        if (skinnedRenderer == null)
-            return;
+            if (skinnedRenderer == null)
+                return;
 
-        var materials = skinnedRenderer.materials;
-        for (int i = 0; i < materials.Length; i++)
-            materials[i].color = Color.white;
+            var materials = skinnedRenderer.materials;
+            for (int i = 0; i < materials.Length; i++)
+                materials[i].color = Color.white;
+        }
 
     }
 
