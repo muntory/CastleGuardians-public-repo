@@ -143,6 +143,8 @@ public class CardSelectUI : PopupUIBase
             UpdateCardDatas();
             currentData = selectData;
             selectData = null;
+
+            AnalyticsManager.Instance.CardChange(StageManager.data.CurrentStage, StageManager.data.RetryCountCurrentStage, currentData.soNumber.ToString());
         }
     }
 
