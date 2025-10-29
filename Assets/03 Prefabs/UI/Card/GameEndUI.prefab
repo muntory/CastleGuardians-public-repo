@@ -1176,7 +1176,9 @@ MonoBehaviour:
   defeatInfoPanel: {fileID: 3141709290091071871}
   defeatCauseText: {fileID: 675493789848597277}
   tipText: {fileID: 7653468658819610679}
-  tipsList: []
+  tipsList:
+  - "\uAE08\uAD11\uC740 \uACE8\uB4DC \uD68D\uB4DD\uB7C9\uC744 \uB298\uB824\uC90D\uB2C8\uB2E4."
+  - "5 \uC2A4\uD14C\uC774\uC9C0\uB9C8\uB2E4 \uAC15\uB825\uD55C \uC801\uC774 \uB4F1\uC7A5\uD569\uB2C8\uB2E4."
 --- !u!1 &5980865537754725905
 GameObject:
   m_ObjectHideFlags: 0
