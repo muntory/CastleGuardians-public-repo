@@ -128,6 +128,7 @@ public class PlayerController : MonoBehaviour
         if (!isOrdering)
         {
             OnOrderEnd?.Invoke();
+            OnOrderEnd = null;
         }
         else
         {
