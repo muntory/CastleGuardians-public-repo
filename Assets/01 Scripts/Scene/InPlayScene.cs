@@ -7,6 +7,10 @@ public class InPlayScene : SceneBase
     public override void OnSceneEnter()
     {
         ResourceManager.Instance.Create<GameObject>("InGame");
+        if (StageManager.data.ShouldTutorial)
+        {
+            TutorialManager.Instance.StartTutorial();
+        }
     }
 
     public override void OnSceneExit()

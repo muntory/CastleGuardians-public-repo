@@ -45,6 +45,7 @@ public class GameplayUI : UIBase
         if (commandBtn != null) commandBtn.OnClickAnimationComplete.AddListener(OnCommandButtonClicked); 
 
         interactionBtn.gameObject.SetActive(false);
+        
 
         //settingsBtn.onClick.AddListener(OnSettingsButtonClicked);
         //cardManagementBtn.onClick.AddListener(OnCardManagementButtonClicked);
@@ -186,6 +187,10 @@ public class GameplayUI : UIBase
     // I. 다음 스테이지
     private void OnNextStageButtonClicked()
     {
+        if (StageManager.data.ShouldTutorial)
+        {
+            return;
+        }
         StageManager.Instance.NextStage();
         //nextStageBtn.onClick.RemoveAllListeners();
         //nextStageBtn.gameObject.SetActive(false);
