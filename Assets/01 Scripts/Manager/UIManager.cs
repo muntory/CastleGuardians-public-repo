@@ -339,17 +339,15 @@ public class UIManager : Singleton<UIManager>
         //uiEffect.enabled = false;
         //uiEffect.enabled = true;
 
-        if (!target.TryGetComponent<Button>(out var button) || button.enabled == false)
+        if (target.TryGetComponent<ButtonAnimator>(out var buttonAnimator))
         {
-            if (target.TryGetComponent<ButtonAnimator>(out var buttonAnimator))
-            {
-                buttonAnimator.OnClickAnimationComplete.AddListener(OnClickUITutorial);
-            }
-            else
-            {
-                button = target.AddComponent<Button>();
-                button.onClick.AddListener(OnClickUITutorial);
-            }
+            buttonAnimator.OnClickAnimationComplete.AddListener(OnClickUITutorial);
+            
+        }
+        else 
+        {
+            Button button = target.GetOrAddComponent<Button>();
+            button.onClick.AddListener(OnClickUITutorial);
         }
         
     }
