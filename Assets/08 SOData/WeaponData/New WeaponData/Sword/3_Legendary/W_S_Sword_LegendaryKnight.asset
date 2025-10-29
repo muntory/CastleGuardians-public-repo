@@ -28,7 +28,7 @@ MonoBehaviour:
   ProjectileID: 
   ProjectileSpeed: 0
   ProjectileArcHeight: 0
-  hitboxActiveDuration: 0.1
+  hitboxActiveDuration: 0.5
   targetLayer:
     serializedVersion: 2
     m_Bits: 1024

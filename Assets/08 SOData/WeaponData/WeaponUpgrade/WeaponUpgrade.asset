@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: WeaponUpgrade
   m_EditorClassIdentifier: 
   increaseScanrange: 0.5
-  decreaseAttackCD: 0.1
+  decreaseAttackCD: 0.001
   increaseDamage: 5
