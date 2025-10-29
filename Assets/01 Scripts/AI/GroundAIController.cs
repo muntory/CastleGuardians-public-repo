@@ -55,7 +55,10 @@ public class GroundAIController : AIControllerBase
 
     protected override void ChaseTarget()
     {
-        
+        if (Target == null)
+        {
+            return;
+        }
         if (shouldStop)
         {
             agent.isStopped = true;
@@ -90,7 +93,16 @@ public class GroundAIController : AIControllerBase
                     }
                 }
 
-                Target = overlaps[targetIdx].transform;
+                if (targetIdx != -1) // 현재 타겟으로 도달 불가능할 때 가장 가까운 적을 타겟으로
+                {
+                    Target = walls[targetIdx].transform;
+
+                }
+                else // 근처에 타겟서칭 실패 하면 기지를 타겟으로
+                {
+                    Target = StageManager.Instance.Basement.transform;
+                }
+
             }
             
             else if (path.status == NavMeshPathStatus.PathInvalid)
@@ -109,8 +121,15 @@ public class GroundAIController : AIControllerBase
                         targetIdx = i;
                     }
                 }
-                if(targetIdx != -1)
+                if (targetIdx != -1)
+                {
                     Target = walls[targetIdx].transform;
+
+                }
+                else
+                {
+                    Target = StageManager.Instance.Basement.transform;
+                }
             }
 
             agent.SetPath(path);

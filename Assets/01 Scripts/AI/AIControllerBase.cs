@@ -56,6 +56,7 @@ public abstract class AIControllerBase : MonoBehaviour
         }
 
         agent.stoppingDistance = AttackRange;
+        shouldStop = false;
 
     }
 
@@ -75,44 +76,6 @@ public abstract class AIControllerBase : MonoBehaviour
 
     protected virtual void Update()
     {
-
-        if (Target.gameObject.CompareTag("Player"))
-        {
-            playerChaseElapseTime += Time.deltaTime;
-        }
-
-        if (!Target.gameObject.activeInHierarchy || Target.CompareTag("IsDead"))
-        {
-            Target = null;
-        }
-
-        if (playerChaseElapseTime > PlayerChaseTime)
-        {
-            Target = null;
-        }
-
-        if (Target == null)
-        {
-            Target = searchStrategy.SearchTarget();
-
-        }
-
-        if (Target)
-        {
-            Vector3 direction = Target.position - transform.position;
-            direction.y = 0;
-
-            Quaternion targetRotation = Quaternion.LookRotation(direction);
-
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
-        }
-
-
-        Vector3 dir = Target.position - transform.position;
-        dir.y = 0f;
-        TargetGroundDistance = dir.magnitude;
-
-
         if (attackCoolDown > 0)
         {
             attackCoolDown = Mathf.Clamp(attackCoolDown - Time.deltaTime, 0, attackCoolDown);
@@ -127,6 +90,41 @@ public abstract class AIControllerBase : MonoBehaviour
         {
             shouldStop = false;
         }
+
+        if (Target != null)
+        {
+            if (Target.gameObject.CompareTag("Player"))
+            {
+                playerChaseElapseTime += Time.deltaTime;
+            }
+
+            if (!Target.gameObject.activeInHierarchy || Target.CompareTag("IsDead"))
+            {
+                Target = null;
+            }
+
+            if (playerChaseElapseTime > PlayerChaseTime)
+            {
+                Target = null;
+            }
+        }
+
+        if (Target == null)
+        {
+            Target = searchStrategy.SearchTarget();
+
+        }
+
+        if (Target != null)
+        {
+            Vector3 direction = Target.position - transform.position;
+            direction.y = 0;
+
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
+        }
+        
     }
     
 
