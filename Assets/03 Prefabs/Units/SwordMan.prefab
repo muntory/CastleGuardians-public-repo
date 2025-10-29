@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: -2103529850722483235}
   - component: {fileID: 8293211165190411662}
   - component: {fileID: -8968621036011651683}
-  - component: {fileID: 4812049575605636938}
   - component: {fileID: 4922295510462025802}
   m_Layer: 15
   m_Name: SwordMan
@@ -85,7 +84,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
@@ -133,6 +132,7 @@ MonoBehaviour:
   AttackRange: 1.5
   PlayerChaseTime: 0
   AttackCoolTime: 1
+  shouldStop: 0
   TargetGroundDistance: 0
   PlayerLayerMask:
     serializedVersion: 2
@@ -166,18 +166,6 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &4812049575605636938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3488525418530341777}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c6a714f1f63dfc24086183077c8d87f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &4922295510462025802
 MonoBehaviour:
   m_ObjectHideFlags: 0
