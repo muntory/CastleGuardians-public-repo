@@ -87,7 +87,7 @@ public class BasementStructure : StructureBase
     {
         base.Death();
         Debug.Log("베이스먼트 데스 함수");
-        StageManager.Instance.FailStage();
+        StageManager.Instance.FailStage(true);
 
     }
 

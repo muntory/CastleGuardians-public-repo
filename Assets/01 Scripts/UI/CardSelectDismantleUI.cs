@@ -333,8 +333,8 @@ public class CardSelectDismantleUI : PopupUIBase
         confirmUI.Initialize("분해 결과", GoldReturn(), null, null, "확인");
         UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
         AllResivePool(true);
-        
 
+        GameManager.Instance.GameSave();
     }
 
     private void CardGrades(CardGrade value, bool check)
