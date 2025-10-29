@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -10,7 +11,7 @@ public class ResourceManager : Singleton<ResourceManager>
     private Dictionary<string, AsyncOperationHandle> handleDict = new();
     public Dictionary<string, bool> isLoadDict { get; private set; } = new();
     
-    public async Task<T> Load<T>(string prefName) where T : Object
+    public async UniTask<T> Load<T>(string prefName) where T : Object
     {
         var handle = Addressables.LoadAssetAsync<T>(prefName);
         isLoadDict[prefName] = true;
@@ -36,7 +37,7 @@ public class ResourceManager : Singleton<ResourceManager>
     }
 
 
-    public async Task<T> Create<T>(string path, Transform parent = null) where T : Object
+    public async UniTask<T> Create<T>(string path, Transform parent = null) where T : Object
     {
         T res = await Load<T>(path);
         if (res == null)
@@ -49,23 +50,23 @@ public class ResourceManager : Singleton<ResourceManager>
         return obj;
     }
     
-    public Task<T> Create<T>(string prefKey, string path, Transform parent = null) where T : Object
+    public UniTask<T> Create<T>(string prefKey, string path, Transform parent = null) where T : Object
     {
         string key = prefKey + path;
         return Create<T>(key, parent);
     }
 
-    public Task<T> CreateCharacter<T>(string prefName, Transform parent = null)  where T : Object
+    public UniTask<T> CreateCharacter<T>(string prefName, Transform parent = null)  where T : Object
     {
         return Create<T>(Path.Character, prefName, parent);
     }
     
-    public Task<T> CreateMap<T>(string prefName, Transform parent = null)  where T : Object
+    public UniTask<T> CreateMap<T>(string prefName, Transform parent = null)  where T : Object
     {
         return Create<T>(Path.Map, prefName, parent);
     }
     
-    public Task<T> CreateUI<T>(string prefName, Transform parent = null)  where T : Object
+    public UniTask<T> CreateUI<T>(string prefName, Transform parent = null)  where T : Object
     {
         return Create<T>(Path.UI, prefName, parent);
     }

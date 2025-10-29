@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -13,7 +14,7 @@ public class BarrackSO : StructureSO
     public int spawnCount;
     public float spawnRate;
 
-    public async Task<BarrackData> GetBarrackData(int level)
+    public async UniTask<BarrackData> GetBarrackData(int level)
     {
         BarrackData data = new();
         data.spawnUnitKey = spawnUnitKey;

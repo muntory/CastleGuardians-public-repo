@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -9,14 +10,14 @@ public class DataManager : Singleton<DataManager>
 {
     private Dictionary<string, ScriptableObject> SODataDict = new();
 
-    public async Task<T> GetSOData<T>(int id) where T : ScriptableObject
+    public async UniTask<T> GetSOData<T>(int id) where T : ScriptableObject
     {
         string ID = $"SO_{id}";
 
         return await GetSOData<T>(ID);
     }
 
-    public async Task<T> GetSOData<T>(string ID) where T : ScriptableObject
+    public async UniTask<T> GetSOData<T>(string ID) where T : ScriptableObject
     {
         if (!ID.StartsWith("SO_"))
         {

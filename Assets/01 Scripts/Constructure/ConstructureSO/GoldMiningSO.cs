@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -11,7 +12,7 @@ public class GoldMiningSO : StructureSO
 
     public float AddClearGoldP;
 
-    public async Task<GoldMiningData> GetGoldData(int level)
+    public async UniTask<GoldMiningData> GetGoldData(int level)
     {
         GoldMiningData data;
         data.AddClearGoldP = AddClearGoldP;

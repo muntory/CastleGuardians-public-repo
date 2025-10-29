@@ -87,9 +87,26 @@ public class Stage : MonoBehaviour
         // 변경된 건물 목록을 비우고 전체 NavMesh를 갱신합니다.
         dirtyBuildings.Clear();
 
+        // 1. 모든 변경된 건물의 Bounds를 합칩니다.
+        Bounds totalBounds = new Bounds();
+        bool first = true;
+        foreach (var building in dirtyBuildings)
+        {
+            BoxCollider box = building.GetComponentInChildren<BoxCollider>();
+            if (box != null)
+            {
+                if (first) { totalBounds = box.bounds; first = false; }
+                else { totalBounds.Encapsulate(box.bounds); }
+            }
+        }
+        dirtyBuildings.Clear();
+
         // 3. 전체 NavMesh 갱신 (비동기) - 느리지만, 한 번만 호출됨
         var playerOp = playerSurface.UpdateNavMesh(playerSurface.navMeshData);
         var enemyOp = enemySurface.UpdateNavMesh(enemySurface.navMeshData);
+/*
+        NavMeshBuilder.UpdateNavMeshDataAsync(playerSurface.navMeshData, playerSurface.GetBuildSettings(),
+           playerSurface.collectObjects , totalBounds);*/
 
         // 4. 두 갱신이 완료될 때까지 대기
         while (!playerOp.isDone || !enemyOp.isDone)

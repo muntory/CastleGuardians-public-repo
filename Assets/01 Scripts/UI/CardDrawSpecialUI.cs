@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System.Collections;
 using TMPro;
@@ -139,16 +140,16 @@ public class CardDrawSpecialUI : PopupUIBase
 
     private IEnumerator ChangeImage(float delay)
     {
-        var handle = DataManager.Instance.GetSOData<StructureSO>(soNumber);
+        UniTask<StructureSO> handle = DataManager.Instance.GetSOData<StructureSO>(soNumber);
 
-        yield return new WaitUntil(() => handle.IsCompleted);
+        yield return handle.ToCoroutine();
 
-        var data = handle.Result;
-        var handle2 = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+        var data = handle.GetAwaiter().GetResult();
+        UniTask<Sprite> handle2 = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
 
-        yield return new WaitUntil(() => handle2.IsCompleted);
+        yield return handle2.ToCoroutine();
 
-        inCardImage.sprite = handle2.Result;
+        inCardImage.sprite = handle2.GetAwaiter().GetResult();
         yield return new WaitForSeconds(delay);
 
         animator.enabled = false;

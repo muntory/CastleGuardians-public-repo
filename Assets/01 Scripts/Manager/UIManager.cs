@@ -1,5 +1,6 @@
 using Coffee.UIEffects;
 using Coffee.UIExtensions;
+using Cysharp.Threading.Tasks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -48,7 +49,7 @@ public class UIManager : Singleton<UIManager>
         ui?.OpenUI();
     }
 
-    public async Task<T> OpenPopupUI<T>(bool deactivePrevUI = true) where T : PopupUIBase
+    public async UniTask<T> OpenPopupUI<T>(bool deactivePrevUI = true) where T : PopupUIBase
     {
         if (popupStack.Count > 0)
         {
@@ -107,7 +108,7 @@ public class UIManager : Singleton<UIManager>
         }
     }
 
-    public async Task<T> GetUI<T>() where T : UIBase
+    public async UniTask<T> GetUI<T>() where T : UIBase
     {
         if (_isCleaning) return null;
         
@@ -122,7 +123,7 @@ public class UIManager : Singleton<UIManager>
         return ui as T;
     }
 
-    private async Task<T> CreateUI<T>() where T : UIBase
+    private async UniTask<T> CreateUI<T>() where T : UIBase
     {
         if (_isCleaning) return null;
         
@@ -162,7 +163,7 @@ public class UIManager : Singleton<UIManager>
         return ui;
     }
     
-    public async Task<T> CreateSlotUI<T>(Transform parent = null) where T : UIBase
+    public async UniTask<T> CreateSlotUI<T>(Transform parent = null) where T : UIBase
     {
         if (_isCleaning) return null;
 
@@ -276,7 +277,7 @@ public class UIManager : Singleton<UIManager>
         ++sortOrder;
     }
     
-    public async Task<bool> IsActiveUI<T>() where T : UIBase
+    public async UniTask<bool> IsActiveUI<T>() where T : UIBase
     {
         if (!IsExistUI<T>()) return false;
 

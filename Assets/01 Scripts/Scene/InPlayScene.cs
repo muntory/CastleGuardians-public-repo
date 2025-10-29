@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -5,7 +6,7 @@ using UnityEngine;
 
 public class InPlayScene : SceneBase
 {
-    public async override Task<bool> OnSceneEnter()
+    public async override UniTask<bool> OnSceneEnter()
     {
         await ResourceManager.Instance.Create<GameObject>("InGame");
         
@@ -25,7 +26,7 @@ public class InPlayScene : SceneBase
 
     }
 
-    public async override Task<bool> SceneLoading()
+    public async override UniTask<bool> SceneLoading()
     {
         await ResourceManager.Instance.Load<GameObject>("InGame");
         return true;
