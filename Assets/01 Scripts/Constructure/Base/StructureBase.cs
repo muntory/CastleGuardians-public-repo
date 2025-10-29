@@ -284,7 +284,7 @@ public abstract class StructureBase : CharacterStats
             }
             if (meshRender != null && interactionZone != null)
             {
-                interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one;
+                interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one * 3 + Vector3.up * 5;
             }
         }
     }
