@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class Test : MonoBehaviour
 {
+/*
     [SerializeField] private NavMeshSurface surface;
     private void Update()
     {
@@ -14,4 +15,5 @@ public class Test : MonoBehaviour
             surface.BuildNavMesh();
         }
     }
+*/
 }
