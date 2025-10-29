@@ -112,7 +112,7 @@ public class CardSelectFusionUI : PopupUIBase
 
             CardData cardData = gameObject.GetComponent<CardData>();
             cardData.cardScriptableObject = stSO == null ? baSO : stSO;
-            cardData.soNumber = key;
+            cardData.SetCardData(key);
             cardData.gradeImage.color = new Color32(255, 255, 255, 255);
 
             cardData.CardDataSet(OnCardSlotClicked);
@@ -150,7 +150,7 @@ public class CardSelectFusionUI : PopupUIBase
         GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
         CardData cardData = gameObj.GetComponent<CardData>();
         gameObj.name = gameObj.name.Replace("(Clone)", "");
-        cardData.soNumber = id;
+        cardData.SetCardData(id);
         cardData.cardScriptableObject = gameObject.GetComponent<CardData>().cardScriptableObject;
         cardData.CardDataSet(OnCardSlotClicked);
 

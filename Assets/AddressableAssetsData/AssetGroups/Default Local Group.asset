@@ -122,6 +122,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 325a0be6633e1194092ac524aad815fd
+    m_Address: SO_560000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 32d4b1811dda14a6cb9e059ee8ad17d2
     m_Address: ClickSound
     m_ReadOnly: 0

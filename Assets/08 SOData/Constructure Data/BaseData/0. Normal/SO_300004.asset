@@ -18,7 +18,7 @@ MonoBehaviour:
   moveSpeed: 0
   upgradeDataID: 350000
   soNumber: 300004
-  SpriteID: 
+  SpriteID: Spr_BaseCardSheet[BaseCardSprites_4]
   CardName: "\uBB34\uB518\uAC80 "
   CardDesc: "\uBB34\uAE30\uB85C \uC4F0\uAE30\uC5D0\uB294 \uC544\uC27D\uB2E4..\r\n"
   levelProgressionData:

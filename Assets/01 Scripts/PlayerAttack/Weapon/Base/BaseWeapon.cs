@@ -103,11 +103,7 @@ public abstract class BaseWeapon : MonoBehaviour
     // 추가 필요 (플레이어 위치, 방향에 따라 활의 위치 변경?)
     protected virtual void PerformAttack(Transform target)
     {
-        if (weaponData.impact_fx)
-        {
-            SoundManager.Instance.PlaySFXRandom(weaponData.impact_fx);
-
-        }
+        
     }
 
     //방향 전환

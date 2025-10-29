@@ -25,7 +25,7 @@ public class GameManager : Singleton<GameManager>
     private void Awake()
     {
         //테스트용 더미 카드 생성
-//        TestData();
+        TestData();
         
 
         // 인스펙터용 리스트로 복사
@@ -188,7 +188,6 @@ public class GameManager : Singleton<GameManager>
         StageManager.data.cardInventory[302000] = new();
         StageManager.data.cardInventory[303000] = new();
 
-        StageManager.data.cardInventory[340000] = new();
         StageManager.data.cardInventory[330001] = new();
         StageManager.data.cardInventory[330000] = new();
 
@@ -196,7 +195,6 @@ public class GameManager : Singleton<GameManager>
         StageManager.data.cardInventory[302000] = 10;
         StageManager.data.cardInventory[303000] = 10;
 
-        StageManager.data.cardInventory[340000] = 24;
         StageManager.data.cardInventory[330001] = 35;
         StageManager.data.cardInventory[330000] = 26;
 
