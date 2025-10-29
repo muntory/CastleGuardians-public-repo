@@ -52,7 +52,9 @@ public class SettingUI : PopupUIBase
     [Header("버튼 사운드")]
     [SerializeField] private AudioClip onClickButtonSound;
 
-
+    [Header("저장 로드 버튼")]
+    [SerializeField] private ButtonAnimator saveButton;
+    [SerializeField] private ButtonAnimator loadButton;
 
     protected override void OnOpen()
     {
@@ -88,6 +90,9 @@ public class SettingUI : PopupUIBase
 
         if (backButton != null) backButton.OnClickAnimationComplete.AddListener(OnBackButtonClicked);
         if (bgBackButton != null) bgBackButton.onClick.AddListener(OnBackButtonClicked);
+
+        if (saveButton != null) saveButton.OnClickAnimationComplete.AddListener(GameManager.Instance.GameSave);
+        if (loadButton != null) loadButton.OnClickAnimationComplete.AddListener(GameManager.Instance.GameLoad);
     }
 
     protected override void OnClose()
