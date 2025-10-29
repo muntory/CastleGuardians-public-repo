@@ -29,25 +29,26 @@ public abstract class BaseWeapon : MonoBehaviour
         return weaponData;
     }
 
+    public WeaponData GetCurrentWeaponData()
+    {
+        return Data;
+    }
+
     // 추가 수정 (정진규, 10/27)
     public virtual void SetWeaponLevelStatus(int level)
-    {
-        // 데미지 외 모든 스탯은 원본 SO 값으로 먼저 초기화
-        Data.ScanRange = weaponData.ScanRange;
-        Data.AttackRate = weaponData.AttackCooldown;
-        Data.AoeRadius = weaponData.aoeRadius;
-        Data.HitCount = weaponData.hitCount;
-        Data.PierceCount = weaponData.pierceCount;
-        Data.ProjectileSpeed = weaponData.ProjectileSpeed;
-
+    { 
         // 데미지는 레벨업 공식 적용
         var upgradeSO = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(weaponData.upgradeDataID);
         if (upgradeSO == null)
         {
             // 업그레이드 SO가 없으면 1레벨(원본)로 데이터 초기화
-            Data.ScanRange = weaponData.ScanRange;          // 기획상 포함은 안됨
-            Data.AttackRate = weaponData.AttackCooldown;    // 위와 동일
-            Data.Damage = weaponData.Damage;
+            Data.ScanRange = weaponData.ScanRange;
+            Data.AttackRate = weaponData.AttackCooldown;
+            Data.AoeRadius = weaponData.aoeRadius;
+            Data.HitCount = weaponData.hitCount;
+            Data.PierceCount = weaponData.pierceCount;
+            Data.ProjectileSpeed = weaponData.ProjectileSpeed;
+
             return;
         }
         else
@@ -56,6 +57,11 @@ public abstract class BaseWeapon : MonoBehaviour
             Data.ScanRange = weaponData.ScanRange + upgradeSO.increaseScanrange * (level - 1);
             Data.AttackRate = weaponData.AttackCooldown - upgradeSO.decreaseAttackCD * (level - 1);
             Data.Damage = weaponData.Damage + upgradeSO.increaseDamage * (level - 1);
+
+            Data.AoeRadius = weaponData.aoeRadius;
+            Data.HitCount = weaponData.hitCount;
+            Data.PierceCount = weaponData.pierceCount;
+            Data.ProjectileSpeed = weaponData.ProjectileSpeed;
         }
 
         Data.AttackRate = Mathf.Max(.1f, Data.AttackRate);
@@ -97,13 +103,12 @@ public abstract class BaseWeapon : MonoBehaviour
 
         PerformAttack(target);
         // 마지막 공격 시간 갱신
-        lastAttackTime = Time.time;
     }
 
-    // 추가 필요 (플레이어 위치, 방향에 따라 활의 위치 변경?)
+    // 실제 공격 실행
     protected virtual void PerformAttack(Transform target)
     {
-        
+        if (target == null) return;
     }
 
     //방향 전환
