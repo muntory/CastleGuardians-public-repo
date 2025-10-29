@@ -47,7 +47,7 @@ MonoBehaviour:
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 2
     Dialogue: 
-    ShouldOpenUIName: 
+    ShouldOpenUIName: CardFusionPanelManagement
     TargetUIElementName: CardFusionPanelManagement
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 2

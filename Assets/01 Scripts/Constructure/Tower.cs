@@ -76,7 +76,7 @@ public class Tower : StructureBase
 
 
     // 현재 타워에 적용된 무기를 초기화
-    private void InitializeCurrentWeapon()
+    private async void InitializeCurrentWeapon()
     {
         if (currentWeapon == null) return;
         towerdata.weaponData = currentWeapon.GetWeaponData();
@@ -85,7 +85,7 @@ public class Tower : StructureBase
         int currentLevel = structureData.CurrentLevel;
 
         // 무기 컴포넌트에 타워 데이터와 레벨을 전달하여 초기화
-        currentWeapon.SetWeapon(towerdata.weaponData, transform, currentLevel);
+        await currentWeapon.SetWeapon(towerdata.weaponData, transform, currentLevel);
     }
 
     private void UpdateScannerRange()
@@ -156,9 +156,9 @@ public class Tower : StructureBase
         }
     }
 
-    public override void UpgradeApplyConcreteStructure()
+    public override async void UpgradeApplyConcreteStructure()
     {
-        currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
+        await currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
     }
 
     public override void SetLevelStatus(int level)
