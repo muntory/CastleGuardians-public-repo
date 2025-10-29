@@ -57,6 +57,19 @@ public class CharacterStats : MonoBehaviour
         StageManager.Instance.OnStageClear += Revive;
         StageManager.Instance.OnStageFail -= Revive;
         StageManager.Instance.OnStageFail += Revive;
+
+        if(model != null)
+        {
+            var skinnedRenderer = model.GetComponent<SkinnedMeshRenderer>();
+            if(skinnedRenderer != null)
+            {
+                var materials = skinnedRenderer.materials;
+                // 원래 색으로 복원
+                for (int i = 0; i < materials.Length; i++)
+                    materials[i].color = Color.white;
+            }
+
+        }
     }
     protected void Heal()
     {
