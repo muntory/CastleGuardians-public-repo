@@ -58,35 +58,35 @@ public class CardFusionUI : PopupUIBase
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
-    private void DrawCardUIButtonClicked()
+    private async void DrawCardUIButtonClicked()
     {
-        UIManager.Instance.OpenPopupUI<CardMenuUI>();
+        await UIManager.Instance.OpenPopupUI<CardMenuUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
-    private void CardManagementUIButtonClicked()
+    private async void CardManagementUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
-        UIManager.Instance.OpenPopupUI<CardManagementUI>();
+        await UIManager.Instance.OpenPopupUI<CardManagementUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
-    private void CardDismantleUIButtonClicked()
+    private async void CardDismantleUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
-        UIManager.Instance.OpenPopupUI<CardDismantleUI>();
+        await UIManager.Instance.OpenPopupUI<CardDismantleUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
-    private void CardSelectFusionUIButtonClicked()
+    private async void CardSelectFusionUIButtonClicked()
     {
-        UIManager.Instance.OpenPopupUI<CardSelectFusionUI>();
+        await UIManager.Instance.OpenPopupUI<CardSelectFusionUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
-    private void CardDustFusionUIButtonClicked()
+    private async void CardDustFusionUIButtonClicked()
     {
-        UIManager.Instance.OpenPopupUI<CardSelectDustFusionUI>();
+        await UIManager.Instance.OpenPopupUI<CardSelectDustFusionUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }

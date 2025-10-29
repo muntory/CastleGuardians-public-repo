@@ -31,12 +31,12 @@ public class TutorialManager : Singleton<TutorialManager>
     }
 
     public void StartTutorial()
-    {
-        StartCoroutine(RunTutorialSequence());
+    {        StartCoroutine(RunTutorialSequence());
     }
 
     IEnumerator RunTutorialSequence()
     {
+        yield return new WaitUntil(() => isDone == true);
         for (int i = 0; i < tutorialDataList.Count - 1; i++)
         {
             isCompletePreviousTutorial = false;
@@ -46,7 +46,6 @@ public class TutorialManager : Singleton<TutorialManager>
         }
         StageManager.data.ShouldTutorial = false;
 
-        yield return new WaitUntil(() => isDone == true);
 
         StartTutorialData(tutorialDataList[tutorialDataList.Count - 1]);
 
@@ -90,7 +89,7 @@ public class TutorialManager : Singleton<TutorialManager>
         if (tutorialData.TutorialType == TutorialType.Dialogue)
         {
             DialoguePopupUI dialoguePopupUI = await UIManager.Instance.GetUI<DialoguePopupUI>();
-            UIManager.Instance.OpenPopupUI<DialoguePopupUI>(true);
+            await UIManager.Instance.OpenPopupUI<DialoguePopupUI>(true);
             dialoguePopupUI.StartTyping(tutorialData.Dialogue);
             return;
         }

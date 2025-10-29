@@ -228,7 +228,7 @@ public class StageManager : Singleton<StageManager>
 
         GetGold(clearGold);
 
-        UIManager.Instance.OpenPopupUI<GameEndUI>();
+        await UIManager.Instance.OpenPopupUI<GameEndUI>();
     }
 
     private async void ShowGameFailUI()
@@ -240,7 +240,7 @@ public class StageManager : Singleton<StageManager>
 
         gameEndPopup.SetDefeatData(cause); // 팁 전달 안 함
 
-        UIManager.Instance.OpenPopupUI<GameEndUI>();
+        await UIManager.Instance.OpenPopupUI<GameEndUI>();
     }
 
     public void AddKillCount(string key, string displayName, int amount = 1)

@@ -220,8 +220,8 @@ public class CardDrawEndUI : PopupUIBase
                 cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
                 cardFusionUI.uiLoad.soNumber = cardObjCardData.soNumber;
                 
-                UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
-                yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
+                var uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+                yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true && uiOpenHandle.IsCompleted);
 
                 drawUIDarkImage.enabled = false;
                 darkImage.enabled = false;

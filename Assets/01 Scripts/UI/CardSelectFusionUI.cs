@@ -416,11 +416,11 @@ public class CardSelectFusionUI : PopupUIBase
         cardFusionUI.uiLoad.cardGrade = grade;
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.cardDesciption = cardDescriptionText;
-        UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+        var uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
         var handle3 = UIManager.Instance.GetUI<CardDrawSpecialUI>();
 
 
-        yield return new WaitUntil(() => handle3.IsCompleted);
+        yield return new WaitUntil(() => handle3.IsCompleted && uiOpenHandle.IsCompleted);
 
         var ui = handle3.Result;
         ui.soNumber = soNumber;

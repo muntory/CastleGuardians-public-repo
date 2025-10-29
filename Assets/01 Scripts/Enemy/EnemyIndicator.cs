@@ -171,7 +171,16 @@ public class EnemyIndicator : MonoBehaviour
 
     private string GetName(Transform enemy)
     {
-        return enemy.GetComponent<EnemyController>().enemyData.enemyName;
+        try
+        {
+            return enemy.GetComponent<EnemyController>().enemyData.enemyName;
+
+        }
+        catch
+        {
+
+            return "";
+        }
     }
 
     //private string ChangeName(string rawName)

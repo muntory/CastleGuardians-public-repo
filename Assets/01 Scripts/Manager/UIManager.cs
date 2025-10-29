@@ -48,7 +48,7 @@ public class UIManager : Singleton<UIManager>
         ui?.OpenUI();
     }
 
-    public async void OpenPopupUI<T>(bool deactivePrevUI = true) where T : PopupUIBase
+    public async Task<T> OpenPopupUI<T>(bool deactivePrevUI = true) where T : PopupUIBase
     {
         if (popupStack.Count > 0)
         {
@@ -65,6 +65,7 @@ public class UIManager : Singleton<UIManager>
             popupStack.Push(ui);
 
         }
+        return ui;
     }
 
     public async void CloseUI<T>() where T : UIBase
