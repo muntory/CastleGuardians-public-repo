@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: RangerEnemy03
   m_EditorClassIdentifier: 
   cardGrade: 3
-  currentHealth: 20
-  maxHealth: 20
+  currentHealth: 350
+  maxHealth: 350
   moveSpeed: 4
   upgradeDataID: 0
-  enemyName: "\uB3C4\uC801\uB2E8 \uAD81\uC218"
+  enemyName: "\uD654\uC5FC\uC758 \uAD81\uC218"
   tier: 1
   damage: 3
-  WeaponID: Pref_510000
-  aiSearchType: 2
+  WeaponID: Pref_502101
+  aiSearchType: 1
   targetDetectrange: 10
   playerFollowTime: 10
   attackDistance: 10
-  attackRate: 1
-  description: "\uAC00\uAE4C\uC6B4\uC801 \uBA3C\uC800 \uACF5\uACA9"
+  attackRate: 1.2
+  description: "10\uC6E8\uC774\uBE0C \uCD5C\uC885 \uBCF4\uC2A4\uAE09 \uAD81\uC218.
+    \uAC15\uB825\uD55C \uC6D0\uAC70\uB9AC \uACF5\uACA9."

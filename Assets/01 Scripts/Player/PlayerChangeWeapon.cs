@@ -75,6 +75,7 @@ public class PlayerChangeWeapon : MonoBehaviour
         if (playerAttack != null)
         {
             //name의 프리팹 무기 오브젝트를 활성화
+            ObjectPoolManager.Instance.CreatePool(keyValue, weaponPrefab.transform);
             GameObject weaponGameobject = ObjectPoolManager.Instance.GetPool(keyValue, weaponPrefab.transform);
 
             //장착된 무기 변경
