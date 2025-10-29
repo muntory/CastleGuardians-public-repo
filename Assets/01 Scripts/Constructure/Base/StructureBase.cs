@@ -264,12 +264,20 @@ public abstract class StructureBase : CharacterStats
     // 외형 오브젝트 업그레이드
     private async void UpdateModel()
     {
+
+        string modelKey = statData.levelProgressionData[((structureData.CurrentLevel - 1) / 10)].modelAddressableKey;
+
+        string prevKey = statData.levelProgressionData[((structureData.CurrentLevel) / 10)].modelAddressableKey;
+
+        if (modelKey.Equals(prevKey) && currentModelInstance != null)
+        {
+            return;
+        }
+
         if (currentModelInstance != null)
         {
             Destroy(currentModelInstance); // 오브젝트 풀로 교체 필요?
         }
-        string modelKey = statData.levelProgressionData[((structureData.CurrentLevel - 1) / 10)].modelAddressableKey;
-
 
         if (!string.IsNullOrEmpty(modelKey))
         {
@@ -301,6 +309,8 @@ public abstract class StructureBase : CharacterStats
             {
                 interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one * 3 + Vector3.up * 5;
             }
+
+            StageManager.Instance.Stage.BuildingUpdate(gameObject);
         }
     }
 
