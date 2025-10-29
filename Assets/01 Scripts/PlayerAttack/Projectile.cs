@@ -100,7 +100,12 @@ public class Projectile : MonoBehaviour
         {
             trailRenderer = GetComponentInChildren<TrailRenderer>();
         }
-        trailRenderer.Clear();
+
+        if (trailRenderer != null)
+        {
+            trailRenderer.Clear();
+        }
+        
     }
 
 
@@ -187,6 +192,8 @@ public class Projectile : MonoBehaviour
         if (isBeingReturned) return; // 이미 회수 절차를 진행했다면
 
         isBeingReturned = true;
+        isExploding = false;
+
         ObjectPoolManager.Instance.ResivePool(this.poolKey, gameObject, null);
     }
 
