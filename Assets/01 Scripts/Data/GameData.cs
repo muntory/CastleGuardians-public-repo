@@ -36,6 +36,7 @@ public class GameData
 
     public int cardDust; //카드가루
 
+    public bool ShouldTutorial = true;
     public int drawCount;
 
 

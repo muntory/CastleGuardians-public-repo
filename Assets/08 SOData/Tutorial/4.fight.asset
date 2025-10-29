@@ -10,20 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f0967386374f754cb894d8d04b43fcd, type: 3}
-  m_Name: 3.fight
+  m_Name: 4.fight
   m_EditorClassIdentifier: 
   Data:
-  - TutorialType: 0
-    Dialogue: "\uC798\uD588\uC5B4\uC694!"
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
-    Dialogue: "\uCC38\uACE0\uB85C \uAC74\uBB3C \uC885\uB958\uC5D0\uB294 \uD0C0\uC6CC,
-      \uBC30\uB7ED, \uC131\uBCBD\uC774 \uC788\uB2F5\uB2C8\uB2E4."
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uC9C0\uAE08\uBD80\uD134 \uC804\uD22C\uC5D0 \uB300\uD574 \uC124\uBA85\uB4DC\uB9B4\uAC8C\uC694."
     ShouldOpenUIName: 
@@ -46,6 +35,11 @@ MonoBehaviour:
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 1
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: 
+    DestinationPosition: {x: 13.9, y: -12, z: 21.7}
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: GameplayUI(Clone)
@@ -55,7 +49,7 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: 
-    DestinationPosition: {x: 0, y: -12, z: 15}
+    DestinationPosition: {x: 31, y: -12, z: 33}
   - TutorialType: 2
     Dialogue: 
     ShouldOpenUIName: 
@@ -90,9 +84,4 @@ MonoBehaviour:
     Dialogue: "\uC774\uC81C \uC804\uD22C\uB97C \uC2DC\uC791\uD574\uBCFC\uAE4C\uC694?"
     ShouldOpenUIName: 
     TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 2
-    Dialogue: 
-    ShouldOpenUIName: 
-    TargetUIElementName: NextStage_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}

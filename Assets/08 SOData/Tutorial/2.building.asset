@@ -45,14 +45,3 @@ MonoBehaviour:
     ShouldOpenUIName: StructureUpgradeUI(Clone)
     TargetUIElementName: Accept_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
-    Dialogue: "\uC798\uD588\uC5B4\uC694!"
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
-    Dialogue: "\uCC38\uACE0\uB85C \uAC74\uBB3C \uC885\uB958\uC5D0\uB294 \uD0C0\uC6CC,
-      \uBC30\uB7ED, \uC131\uBCBD\uC774 \uC788\uB2F5\uB2C8\uB2E4."
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
