@@ -69,55 +69,6 @@ public class Stage : MonoBehaviour
 //        await BuildMeshAsync(building);
     }
 
-    // 성능 개선 필요
-    private async Task BuildMeshAsync(GameObject building)
-    {
-        var box = building.GetComponentInChildren<BoxCollider>();
-        if (box == null) return;
-
-        // 1️⃣ 건물 주변 Bounds 계산 (약간 여유)
-        var bounds = box.bounds;
-        bounds.Expand(2f);
-
-        // 2️⃣ NavMesh 빌드 소스 수집
-        var sources = new List<NavMeshBuildSource>();
-        NavMeshBuilder.CollectSources(
-            bounds,
-            LayerMask.GetMask("Walkable"),
-            NavMeshCollectGeometry.RenderMeshes,
-            0,
-            new List<NavMeshBuildMarkup>(),
-            sources
-        );
-
-        // 3️⃣ Player용 NavMeshData 생성 및 비동기 빌드
-        var playerData = new NavMeshData();
-        var playerOp = NavMeshBuilder.UpdateNavMeshDataAsync(
-            playerData,
-            playerSurface.GetBuildSettings(),
-            sources,
-            bounds
-        );
-
-        // 4️⃣ Enemy용 NavMeshData 생성 및 비동기 빌드
-        var enemyData = new NavMeshData();
-        var enemyOp = NavMeshBuilder.UpdateNavMeshDataAsync(
-            enemyData,
-            enemySurface.GetBuildSettings(),
-            sources,
-            bounds
-        );
-
-        // 5️⃣ 두 NavMesh 빌드가 모두 완료될 때까지 대기
-        while (!playerOp.isDone || !enemyOp.isDone)
-            await Task.Yield();
-
-        // 6️⃣ 각각 NavMesh에 추가 (병합됨)
-        NavMesh.AddNavMeshData(playerData);
-        NavMesh.AddNavMeshData(enemyData);
-
-        Debug.Log($"Partial NavMesh added around {building.name} for Player & Enemy.");
-    }
 
     private IEnumerator BuildMesh(GameObject building)
     {
