@@ -53,7 +53,7 @@ public class PlayerStatus : CharacterStats
             controller.OnDeath();
         }
 
-        StageManager.Instance.FailStage();
+        StageManager.Instance.FailStage(false);
     }
 
 }

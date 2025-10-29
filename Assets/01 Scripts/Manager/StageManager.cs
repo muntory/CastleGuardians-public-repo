@@ -48,7 +48,7 @@ public class StageManager : Singleton<StageManager>
         OnStageFail += ShowGameFailUI;
     }
 
-    public void FailStage()
+    public void FailStage(bool isBaseDeath)
     {
         if (state != StageState.InPlay) return;
         state = StageState.None;
@@ -56,6 +56,14 @@ public class StageManager : Singleton<StageManager>
         SoundManager.Instance.StopBGM();
         SoundManager.Instance.PlaySFX("StageFail");
         SoundManager.Instance.PlayBGM("MainBGM", true, 3f);
+        if (isBaseDeath)
+        {
+            currentDefeatCause = "베이스 건물이 파괴되었습니다";
+        }
+        else
+        {
+            currentDefeatCause = "플레이어가 사망했습니다";
+        }
         //currentDefeatCause = "실패원인"; // 실패 원인 추가하는 것 필요합니다.
         Debug.Log("스테이지 실패. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageFail, 3f));
@@ -72,7 +80,7 @@ public class StageManager : Singleton<StageManager>
 
         Debug.Log("스테이지 클리어. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageClear, 3f));
-
+        GetGold(5, true);
         GameManager.Instance.GameSave();
     }
 
@@ -211,7 +219,7 @@ public class StageManager : Singleton<StageManager>
 
         int clearGold = (int)((data.Gold - data.getGoldCurrentStage) * data.AddClearGoldP * 0.01);
 
-        string rewards = $"스테이지 보상: {data.getGoldCurrentStage + clearGold} G";
+        string rewards = $"스테이지 보상: {data.getGoldCurrentStage + clearGold} G\n획득 코인 : 5";
 
         gameEndPopup.SetVictoryData(enemies, time, rewards);
 
