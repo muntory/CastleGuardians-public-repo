@@ -35,6 +35,11 @@ public class CharacterStats : MonoBehaviour
 
         }
 
+        
+    }
+
+    protected async virtual void OnEnable()
+    {
         if (gaugebarUI == null)
         {
             ObjectPoolManager.Instance.CreatePool("Pref_110000", transform);
@@ -42,11 +47,7 @@ public class CharacterStats : MonoBehaviour
             GameObject obj = await ObjectPoolManager.Instance.GetPool("Pref_110000", transform);
             gaugebarUI = obj.GetComponent<GaugeBarUI>();
         }
-        
-    }
 
-    protected virtual void OnEnable()
-    {
         if (gaugebarUI != null)
         {
             gaugebarUI.SetFillPercent(1f);
