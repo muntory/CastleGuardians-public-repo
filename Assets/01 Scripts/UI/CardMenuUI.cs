@@ -72,7 +72,21 @@ public class CardMenuUI : PopupUIBase
 
     public void RefreshText(bool coinUse)
     {
-        if (!coinUse) goldText.text = StageManager.data.Gold.ToString();
-        else coinText.text = StageManager.data.Coin.ToString() ;
+        if (!coinUse) /*goldText.text = StageManager.data.Gold.ToString("D6");*/
+        {
+            if (goldText == null) return;
+
+            int currentGold = StageManager.data.Gold;
+            int displayGold = Mathf.Min(currentGold, 999999);
+            goldText.text = displayGold.ToString("D6");
+        }
+        else /*coinText.text = StageManager.data.Coin.ToString("D6") ;*/
+        {
+            if (coinText == null) return;
+
+            int currentCoin = StageManager.data.Coin;
+            int displayCoin = Mathf.Min(currentCoin, 999999);
+            coinText.text = displayCoin.ToString("D6");
+        }
     }
 }
