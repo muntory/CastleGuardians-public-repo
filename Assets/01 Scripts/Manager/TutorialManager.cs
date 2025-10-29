@@ -61,7 +61,7 @@ public class TutorialManager : Singleton<TutorialManager>
             {
                 while (UIManager.Instance.FindChildByNameInRoot(tutorialData.Data[i].ShouldOpenUIName) == null)
                 {
-                    Debug.Log($"{tutorialData.Data[i].ShouldOpenUIName}가 열리기를 기다리는 중..");
+                    //Debug.Log($"{tutorialData.Data[i].ShouldOpenUIName}가 열리기를 기다리는 중..");
                     yield return null;
                 }
             }
@@ -69,7 +69,7 @@ public class TutorialManager : Singleton<TutorialManager>
             ProcessTutorialPageData(tutorialData.Data[i]);
             while (!doNextTutorial)
             {
-                Debug.Log($"tutorial 완료 조건 Fail");
+                //Debug.Log($"tutorial 완료 조건 Fail");
                 yield return null;
             }
         }
