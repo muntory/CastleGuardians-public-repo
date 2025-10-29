@@ -410,6 +410,8 @@ public class CardSelectFusionUI : PopupUIBase
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.cardDesciption = cardDescriptionText;
         UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+        var ui = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        ui.soNumber = soNumber;
 
         yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
 
