@@ -72,17 +72,21 @@ public class StageManager : Singleton<StageManager>
 
         Debug.Log("스테이지 클리어. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageClear, 3f));
+
+        GameManager.Instance.GameSave();
     }
 
     private void ClearCallback()
     {
         state = StageState.Ready;
+        AnalyticsManager.Instance.StageEndFlag(data.CurrentStage, true, Time.time - stageStartTime);
         data.MaxClearStage = data.CurrentStage++;
     }
 
     private void FailCallback()
     {
         state = StageState.Ready;
+        AnalyticsManager.Instance.StageEndFlag(data.CurrentStage, false, Time.time - stageStartTime);
         ConsumeResource(data.getGoldCurrentStage);
     }
 
@@ -94,6 +98,10 @@ public class StageManager : Singleton<StageManager>
 
         enemiesDefeatedThisStage.Clear();
         stageStartTime = Time.time;
+
+        AnalyticsManager.Instance.StageTry(data.CurrentStage, data.RetryCountCurrentStage);
+
+        GameManager.Instance.GameSave();
     }
 
     public void GetGold(int amount, bool coin = false)
