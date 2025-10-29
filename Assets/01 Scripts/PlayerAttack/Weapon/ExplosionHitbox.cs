@@ -119,7 +119,7 @@ public class ExplosionHitbox : MonoBehaviour
     {
         if (!explosionCollider.enabled || targetsHit.Contains(other)) return;
 
-        if ((targetLayer.value & (1 << other.gameObject.layer)) > 0)
+        if ((targetLayer & (1 << other.gameObject.layer)) > 0)
         {
             if (other.TryGetComponent<CharacterStats>(out var status))
             {
