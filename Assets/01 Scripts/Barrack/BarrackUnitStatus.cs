@@ -17,7 +17,7 @@ public class BarrackUnitStatus : CharacterStats
         base.Awake();
         var body = GetComponent<Rigidbody>();
         body.freezeRotation = true;
-        body.velocity = Vector3.zero;
+        body.isKinematic = true;
     }
 
     public void Initialize(int lv, string weaponKey)
