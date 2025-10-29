@@ -36,6 +36,8 @@ public class Projectile : MonoBehaviour
     [SerializeField] private ExplosionHitbox explosionHitbox;
     private bool isExploding = false; // 현재 폭발 콜라이더가 활성화 상태인지
 
+    [SerializeField] TrailRenderer trailRenderer;
+
     // 매개변수 변경(정진규, 10.27)
     //public void Initialize(Transform start, Transform target, float spd, float dmg, float scanRange, float arcHeight, Transform instigator, string key)
     public void Initialize(Transform start, Transform target, WeaponData data, WeaponDataSO soData, Transform instigator)
@@ -93,6 +95,12 @@ public class Projectile : MonoBehaviour
 
             Debug.Log($"[Projectile Init] Speed: {speed}, Distance: {distance}, FlightDuration: {flightDuration}");
         }
+
+        if (trailRenderer == null)
+        {
+            trailRenderer = GetComponentInChildren<TrailRenderer>();
+        }
+        trailRenderer.Clear();
     }
 
 
