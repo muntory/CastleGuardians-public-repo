@@ -221,6 +221,7 @@ MonoBehaviour:
   lockImage: {fileID: 280147470352401602}
   cardCount: {fileID: 6304425655705338903}
   textDescription: {fileID: 8929068403372291194}
+  count: 0
   cardSelect: 0
 --- !u!114 &6059202326369055083
 MonoBehaviour:
@@ -467,7 +468,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uACF5\uACA9\uB825 : 1000\n\uC218\uBE44\uB825 : 500"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5951ca9049ade2243bae7f5f4e210f55, type: 2}
   m_sharedMaterial: {fileID: -4478408734051331804, guid: 5951ca9049ade2243bae7f5f4e210f55,
