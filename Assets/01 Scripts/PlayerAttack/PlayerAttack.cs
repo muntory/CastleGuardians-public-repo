@@ -117,13 +117,13 @@ public class PlayerAttack : MonoBehaviour
         InitializeCurrentWeapon();
     }
 
-    private void InitializeCurrentWeapon()
+    private async void InitializeCurrentWeapon()
     {
         if (currentWeapon == null) return;
 
         int basementLevel = GetCurrentBasementLevel();
 
-        currentWeapon.SetWeapon(currentWeapon.GetWeaponData(), transform, basementLevel);
+        await currentWeapon.SetWeapon(currentWeapon.GetWeaponData(), transform, basementLevel);
 
         UpdateScannerRange();
     }

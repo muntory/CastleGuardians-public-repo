@@ -70,10 +70,10 @@ public class BarrackUnitStatus : CharacterStats
     }
 
 
-    public override void SetLevelStatus(int level)
+    public async override void SetLevelStatus(int level)
     {
         base.SetLevelStatus(level);
-        weapon?.SetWeaponLevelStatus(level);
+        await weapon?.SetWeaponLevelStatus(level);
         // 레벨별 스테이터스 증감 추가
 
     }

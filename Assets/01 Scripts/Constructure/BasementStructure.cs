@@ -71,13 +71,13 @@ public class BasementStructure : StructureBase
         base.OnReturnToPool();
         // Todo: 베이스 레벨업을 해서 기존 건물을 풀에 넣기 전에 할 것
     }
-    public override void UpgradeApplyConcreteStructure()
+    public override async void UpgradeApplyConcreteStructure()
     {
         PlayerAttack playerAttack = GameManager.Instance.Player.GetComponent<PlayerAttack>();
 
         if (playerAttack != null && playerAttack.currentWeapon != null)
         {
-            playerAttack.currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
+            await playerAttack.currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
 
             playerAttack.NotifyScannerUpdate();
         }
