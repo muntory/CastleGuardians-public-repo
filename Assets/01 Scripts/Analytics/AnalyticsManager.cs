@@ -54,11 +54,20 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
 
     public void StageEndFlag(int stageN, bool isClear, float playTime)
     {
+        StringBuilder sb = new();
+
+        foreach(var card in StageManager.data.structureCards)
+        {
+            sb.Append(card.Value.ToString());
+            sb.Append(',');
+        }
+
         var customEvent = new CustomEvent("stage_end")
         {
             { "stageNumber", stageN },
             { "isClear", isClear },
             { "playTime", playTime },
+            { "useCards",  sb.ToString() }
         };
 
         RecordSafeEvent(customEvent);
