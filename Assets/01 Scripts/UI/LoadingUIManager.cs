@@ -48,6 +48,7 @@ public class LoadingUIManager : MonoBehaviour
     public void Show(Action onComplete)
     {
         gameObject.SetActive(true);
+        SoundManager.Instance.PlaySFX("OnLoadEndSound");
 
         if (loadingUIAnimator != null) loadingUIAnimator.SetInitialState();
 
