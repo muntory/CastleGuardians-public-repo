@@ -190,9 +190,13 @@ public abstract class StructureBase : CharacterStats
         {
             modifier.enabled = true;
         }
+
+        if(tag != "IsAlive")
+        {
+            StageManager.Instance.Stage.BuildingUpdate(gameObject);
+        }
         tag = "IsAlive";
 
-        StageManager.Instance.Stage.BuildingUpdate(gameObject);
         if (anim != null && anim.gameObject.activeInHierarchy)
         {
             anim.Play("Idle");
