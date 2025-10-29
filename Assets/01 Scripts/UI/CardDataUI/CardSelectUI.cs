@@ -80,7 +80,7 @@ public class CardSelectUI : PopupUIBase
         ObjectPoolManager.Instance.CreatePool(cardPrefID, transform);
         var cardDict = StageManager.data.cardInventory;
         var cards = cardDict.Keys.ToList();
-        /*
+        
                 cards.Sort((a, b) =>
                 {
                     int currentType = currentData.soNumber / 10000;
@@ -110,9 +110,8 @@ public class CardSelectUI : PopupUIBase
 
                     // 유형이 다르면 그냥 오름차순 정렬
                     return a.CompareTo(b);
-                });*/
+                });
 
-        cards.Sort();
 
         foreach (var card in cards)
         {
