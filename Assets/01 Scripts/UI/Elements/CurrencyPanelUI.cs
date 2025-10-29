@@ -19,9 +19,9 @@ public class CurrencyPanelUI : MonoBehaviour
 
     private void OnEnable()
     {
-        InitializeSlots();
         if (StageManager.IsCreatedInstance())
         {
+            InitializeSlots();
             StageManager.Instance.OnGoldChanged += UpdateGold;
             StageManager.Instance.OnCoinChanged += UpdateSoulCoin;
             StageManager.Instance.OnCardDustChanged += UpdateLegendaryDust;
@@ -55,14 +55,28 @@ public class CurrencyPanelUI : MonoBehaviour
 
     private CurrencySlotUI CreateSlot(Sprite icon, int initialAmount)
     {
+        if (currencySlotPrefab == null) return null;
+
         GameObject slotObj = Instantiate(currencySlotPrefab, transform);
         CurrencySlotUI slotUI = slotObj.GetComponent<CurrencySlotUI>();
+
+        if (slotUI == null) return null;
+
         slotUI.SetData(icon, initialAmount);
         return slotUI;
     }
 
     // --- 재화 업데이트 메서드 ---
-    private void UpdateGold(int amount) => goldSlot.UpdateAmount(amount);
-    private void UpdateSoulCoin(int amount) => soulCoinSlot.UpdateAmount(amount);
-    private void UpdateLegendaryDust(int amount) => legendaryDustSlot.UpdateAmount(amount);
+    private void UpdateGold(int amount)
+    {
+        if (goldSlot != null) goldSlot.UpdateAmount(amount);
+    }
+    private void UpdateSoulCoin(int amount)
+    {
+        if (soulCoinSlot != null) soulCoinSlot.UpdateAmount(amount);
+    }
+    private void UpdateLegendaryDust(int amount)
+    {
+        if (legendaryDustSlot != null) legendaryDustSlot.UpdateAmount(amount);
+    }
 }
