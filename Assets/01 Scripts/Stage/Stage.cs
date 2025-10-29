@@ -58,7 +58,7 @@ public class Stage : MonoBehaviour
         }
     }
 
-    public async void BuildingUpdate(GameObject building)
+    public void BuildingUpdate(GameObject building)
     {
         if (meshBuildCoroutine != null)
         {

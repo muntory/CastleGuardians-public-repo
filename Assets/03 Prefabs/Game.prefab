@@ -778,7 +778,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4801ced303265f48a87540b8a53a816, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  surface: {fileID: 7172757872214767133}
 --- !u!1 &5276965104638076467
 GameObject:
   m_ObjectHideFlags: 0
@@ -5915,7 +5914,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4801ced303265f48a87540b8a53a816, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  surface: {fileID: 2820306321897928490}
 --- !u!1 &7478012417177692854
 GameObject:
   m_ObjectHideFlags: 0
@@ -9576,12 +9574,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3140948680436851145, guid: 9a2d12042abf7f74199ef73bc864c7be,
-        type: 3}
-      propertyPath: originData
-      value: 
-      objectReference: {fileID: 11400000, guid: 95d38fb0c80ecc9479437609a4be4152,
-        type: 2}
     - target: {fileID: 4643004964885879673, guid: 9a2d12042abf7f74199ef73bc864c7be,
         type: 3}
       propertyPath: m_Name
