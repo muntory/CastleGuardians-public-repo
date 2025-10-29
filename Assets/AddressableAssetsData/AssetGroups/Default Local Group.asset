@@ -22,11 +22,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 021a122b9e0fc814992186c6fdcc4575
-    m_Address: Pref_510000
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 079997dcaf376bb4b85aea838b7e8a8b
     m_Address: Tutorial02
     m_ReadOnly: 0
@@ -132,6 +127,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33b9b1db97e4899459e9774c79943b0d
+    m_Address: Pref_510002
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 35273acf2ae89be418148a819b8a5290
     m_Address: FlibCard_L
     m_ReadOnly: 0
@@ -168,7 +168,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3e722710289595d468476dd1e43e6069
-    m_Address: Pref_410004
+    m_Address: Pref_410003
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -203,7 +203,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 491d5178d094cb94c85126caf277b50c
-    m_Address: Pref_400003
+    m_Address: Pref_400001
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -327,11 +327,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7d43135eefde2414a9c95693627aea16
-    m_Address: Pref_510001
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7fd78291e5d28df4d9802021cbfabe74
     m_Address: UI/Elements/CardMenuUI
     m_ReadOnly: 0
@@ -364,6 +359,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8561a66f4b3392d4ab59693f4f618f25
     m_Address: Pref_470000
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d610557f9ca39b4fbf73cb401d189ba
+    m_Address: Pref_510001
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -468,12 +468,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ac22a884c3a9c0447852a971e6abbf3a
-    m_Address: Pref_410003
+    m_Address: Pref_410004
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: acfa0899de3782643b14a4fe087f60ed
-    m_Address: Pref_400001
+    m_Address: Pref_400003
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
