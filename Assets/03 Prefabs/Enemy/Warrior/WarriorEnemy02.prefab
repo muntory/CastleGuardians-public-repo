@@ -109,9 +109,9 @@ MonoBehaviour:
   animInstance: {fileID: 0}
   PlayerDetectRange: 0
   StructureDetectRange: 0
-  AttackRange: 1
+  AttackRange: 3.4
   PlayerChaseTime: 10
-  AttackCoolTime: 2
+  AttackCoolTime: 1.2
   TargetGroundDistance: 0
   PlayerLayerMask:
     serializedVersion: 2

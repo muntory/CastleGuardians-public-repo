@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: WarriorEnemy01
   m_EditorClassIdentifier: 
   cardGrade: 3
-  currentHealth: 30
-  maxHealth: 30
+  currentHealth: 28
+  maxHealth: 28
   moveSpeed: 5
   upgradeDataID: 0
-  enemyName: "\uB3C4\uC801\uB2E8 \uC804\uC0AC"
+  enemyName: "\uAE38\uAC70\uB9AC \uAC80\uC0AC"
   tier: 1
   damage: 5
   WeaponID: Pref_510000
@@ -26,4 +26,5 @@ MonoBehaviour:
   playerFollowTime: 10
   attackDistance: 1
   attackRate: 1
-  description: "\uB3C4\uC801\uB2E8 \uC870\uBB34\uB798\uAE30 \uC804\uC0AC\uC774\uB2E4."
+  description: "\uAC00\uC7A5 \uAE30\uBCF8\uC801\uC778 \uADFC\uAC70\uB9AC \uC804\uC0AC.
+    \uB290\uB9AC\uC9C0\uB9CC \uB2E8\uB2E8\uD568."
