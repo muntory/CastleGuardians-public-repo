@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class CardSlotUI : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private Image img;
+    [SerializeField] private Image InImg;
     [SerializeField] private TMP_Text quentityTxt;
     [SerializeField] GameObject quentityImg;
 
@@ -27,7 +28,6 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
         targetID = id;
         this.quentity = quentity;
 
-        // img.sprite = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
         if(quentity > 1)
         {
             quentityTxt.text = $"x {quentity}";
@@ -50,5 +50,6 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
         {
             img.color = Color.gray;
         }
+        InImg.sprite = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
     }
 }

@@ -2216,7 +2216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panel: {fileID: 306607531093029664}
   cardImg: {fileID: 3815751784146464805}
-  cardImg2: {fileID: 0}
+  cardImg2: {fileID: 306607531093029664}
   cardName: {fileID: 3097541813730702837}
   cardDesc1Left: {fileID: 1285085650729757729}
   cardDesc1Center: {fileID: 7720236631467964617}
