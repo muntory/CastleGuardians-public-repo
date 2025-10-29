@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
@@ -147,7 +148,7 @@ public class EnemyIndicator : MonoBehaviour
     private async void StartIndicatorCleanup()
     {
         indicatorStart = true;
-        await Task.Delay(3000);
+        await UniTask.Delay(3000);
 
         foreach (Transform child in monsterArrowBox)
         {

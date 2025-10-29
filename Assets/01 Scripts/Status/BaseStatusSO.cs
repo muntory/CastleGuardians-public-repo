@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -22,7 +23,7 @@ public class BaseStatusSO : ScriptableObject
         return cardGrade;
     }
 
-    public async Task<StatusData> GetStatusData(int level)
+    public async UniTask<StatusData> GetStatusData(int level)
     {
         var data = new StatusData();
 

@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -390,11 +391,11 @@ public class CardSelectFusionUI : PopupUIBase
 
         if (StageManager.data.cardInventory[soNumber] == 1)
         {
-            var handle = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
+            UniTask<GameObject> handle = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
 
-            yield return new WaitUntil(() => handle.IsCompleted);
+            yield return handle.ToCoroutine();
 
-            GameObject gamObj = handle.Result;
+            GameObject gamObj = handle.GetAwaiter().GetResult();
             CardData gamObjCardData = gamObj.GetComponent<CardData>();
 
             gamObj.name = gamObj.name.Replace("(Clone)", "");
@@ -407,22 +408,23 @@ public class CardSelectFusionUI : PopupUIBase
         
         yield return new WaitForSeconds(0.1f);
 
-        var handle2 = UIManager.Instance.GetUI<CardFusionUI>();
+        UniTask<CardFusionUI> handle2 = UIManager.Instance.GetUI<CardFusionUI>();
 
-        yield return new WaitUntil(() => handle2.IsCompleted);
+        yield return handle2.ToCoroutine();
 
-        var cardFusionUI = handle2.Result;
+        var cardFusionUI = handle2.GetAwaiter().GetResult();
         cardFusionUI.uiLoad.cardGrade = grade;
         cardFusionUI.uiLoad.cardGrade = grade;
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.cardDesciption = cardDescriptionText;
-        var uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
-        var handle3 = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        UniTask<CardDrawSpecialUI> uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+        UniTask<CardDrawSpecialUI> handle3 = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+
+        yield return uiOpenHandle.ToCoroutine();
+        yield return handle3.ToCoroutine();
 
 
-        yield return new WaitUntil(() => handle3.IsCompleted && uiOpenHandle.IsCompleted);
-
-        var ui = handle3.Result;
+        var ui = handle3.GetAwaiter().GetResult();
         ui.soNumber = soNumber;
 
         yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);

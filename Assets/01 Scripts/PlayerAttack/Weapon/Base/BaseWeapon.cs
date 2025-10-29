@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System;
 using System.Threading.Tasks;
@@ -36,7 +37,7 @@ public abstract class BaseWeapon : MonoBehaviour
     }
 
     // 추가 수정 (정진규, 10/27)
-    public virtual async Task SetWeaponLevelStatus(int level)
+    public virtual async UniTask SetWeaponLevelStatus(int level)
     { 
         // 데미지는 레벨업 공식 적용
         var upgradeSO = await DataManager.Instance.GetSOData<WeaponLevelStatusSO>(weaponData.upgradeDataID);
@@ -70,7 +71,7 @@ public abstract class BaseWeapon : MonoBehaviour
 
     // BaseWeaponSO에서 WeaponDataSO로 변경 (정진규, 10/27)
     // 무기 장착 및 초기화
-    public virtual async Task SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
+    public virtual async UniTask SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
     {
         this.weaponData = weapon;
         InstigatorTrans = originTrans;

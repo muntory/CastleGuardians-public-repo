@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -155,11 +156,12 @@ public class EnemySpawn : Singleton<EnemySpawn>
             {
                 //오브젝트 풀에서 name키값의 오브젝트 가져옮
                 //가져오면서 active ture로 변하니 따로 설정할필요 X
-                var handle = ObjectPoolManager.Instance.GetPool(info.keyName, enemyTransform);
+                UniTask<GameObject> handle = ObjectPoolManager.Instance.GetPool(info.keyName, enemyTransform);
 
-                yield return new WaitUntil(() => handle.IsCompleted);
+                yield return handle.ToCoroutine();
 
-                GameObject enemy = handle.Result;
+
+                GameObject enemy = handle.GetAwaiter().GetResult();
                 
                 if (enemy != null)
                 {

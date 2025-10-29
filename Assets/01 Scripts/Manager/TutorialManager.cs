@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -108,7 +109,7 @@ public class TutorialManager : Singleton<TutorialManager>
     }
     
 
-    async Task<DialoguePopupUI> GetDialoguePopupUI()
+    async UniTask<DialoguePopupUI> GetDialoguePopupUI()
     {
         if (dialoguePopupUI == null)
         {

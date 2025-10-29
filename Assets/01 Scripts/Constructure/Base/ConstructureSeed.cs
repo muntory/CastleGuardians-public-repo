@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -118,7 +119,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
         await BuildStructure();
     }
 
-    public async Task<StructureBase> BuildStructure()
+    public async UniTask<StructureBase> BuildStructure()
     {
         string keyName = "";
         StructureSO so = null;
