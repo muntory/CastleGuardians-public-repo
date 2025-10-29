@@ -31,14 +31,17 @@ public class CardPanel : MonoBehaviour
 
             if (cardDescription2 != null)
                 cardDescription2.text = structure.CardDesc;
+
+            cardImg2.gameObject.SetActive(false);
+            cardImg.gameObject.SetActive(false);    
         }
         else
         {
-            
+            cardImg2.gameObject.SetActive(true);
+            cardImg.gameObject.SetActive(true);
             panel.color = Color.white;
             // 카드 이미지 로딩 후 적용해주기
             cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.cardGrade.ToString());
-            //        cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.SpriteID);
             cardImg.color = Color.white;
             // 카드 이름 적용해주기
             cardName.text = structure.CardName;
@@ -47,6 +50,8 @@ public class CardPanel : MonoBehaviour
             // 카드 설명 적용해주기
             if(cardDescription2 != null)
                 cardDescription2.text = structure.CardDesc;
+
+            cardImg2.sprite = ResourceManager.Instance.Load<Sprite>(structure.SpriteID);
         }
 
     }

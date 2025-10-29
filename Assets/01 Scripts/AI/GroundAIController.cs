@@ -62,7 +62,6 @@ public class GroundAIController : AIControllerBase
         else
         {
             agent.isStopped = false;
-            targetPosition = Target.position + randomTargetOffset;
             NavMesh.CalculatePath(transform.position, GetNearestNavMeshPosition(targetPosition), filter, path);
             if(path.status == NavMeshPathStatus.PathPartial)
             {
@@ -92,6 +91,8 @@ public class GroundAIController : AIControllerBase
             
             else if (path.status == NavMeshPathStatus.PathInvalid)
             {
+                Debug.Log("NavMeshPathStatus.PathInvalid");
+
                 float minDist = 12345;
                 int targetIdx = -1;
                 var walls = StageManager.Instance.Stage.GetWalls();

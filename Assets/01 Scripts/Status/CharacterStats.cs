@@ -71,9 +71,9 @@ public class CharacterStats : MonoBehaviour
 
     public void TakeDamage(Transform instigator, float damageAmount)
     {
-        if (instigator.TryGetComponent<BaseWeapon>(out var weapon))
+        if (instigator.TryGetComponent<PlayerAttack>(out var playerAttack))
         {
-            SoundManager.Instance.PlaySFXRandom(weapon.GetWeaponData().impact_fx);
+            SoundManager.Instance.PlaySFXRandom(playerAttack.currentWeapon.GetWeaponData().impact_fx);
         }
         if (hitCoroutine != null)
         {

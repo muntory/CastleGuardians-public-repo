@@ -18,7 +18,7 @@ MonoBehaviour:
   moveSpeed: 0
   upgradeDataID: 392000
   soNumber: 342000
-  SpriteID: 
+  SpriteID: Spr_Other[otherSpr_6]
   CardName: 
   CardDesc: 
   levelProgressionData:

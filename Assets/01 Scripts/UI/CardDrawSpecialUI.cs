@@ -24,10 +24,11 @@ public class CardDrawSpecialUI : PopupUIBase
     [SerializeField] private GameObject exitObject;
 
     private RectTransform rectTransform;
-    private Image cardImage;
+    [SerializeField] private Image cardImage;
     private Animator animator;
 
-    private Image targeImage;
+    [SerializeField] private Image targeImage;
+    private Image inCardImage;
 
     public int soNumber;
     public bool fusionAnimation = false;
@@ -50,7 +51,7 @@ public class CardDrawSpecialUI : PopupUIBase
             targeImage = targetUI.GetComponent<Image>();
             cardImage = image.GetComponent<Image>();
             animator = image.GetComponent<Animator>();
-
+            inCardImage = inImage.GetComponent<Image>();
             firstCheck = true;
         }
         else
@@ -59,6 +60,7 @@ public class CardDrawSpecialUI : PopupUIBase
 
             textSet.text = "";
 
+            inCardImage.enabled = false;
             if (!fusionAnimation)
             {
                 StartShaking();
@@ -123,6 +125,7 @@ public class CardDrawSpecialUI : PopupUIBase
             rectTransform.rotation = Quaternion.identity; // 회전 초기화
 
             targeImage.enabled = false;
+            inCardImage.enabled = false;
             animator.enabled = true;
 
             //애니메이션 실행
@@ -135,15 +138,16 @@ public class CardDrawSpecialUI : PopupUIBase
 
     private IEnumerator ChangeImage(float delay)
     {
-       
+        var data = DataManager.Instance.GetSOData<StructureSO>(soNumber);
+        inCardImage.sprite = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
         yield return new WaitForSeconds(delay);
 
         animator.enabled = false;
 
         //카드 정보
         textSet.enabled = true;
+        inCardImage.enabled = true;
         textSet.text = cardDesciption;
-
         targeImage.enabled = true;
         clickCheck = true;
 
