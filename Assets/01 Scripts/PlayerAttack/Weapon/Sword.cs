@@ -77,14 +77,15 @@ public class Sword : BaseWeapon
         attackHitbox.enabled = true;
         //if (trailRenderer != null) trailRenderer.emitting = true;
 
-        //시작시 
+        //시작시
+/*
         transform.DOLocalRotate(new Vector3(0, -90f, 0), weaponData.hitboxActiveDuration / 3, RotateMode.LocalAxisAdd).SetEase(Ease.OutCubic).
             OnComplete(() =>
             {
                 transform.DOLocalRotate(new Vector3(0, 90f, 0), (weaponData.hitboxActiveDuration / 3) * 2, RotateMode.LocalAxisAdd).SetEase(Ease.OutCubic);
 
             });
-
+*/
         trailRenderer.enabled = true;
         yield return new WaitForSeconds(weaponData.hitboxActiveDuration);
 

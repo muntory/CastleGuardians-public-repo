@@ -102,6 +102,11 @@ public class PlayerAttack : MonoBehaviour
     }
     */
 
+    public void TriggerAttack()
+    {
+        
+    }
+
     // 무기 교체시 현재 무기의 스캔 범위 변경 메서드
     public void EquipNewWeapon(BaseWeapon newWeaponData)
     {
@@ -125,25 +130,35 @@ public class PlayerAttack : MonoBehaviour
 
     private void UpdateScannerRange()
     {
-        if(scanner != null && currentWeapon != null && currentWeapon.GetWeaponData() != null)
+        if (scanner != null && currentWeapon != null)
         {
+            float currentScanRange = currentWeapon.GetCurrentWeaponData().ScanRange; // <- 이 값을 사용해야 합니다!
             WeaponDataSO weaponSO = currentWeapon.GetWeaponData();
 
             CapsuleCollider capsuleCollider = scanner.detectCollider as CapsuleCollider;
-
-            if (capsuleCollider != null)
+            if (capsuleCollider != null && weaponSO != null)
             {
-                capsuleCollider.radius = weaponSO.ScanRange;
-                scanner.scanRange = weaponSO.ScanRange;
+                capsuleCollider.radius = currentScanRange;
+                scanner.scanRange = currentScanRange; // 스캐너 내부 변수 업데이트
 
                 if (weaponSO.category == WeaponCategory.Ranged || weaponSO.category == WeaponCategory.Magic)
                 {
-                    capsuleCollider.height = 40;
+                    capsuleCollider.height = 40; // 원거리/마법은 고정 높이
                 }
                 else // Melee
                 {
-                    capsuleCollider.height = weaponSO.ScanRange;
+                    // 근접은 높이도 강화된 사거리 값 사용 (또는 다른 값)
+                    capsuleCollider.height = currentScanRange;
                 }
+                // Debug.Log($"Player Scanner Updated - Radius: {capsuleCollider.radius}, Height: {capsuleCollider.height}"); // 값 확인용 로그
+            }
+            else if (capsuleCollider == null)
+            {
+                //Debug.LogError("scanner.detectCollider가 CapsuleCollider가 아닙니다!", scanner);
+            }
+            else // weaponSO == null (GetWeaponData 실패 시)
+            {
+                //Debug.LogError("currentWeapon.GetWeaponData()가 null을 반환했습니다.", currentWeapon);
             }
         }
     }
@@ -157,5 +172,10 @@ public class PlayerAttack : MonoBehaviour
         {
             return 1; // 기본값 1로 설정하기
         }
+    }
+
+    public void NotifyScannerUpdate()
+    {
+        UpdateScannerRange();
     }
 }

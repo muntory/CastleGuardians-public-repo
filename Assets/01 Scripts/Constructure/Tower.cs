@@ -93,29 +93,31 @@ public class Tower : StructureBase
         if (scanner == null)
             scanner = GetComponentInChildren<EnemyScanner>(); // 방어 코드 스캐너 다시 찾아보기
 
-        if(scanner != null && towerdata.weaponData != null)
+        if (scanner != null && currentWeapon != null)
         {
-            WeaponDataSO weaponSO = towerdata.weaponData;
+            float currentScanRange = currentWeapon.GetCurrentWeaponData().ScanRange; // (O) 수정된 코드
 
-            // 반지름 설정
-            if (scanner.detectCollider != null)
-            {
-                scanner.detectCollider.radius = weaponSO.ScanRange;
-            }
-            scanner.scanRange = weaponSO.ScanRange; // 스캐너 내부 변수
+            WeaponDataSO weaponSO = currentWeapon.GetWeaponData(); // Category 확인용 (정상)
 
-            // 높이 설정
-            if (scanner.detectCollider != null)
+            CapsuleCollider capsuleCollider = scanner.detectCollider as CapsuleCollider;
+            if (capsuleCollider != null && weaponSO != null)
             {
-                if (weaponSO.category == WeaponCategory.Ranged)
+                capsuleCollider.radius = currentScanRange;
+                scanner.scanRange = currentScanRange;
+
+                if (weaponSO.category == WeaponCategory.Ranged || weaponSO.category == WeaponCategory.Magic)
                 {
-                    scanner.detectCollider.height = 40; // (원거리)
+                    capsuleCollider.height = 40;
                 }
                 else // Melee
                 {
-                    scanner.detectCollider.height = scanner.scanRange;
+                    capsuleCollider.height = currentScanRange;
                 }
             }
+        }
+        else
+        {
+            //Debug.LogError("범위를 업데이트할 수 없습니다.");
         }
     }
 
