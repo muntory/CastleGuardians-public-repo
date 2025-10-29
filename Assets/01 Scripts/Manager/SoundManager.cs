@@ -37,6 +37,7 @@ public class SoundManager : Singleton<SoundManager>
         soundRoot = new GameObject("@SoundRoot").transform;
         ObjectPoolManager.Instance.CreatePool("Pref_SFX", soundRoot, 10);
         bgmSource = ResourceManager.Instance.Create<GameObject>("Pref_BGM", soundRoot).GetComponent<AudioSource>();
+        DontDestroyOnLoad(soundRoot);
     }
 
     public void SetVolume(float volume, VolumeType type = VolumeType.Master)
