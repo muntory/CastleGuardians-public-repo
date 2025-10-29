@@ -67,7 +67,7 @@ public class EnemyIndicator : MonoBehaviour
             if (IsInView(viewportPos))
                 continue;
 
-            string monsterName = ChangeName(monster.name);
+            string monsterName = GetName(monster.transform);
             Vector2 direction = GetDirection(viewportPos);
 
             bool merged = false;
@@ -169,24 +169,30 @@ public class EnemyIndicator : MonoBehaviour
         return viewportPos.z < 0 ? -dir : dir;
     }
 
-    private string ChangeName(string rawName)
+    private string GetName(Transform enemy)
     {
-        //Clone 혹시나 지우기
-        string name = rawName.Replace("(Clone)", "").Trim();
-
-        if (name.StartsWith("Pref_"))
-        {
-            if (int.TryParse(name.Replace("Pref_", ""), out int code))
-            {
-                if (code >= 400001 && code <= 400004)
-                    return "병사";
-                else if (code >= 410001 && code <= 410004)
-                    return "날파리";
-            }
-        }
-
-        return name;
+        return enemy.GetComponent<EnemyController>().enemyData.enemyName;
     }
+
+    //private string ChangeName(string rawName)
+    //{
+
+    //    //Clone 혹시나 지우기
+    //    string name = rawName.Replace("(Clone)", "").Trim();
+
+    //    if (name.StartsWith("Pref_"))
+    //    {
+    //        if (int.TryParse(name.Replace("Pref_", ""), out int code))
+    //        {
+    //            if (code >= 400001 && code <= 400004)
+    //                return "병사";
+    //            else if (code >= 410001 && code <= 410004)
+    //                return "날파리";
+    //        }
+    //    }
+
+    //    return name;
+    //}
 
 }
 

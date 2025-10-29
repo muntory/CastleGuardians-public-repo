@@ -19,7 +19,7 @@ public abstract class AIControllerBase : MonoBehaviour
 
     protected float attackCoolDown;
 
-    protected bool shouldStop;
+    [SerializeField] protected bool shouldStop;
 
     public float TargetGroundDistance;
 

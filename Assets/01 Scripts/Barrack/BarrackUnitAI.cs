@@ -39,6 +39,7 @@ public class BarrackUnitAI : AIControllerBase
     protected override void OnEnable()
     {
         base.OnEnable();
+        shouldStop = false;
     }
 
     protected override void Update()
@@ -178,7 +179,9 @@ public class BarrackUnitAI : AIControllerBase
     {
         if (Target != null)
         {
-            agent.Warp(Target.transform.position + Random.insideUnitSphere * 2f);
+            var pos = Random.insideUnitSphere * 2f;
+            pos.y = 0;
+            agent.Warp(Target.transform.position + pos);
             if (particle != null)
             {
                 Destroy(particle);
@@ -187,9 +190,9 @@ public class BarrackUnitAI : AIControllerBase
             particle = ResourceManager.Instance.Create<GameObject>("Pref_Teleport");
             particle.transform.SetParent(transform, false);
             Target = null;
+            wayPoint = transform.position;
         }
 
         isOrdering = false;
-        wayPoint = transform.position;
     }
 }

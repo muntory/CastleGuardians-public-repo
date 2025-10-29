@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.AI.Navigation;
-using UnityEditor.Build.Pipeline;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -58,7 +57,7 @@ public class Stage : MonoBehaviour
         }
     }
 
-    public async void BuildingUpdate(GameObject building)
+    public void BuildingUpdate(GameObject building)
     {
         if (meshBuildCoroutine != null)
         {

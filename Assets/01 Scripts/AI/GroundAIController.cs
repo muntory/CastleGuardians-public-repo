@@ -15,6 +15,7 @@ public class GroundAIController : AIControllerBase
         base.Awake();
 
         randomTargetOffset = Random.insideUnitSphere;
+        randomTargetOffset.y = 0;
 
         path = new NavMeshPath();
         filter.agentTypeID = agent.agentTypeID;
@@ -62,7 +63,10 @@ public class GroundAIController : AIControllerBase
         else
         {
             agent.isStopped = false;
-            NavMesh.CalculatePath(transform.position, GetNearestNavMeshPosition(targetPosition), filter, path);
+            targetPosition = Target.position + randomTargetOffset;
+            targetPosition = GetNearestNavMeshPosition(targetPosition);
+            NavMesh.CalculatePath(transform.position, targetPosition, filter, path);
+
             if(path.status == NavMeshPathStatus.PathPartial)
             {
                 Vector3 position = path.corners[path.corners.Length - 1];
@@ -109,7 +113,6 @@ public class GroundAIController : AIControllerBase
                     Target = walls[targetIdx].transform;
             }
 
-            targetPosition = Target.position + randomTargetOffset;
             agent.SetPath(path);
             //agent.SetDestination(targetPosition);
             

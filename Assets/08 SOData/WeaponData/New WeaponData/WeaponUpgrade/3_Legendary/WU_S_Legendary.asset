@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: WU_S_Legendary
   m_EditorClassIdentifier: 
   increaseScanrange: 0.4
-  decreaseAttackCD: 0.25
+  decreaseAttackCD: 0.025
   increaseDamage: 10

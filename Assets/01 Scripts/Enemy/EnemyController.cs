@@ -9,7 +9,7 @@ public class EnemyController : CharacterStats
     public event Action<int, GameObject> OnDeathStageHandler;
     [SerializeField] private Rigidbody body;
     [SerializeField] private Transform weaponTrans;
-    private EnemyData enemyData;
+    public EnemyData enemyData { get; private set; }
     private bool isDead = false;
     BaseWeapon weapon;
     Collider col;
@@ -102,5 +102,10 @@ public class EnemyController : CharacterStats
         // 레벨별 스테이터스 증감 추가
 
 
+    }
+
+    private void OnDisable()
+    {
+        DOTween.Kill(transform);
     }
 }
