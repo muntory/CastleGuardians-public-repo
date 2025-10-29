@@ -19,8 +19,9 @@ MonoBehaviour:
   upgradeDataID: 391000
   soNumber: 341000
   SpriteID: Spr_Other[otherSpr_5]
-  CardName: 
-  CardDesc: 
+  CardName: "\uBCF4\uAC15\uB41C \uC6B8\uD0C0\uB9AC"
+  CardDesc: "\uAE08\uC18D\uC73C\uB85C \uBCF4\uAC15\uB41C \uC6B8\uD0C0\uB9AC.\n\uC801\uC744
+    \uD6A8\uACFC\uC801\uC73C\uB85C \uB9C9\uB294\uB2E4."
   levelProgressionData:
   - modelAddressableKey: Pref_240000
   - modelAddressableKey: Pref_240000
