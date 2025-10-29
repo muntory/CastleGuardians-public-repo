@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class ObjectPoolManager : Singleton<ObjectPoolManager>
@@ -13,7 +14,7 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
     private Dictionary<(string, Transform), SavePool> poolOther = new();
 
     //풀 생성
-    public void CreatePool(string _addressableName, Transform _defaultTransform = null , int _count = 1)
+    public async void CreatePool(string _addressableName, Transform _defaultTransform = null , int _count = 1)
     {
 
         var addressableKey = (_addressableName, _defaultTransform);
@@ -29,7 +30,7 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
         for (int i = 0; i < _count; i++)
         {
             //로드+생성 후 오브젝트 끄기
-            GameObject obj = ResourceManager.Instance.Create<GameObject>(_addressableName, _defaultTransform);
+            GameObject obj = await ResourceManager.Instance.Create<GameObject>(_addressableName, _defaultTransform);
             obj.SetActive(false);
             obj.name = _addressableName;
             
@@ -48,9 +49,12 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
     }
 
     //풀에서 오브젝트 가져오기
-    public GameObject GetPool(string _addressableName, Transform _defaultTransform = null)
+    public async Task<GameObject> GetPool(string _addressableName, Transform _defaultTransform = null)
     {
-
+        while (ResourceManager.Instance.isLoadDict.ContainsKey(_addressableName))
+        {
+            await Task.Yield();
+        }
         var addressableKey = (_addressableName, _defaultTransform);
 
         if (!stack.ContainsKey(addressableKey))
@@ -69,7 +73,7 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
 
             //SavePool 클래스에 저장된 부모위치, 프리팹Path불러온거 적용
             SavePool info = poolOther[addressableKey];
-            GameObject obj = ResourceManager.Instance.Create<GameObject>(info.prefabPath, info.defaultTransform);
+            GameObject obj = await ResourceManager.Instance.Create<GameObject>(info.prefabPath, info.defaultTransform);
             obj.SetActive(true);
             obj.name = _addressableName;
 

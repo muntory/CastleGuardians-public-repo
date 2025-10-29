@@ -155,7 +155,11 @@ public class EnemySpawn : Singleton<EnemySpawn>
             {
                 //오브젝트 풀에서 name키값의 오브젝트 가져옮
                 //가져오면서 active ture로 변하니 따로 설정할필요 X
-                GameObject enemy = ObjectPoolManager.Instance.GetPool(info.keyName, enemyTransform);
+                var handle = ObjectPoolManager.Instance.GetPool(info.keyName, enemyTransform);
+
+                yield return new WaitUntil(() => handle.IsCompleted);
+
+                GameObject enemy = handle.Result;
                 
                 if (enemy != null)
                 {

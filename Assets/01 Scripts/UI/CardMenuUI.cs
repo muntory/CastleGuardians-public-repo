@@ -20,9 +20,9 @@ public class CardMenuUI : PopupUIBase
 
     private CardDrawUI drawUI;
 
-    private void Start()
+    private async void Start()
     {
-        drawUI = UIManager.Instance.GetUI<CardDrawUI>();
+        drawUI = await UIManager.Instance.GetUI<CardDrawUI>();
         drawUI.CloseUI();
     }
 

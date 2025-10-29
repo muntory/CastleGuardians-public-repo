@@ -70,7 +70,7 @@ public class CardSelectFusionUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    private void ViewPlayerCard()
+    private async void ViewPlayerCard()
     {
         int countCheck = 0;
 
@@ -105,7 +105,7 @@ public class CardSelectFusionUI : PopupUIBase
             if (cardGrade == CardGrade.Legendary.ToString()) continue;
 
             //오브젝트 가져오기
-            GameObject gameObject = ObjectPoolManager.Instance.GetPool($"{cardGrade.Substring(0, 1)}_Card", cardSelect);
+            GameObject gameObject = await ObjectPoolManager.Instance.GetPool($"{cardGrade.Substring(0, 1)}_Card", cardSelect);
             gameObject.name = gameObject.name.Replace("(Clone)", "");
 
             gameObject.transform.SetSiblingIndex(countCheck);
@@ -132,7 +132,7 @@ public class CardSelectFusionUI : PopupUIBase
 
     }
 
-    public void OnCardSlotClicked(int id, GameObject gameObject, CardGrade cardGrade)
+    public async void OnCardSlotClicked(int id, GameObject gameObject, CardGrade cardGrade)
     {
         //Debug.Log(cardGrade);
         if (rememberGrade == null || rememberGrade == cardGrade.ToString() && cardCount < 10 && gameObject.transform.parent.name == cardSelect.name)
@@ -147,7 +147,7 @@ public class CardSelectFusionUI : PopupUIBase
         StageManager.data.cardInventory[id]--;
         
         //풀 가져오기
-        GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
+        GameObject gameObj = await ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
         CardData cardData = gameObj.GetComponent<CardData>();
         gameObj.name = gameObj.name.Replace("(Clone)", "");
         cardData.SetCardData(id);
@@ -185,7 +185,7 @@ public class CardSelectFusionUI : PopupUIBase
         }
     }
 
-    private void OnCardBacktoSelect(int id, GameObject gameObject, CardGrade cardGrade)
+    private async void OnCardBacktoSelect(int id, GameObject gameObject, CardGrade cardGrade)
     {
         CardData cardDatas = gameObject.GetComponent<CardData>();
 
@@ -198,7 +198,7 @@ public class CardSelectFusionUI : PopupUIBase
         //다시 반환했을때 1개일경우 선택창에 생성
         if (StageManager.data.cardInventory[id] == 1)
         {
-            GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardSelect);
+            GameObject gameObj = await ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardSelect);
             gameObj.name = gameObj.name.Replace("(Clone)", "");
             CardData gamObjCardData = gameObj.GetComponent<CardData>();
             gamObjCardData.soNumber = id;
@@ -390,7 +390,11 @@ public class CardSelectFusionUI : PopupUIBase
 
         if (StageManager.data.cardInventory[soNumber] == 1)
         {
-           GameObject gamObj = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
+            var handle = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
+
+            yield return new WaitUntil(() => handle.IsCompleted);
+
+            GameObject gamObj = handle.Result;
             CardData gamObjCardData = gamObj.GetComponent<CardData>();
 
             gamObj.name = gamObj.name.Replace("(Clone)", "");
@@ -403,14 +407,22 @@ public class CardSelectFusionUI : PopupUIBase
         
         yield return new WaitForSeconds(0.1f);
 
-        var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
+        var handle2 = UIManager.Instance.GetUI<CardFusionUI>();
 
+        yield return new WaitUntil(() => handle2.IsCompleted);
+
+        var cardFusionUI = handle2.Result;
         cardFusionUI.uiLoad.cardGrade = grade;
         cardFusionUI.uiLoad.cardGrade = grade;
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.cardDesciption = cardDescriptionText;
         UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
-        var ui = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        var handle3 = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+
+
+        yield return new WaitUntil(() => handle3.IsCompleted);
+
+        var ui = handle3.Result;
         ui.soNumber = soNumber;
 
         yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);

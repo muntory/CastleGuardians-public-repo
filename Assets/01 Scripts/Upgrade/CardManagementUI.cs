@@ -68,7 +68,7 @@ public class CardManagementUI : PopupUIBase
 
     }
 
-    public void TryUpgrade()
+    public async void TryUpgrade()
     {
         if (targetSTructure != null)
         {
@@ -83,16 +83,16 @@ public class CardManagementUI : PopupUIBase
             }
             //targetSTructure.TryStartUpgrade();
             //UpdateUI(targetSTructure);
-            ConfirmCancelUI confirmUI = UIManager.Instance.GetUI<ConfirmCancelUI>();
+            ConfirmCancelUI confirmUI = await UIManager.Instance.GetUI<ConfirmCancelUI>();
             confirmUI.Initialize("카드 업그레이드", "카드를 업그레이드 하시겠습니까?", onConfirm: () => { targetSTructure.TryStartUpgrade(); UpdateUI(targetSTructure); }, null, "진행한다");
             UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
         }
     }
 
-    private void OnClickCardChange()
+    private async void OnClickCardChange()
     {
         UIManager.Instance.OpenPopupUI<CardSelectUI>();
-        var ui = UIManager.Instance.GetUI<CardSelectUI>();
+        var ui = await UIManager.Instance.GetUI<CardSelectUI>();
         Debug.Log(targetSTructure);
         ui.UpdateUI(targetSTructure, targetSTructure.GetSO());
         SoundManager.Instance.PlaySFX(onClickButtonSound);

@@ -46,11 +46,11 @@ public class InteractionUI : MonoBehaviour
         if (backgroundClosePanelButton != null) backgroundClosePanelButton.gameObject.SetActive(false);
     }
 
-    public void ShowPanel(IInteractable interactable)
+    public async void ShowPanel(IInteractable interactable)
     {
         Debug.Log("호출");
         UIManager.Instance.OpenPopupUI<StructureUpgradeUI>();
-        var ui = UIManager.Instance.GetUI<StructureUpgradeUI>();
+        var ui = await UIManager.Instance.GetUI<StructureUpgradeUI>();
         ui.ShowPanel(interactable);
         /*
         if (interactionPanel == null) { Debug.LogError("[InteractionUI] Interaction Panel 미연결!"); return; }

@@ -22,7 +22,7 @@ public class CharacterStats : MonoBehaviour
 
     [SerializeField] private float hitEffectTime = 1f;
 
-    protected virtual void Awake()
+    protected virtual async void Awake()
     {
         aiController = GetComponent<AIControllerBase>();
         
@@ -39,7 +39,7 @@ public class CharacterStats : MonoBehaviour
         {
             ObjectPoolManager.Instance.CreatePool("Pref_110000", transform);
 
-            GameObject obj = ObjectPoolManager.Instance.GetPool("Pref_110000", transform);
+            GameObject obj = await ObjectPoolManager.Instance.GetPool("Pref_110000", transform);
             gaugebarUI = obj.GetComponent<GaugeBarUI>();
         }
         

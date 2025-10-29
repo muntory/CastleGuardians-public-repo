@@ -157,7 +157,7 @@ public class BarrackUnitAI : AIControllerBase
         return false;
     }
 
-    private void OnTriggerEnter(Collider other)
+    private async void OnTriggerEnter(Collider other)
     {
         if(other.gameObject.layer == LayerMask.NameToLayer("OrderLayer"))
         {
@@ -169,13 +169,13 @@ public class BarrackUnitAI : AIControllerBase
                 Destroy(particle);
                 particle = null;
             }
-            particle = ResourceManager.Instance.Create<GameObject>("Pref_MagicCircle");
+            particle = await ResourceManager.Instance.Create<GameObject>("Pref_MagicCircle");
             particle.transform.SetParent(transform, false);
             shouldStop = false;
         }
     }
 
-    public void OrderCancle()
+    public async void OrderCancle()
     {
         if (Target != null)
         {
@@ -187,7 +187,7 @@ public class BarrackUnitAI : AIControllerBase
                 Destroy(particle);
                 particle = null;
             }
-            particle = ResourceManager.Instance.Create<GameObject>("Pref_Teleport");
+            particle = await ResourceManager.Instance.Create<GameObject>("Pref_Teleport");
             particle.transform.SetParent(transform, false);
             Target = null;
             wayPoint = transform.position;

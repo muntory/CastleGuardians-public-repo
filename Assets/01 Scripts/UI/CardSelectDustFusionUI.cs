@@ -76,7 +76,11 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         yield return new WaitForSeconds(0.1f);
 
-        var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
+        var handle = UIManager.Instance.GetUI<CardFusionUI>();
+
+        yield return new WaitUntil(() => handle.IsCompleted);
+
+        var cardFusionUI = handle.Result;
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.fusionAnimation = true;
         cardFusionUI.uiLoad.soNumber = soNum;

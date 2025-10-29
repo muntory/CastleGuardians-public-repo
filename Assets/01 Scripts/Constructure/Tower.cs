@@ -54,13 +54,13 @@ public class Tower : StructureBase
         UpdateScannerRange();
     }
 
-    public void SetWeaponData(string WeaponID)
+    public async void SetWeaponData(string WeaponID)
     {
         if(currentWeapon != null)
         {
             Destroy(currentWeapon.gameObject);
         }
-        var obj = ResourceManager.Instance.Create<GameObject>(WeaponID, transform);
+        var obj = await ResourceManager.Instance.Create<GameObject>(WeaponID, transform);
         if(obj != null)
         {
             currentWeapon = obj.GetComponent<BaseWeapon>();

@@ -17,7 +17,7 @@ public class CardPanel : MonoBehaviour
     [SerializeField] public TMP_Text cardDescription2;
 
 
-    public void UpdateUI(StructureSO structure)
+    public async void UpdateUI(StructureSO structure)
     {
         if(structure == null)
         {
@@ -41,7 +41,7 @@ public class CardPanel : MonoBehaviour
             cardImg.gameObject.SetActive(true);
             panel.color = Color.white;
             // 카드 이미지 로딩 후 적용해주기
-            cardImg.sprite = ResourceManager.Instance.Load<Sprite>(structure.cardGrade.ToString());
+            cardImg.sprite = await ResourceManager.Instance.Load<Sprite>(structure.cardGrade.ToString());
             cardImg.color = Color.white;
             // 카드 이름 적용해주기
             cardName.text = structure.CardName;
@@ -51,7 +51,7 @@ public class CardPanel : MonoBehaviour
             if(cardDescription2 != null)
                 cardDescription2.text = structure.CardDesc;
 
-            cardImg2.sprite = ResourceManager.Instance.Load<Sprite>(structure.SpriteID);
+            cardImg2.sprite = await ResourceManager.Instance.Load<Sprite>(structure.SpriteID);
         }
 
     }

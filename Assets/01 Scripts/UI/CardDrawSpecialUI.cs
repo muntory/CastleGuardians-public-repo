@@ -103,12 +103,12 @@ public class CardDrawSpecialUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    private void StartShaking()
+    private async void StartShaking()
     {
         //Debug.Log("흔들기");
         exitObject.SetActive(false);
 
-        cardImage.sprite = ResourceManager.Instance.Load<Sprite>("FlibCard_E");
+        cardImage.sprite = await ResourceManager.Instance.Load<Sprite>("FlibCard_E");
 
         shakeTween = rectTransform
     .DORotateQuaternion(
@@ -139,7 +139,11 @@ public class CardDrawSpecialUI : PopupUIBase
     private IEnumerator ChangeImage(float delay)
     {
         var data = DataManager.Instance.GetSOData<StructureSO>(soNumber);
-        inCardImage.sprite = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+        var handle = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+
+        yield return new WaitUntil(() => handle.IsCompleted);
+
+        inCardImage.sprite = handle.Result;
         yield return new WaitForSeconds(delay);
 
         animator.enabled = false;

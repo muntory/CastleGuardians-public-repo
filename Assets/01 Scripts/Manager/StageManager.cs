@@ -198,9 +198,9 @@ public class StageManager : Singleton<StageManager>
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 
-    private void ShowGameClearUI()
+    private async void ShowGameClearUI()
     {
-        GameEndUI gameEndPopup = UIManager.Instance.GetUI<GameEndUI>();
+        GameEndUI gameEndPopup = await UIManager.Instance.GetUI<GameEndUI>();
         gameEndPopup.SetResult(true); // 승리면 true, 실패면 false
 
         float timeTaken = Time.time - stageStartTime;
@@ -231,9 +231,9 @@ public class StageManager : Singleton<StageManager>
         UIManager.Instance.OpenPopupUI<GameEndUI>();
     }
 
-    private void ShowGameFailUI()
+    private async void ShowGameFailUI()
     {
-        GameEndUI gameEndPopup = UIManager.Instance.GetUI<GameEndUI>();
+        GameEndUI gameEndPopup = await UIManager.Instance.GetUI<GameEndUI>();
         gameEndPopup.SetResult(false);
 
         string cause = $"패배 요인: {currentDefeatCause}";

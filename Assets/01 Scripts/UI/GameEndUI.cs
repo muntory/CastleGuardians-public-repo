@@ -123,7 +123,7 @@ public class GameEndUI : PopupUIBase
         ShowResultVisuals(lastGameResult);
     }
 
-    protected override void OnClose()
+    protected override async void OnClose()
     {
         base.OnClose();
         // UI가 닫힐 때 텍스트 트윈도 확실히 Kill
@@ -151,7 +151,7 @@ public class GameEndUI : PopupUIBase
 
         if (StageManager.data.CurrentStage == 2 && lastGameResult)
         {
-            TutorialManager.Instance.StartTutorialData(ResourceManager.Instance.Load<SO_TutorialData>("CardTutorial"));
+            TutorialManager.Instance.StartTutorialData(await ResourceManager.Instance.Load<SO_TutorialData>("CardTutorial"));
         }
     }
 

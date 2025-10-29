@@ -21,7 +21,7 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
         OnclickAction?.Invoke(targetID, quentity);
     }
 
-    public void SetCardData(int id, int quentity, bool isMatch, Action<int, int> onclick = null)
+    public async void SetCardData(int id, int quentity, bool isMatch, Action<int, int> onclick = null)
     {
         var data = DataManager.Instance.GetSOData<StructureSO>(id);
 
@@ -40,7 +40,7 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
 
         OnclickAction = onclick;
 
-        img.sprite = ResourceManager.Instance.Load<Sprite>(data.cardGrade.ToString());
+        img.sprite = await ResourceManager.Instance.Load<Sprite>(data.cardGrade.ToString());
 
         if (isMatch) 
         {
@@ -50,6 +50,6 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
         {
             img.color = Color.gray;
         }
-        InImg.sprite = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+        InImg.sprite = await ResourceManager.Instance.Load<Sprite>(data.SpriteID);
     }
 }

@@ -75,7 +75,7 @@ public class CardSelectDismantleUI : PopupUIBase
         SoundManager.Instance.PlaySFX("ClickSound");
     }
 
-    private void ViewPlayerCard()
+    private async void ViewPlayerCard()
     {
         int countCheck = 0;
 
@@ -109,7 +109,7 @@ public class CardSelectDismantleUI : PopupUIBase
             else { cardGrade = null; textDecription = null; }
 
             //오브젝트 가져오기
-            GameObject gameObject = ObjectPoolManager.Instance.GetPool($"{cardGrade.Substring(0, 1)}_Card", cardSelect);
+            GameObject gameObject = await ObjectPoolManager.Instance.GetPool($"{cardGrade.Substring(0, 1)}_Card", cardSelect);
             gameObject.name = gameObject.name.Replace("(Clone)", "");
 
             gameObject.transform.SetSiblingIndex(countCheck);
@@ -137,7 +137,7 @@ public class CardSelectDismantleUI : PopupUIBase
 
     }
 
-    public void OnCardSlotClicked(int id, GameObject gameObject, CardGrade cardGrade)
+    public async void OnCardSlotClicked(int id, GameObject gameObject, CardGrade cardGrade)
     {
         if (gameObject.transform.parent.name == cardMain.name)
         {
@@ -178,7 +178,7 @@ public class CardSelectDismantleUI : PopupUIBase
         //풀 가져오기
         if (!cardSearch)
         {
-            GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
+            GameObject gameObj = await ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
             CardData cd = gameObj.GetComponent<CardData>();
             gameObj.name = gameObj.name.Replace("(Clone)", "");
             cd.SetCardData(id);
@@ -209,7 +209,7 @@ public class CardSelectDismantleUI : PopupUIBase
 
     }
 
-    private void OnCardBacktoSelect(int id, GameObject gameObject, CardGrade cardGrade)
+    private async void OnCardBacktoSelect(int id, GameObject gameObject, CardGrade cardGrade)
     {
         CardData cardDatas = gameObject.GetComponent<CardData>();
 
@@ -222,7 +222,7 @@ public class CardSelectDismantleUI : PopupUIBase
         //다시 반환했을때 1개일경우 선택창에 생성
         if (StageManager.data.cardInventory[id] == 1)
         {
-            GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardSelect);
+            GameObject gameObj = await ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardSelect);
             gameObj.name = gameObj.name.Replace("(Clone)", "");
             CardData gamObjCardData = gameObj.GetComponent<CardData>();
             
@@ -327,11 +327,11 @@ public class CardSelectDismantleUI : PopupUIBase
 
     }
 
-    private void DismantleCard(bool cardCheck)
+    private async void DismantleCard(bool cardCheck)
     {
         if (!cardIn) return;
 
-        ConfirmCancelUI confirmUI = UIManager.Instance.GetUI<ConfirmCancelUI>();
+        ConfirmCancelUI confirmUI = await UIManager.Instance.GetUI<ConfirmCancelUI>();
         confirmUI.Initialize("분해 결과", GoldReturn(), null, null, "확인");
         UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
         AllResivePool(true);

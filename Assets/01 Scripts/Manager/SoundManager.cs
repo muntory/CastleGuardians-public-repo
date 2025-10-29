@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Audio;
 using System.Collections;
+using System.Threading.Tasks;
 
 public class SoundManager : Singleton<SoundManager>
 {
@@ -31,12 +32,13 @@ public class SoundManager : Singleton<SoundManager>
     private float SetSFXVolume(float volume) => sfxVolume = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
 
 
-    protected void Awake()
+    protected async void Awake()
     {
-        audioMixer = ResourceManager.Instance.Load<AudioMixer>(MixerPath);
+        audioMixer = await ResourceManager.Instance.Load<AudioMixer>(MixerPath);
         soundRoot = new GameObject("@SoundRoot").transform;
         ObjectPoolManager.Instance.CreatePool("Pref_SFX", soundRoot, 10);
-        bgmSource = ResourceManager.Instance.Create<GameObject>("Pref_BGM", soundRoot).GetComponent<AudioSource>();
+        var obj = await ResourceManager.Instance.Create<GameObject>("Pref_BGM", soundRoot);
+        bgmSource = obj.GetComponent<AudioSource>();
         DontDestroyOnLoad(soundRoot);
     }
 
@@ -63,9 +65,9 @@ public class SoundManager : Singleton<SoundManager>
 
     #region BGM
 
-    public void PlayBGM(string path, bool loop = true, float fadeDuration = 1f)
+    public async void PlayBGM(string path, bool loop = true, float fadeDuration = 1f)
     {
-        AudioClip clip = ResourceManager.Instance.Load<AudioClip>(path);
+        AudioClip clip = await ResourceManager.Instance.Load<AudioClip>(path);
         if (clip == null)
         {
             Debug.Log("clip load failed.");
@@ -73,12 +75,13 @@ public class SoundManager : Singleton<SoundManager>
         PlayBGM(clip, loop, fadeDuration);
     }
 
-    public void PlayBGM(AudioClip newClip, bool loop = true, float fadeDuration = 1f)
+    public async void PlayBGM(AudioClip newClip, bool loop = true, float fadeDuration = 1f)
     {
         if (bgmSource == null)
         {
             // 이 부분먼 Resource Manager 사용하게 변경하면 될거 같은데
-            bgmSource = ResourceManager.Instance.Create<GameObject>("Pref_BGM").GetorAddComponent<AudioSource>();
+            var obj = await ResourceManager.Instance.Create<GameObject>("Pref_BGM");
+            bgmSource = obj.GetorAddComponent<AudioSource>();
         }
 
         if (bgmSource.clip == newClip) return;
@@ -130,24 +133,24 @@ public class SoundManager : Singleton<SoundManager>
 
     #region SFX
 
-    public void PlaySFX(string id, float volume = 1f)
+    public async void PlaySFX(string id, float volume = 1f)
     {
-        AudioClip clip = ResourceManager.Instance.Load<AudioClip>(id);
+        AudioClip clip = await ResourceManager.Instance.Load<AudioClip>(id);
         PlaySFX(clip, volume);
     }
 
-    public void PlaySFX(AudioClip clip, float volume = 1f)
+    public async void PlaySFX(AudioClip clip, float volume = 1f)
     {
-        AudioSource source = GetAvailableSFXSource();
+        AudioSource source = await GetAvailableSFXSource();
         source.clip = clip;
         source.volume = volume;
         source.Play();
         StartCoroutine(DisableWhenDone(source));
     }
 
-    public void PlaySFXRandom(AudioClip clip, float volume = 1f)
+    public async void PlaySFXRandom(AudioClip clip, float volume = 1f)
     {
-        AudioSource source = GetAvailableSFXSource();
+        AudioSource source = await GetAvailableSFXSource();
         source.clip = clip;
         source.pitch = UnityEngine.Random.Range(0.9f, 1.1f);
         source.volume = UnityEngine.Random.Range(volume * 0.8f, volume);
@@ -156,9 +159,9 @@ public class SoundManager : Singleton<SoundManager>
     }
 
 
-    private AudioSource GetAvailableSFXSource()
+    private async Task<AudioSource> GetAvailableSFXSource()
     {
-        GameObject obj = ObjectPoolManager.Instance.GetPool("Pref_SFX", soundRoot);
+        GameObject obj = await ObjectPoolManager.Instance.GetPool("Pref_SFX", soundRoot);
 
         return obj.GetComponent<AudioSource>();
 

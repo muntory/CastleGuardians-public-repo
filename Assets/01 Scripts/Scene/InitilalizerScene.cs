@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class InitilalizerScene : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    IEnumerator Start()
     {
+        yield return null; // 한 프레임 대기
+        GameObject.CreatePrimitive(PrimitiveType.Cube).transform.position = Vector3.up + Vector3.forward;
         SceneLoadManager.Instance.LoadScene(SceneType.Title);
     }
 }
