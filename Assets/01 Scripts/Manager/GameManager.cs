@@ -77,19 +77,6 @@ public class GameManager : Singleton<GameManager>
         StageManager.data.cardInventory[soNumber]++;
     }
 
-    public void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Alpha0))
-        {
-            GameSave();
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha9))
-        {
-            GameLoad();
-            StageManager.Instance.GetGold(0);
-        }
-        
-    }
 
     public void GameSave()
     {

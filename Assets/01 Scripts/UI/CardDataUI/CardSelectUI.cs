@@ -145,6 +145,7 @@ public class CardSelectUI : PopupUIBase
             selectData = null;
 
             AnalyticsManager.Instance.CardChange(StageManager.data.CurrentStage, StageManager.data.RetryCountCurrentStage, currentData.soNumber.ToString());
+            GameManager.Instance.GameSave();
         }
     }
 

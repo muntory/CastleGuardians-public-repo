@@ -92,6 +92,9 @@ public class CardSelectDustFusionUI : PopupUIBase
         CardCheck();
 
         checkButton = false;
+
+        AnalyticsManager.Instance.CardFusion(StageManager.data.drawCount, "Legendary", soNum.ToString());
+        GameManager.Instance.GameSave();
     }
 
     private void CardCheck()
