@@ -20,7 +20,7 @@ MonoBehaviour:
   mechainc: 2
   element: 0
   Damage: 10
-  AttackCooldown: 9.5
+  AttackCooldown: 0.95
   ScanRange: 3.75
   aoeRadius: 3.75
   hitCount: 1
