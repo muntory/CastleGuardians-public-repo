@@ -91,10 +91,7 @@ public class StageManager : Singleton<StageManager>
         state = StageState.Ready;
         AnalyticsManager.Instance.StageEndFlag(data.CurrentStage, true, Time.time - stageStartTime);
         data.MaxClearStage = data.CurrentStage++;
-        if (data.CurrentStage > 1)
-        {
-            TutorialManager.Instance.StartTutorialData(ResourceManager.Instance.Load<SO_TutorialData>("CardTutorial"));
-        }
+        
     }
 
     private void FailCallback()
