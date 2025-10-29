@@ -18,7 +18,7 @@ MonoBehaviour:
   moveSpeed: 0
   upgradeDataID: 371000
   soNumber: 321010
-  SpriteID: 
+  SpriteID: Spr_Tower[TowerSpr_35]
   CardName: "\uD750\uB984\uC758 \uB9C8\uB3C4\uD0D1 "
   CardDesc: "\uB04A\uC784\uC5C6\uC774 \uB9C8\uBC95\uC744 \uD758\uB824\uBCF4\uB0B8\uB2E4.\r\n"
   levelProgressionData:
