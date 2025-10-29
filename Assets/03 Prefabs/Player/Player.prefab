@@ -19852,6 +19852,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponPrefab: {fileID: 38304486269227166}
+  swordSocket: {fileID: 3877460729552379095}
+  bowSocket: {fileID: 6352756482818145263}
   throwObjects: {fileID: 0}
 --- !u!195 &5143873574203328638
 NavMeshAgent:
@@ -40152,9 +40154,21 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 8746813352307430689}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &3877460729552379095 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5525192834024638966, guid: 7d9504edf216c86418893bee9305943a,
+    type: 3}
+  m_PrefabInstance: {fileID: 8746813352307430689}
+  m_PrefabAsset: {fileID: 0}
 --- !u!137 &5429829038716261063 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3618726794395715558, guid: 7d9504edf216c86418893bee9305943a,
+    type: 3}
+  m_PrefabInstance: {fileID: 8746813352307430689}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6352756482818145263 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2399128025489927886, guid: 7d9504edf216c86418893bee9305943a,
     type: 3}
   m_PrefabInstance: {fileID: 8746813352307430689}
   m_PrefabAsset: {fileID: 0}
