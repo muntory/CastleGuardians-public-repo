@@ -81,14 +81,14 @@ public class GaugeBarUI : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-            SetFillPercent(frontValue - 0.1f);
-        }
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            SetFillPercent(frontValue + 0.1f);
-        }
+        //if (Input.GetKeyDown(KeyCode.K))
+        //{
+        //    SetFillPercent(frontValue - 0.1f);
+        //}
+        //if (Input.GetKeyDown(KeyCode.L))
+        //{
+        //    SetFillPercent(frontValue + 0.1f);
+        //}
     }
     
     private void HideGaugeBar()
