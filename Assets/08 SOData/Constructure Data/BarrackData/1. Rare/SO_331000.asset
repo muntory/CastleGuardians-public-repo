@@ -18,7 +18,7 @@ MonoBehaviour:
   moveSpeed: 0
   upgradeDataID: 381000
   soNumber: 331000
-  SpriteID: 
+  SpriteID: Spr_Barrack[BarrackSpr_5]
   CardName: "\uAC15\uCCA0 \uAC80\uBCD1 \uB9C9\uC0AC "
   CardDesc: "\uC815\uBE44\uB41C \uAC15\uCCA0\uAC80\uC744 \uB4E0 \uBCD1\uC0AC\uB97C
     \uC18C\uD658\uD569\uB2C8\uB2E4.\r\n"
