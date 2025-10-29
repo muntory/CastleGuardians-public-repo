@@ -65,7 +65,7 @@ public class Projectile : MonoBehaviour
         this.arcHeight = soData.ProjectileArcHeight;
         this.mechanic = soData.mechainc;                // 공격 방식
         this.aoeRadius = soData.aoeRadius;
-        this.targetLayer = soData.targetLayer;
+        this.targetLayer = target.gameObject.layer;
 
         // 궤적 계산용 변수 초기화
         this.lastPosition = transform.position;
@@ -227,9 +227,14 @@ public class Projectile : MonoBehaviour
             return;
         }
 
+        if(collision.transform == targetTransform)
+        {
+            Debug.Log("Hit Target");
+        }
+
 
         // 부딪힌 상대가 지정한 타겟이 맞는지 확인
-        if ((targetLayer.value & (1 << collision.gameObject.layer)) > 0)
+        if (collision.transform == targetTransform)
         {
             // 데미지를 받을 수 있는 대상인지 확인
             if (collision.gameObject.TryGetComponent<CharacterStats>(out var status))
