@@ -35,7 +35,8 @@ public class SoundManager : Singleton<SoundManager>
     protected async void Awake()
     {
         audioMixer = await ResourceManager.Instance.Load<AudioMixer>(MixerPath);
-        soundRoot = new GameObject("@SoundRoot").transform;
+        if(soundRoot == null)
+            soundRoot = new GameObject("@SoundRoot").transform;
         ObjectPoolManager.Instance.CreatePool("Pref_SFX", soundRoot, 10);
         var obj = await ResourceManager.Instance.Create<GameObject>("Pref_BGM", soundRoot);
         bgmSource = obj.GetComponent<AudioSource>();
@@ -161,6 +162,8 @@ public class SoundManager : Singleton<SoundManager>
 
     private async Task<AudioSource> GetAvailableSFXSource()
     {
+        if (soundRoot == null)
+            soundRoot = new GameObject("@SoundRoot").transform;
         GameObject obj = await ObjectPoolManager.Instance.GetPool("Pref_SFX", soundRoot);
 
         return obj.GetComponent<AudioSource>();
@@ -187,7 +190,7 @@ public class SoundManager : Singleton<SoundManager>
 
         src.clip = null;
 
-        ObjectPoolManager.Instance.ResivePool("Pref_SFX", src.gameObject);
+        ObjectPoolManager.Instance.ResivePool("Pref_SFX", src.gameObject, soundRoot);
 /*
         if(sfxQueue.Count <= sfxPoolCount)
         {

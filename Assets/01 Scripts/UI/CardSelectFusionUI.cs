@@ -77,7 +77,7 @@ public class CardSelectFusionUI : PopupUIBase
         foreach (int key in StageManager.data.cardInventory.Keys)
         {
             //키에 대한 SO 데이터 로드
-            ScriptableObject scObj = DataManager.Instance.GetSOData<ScriptableObject>(key);
+            ScriptableObject scObj = await DataManager.Instance.GetSOData<ScriptableObject>(key);
 
             // 설명 및 등급 가져오기
             string textDecription;

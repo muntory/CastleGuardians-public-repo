@@ -51,7 +51,7 @@ public class CardData : MonoBehaviour, IPointerClickHandler
     public async void SetCardData(int soNumber)
     {
         this.soNumber = soNumber;
-        var data = DataManager.Instance.GetSOData<StructureSO>(soNumber);
+        var data = await DataManager.Instance.GetSOData<StructureSO>(soNumber);
         mainImage.sprite = await ResourceManager.Instance.Load<Sprite>(data.SpriteID);
     }
 }

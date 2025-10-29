@@ -9,7 +9,7 @@ public class ResourceManager : Singleton<ResourceManager>
 {
     private Dictionary<string, AsyncOperationHandle> handleDict = new();
     public Dictionary<string, bool> isLoadDict { get; private set; } = new();
-
+    
     public async Task<T> Load<T>(string prefName) where T : Object
     {
         var handle = Addressables.LoadAssetAsync<T>(prefName);

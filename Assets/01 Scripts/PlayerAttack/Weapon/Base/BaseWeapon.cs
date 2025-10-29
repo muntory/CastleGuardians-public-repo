@@ -35,10 +35,10 @@ public abstract class BaseWeapon : MonoBehaviour
     }
 
     // 추가 수정 (정진규, 10/27)
-    public virtual void SetWeaponLevelStatus(int level)
+    public virtual async void SetWeaponLevelStatus(int level)
     { 
         // 데미지는 레벨업 공식 적용
-        var upgradeSO = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(weaponData.upgradeDataID);
+        var upgradeSO = await DataManager.Instance.GetSOData<WeaponLevelStatusSO>(weaponData.upgradeDataID);
         if (upgradeSO == null)
         {
             // 업그레이드 SO가 없으면 1레벨(원본)로 데이터 초기화

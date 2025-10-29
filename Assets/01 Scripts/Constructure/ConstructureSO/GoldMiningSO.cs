@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewGoldMiningData", menuName = "Constructure Data/New Gold Mining Data")]
@@ -10,16 +11,17 @@ public class GoldMiningSO : StructureSO
 
     public float AddClearGoldP;
 
-    public void GetGoldData(int level, out GoldMiningData data)
+    public async Task<GoldMiningData> GetGoldData(int level)
     {
+        GoldMiningData data;
         data.AddClearGoldP = AddClearGoldP;
         data.AddGoldDropRate = AddGoldDropRate;
         data.AddGoldGetRate = AddGoldGetRate;
-        var upgradeSO = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(upgradeDataID);
-        if (upgradeSO == null) return;
+        var upgradeSO = await DataManager.Instance.GetSOData<GoldminingUpgradeSO>(upgradeDataID);
+        if (upgradeSO == null) return data;
 
         int increaseLevels = level - 1;
-        if (increaseLevels <= 0) return;
+        if (increaseLevels <= 0) return data;
 
         float totalIncrease = 0f;
         for (int i = 2; i <= level; i++)
@@ -32,5 +34,7 @@ public class GoldMiningSO : StructureSO
         }
 
         data.AddClearGoldP += (int)totalIncrease;
+
+        return data;
     }
 }

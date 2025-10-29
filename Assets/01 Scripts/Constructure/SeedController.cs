@@ -50,7 +50,7 @@ public class SeedController : MonoBehaviour
 
             if (targetStructure != null)
             {
-                targetStructure.SetDataSO(DataManager.Instance.GetSOData<StructureSO>(structureCardDict[card]));
+                targetStructure.SetDataSO(await DataManager.Instance.GetSOData<StructureSO>(structureCardDict[card]));
                 targetStructure.SetLevelStatus(structureLvDict[card]);
             }
         }

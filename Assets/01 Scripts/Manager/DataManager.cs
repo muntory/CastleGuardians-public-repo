@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -8,14 +9,14 @@ public class DataManager : Singleton<DataManager>
 {
     private Dictionary<string, ScriptableObject> SODataDict = new();
 
-    public T GetSOData<T>(int id) where T : ScriptableObject
+    public async Task<T> GetSOData<T>(int id) where T : ScriptableObject
     {
         string ID = $"SO_{id}";
 
-        return GetSOData<T>(ID);
+        return await GetSOData<T>(ID);
     }
 
-    public T GetSOData<T>(string ID) where T : ScriptableObject
+    public async Task<T> GetSOData<T>(string ID) where T : ScriptableObject
     {
         if (!ID.StartsWith("SO_"))
         {
@@ -34,7 +35,7 @@ public class DataManager : Singleton<DataManager>
             }
         }
         // 데이터 로드
-        var data = ResourceManager.Instance.Load<T>(ID);
+        var data = await ResourceManager.Instance.Load<T>(ID);
         if (data == null)
         {
             Debug.LogError($"Failed Load {ID} Data");

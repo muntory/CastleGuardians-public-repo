@@ -18,6 +18,8 @@ public class TutorialManager : Singleton<TutorialManager>
 
     List<SO_TutorialData> tutorialDataList = new();
 
+    bool isDone = false;
+
     private async void Awake()
     {
         tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial01"));
@@ -25,7 +27,7 @@ public class TutorialManager : Singleton<TutorialManager>
         tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial03"));
         tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial04"));
         tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial05"));
-
+        isDone = true;
     }
 
     public void StartTutorial()
@@ -43,6 +45,9 @@ public class TutorialManager : Singleton<TutorialManager>
             while (!isCompletePreviousTutorial) yield return null;
         }
         StageManager.data.ShouldTutorial = false;
+
+        yield return new WaitUntil(() => isDone == true);
+
         StartTutorialData(tutorialDataList[tutorialDataList.Count - 1]);
 
     }
