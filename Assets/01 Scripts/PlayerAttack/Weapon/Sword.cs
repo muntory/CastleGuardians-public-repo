@@ -71,6 +71,7 @@ public class Sword : BaseWeapon
     // 히트박스 공격용 루틴
     private IEnumerator AttackHitboxRoutine()
     {
+        trailRenderer.Clear();
         // 공격 시작 시, 맞은 타겟 리스트를 초기화
         targetsHitThisSwing.Clear();
         attackHitbox.enabled = true;
