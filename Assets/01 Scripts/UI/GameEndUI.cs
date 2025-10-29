@@ -148,6 +148,11 @@ public class GameEndUI : PopupUIBase
         if (stageRewardsText != null) stageRewardsText.text = "";
         if (defeatCauseText != null) defeatCauseText.text = "";
         if (tipText != null) tipText.text = "";
+
+        if (StageManager.data.CurrentStage == 2)
+        {
+            TutorialManager.Instance.StartTutorialData(ResourceManager.Instance.Load<SO_TutorialData>("CardTutorial"));
+        }
     }
 
     // ----- 외부 호출용 메서드 -----
