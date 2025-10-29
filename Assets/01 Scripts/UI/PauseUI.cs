@@ -74,10 +74,10 @@ public class PauseUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    private void OnSettingsButtonClicked()
+    private async void OnSettingsButtonClicked()
     {
         //Debug.Log("설정 버튼 클릭 (미구현)");
-         UIManager.Instance.OpenPopupUI<SettingUI>();
+         await UIManager.Instance.OpenPopupUI<SettingUI>();
     }
 
     private void OnRestartButtonClicked()

@@ -9,7 +9,7 @@ public class SeedController : MonoBehaviour
     public Dictionary<int, ConstructureSeed> seeds = new();
 
 
-    private void Awake()
+    private async void Awake()
     {
         foreach(Transform obj in transform)
         {
@@ -21,6 +21,8 @@ public class SeedController : MonoBehaviour
                 seed.GhostVisible();
             }
         }
+        var ui = await UIManager.Instance.GetUI<StructureUpgradeUI>();
+        ui.CloseUI();
     }
 
     private void Start()

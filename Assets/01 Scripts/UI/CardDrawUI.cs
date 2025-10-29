@@ -128,7 +128,7 @@ public class CardDrawUI : PopupUIBase
 
             var ui = await UIManager.Instance.GetUI<CardMenuUI>();
             ui.RefreshText(true);
-            UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
+            await UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
 
             ResourceCheck(consumeCoin);
         }
@@ -144,7 +144,7 @@ public class CardDrawUI : PopupUIBase
             
             var ui = await UIManager.Instance.GetUI<CardMenuUI>();
             ui.RefreshText(false);
-            UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
+            await UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
 
             ResourceCheck(consumeGold, false);
         }

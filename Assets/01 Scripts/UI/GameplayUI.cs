@@ -124,23 +124,23 @@ public class GameplayUI : UIBase
     // =============== 버튼 이벤트 ===============
     
     // 일시정지 (변경될 예정)
-    private void OnPauseButtonClicked()
+    private async void OnPauseButtonClicked()
     {
-        UIManager.Instance.OpenPopupUI<PauseUI>();
+        await UIManager.Instance.OpenPopupUI<PauseUI>();
     }
 
     // A. 환경 설정
-    private void OnSettingsButtonClicked()
+    private async void OnSettingsButtonClicked()
     {
-        UIManager.Instance.OpenPopupUI<SettingUI>();
+        await UIManager.Instance.OpenPopupUI<SettingUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
     }
 
     // B. 카드 관리
-    private void OnCardManagementButtonClicked()
+    private async void OnCardManagementButtonClicked()
     {
         // Todo : 카드를 보관, 뽑기 등등 팝업 UI 활성화
-        UIManager.Instance.OpenPopupUI<CardInventoryUI>();
+        await UIManager.Instance.OpenPopupUI<CardInventoryUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
@@ -252,8 +252,8 @@ public class GameplayUI : UIBase
     public async void OnClickStructureButton()
     {
         if (targetStructure == null) return;
-        UIManager.Instance.OpenPopupUI<CardManagementUI>();
         var ui = await UIManager.Instance.GetUI<CardManagementUI>();
+        await UIManager.Instance.OpenPopupUI<CardManagementUI>();
         ui.UpdateUI(targetStructure);
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 

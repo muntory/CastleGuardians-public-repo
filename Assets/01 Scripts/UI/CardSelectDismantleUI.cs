@@ -333,7 +333,7 @@ public class CardSelectDismantleUI : PopupUIBase
 
         ConfirmCancelUI confirmUI = await UIManager.Instance.GetUI<ConfirmCancelUI>();
         confirmUI.Initialize("분해 결과", GoldReturn(), null, null, "확인");
-        UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
+        await UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
         AllResivePool(true);
 
         GameManager.Instance.GameSave();

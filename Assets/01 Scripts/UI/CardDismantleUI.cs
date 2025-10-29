@@ -43,24 +43,24 @@ public class CardDismantleUI : PopupUIBase
 
     }
 
-    private void cardSelectDismantleButtonCliked()
+    private async void cardSelectDismantleButtonCliked()
     {
-        UIManager.Instance.OpenPopupUI<CardSelectDismantleUI>();
+        await UIManager.Instance.OpenPopupUI<CardSelectDismantleUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
 
     }
-    private void CardManagementUIButtonClicked()
+    private async void CardManagementUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
-        UIManager.Instance.OpenPopupUI<CardManagementUI>();
+        await UIManager.Instance.OpenPopupUI<CardManagementUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
-    private void CardFusionPanelUIButton()
+    private async void CardFusionPanelUIButton()
     {
         UIManager.Instance.ClosePopupUI();
-        UIManager.Instance.OpenPopupUI<CardFusionUI>();
+        await UIManager.Instance.OpenPopupUI<CardFusionUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }

@@ -89,9 +89,9 @@ public class CardSelectDustFusionUI : PopupUIBase
         cardFusionUI.uiLoad.fusionAnimation = true;
         cardFusionUI.uiLoad.soNumber = soNum;
         cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
-        UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+        var uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
-        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
+        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true && uiOpenHandle.IsCompleted);
 
         isPlaying = false; 
 

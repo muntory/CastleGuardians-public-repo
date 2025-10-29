@@ -31,6 +31,12 @@ public class CardManagementUI : PopupUIBase
 
     private StructureBase targetSTructure;
 
+    private async void Awake()
+    {
+        var ui = await UIManager.Instance.GetUI<CardMenuUI>();
+        ui.CloseUI();
+    }
+
 
     protected override void OnClose()
     {
@@ -85,13 +91,13 @@ public class CardManagementUI : PopupUIBase
             //UpdateUI(targetSTructure);
             ConfirmCancelUI confirmUI = await UIManager.Instance.GetUI<ConfirmCancelUI>();
             confirmUI.Initialize("카드 업그레이드", "카드를 업그레이드 하시겠습니까?", onConfirm: () => { targetSTructure.TryStartUpgrade(); UpdateUI(targetSTructure); }, null, "진행한다");
-            UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
+            await UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
         }
     }
 
     private async void OnClickCardChange()
     {
-        UIManager.Instance.OpenPopupUI<CardSelectUI>();
+        await UIManager.Instance.OpenPopupUI<CardSelectUI>();
         var ui = await UIManager.Instance.GetUI<CardSelectUI>();
         Debug.Log(targetSTructure);
         ui.UpdateUI(targetSTructure, targetSTructure.GetSO());
@@ -99,17 +105,17 @@ public class CardManagementUI : PopupUIBase
 
     }
 
-    private void CardFusionUIButtonClicked()
+    private async void CardFusionUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
-        UIManager.Instance.OpenPopupUI<CardFusionUI>();
+        await UIManager.Instance.OpenPopupUI<CardFusionUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
-    private void CardDismantleUIButtonClicked()
+    private async void CardDismantleUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
-        UIManager.Instance.OpenPopupUI<CardDismantleUI>();
+        await UIManager.Instance.OpenPopupUI<CardDismantleUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }

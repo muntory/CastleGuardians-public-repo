@@ -45,11 +45,11 @@ public class CardMenuUI : PopupUIBase
         RefreshText(false);
     }
 
-    private void OnButtonClicked(int set,bool coin = false)
+    private async void OnButtonClicked(int set,bool coin = false)
     {
         drawUI.coinUse = coin;
         drawUI.drawPoint = set;
-        UIManager.Instance.OpenPopupUI<CardDrawUI>();
+        await UIManager.Instance.OpenPopupUI<CardDrawUI>();
     }
 
     protected override void OnClose()
