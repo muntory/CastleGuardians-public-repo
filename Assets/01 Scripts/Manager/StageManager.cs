@@ -70,6 +70,8 @@ public class StageManager : Singleton<StageManager>
         SoundManager.Instance.PlaySFX("StageClear");
         SoundManager.Instance.PlayBGM("MainBGM", true, 3f);
 
+        
+
         Debug.Log("스테이지 클리어. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageClear, 3f));
     }
@@ -78,6 +80,10 @@ public class StageManager : Singleton<StageManager>
     {
         state = StageState.Ready;
         data.MaxClearStage = data.CurrentStage++;
+        if (data.CurrentStage > 1)
+        {
+            TutorialManager.Instance.StartTutorialData(ResourceManager.Instance.Load<SO_TutorialData>("CardTutorial"));
+        }
     }
 
     private void FailCallback()

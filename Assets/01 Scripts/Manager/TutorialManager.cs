@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,35 +10,50 @@ public class TutorialManager : Singleton<TutorialManager>
     DialoguePopupUI dialoguePopupUI;
     Vector3 destination;
 
-    bool isReached = false;
     public bool doNextTutorial = false;
-    SO_TutorialData tutorialData;
+    bool isCompletePreviousTutorial = false;
 
+    public SO_TutorialData currentData;
 
-    private void Update()
+    List<SO_TutorialData> tutorialDataList = new();
+
+    private void Awake()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha5))
-        {
-            tutorialData = ResourceManager.Instance.Load<SO_TutorialData>("Tutorial2");
-            Debug.Log($"tutorial data count : {tutorialData.Data.Count}");
-            StartTutorial(tutorialData);
-        }
-        
+        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial01"));
+        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial02"));
+        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial03"));
+        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial04"));
+        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial05"));
 
-        if (Input.GetKeyDown(KeyCode.Alpha4))
-        {
-            GenerateDestination(Vector3.zero);
-        }
     }
 
-    public void StartTutorial(SO_TutorialData tutorialData)
+    public void StartTutorial()
+    {
+        StartCoroutine(RunTutorialSequence());
+    }
+
+    IEnumerator RunTutorialSequence()
+    {
+        for (int i = 0; i < tutorialDataList.Count - 1; i++)
+        {
+            isCompletePreviousTutorial = false;
+            currentData = tutorialDataList[i];
+            StartTutorialData(tutorialDataList[i]);
+            while (!isCompletePreviousTutorial) yield return null;
+        }
+        StageManager.data.ShouldTutorial = false;
+        StartTutorialData(tutorialDataList[tutorialDataList.Count - 1]);
+
+    }
+
+    public void StartTutorialData(SO_TutorialData tutorialData, Action callback = null)
     {
         if (tutorialData == null || tutorialData.Data.Count < 1) return;
 
-        StartCoroutine(RunTutorial(tutorialData));
+        StartCoroutine(RunTutorial(tutorialData, callback));
     }
 
-    IEnumerator RunTutorial(SO_TutorialData tutorialData)
+    IEnumerator RunTutorial(SO_TutorialData tutorialData, Action callback = null)
     {
         for (int i = 0; i < tutorialData.Data.Count; ++i)
         {
@@ -50,12 +66,18 @@ public class TutorialManager : Singleton<TutorialManager>
                 }
             }
 
-            ProcessTutorialData(tutorialData.Data[i]);
-            while (!doNextTutorial) yield return null;
+            ProcessTutorialPageData(tutorialData.Data[i]);
+            while (!doNextTutorial)
+            {
+                Debug.Log($"tutorial 완료 조건 Fail");
+                yield return null;
+            }
         }
+        isCompletePreviousTutorial = true;
+        callback?.Invoke();
     }
 
-    void ProcessTutorialData(TutorialPageData tutorialData)
+    void ProcessTutorialPageData(TutorialPageData tutorialData)
     {
         doNextTutorial = false;
 

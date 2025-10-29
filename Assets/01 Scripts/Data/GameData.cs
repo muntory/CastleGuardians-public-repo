@@ -36,6 +36,8 @@ public class GameData
 
     public int cardDust; //카드가루
 
+    public bool ShouldTutorial = true;
+
     public Dictionary<int, int> structureCards = new();
     public Dictionary<int, int> structureLevels = new();
     public Dictionary<int, int> cardInventory = new();
