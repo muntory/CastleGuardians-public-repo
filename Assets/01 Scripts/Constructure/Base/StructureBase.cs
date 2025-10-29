@@ -30,6 +30,8 @@ public abstract class StructureBase : CharacterStats
 
     private Coroutine modelHitCoroutine;
 
+    [SerializeField] private Transform modelTrans;
+    private Animator anim;
 
     protected int lastLevel = 1;
 
@@ -37,6 +39,7 @@ public abstract class StructureBase : CharacterStats
     {
         base.Awake();
         structureCollider = GetComponent<BoxCollider>();
+        anim = GetComponent<Animator>();
     }
 
     public StructureSO GetSO()
@@ -135,7 +138,9 @@ public abstract class StructureBase : CharacterStats
     }
 
     protected virtual void DestroyEffect()
-    {/*
+    {
+        anim?.Play("DestroyEffect");
+        /*
         Sequence sequence = DOTween.Sequence();
 
         sequence.Join(transform.DOMoveY(transform.position.y - 6f, 1f).SetEase(Ease.InOutQuad));
@@ -187,6 +192,7 @@ public abstract class StructureBase : CharacterStats
         tag = "IsAlive";
 
         StageManager.Instance.Stage.BuildingUpdate(gameObject);
+        anim?.Play("Idle");
     }
 
     // 업그레이드 시도 메서드
@@ -259,7 +265,7 @@ public abstract class StructureBase : CharacterStats
 
         if (!string.IsNullOrEmpty(modelKey))
         {
-            currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, transform);
+            currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, modelTrans);
             currentModelInstance.transform.localPosition = Vector3.zero;
             currentModelInstance.transform.localRotation = Quaternion.identity;
 
@@ -278,7 +284,7 @@ public abstract class StructureBase : CharacterStats
             }
             if (meshRender != null && interactionZone != null)
             {
-                interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one;
+                interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one * 3 + Vector3.up * 5;
             }
         }
     }
