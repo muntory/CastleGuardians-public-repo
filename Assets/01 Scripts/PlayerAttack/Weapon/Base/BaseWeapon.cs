@@ -80,6 +80,8 @@ public abstract class BaseWeapon : MonoBehaviour
             return;
         }
 
+        lastAttackTime = Time.time;
+
         // 2단계 공격 가능한 타겟이 있는지 확인
         if (target == null)
         {
