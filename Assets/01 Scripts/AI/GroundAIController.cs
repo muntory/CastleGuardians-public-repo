@@ -15,6 +15,7 @@ public class GroundAIController : AIControllerBase
         base.Awake();
 
         randomTargetOffset = Random.insideUnitSphere;
+        randomTargetOffset.y = 0;
 
         path = new NavMeshPath();
         filter.agentTypeID = agent.agentTypeID;
