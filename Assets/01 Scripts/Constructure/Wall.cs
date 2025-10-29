@@ -33,7 +33,7 @@ public class Wall : StructureBase
         lastLevel = level;
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    public override async void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
         base.DrawDescriptText(descPanel, so, cardDescTxt, tipsTxt);
 
@@ -46,7 +46,7 @@ public class Wall : StructureBase
         if (so == null)
             so = statData;
 
-        so.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
+        var uiData = await so.GetStatusData(structureData.CurrentLevel);
 
         SetDescLine(builders[0], builders[1], builders[2], "", "", false);
 
@@ -61,7 +61,7 @@ public class Wall : StructureBase
             {
                 builders[0].AppendLine("");
                 builders[0].AppendLine("다음 업그레이드 수치");
-                so.GetStatusData(structureData.CurrentLevel + 1, out StatusData newUIData);
+                var newUIData = await so.GetStatusData(structureData.CurrentLevel + 1);
 
                 builders[0].AppendLine($"건물 체력 : {newUIData.maxHealth} (+ {newUIData.maxHealth - uiData.maxHealth})");
 

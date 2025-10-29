@@ -38,7 +38,10 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
             stacks.Push(obj);
         }
 
-        stack.Add(addressableKey, stacks);
+        if (!stack.ContainsKey(addressableKey))
+        {
+            stack.Add(addressableKey, stacks);
+        }
 
         poolOther[addressableKey] = new SavePool
         {
@@ -60,7 +63,13 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
         if (!stack.ContainsKey(addressableKey))
         {
             //키값 없음
-            return null;
+            CreatePool(_addressableName, _defaultTransform);
+
+        }
+
+        while (!stack.ContainsKey(addressableKey))
+        {
+            await Task.Yield();
         }
 
         if (stack[addressableKey].Count == 0)

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class BaseStatusSO : ScriptableObject
@@ -21,9 +22,11 @@ public class BaseStatusSO : ScriptableObject
         return cardGrade;
     }
 
-    public void GetStatusData(int level, out StatusData data)
+    public async Task<StatusData> GetStatusData(int level)
     {
-        var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(upgradeDataID);
+        var data = new StatusData();
+
+        var upgrade = await DataManager.Instance.GetSOData<UpgradeDataSO>(upgradeDataID);
 
         data.maxHealth = maxHealth;
         data.moveSpeed = moveSpeed;
@@ -42,5 +45,7 @@ public class BaseStatusSO : ScriptableObject
 
         data.maxHealth += totalIncrease;
         data.currentHealth = data.maxHealth;
+
+        return data;
     }
 }

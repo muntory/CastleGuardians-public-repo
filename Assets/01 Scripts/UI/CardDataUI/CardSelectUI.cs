@@ -128,14 +128,14 @@ public class CardSelectUI : PopupUIBase
         }
     }
 
-    private void OnClickCardSlot(int id, int quentity)
+    private async void OnClickCardSlot(int id, int quentity)
     {
         if (currentData.soNumber == id) return;
 
         if (currentData.soNumber / 10000 != id / 10000)
             return;
 
-        var so = DataManager.Instance.GetSOData<StructureSO>(id);
+        var so = await DataManager.Instance.GetSOData<StructureSO>(id);
         selectData = so;
         UpdateSelectCard(currentData, so);
     }

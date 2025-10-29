@@ -167,7 +167,7 @@ public class Tower : StructureBase
         lastLevel = level;
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    public override async void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
         base.DrawDescriptText(descPanel, so, cardDescTxt, tipsTxt);
 
@@ -186,9 +186,9 @@ public class Tower : StructureBase
 
         if (int.TryParse((towerso.weaponID).Replace("Pref_", ""), out int ID))
         {
-            weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID+50000);
+            weaponDataSO = await DataManager.Instance.GetSOData<WeaponDataSO>(ID+50000);
 
-            so.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
+            var uiData = await so.GetStatusData(structureData.CurrentLevel);
 
 
             if (weaponDataSO == null) return;
@@ -196,7 +196,7 @@ public class Tower : StructureBase
             SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
             SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
 
-            weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData weaponData);
+            var weaponData = await weaponDataSO.GetLevelData(structureData.CurrentLevel);
             SetDescLine(builders[0], builders[1], builders[2], "무기", weaponDataSO.weaponName);
             SetDescLine(builders[0], builders[1], builders[2], "무기 공격력", $"{weaponData.Damage}");
             SetDescLine(builders[0], builders[1], builders[2], "공격 속도", $"{weaponData.AttackRate}");
@@ -211,11 +211,11 @@ public class Tower : StructureBase
                 {
                     builders[0].AppendLine("");
                     builders[0].AppendLine("다음 업그레이드 수치");
-                    so.GetStatusData(structureData.CurrentLevel + 1, out StatusData newUIData);
+                    var newUIData = await so.GetStatusData(structureData.CurrentLevel + 1);
 
                     builders[0].AppendLine($"건물 체력 : {newUIData.maxHealth} (+ {newUIData.maxHealth - uiData.maxHealth})");
 
-                    weaponDataSO.GetLevelData(structureData.CurrentLevel + 1, out WeaponData newWeapnonData);
+                    var newWeapnonData = await weaponDataSO.GetLevelData(structureData.CurrentLevel + 1);
 
                     var increaseValue = newWeapnonData.Damage - weaponData.Damage;
 

@@ -23,7 +23,7 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
 
     public async void SetCardData(int id, int quentity, bool isMatch, Action<int, int> onclick = null)
     {
-        var data = DataManager.Instance.GetSOData<StructureSO>(id);
+        var data = await DataManager.Instance.GetSOData<StructureSO>(id);
 
         targetID = id;
         this.quentity = quentity;

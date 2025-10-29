@@ -72,7 +72,7 @@ public class CardManagementUI : PopupUIBase
     {
         if (targetSTructure != null)
         {
-            if (targetSTructure.IsCanUpgrade())
+            if (await targetSTructure.IsCanUpgrade())
             {
                 SoundManager.Instance.PlaySFX(onClickButtonSound);
             }
@@ -114,7 +114,7 @@ public class CardManagementUI : PopupUIBase
 
     }
 
-    public void UpdateUI(StructureBase structure)
+    public async void UpdateUI(StructureBase structure)
     {
         var type = structure.GetType();
         switch (type.Name)
@@ -144,7 +144,7 @@ public class CardManagementUI : PopupUIBase
         // 소모 골드 적용해주기
 
         ColorBlock colors = upgradeButton.colors;
-        if (targetSTructure.IsCanUpgrade())
+        if (await targetSTructure.IsCanUpgrade())
         {
             colors.normalColor = Color.white;
             colors.highlightedColor = new Color(1f, 1f, 1f, 0.9f);
@@ -160,7 +160,7 @@ public class CardManagementUI : PopupUIBase
 
         consumeGoldText.text = $"{targetSTructure.table.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
 
-        if (targetSTructure.IsCanUpgrade())
+        if (await targetSTructure.IsCanUpgrade())
         {
             upgradeButtonImage.color = new Color32(255, 255, 255, 255);
             upgradeButton.enabled = true;

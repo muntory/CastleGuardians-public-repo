@@ -2,6 +2,7 @@ using DG.Tweening;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.UI;
 using UnityEngine.UI;
 
 public class CardDrawSpecialUI : PopupUIBase
@@ -138,12 +139,16 @@ public class CardDrawSpecialUI : PopupUIBase
 
     private IEnumerator ChangeImage(float delay)
     {
-        var data = DataManager.Instance.GetSOData<StructureSO>(soNumber);
-        var handle = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+        var handle = DataManager.Instance.GetSOData<StructureSO>(soNumber);
 
         yield return new WaitUntil(() => handle.IsCompleted);
 
-        inCardImage.sprite = handle.Result;
+        var data = handle.Result;
+        var handle2 = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+
+        yield return new WaitUntil(() => handle2.IsCompleted);
+
+        inCardImage.sprite = handle2.Result;
         yield return new WaitForSeconds(delay);
 
         animator.enabled = false;
