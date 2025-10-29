@@ -56,7 +56,7 @@ public class Sword : BaseWeapon
 
     protected override void PerformAttack(Transform target)
     {
-        //base.PerformAttack(target);
+        base.PerformAttack(target);
         // 공격 방향으로 플레이어(또는 무기)의 방향을 돌립니다.
 
         // Todo: 애니메이션 시작, 검기 VFX 추가, 사운드 추가
@@ -71,6 +71,7 @@ public class Sword : BaseWeapon
     // 히트박스 공격용 루틴
     private IEnumerator AttackHitboxRoutine()
     {
+        trailRenderer.Clear();
         // 공격 시작 시, 맞은 타겟 리스트를 초기화
         targetsHitThisSwing.Clear();
         attackHitbox.enabled = true;

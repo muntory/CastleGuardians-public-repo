@@ -6,6 +6,10 @@ public class PlayerChangeWeapon : MonoBehaviour
 {
     //무기 생성 위치
     [SerializeField] private GameObject weaponPrefab;
+
+    [SerializeField] private Transform swordSocket;
+    [SerializeField] private Transform bowSocket;
+
     public Transform throwObjects;
     Animator animator;
 
@@ -14,13 +18,13 @@ public class PlayerChangeWeapon : MonoBehaviour
         //모든 무기 생성
 
         // 검
-        ObjectPoolManager.Instance.CreatePool("Pref_500000", weaponPrefab.transform);
+        ObjectPoolManager.Instance.CreatePool("Pref_500000", swordSocket);
 
         // 활
-        ObjectPoolManager.Instance.CreatePool("Pref_500100", weaponPrefab.transform);
+        ObjectPoolManager.Instance.CreatePool("Pref_500100", bowSocket);
 
         // 스태프
-        ObjectPoolManager.Instance.CreatePool("Pref_500200", weaponPrefab.transform);
+        ObjectPoolManager.Instance.CreatePool("Pref_500200", swordSocket);
 		
         if (animator == null)
         {
@@ -63,9 +67,13 @@ public class PlayerChangeWeapon : MonoBehaviour
     public void ChangeWeapon(string keyValue)
     {
         //무기 바꾸기전 다 반환
-        foreach (Transform transforms in weaponPrefab.transform)
+        foreach (Transform transforms in swordSocket)
         {
-            ObjectPoolManager.Instance.ResivePool(transforms.name, transforms.gameObject, weaponPrefab.transform);
+            ObjectPoolManager.Instance.ResivePool(transforms.name, transforms.gameObject, swordSocket);
+        }
+        foreach (Transform transforms in bowSocket)
+        {
+            ObjectPoolManager.Instance.ResivePool(transforms.name, transforms.gameObject, bowSocket);
         }
 
         //플레이어와 같은 위치에 있는 어택에 접근
@@ -75,13 +83,26 @@ public class PlayerChangeWeapon : MonoBehaviour
         if (playerAttack != null)
         {
             //name의 프리팹 무기 오브젝트를 활성화
-            GameObject weaponGameobject = ObjectPoolManager.Instance.GetPool(keyValue, weaponPrefab.transform);
+            WeaponDataSO weaponDataSO = ResourceManager.Instance.Load<GameObject>(keyValue).GetComponent<BaseWeapon>().GetWeaponData();
+
+            GameObject weaponGameobject = null;
+            if (weaponDataSO.category == WeaponCategory.Magic || weaponDataSO.category == WeaponCategory.Melee)
+            {
+                ObjectPoolManager.Instance.CreatePool(keyValue, swordSocket);
+                weaponGameobject = ObjectPoolManager.Instance.GetPool(keyValue, swordSocket);
+
+            }
+            if (weaponDataSO.category == WeaponCategory.Ranged)
+            {
+                ObjectPoolManager.Instance.CreatePool(keyValue, bowSocket);
+                weaponGameobject = ObjectPoolManager.Instance.GetPool(keyValue, bowSocket);
+            }
 
             //장착된 무기 변경
             BaseWeapon changeWeapon = weaponGameobject.GetComponent<BaseWeapon>();
             playerAttack.EquipNewWeapon(changeWeapon);
 
-            switch(changeWeapon.GetWeaponData().category)
+            switch (weaponDataSO.category)
             {
                 case WeaponCategory.Melee:
                     animator.runtimeAnimatorController = ResourceManager.Instance.Load<AnimatorController>("AnimControllerMelee");
@@ -94,6 +115,7 @@ public class PlayerChangeWeapon : MonoBehaviour
                     break;
 
             }
+
         }
     }
 
