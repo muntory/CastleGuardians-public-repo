@@ -55,7 +55,10 @@ public class GroundAIController : AIControllerBase
 
     protected override void ChaseTarget()
     {
-        
+        if (Target == null)
+        {
+            return;
+        }
         if (shouldStop)
         {
             agent.isStopped = true;
@@ -90,7 +93,8 @@ public class GroundAIController : AIControllerBase
                     }
                 }
 
-                Target = overlaps[targetIdx].transform;
+                if (targetIdx != -1)
+                    Target = walls[targetIdx].transform;
             }
             
             else if (path.status == NavMeshPathStatus.PathInvalid)
