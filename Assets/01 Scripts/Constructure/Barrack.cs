@@ -98,14 +98,14 @@ public class Barrack : StructureBase
         }
     }
 
-    private void Spawn(int index)
+    private async void Spawn(int index)
     {
         // 소환 시도 시 풀 생성 안되어있으면 삭제
         if (!ObjectPoolManager.Instance.ContainsPool(barrackData.spawnUnitKey,transform))
         {
             ObjectPoolManager.Instance.CreatePool(barrackData.spawnUnitKey, transform);
         }
-        GameObject obj = ObjectPoolManager.Instance.GetPool(barrackData.spawnUnitKey, transform);
+        GameObject obj = await ObjectPoolManager.Instance.GetPool(barrackData.spawnUnitKey, transform);
         if (obj != null)
         {
             spawnUnits.Add(obj);

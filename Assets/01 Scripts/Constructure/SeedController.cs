@@ -30,7 +30,7 @@ public class SeedController : MonoBehaviour
         StageManager.Instance.OnStageStart += OnStageStart;
     }
 
-    public void LoadStructure()
+    public async void LoadStructure()
     {
         var structureCardDict = StageManager.data.structureCards;
         var structureLvDict = StageManager.data.structureLevels;
@@ -45,7 +45,7 @@ public class SeedController : MonoBehaviour
             }
             else if (seeds[card] != null && seeds[card].gameObject.activeSelf)
             {
-                targetStructure = seeds[card].BuildStructure();
+                targetStructure = await seeds[card].BuildStructure();
             }
 
             if (targetStructure != null)

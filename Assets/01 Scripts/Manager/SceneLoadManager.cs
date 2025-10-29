@@ -140,6 +140,10 @@ public class SceneLoadManager : Singleton<SceneLoadManager>
             yield return null;
         }
 
+        // 한 프레임 대기
+        yield return null;
+
+
         // 최소 로딩 시간 대기
         if (withUI)
         {

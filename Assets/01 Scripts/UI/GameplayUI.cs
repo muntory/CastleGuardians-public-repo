@@ -249,11 +249,11 @@ public class GameplayUI : UIBase
         }
     }
 
-    public void OnClickStructureButton()
+    public async void OnClickStructureButton()
     {
         if (targetStructure == null) return;
         UIManager.Instance.OpenPopupUI<CardManagementUI>();
-        var ui = UIManager.Instance.GetUI<CardManagementUI>();
+        var ui = await UIManager.Instance.GetUI<CardManagementUI>();
         ui.UpdateUI(targetStructure);
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 

@@ -3,6 +3,7 @@ using Coffee.UIExtensions;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -41,13 +42,13 @@ public class UIManager : Singleton<UIManager>
     // ================================
     // UI 관리
     // ================================
-    public void OpenUI<T>() where T : UIBase
+    public async void OpenUI<T>() where T : UIBase
     {
-        var ui = GetUI<T>();
+        var ui = await GetUI<T>();
         ui?.OpenUI();
     }
 
-    public void OpenPopupUI<T>(bool deactivePrevUI = true) where T : PopupUIBase
+    public async void OpenPopupUI<T>(bool deactivePrevUI = true) where T : PopupUIBase
     {
         if (popupStack.Count > 0)
         {
@@ -55,7 +56,7 @@ public class UIManager : Singleton<UIManager>
             prevUI.gameObject.SetActive(deactivePrevUI);
         }
 
-        var ui = GetUI<T>();
+        var ui = await GetUI<T>();
 
         ui?.OpenUI();
 
@@ -66,12 +67,12 @@ public class UIManager : Singleton<UIManager>
         }
     }
 
-    public void CloseUI<T>() where T : UIBase
+    public async void CloseUI<T>() where T : UIBase
     {
 
         if (IsExistUI<T>())
         {
-            var ui = GetUI<T>();
+            var ui = await GetUI<T>();
             ui?.CloseUI();
         }
     }
@@ -105,7 +106,7 @@ public class UIManager : Singleton<UIManager>
         }
     }
 
-    public T GetUI<T>() where T : UIBase
+    public async Task<T> GetUI<T>() where T : UIBase
     {
         if (_isCleaning) return null;
         
@@ -115,12 +116,12 @@ public class UIManager : Singleton<UIManager>
         if (IsExistUI<T>())
             ui = _uiDictionary[uiName];
         else
-            ui = CreateUI<T>();
+            ui = await CreateUI<T>();
 
         return ui as T;
     }
 
-    private T CreateUI<T>() where T : UIBase
+    private async Task<T> CreateUI<T>() where T : UIBase
     {
         if (_isCleaning) return null;
         
@@ -137,7 +138,7 @@ public class UIManager : Singleton<UIManager>
         // 1. 프리팹 로드 & 생성
         string path = GetPath<T>();
 
-        GameObject prefab = ResourceManager.Instance.CreateUI<GameObject>(path, _uiRoot);
+        GameObject prefab = await ResourceManager.Instance.CreateUI<GameObject>(path, _uiRoot);
         
         if (prefab == null)
         {
@@ -160,12 +161,12 @@ public class UIManager : Singleton<UIManager>
         return ui;
     }
     
-    public T CreateSlotUI<T>(Transform parent = null) where T : UIBase
+    public async Task<T> CreateSlotUI<T>(Transform parent = null) where T : UIBase
     {
         if (_isCleaning) return null;
 
         string path = GetPath<T>(); 
-        GameObject prefab = ResourceManager.Instance.CreateUI<GameObject>(path, parent);
+        GameObject prefab = await ResourceManager.Instance.CreateUI<GameObject>(path, parent);
         if (prefab == null)
         {
             Debug.LogError($"[UIManager] Prefab not found: {path}");
@@ -274,11 +275,11 @@ public class UIManager : Singleton<UIManager>
         ++sortOrder;
     }
     
-    public bool IsActiveUI<T>() where T : UIBase
+    public async Task<bool> IsActiveUI<T>() where T : UIBase
     {
         if (!IsExistUI<T>()) return false;
 
-        var ui = GetUI<T>();
+        var ui = await GetUI<T>();
 
         return ui.gameObject.activeInHierarchy;
         
@@ -293,7 +294,7 @@ public class UIManager : Singleton<UIManager>
         uiEffect.Clear();
     }
 
-    public void HighlightUIElement(string name) 
+    public async void HighlightUIElement(string name) 
     {
         RectTransform target = null;
         RectTransform parent = null;
@@ -312,7 +313,7 @@ public class UIManager : Singleton<UIManager>
         {
             Debug.Log("target find fail");
         }
-        UnmaskedPanel unmaskedPanel = GetUI<UnmaskedPanel>();
+        UnmaskedPanel unmaskedPanel = await GetUI<UnmaskedPanel>();
         
         if (target != null && unmaskedPanel != null)
         {
@@ -352,10 +353,10 @@ public class UIManager : Singleton<UIManager>
         
     }
 
-    public void OnClickUITutorial()
+    public async void OnClickUITutorial()
     {
         TutorialManager.Instance.doNextTutorial = true;
-        UnmaskedPanel unmaskedPanel = GetUI<UnmaskedPanel>();
+        UnmaskedPanel unmaskedPanel = await GetUI<UnmaskedPanel>();
         unmaskedPanel.CloseUI();
 
     }

@@ -26,14 +26,14 @@ public class EnemyController : CharacterStats
 
 
     [SerializeField] private int spawnWaveIndex;
-    public void Initialize(int spawnWaveIndex, int stageLv)
+    public async void Initialize(int spawnWaveIndex, int stageLv)
     {
         isDead  = false;
         this.spawnWaveIndex = spawnWaveIndex;
         data.currentHealth = data.maxHealth;
         enemyData = originData as EnemyData;
         ObjectPoolManager.Instance.CreatePool(enemyData.WeaponID, weaponTrans, 1);
-        var obj = ObjectPoolManager.Instance.GetPool(enemyData.WeaponID, weaponTrans);
+        var obj = await ObjectPoolManager.Instance.GetPool(enemyData.WeaponID, weaponTrans);
         if(obj != null)
         {
             weapon = obj.GetComponent<BaseWeapon>();

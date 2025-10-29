@@ -64,7 +64,7 @@ public class PlayerChangeWeapon : MonoBehaviour
 
     }
 
-    public void ChangeWeapon(string keyValue)
+    public async void ChangeWeapon(string keyValue)
     {
         //무기 바꾸기전 다 반환
         foreach (Transform transforms in swordSocket)
@@ -83,19 +83,20 @@ public class PlayerChangeWeapon : MonoBehaviour
         if (playerAttack != null)
         {
             //name의 프리팹 무기 오브젝트를 활성화
-            WeaponDataSO weaponDataSO = ResourceManager.Instance.Load<GameObject>(keyValue).GetComponent<BaseWeapon>().GetWeaponData();
+            var handle = await ResourceManager.Instance.Load<GameObject>(keyValue);
+            WeaponDataSO weaponDataSO = handle.GetComponent<BaseWeapon>().GetWeaponData();
 
             GameObject weaponGameobject = null;
             if (weaponDataSO.category == WeaponCategory.Magic || weaponDataSO.category == WeaponCategory.Melee)
             {
                 ObjectPoolManager.Instance.CreatePool(keyValue, swordSocket);
-                weaponGameobject = ObjectPoolManager.Instance.GetPool(keyValue, swordSocket);
+                weaponGameobject = await ObjectPoolManager.Instance.GetPool(keyValue, swordSocket);
 
             }
             if (weaponDataSO.category == WeaponCategory.Ranged)
             {
                 ObjectPoolManager.Instance.CreatePool(keyValue, bowSocket);
-                weaponGameobject = ObjectPoolManager.Instance.GetPool(keyValue, bowSocket);
+                weaponGameobject = await ObjectPoolManager.Instance.GetPool(keyValue, bowSocket);
             }
 
             //장착된 무기 변경
@@ -105,13 +106,13 @@ public class PlayerChangeWeapon : MonoBehaviour
             switch (weaponDataSO.category)
             {
                 case WeaponCategory.Melee:
-                    animator.runtimeAnimatorController = ResourceManager.Instance.Load<AnimatorOverrideController>("AnimControllerMelee");
+                    animator.runtimeAnimatorController = await ResourceManager.Instance.Load<AnimatorOverrideController>("AnimControllerMelee");
                     break;
                 case WeaponCategory.Ranged:
-                    animator.runtimeAnimatorController = ResourceManager.Instance.Load<AnimatorOverrideController>("AnimControllerRange");
+                    animator.runtimeAnimatorController = await ResourceManager.Instance.Load<AnimatorOverrideController>("AnimControllerRange");
                     break;
                 case WeaponCategory.Magic:
-                    animator.runtimeAnimatorController = ResourceManager.Instance.Load<AnimatorOverrideController>("AnimControllerMage");
+                    animator.runtimeAnimatorController = await ResourceManager.Instance.Load<AnimatorOverrideController>("AnimControllerMage");
                     break;
 
             }

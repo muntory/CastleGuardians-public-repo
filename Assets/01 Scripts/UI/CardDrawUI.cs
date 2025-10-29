@@ -27,16 +27,16 @@ public class CardDrawUI : PopupUIBase
     public bool coinUse = false;
     public int drawPoint = 0;
 
-    private void Start()
+    private async void Start()
     {
-        endUI = UIManager.Instance.GetUI<CardDrawEndUI>();
-        specialUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        endUI = await UIManager.Instance.GetUI<CardDrawEndUI>();
+        specialUI = await UIManager.Instance.GetUI<CardDrawSpecialUI>();
 
         endUI.CloseUI();
         specialUI.CloseUI();
     }
 
-    public void CoinSetting()
+    public async void CoinSetting()
     {
         //세팅
         string textSetting;
@@ -52,9 +52,9 @@ public class CardDrawUI : PopupUIBase
             textSetting2 = "<color=#D59434>전설</color> : 0.01% <color=#9A6BC5> 영웅</color> : 3% \n<color=#1973BE>희귀</color> : 15%  <color=#30544E>일반</color> : 81.99%";
 
             if (drawPoint >= 10)
-            getImage = ResourceManager.Instance.Load<Sprite>("Legendary"); 
+            getImage = await ResourceManager.Instance.Load<Sprite>("Legendary"); 
             else
-            getImage = ResourceManager.Instance.Load<Sprite>("Epic");
+            getImage = await ResourceManager.Instance.Load<Sprite>("Epic");
 
             ResourceCheck(consumeCoin);
         }
@@ -67,9 +67,9 @@ public class CardDrawUI : PopupUIBase
             textSetting2 = "<color=#1973BE>희귀</color> : 5%  <color=#30544E>일반</color> : 95%";
 
             if (drawPoint >= 10)
-                getImage = ResourceManager.Instance.Load<Sprite>("Rare"); 
+                getImage = await ResourceManager.Instance.Load<Sprite>("Rare"); 
             else
-                getImage = ResourceManager.Instance.Load<Sprite>("Common");
+                getImage = await ResourceManager.Instance.Load<Sprite>("Common");
 
             ResourceCheck(consumeGold,false);
         }
@@ -113,7 +113,7 @@ public class CardDrawUI : PopupUIBase
 
     }
 
-    private void DrawCard(int set, bool resources = false)
+    private async void DrawCard(int set, bool resources = false)
     {
         //코인,골드 소모
         if (resources)
@@ -126,7 +126,8 @@ public class CardDrawUI : PopupUIBase
             endUI.coinUse = resources;
             endUI.drawPoint = set;
 
-            UIManager.Instance.GetUI<CardMenuUI>().RefreshText(true);
+            var ui = await UIManager.Instance.GetUI<CardMenuUI>();
+            ui.RefreshText(true);
             UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
 
             ResourceCheck(consumeCoin);
@@ -140,8 +141,9 @@ public class CardDrawUI : PopupUIBase
 
             endUI.coinUse = resources;
             endUI.drawPoint = set;
-
-            UIManager.Instance.GetUI<CardMenuUI>().RefreshText(false);
+            
+            var ui = await UIManager.Instance.GetUI<CardMenuUI>();
+            ui.RefreshText(false);
             UIManager.Instance.OpenPopupUI<CardDrawEndUI>();
 
             ResourceCheck(consumeGold, false);

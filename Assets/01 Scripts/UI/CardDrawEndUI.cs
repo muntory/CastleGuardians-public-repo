@@ -35,7 +35,7 @@ public class CardDrawEndUI : PopupUIBase
 
     private Image drawUIDarkImage;
 
-    public void OnEnable()
+    public async void OnEnable()
     {
         if (firstCheck)
         {
@@ -53,8 +53,8 @@ public class CardDrawEndUI : PopupUIBase
                     ObjectPoolManager.Instance.CreatePool($"{key}_Card", cardContentParent,30);
             }
 
-            drawUIDarkImage = UIManager.Instance.GetUI<CardDrawUI>().darkImage;
-
+            var obj = await UIManager.Instance.GetUI<CardDrawUI>();
+            drawUIDarkImage = obj.darkImage;
             firstCheck = true;
             wordAnimation.enabled = false;
         }
@@ -106,8 +106,12 @@ public class CardDrawEndUI : PopupUIBase
             }
 
         //CardList SO Data 가져오기
-        CardMenuUI getSOData = UIManager.Instance.GetUI<CardMenuUI>();
-        List<ScriptableObject> soData = GameManager.Instance.cardDatas;
+        var task = UIManager.Instance.GetUI<CardMenuUI>();
+
+        yield return new WaitUntil(() => task.IsCompleted);
+
+        CardMenuUI getSOData = task.Result;
+        List <ScriptableObject> soData = GameManager.Instance.cardDatas;
 
         //딕셔너리 초기화
         cardData = new ();
@@ -166,7 +170,11 @@ public class CardDrawEndUI : PopupUIBase
             //나온 카드 등급만큼 랜덤 수 찾기
             int randomCardGradeValue = Random.Range(0, cardData[grade].Count);
 
-            GameObject cardObj = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
+            var handle = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
+
+            yield return new WaitUntil(() => handle.IsCompleted);
+
+            GameObject cardObj = handle.Result;
 
             cardObj.transform.SetSiblingIndex(i);
 
@@ -201,8 +209,11 @@ public class CardDrawEndUI : PopupUIBase
                 yield return new WaitForSeconds(0.1f);
 
                 //전설 또는 영웅일경우
-                var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
+                var newhandle = UIManager.Instance.GetUI<CardFusionUI>();
 
+                yield return new WaitUntil(() => newhandle.IsCompleted);
+
+                var cardFusionUI = newhandle.Result;
                 cardFusionUI.uiLoad.cardGrade = grade;
                 cardFusionUI.uiLoad.animationPlay = false;
                 cardFusionUI.uiLoad.fusionAnimation = false;

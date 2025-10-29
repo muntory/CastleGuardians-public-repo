@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -17,13 +18,13 @@ public class TutorialManager : Singleton<TutorialManager>
 
     List<SO_TutorialData> tutorialDataList = new();
 
-    private void Awake()
+    private async void Awake()
     {
-        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial01"));
-        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial02"));
-        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial03"));
-        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial04"));
-        tutorialDataList.Add(ResourceManager.Instance.Load<SO_TutorialData>("Tutorial05"));
+        tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial01"));
+        tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial02"));
+        tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial03"));
+        tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial04"));
+        tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial05"));
 
     }
 
@@ -77,13 +78,13 @@ public class TutorialManager : Singleton<TutorialManager>
         callback?.Invoke();
     }
 
-    void ProcessTutorialPageData(TutorialPageData tutorialData)
+    async void ProcessTutorialPageData(TutorialPageData tutorialData)
     {
         doNextTutorial = false;
 
         if (tutorialData.TutorialType == TutorialType.Dialogue)
         {
-            DialoguePopupUI dialoguePopupUI = UIManager.Instance.GetUI<DialoguePopupUI>();
+            DialoguePopupUI dialoguePopupUI = await UIManager.Instance.GetUI<DialoguePopupUI>();
             UIManager.Instance.OpenPopupUI<DialoguePopupUI>(true);
             dialoguePopupUI.StartTyping(tutorialData.Dialogue);
             return;
@@ -103,19 +104,19 @@ public class TutorialManager : Singleton<TutorialManager>
     }
     
 
-    DialoguePopupUI GetDialoguePopupUI()
+    async Task<DialoguePopupUI> GetDialoguePopupUI()
     {
         if (dialoguePopupUI == null)
         {
-            dialoguePopupUI = UIManager.Instance.GetUI<DialoguePopupUI>();
+            dialoguePopupUI = await UIManager.Instance.GetUI<DialoguePopupUI>();
         }
 
         return dialoguePopupUI;
     }
 
-    public void GenerateDestination(Vector3 pos)
+    public async void GenerateDestination(Vector3 pos)
     {
-        GameObject go = ResourceManager.Instance.Create<GameObject>("Destination");
+        GameObject go = await ResourceManager.Instance.Create<GameObject>("Destination");
         Destination dest = go.GetComponent<Destination>();
         dest.transform.position = pos;
         dest.InitDestination(() => { 

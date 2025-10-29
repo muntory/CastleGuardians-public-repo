@@ -20,7 +20,7 @@ public class BarrackUnitStatus : CharacterStats
         body.velocity = Vector3.zero;
     }
 
-    public void Initialize(int lv, string weaponKey)
+    public async void Initialize(int lv, string weaponKey)
     {
         unitData = originData as EnemyData;
 
@@ -30,7 +30,7 @@ public class BarrackUnitStatus : CharacterStats
         }
 
         ObjectPoolManager.Instance.CreatePool(weaponKey, weaponTrans, 1);
-        var obj = ObjectPoolManager.Instance.GetPool(weaponKey, weaponTrans);
+        var obj = await ObjectPoolManager.Instance.GetPool(weaponKey, weaponTrans);
         if (obj != null)
         {
             weapon = obj.GetComponent<BaseWeapon>();

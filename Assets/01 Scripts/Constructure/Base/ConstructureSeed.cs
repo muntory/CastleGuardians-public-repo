@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -112,15 +113,12 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
         // 타이머가 완료되면 Build를 실행함
         Build();
     }
-    private void Build()
+    private async void Build()
     {
-        if (StageManager.Instance.ConsumeResource(2))
-        {
-            BuildStructure();
-        }
+        await BuildStructure();
     }
 
-    public StructureBase BuildStructure()
+    public async Task<StructureBase> BuildStructure()
     {
         string keyName = "";
         StructureSO so = null;
@@ -149,7 +147,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
 
         if (keyName != "" && so != null)
         {
-            var obj = ObjectPoolManager.Instance.GetPool(keyName, StageManager.Instance.Stage.StructureTrans);
+            var obj = await ObjectPoolManager.Instance.GetPool(keyName, StageManager.Instance.Stage.StructureTrans);
             obj.transform.position = transform.position;
             obj.transform.rotation = transform.rotation;
 
@@ -206,7 +204,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
         return data;
     }
 
-    public void GhostVisible()
+    public async void GhostVisible()
     {
         if(ghostObj == null)
         {
@@ -226,7 +224,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
                     key = "Pref_249999";
                     break;
             }
-            ghostObj = ResourceManager.Instance.Create<GameObject>(key, transform);
+            ghostObj = await ResourceManager.Instance.Create<GameObject>(key, transform);
             ghostObj.GetComponent<ConstructureModel>()?.Initialize();
             ghostObj.transform.localScale = ghostObj.transform.localScale * 2;
         }

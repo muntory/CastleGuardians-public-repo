@@ -18,7 +18,7 @@ public class Bow : BaseWeapon
     }
     */
 
-    protected override void PerformAttack(Transform target)
+    protected override async void PerformAttack(Transform target)
     {
         base.PerformAttack(target);
         // 발사체 방어 코드
@@ -34,7 +34,7 @@ public class Bow : BaseWeapon
             ObjectPoolManager.Instance.CreatePool(weaponData.ProjectileID, null, 1);
         }
 
-        GameObject projectileObj = ObjectPoolManager.Instance.GetPool(weaponData.ProjectileID);
+        GameObject projectileObj = await ObjectPoolManager.Instance.GetPool(weaponData.ProjectileID);
 
         Projectile projectile = projectileObj.GetComponent<Projectile>();
         if (projectile != null)

@@ -98,18 +98,18 @@ public abstract class StructureBase : CharacterStats
         StageManager.Instance.OnStageFail += Revive;
     }
 
-    private void SetActiveteInteractUI()
+    private async void SetActiveteInteractUI()
     {
-        var upgradePopup = UIManager.Instance.GetUI<GameplayUI>();
+        var upgradePopup = await UIManager.Instance.GetUI<GameplayUI>();
         if (upgradePopup != null)
         {
             upgradePopup.ActivateStructureButton(this);
         }
     }
 
-    private void SetDeactiveInteractUI()
+    private async void SetDeactiveInteractUI()
     {
-        var upgradePopup = UIManager.Instance.GetUI<GameplayUI>();
+        var upgradePopup = await UIManager.Instance.GetUI<GameplayUI>();
         if (upgradePopup != null)
         {
             upgradePopup.DeactiveStructureButton();
@@ -254,7 +254,7 @@ public abstract class StructureBase : CharacterStats
     public abstract void UpgradeApplyConcreteStructure();
 
     // 외형 오브젝트 업그레이드
-    private void UpdateModel()
+    private async void UpdateModel()
     {
         if (currentModelInstance != null)
         {
@@ -265,7 +265,7 @@ public abstract class StructureBase : CharacterStats
 
         if (!string.IsNullOrEmpty(modelKey))
         {
-            currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, modelTrans);
+            currentModelInstance = await ResourceManager.Instance.Create<GameObject>(modelKey, modelTrans);
             currentModelInstance.transform.localPosition = Vector3.zero;
             currentModelInstance.transform.localRotation = Quaternion.identity;
 

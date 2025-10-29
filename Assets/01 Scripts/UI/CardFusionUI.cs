@@ -19,10 +19,10 @@ public class CardFusionUI : PopupUIBase
 
     public CardDrawSpecialUI uiLoad;
 
-    private void Start()
+    private async void Start()
     {
 
-        uiLoad = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        uiLoad = await UIManager.Instance.GetUI<CardDrawSpecialUI>();
         uiLoad.CloseUI();
     }
 
