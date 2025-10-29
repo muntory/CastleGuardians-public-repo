@@ -116,7 +116,8 @@ public class CardSelectDismantleUI : PopupUIBase
 
             CardData cardData = gameObject.GetComponent<CardData>();
             cardData.cardScriptableObject = stSO == null ? baSO : stSO;
-            cardData.soNumber = key;
+            
+            cardData.SetCardData(key);
             cardData.gradeImage.color = new Color32(255, 255, 255, 255);
 
             cardData.CardDataSet(OnCardSlotClicked);
@@ -180,7 +181,7 @@ public class CardSelectDismantleUI : PopupUIBase
             GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
             CardData cd = gameObj.GetComponent<CardData>();
             gameObj.name = gameObj.name.Replace("(Clone)", "");
-            cd.soNumber = id;
+            cd.SetCardData(id);
             cd.cardScriptableObject = gameObject.GetComponent<CardData>().cardScriptableObject;
             cd.count = 1;
             CardGrades(cardGrade, true);
@@ -224,7 +225,8 @@ public class CardSelectDismantleUI : PopupUIBase
             GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardSelect);
             gameObj.name = gameObj.name.Replace("(Clone)", "");
             CardData gamObjCardData = gameObj.GetComponent<CardData>();
-            gamObjCardData.soNumber = id;
+            
+            gamObjCardData.SetCardData(id);
             gamObjCardData.cardScriptableObject = cardDatas.cardScriptableObject;
             gamObjCardData.CardDataSet(OnCardSlotClicked);
         }

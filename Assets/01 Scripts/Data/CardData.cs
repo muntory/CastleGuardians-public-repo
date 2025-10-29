@@ -47,4 +47,11 @@ public class CardData : MonoBehaviour, IPointerClickHandler
         }
         else return CardGrade.Common;
     }
+
+    public void SetCardData(int soNumber)
+    {
+        this.soNumber = soNumber;
+        var data = DataManager.Instance.GetSOData<StructureSO>(soNumber);
+        mainImage.sprite = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+    }
 }

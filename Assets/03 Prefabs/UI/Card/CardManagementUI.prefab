@@ -2216,7 +2216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panel: {fileID: 306607531093029664}
   cardImg: {fileID: 3815751784146464805}
-  cardImg2: {fileID: 0}
+  cardImg2: {fileID: 306607531093029664}
   cardName: {fileID: 3097541813730702837}
   cardDesc1Left: {fileID: 1285085650729757729}
   cardDesc1Center: {fileID: 7720236631467964617}
@@ -3661,8 +3661,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 40}
-  m_SizeDelta: {x: 140, y: 180}
+  m_AnchoredPosition: {x: 8.0694, y: -22.6881}
+  m_SizeDelta: {x: 201.5874, y: 312.8243}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6194879097563529277
 CanvasRenderer:
@@ -3692,8 +3692,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 1662560697, guid: d523c77a6512f9545898a2e518c32846, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

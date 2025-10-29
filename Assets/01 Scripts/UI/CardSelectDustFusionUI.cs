@@ -125,13 +125,22 @@ public class CardSelectDustFusionUI : PopupUIBase
                 if (st.cardGrade == CardGrade.Legendary)
                 {
                     legenData.Add(st.soNumber);
-                    StageManager.data.cardInventory[st.soNumber]++;
                 }
         }
 
         //카드 확률
         int raw = Random.Range(0, legenData.Count);
 
+        if (!StageManager.data.cardInventory.ContainsKey(legenData[raw]))
+        {
+
+            StageManager.data.cardInventory[legenData[raw]] = 1;
+        }
+        else
+        {
+            StageManager.data.cardInventory[legenData[raw]]++;
+
+        }
         return legenData[raw];
 
     }
