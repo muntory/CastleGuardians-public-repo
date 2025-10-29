@@ -57,10 +57,16 @@ public class CardSelectUI : PopupUIBase
     public void UpdateSelectCard(StructureSO before, StructureSO after = null)
     {
         beforeCard.UpdateUI(before);
+        targetStructure.DrawDescriptText(beforeCard, before);
         if (after == null)
+        {
             afterCard.UpdateUI(null);
+        }
         else
+        {
             afterCard.UpdateUI(after);
+            targetStructure.DrawDescriptText(afterCard, after);
+        }
     }
 
     void OnInteractionFinished()
@@ -137,6 +143,9 @@ public class CardSelectUI : PopupUIBase
             UpdateCardDatas();
             currentData = selectData;
             selectData = null;
+
+            AnalyticsManager.Instance.CardChange(StageManager.data.CurrentStage, StageManager.data.RetryCountCurrentStage, currentData.soNumber.ToString());
+            GameManager.Instance.GameSave();
         }
     }
 

@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Sword
   m_EditorClassIdentifier: 
   cardGrade: 3
-  soNumber: 550002
+  soNumber: 550000
   Name: "\uBC0B\uBC0B\uD55C \uAC80"
+  Desciption: 
   Damage: 1
   ScanRange: 4
   AttackCooldown: 1
   Type: 1
+  SoundEffect: {fileID: 8300000, guid: f0a327bd639e5462a8bc18cef19dbcba, type: 3}
   upgradeDataID: 580000
   AttackRadius: 5
   AttackArcAngle: 5

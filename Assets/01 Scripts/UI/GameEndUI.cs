@@ -69,6 +69,7 @@ public class GameEndUI : PopupUIBase
     [Header("패배 시 팁 목록")]
     [SerializeField] private List<string> tipsList = new List<string>();
 
+
     // 배너 초기 상태 저장을 위한 변수
     private Vector3 originalBannerLeftPos;
     private Vector3 originalBannerRightPos;
@@ -117,6 +118,7 @@ public class GameEndUI : PopupUIBase
 
         // 뒤로가기 버튼 리스너 연결
         if (backButton != null) backButton.OnClickAnimationComplete.AddListener(OnBackButtonClicked);
+        if (backButton != null) backButton.OnClickAnimationComplete.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
 
         ShowResultVisuals(lastGameResult);
     }
@@ -146,6 +148,11 @@ public class GameEndUI : PopupUIBase
         if (stageRewardsText != null) stageRewardsText.text = "";
         if (defeatCauseText != null) defeatCauseText.text = "";
         if (tipText != null) tipText.text = "";
+
+        if (StageManager.data.CurrentStage == 2)
+        {
+            TutorialManager.Instance.StartTutorialData(ResourceManager.Instance.Load<SO_TutorialData>("CardTutorial"));
+        }
     }
 
     // ----- 외부 호출용 메서드 -----
@@ -289,7 +296,7 @@ public class GameEndUI : PopupUIBase
     {
         if(tipsList == null || tipsList.Count == 0)
         {
-            return "더 좋은 카드를 뽑아보시는 건 어떨까요? ㅋ";
+            return "카드 뽑기를 통해 더 강한 무기를 획득할 수도 있습니다.";
         }
         return tipsList[Random.Range(0, tipsList.Count)];
     }

@@ -15,10 +15,12 @@ MonoBehaviour:
   cardGrade: 3
   soNumber: 0
   Name: "\uBC0B\uBC0B\uD55C \uAC80"
+  Desciption: 
   Damage: 1
   ScanRange: 4
   AttackCooldown: 1
   Type: 1
+  SoundEffect: {fileID: 8300000, guid: 54abf6d9c782447a99f22ec0f6360627, type: 3}
   upgradeDataID: 580000
   AttackRadius: 5
   AttackArcAngle: 5

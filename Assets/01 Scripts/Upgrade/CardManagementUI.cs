@@ -18,9 +18,14 @@ public class CardManagementUI : PopupUIBase
     [Header("UI")]
     [SerializeField] private Button CardFusionPanelButton;
     [SerializeField] private Button CardDismantlePanelButton;
+    [SerializeField] private TMP_Text TipsText;
 
     [Header("버튼 이미지")]
     [SerializeField] private Image upgradeButtonImage;
+
+    [Header("버튼 사운드")]
+    [SerializeField] private AudioClip onClickButtonSound;
+    [SerializeField] private AudioClip onClickButtonFailSound;
 
     private UpgradeableObject currentObject;
 
@@ -30,7 +35,7 @@ public class CardManagementUI : PopupUIBase
     protected override void OnClose()
     {
         base.OnClose();
-        targetSTructure = null;
+//        targetSTructure = null;
     }
 
     public void Initialize(UpgradeableObject targetObject)
@@ -59,12 +64,23 @@ public class CardManagementUI : PopupUIBase
         }
 
         UIManager.Instance.CloseAllPopupUI();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     public void TryUpgrade()
     {
         if (targetSTructure != null)
         {
+            if (targetSTructure.IsCanUpgrade())
+            {
+                SoundManager.Instance.PlaySFX(onClickButtonSound);
+            }
+            else
+            {
+                SoundManager.Instance.PlaySFX(onClickButtonFailSound);
+
+            }
             //targetSTructure.TryStartUpgrade();
             //UpdateUI(targetSTructure);
             ConfirmCancelUI confirmUI = UIManager.Instance.GetUI<ConfirmCancelUI>();
@@ -77,16 +93,25 @@ public class CardManagementUI : PopupUIBase
     {
         UIManager.Instance.OpenPopupUI<CardSelectUI>();
         var ui = UIManager.Instance.GetUI<CardSelectUI>();
+        Debug.Log(targetSTructure);
         ui.UpdateUI(targetSTructure, targetSTructure.GetSO());
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     private void CardFusionUIButtonClicked()
     {
+        UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardFusionUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
     private void CardDismantleUIButtonClicked()
     {
+        UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardDismantleUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     public void UpdateUI(StructureBase structure)
@@ -145,6 +170,8 @@ public class CardManagementUI : PopupUIBase
             upgradeButtonImage.color = new Color32(125, 125, 125, 255);
             upgradeButton.enabled = false;
         }
+
+        targetSTructure.DrawDescriptText(panel, null, panel.cardDescription2, TipsText);
     }
 
 }

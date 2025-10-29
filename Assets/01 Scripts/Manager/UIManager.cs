@@ -316,10 +316,10 @@ public class UIManager : Singleton<UIManager>
         
         if (target != null && unmaskedPanel != null)
         {
-            if (!target.gameObject.activeInHierarchy)
-            {
-                target.gameObject.SetActive(true);
-            }
+            //if (!target.gameObject.activeInHierarchy)
+            //{
+            //    target.gameObject.SetActive(true);
+            //}
             unmaskedPanel.transform.SetParent(parent, false);
             unmaskedPanel.SetTarget(target);
             unmaskedPanel.OpenUI();
@@ -339,19 +339,25 @@ public class UIManager : Singleton<UIManager>
         //uiEffect.enabled = false;
         //uiEffect.enabled = true;
 
-        if (!target.TryGetComponent<Button>(out var button))
+        if (target.TryGetComponent<ButtonAnimator>(out var buttonAnimator))
         {
-            button = target.AddComponent<Button>();
+            buttonAnimator.OnClickAnimationComplete.AddListener(OnClickUITutorial);
+            
         }
-        if (button.enabled == false)
+        else 
         {
-            button.enabled = true;
+            Button button = target.GetOrAddComponent<Button>();
+            button.onClick.AddListener(OnClickUITutorial);
         }
-        button.onClick.AddListener(() =>
-        {
-            TutorialManager.Instance.doNextTutorial = true;
-            unmaskedPanel.CloseUI();
-        });
+        
+    }
+
+    public void OnClickUITutorial()
+    {
+        TutorialManager.Instance.doNextTutorial = true;
+        UnmaskedPanel unmaskedPanel = GetUI<UnmaskedPanel>();
+        unmaskedPanel.CloseUI();
+
     }
 
     public RectTransform FindChildByNameInRoot(string name)

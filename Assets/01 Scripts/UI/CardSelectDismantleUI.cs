@@ -48,6 +48,7 @@ public class CardSelectDismantleUI : PopupUIBase
         // 버튼에 기능 연결
         closeButton.onClick.AddListener(OnInteractionFinished);
         dismantleButton.onClick.AddListener(() => DismantleCard(cardIn));
+        dismantleButton.onClick.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
 
         //클릭 이미지 색 확인
         CheckCard();
@@ -71,6 +72,7 @@ public class CardSelectDismantleUI : PopupUIBase
     {
 
         UIManager.Instance.ClosePopupUI();
+        SoundManager.Instance.PlaySFX("ClickSound");
     }
 
     private void ViewPlayerCard()
@@ -90,17 +92,17 @@ public class CardSelectDismantleUI : PopupUIBase
 
 
             StructureSO stSO = null;
-            BaseWeaponSO baSO = null;
+            WeaponDataSO baSO = null;
 
             if (scObj is StructureSO structure)
             {
-                textDecription = structure.Desciption;
+                textDecription = structure.CardDesc;
                 cardGrade = structure.cardGrade.ToString();
                 stSO = structure;
             }
-            else if (scObj is BaseWeaponSO weapon)
+            else if (scObj is WeaponDataSO weapon)
             {
-                textDecription = weapon.Desciption;
+                textDecription = weapon.Description;
                 cardGrade = weapon.cardGrade.ToString();
                 baSO = weapon;
             }
@@ -166,7 +168,6 @@ public class CardSelectDismantleUI : PopupUIBase
                     else
                         gameObjCardData.cardCount.enabled = false;
 
-                    Debug.Log(gameObjCardData.count);
                     cardSearch = true;
                     break;
                 }
@@ -176,7 +177,6 @@ public class CardSelectDismantleUI : PopupUIBase
         //풀 가져오기
         if (!cardSearch)
         {
-            Debug.Log("카드 생성");
             GameObject gameObj = ObjectPoolManager.Instance.GetPool($"{cardGrade.ToString().Substring(0, 1)}_Card", cardMain);
             CardData cd = gameObj.GetComponent<CardData>();
             gameObj.name = gameObj.name.Replace("(Clone)", "");
@@ -333,8 +333,8 @@ public class CardSelectDismantleUI : PopupUIBase
         confirmUI.Initialize("분해 결과", GoldReturn(), null, null, "확인");
         UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
         AllResivePool(true);
-        
 
+        GameManager.Instance.GameSave();
     }
 
     private void CardGrades(CardGrade value, bool check)

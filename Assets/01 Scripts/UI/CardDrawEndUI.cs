@@ -135,7 +135,7 @@ public class CardDrawEndUI : PopupUIBase
                 else if (structure.cardGrade == CardGrade.Common) { no++; cardData["C"].Add(so); }
 
             }
-            else if (so is BaseWeaponSO weapon)
+            else if (so is WeaponDataSO weapon)
             {
                 if (weapon.cardGrade == CardGrade.Legendary) { le++; cardData["L"].Add(so); }
                 else if (weapon.cardGrade == CardGrade.Epic)  { he++; cardData["E"].Add(so); }
@@ -148,9 +148,11 @@ public class CardDrawEndUI : PopupUIBase
 
         Time.timeScale = 1.0f;
 
+        
+        
         for (int i = 0; i < set; i++)
         {
-            
+            StageManager.data.drawCount++;
             //yield return new WaitForSeconds(0.02f);
             //카드 확률
             float raw = Random.Range(0, 10001); // 0 ~ 9999 정수
@@ -180,12 +182,12 @@ public class CardDrawEndUI : PopupUIBase
             if (cardData[grade][randomCardGradeValue] is StructureSO structure)
             {
                 cardObjCardData.soNumber = structure.soNumber;
-                cardDecriptionText = structure.Desciption;
+                cardDecriptionText = structure.CardDesc;
             }
-            else if (cardData[grade][randomCardGradeValue] is BaseWeaponSO weapon)
+            else if (cardData[grade][randomCardGradeValue] is WeaponDataSO weapon)
             {
-                cardObjCardData.soNumber = weapon.soNumber;
-                cardDecriptionText = weapon.Desciption;
+                cardObjCardData.soNumber = weapon.id;
+                cardDecriptionText = weapon.Description;
             }
             else cardDecriptionText = "";
 
@@ -197,16 +199,21 @@ public class CardDrawEndUI : PopupUIBase
                 yield return new WaitForSeconds(0.1f);
 
                 //전설 또는 영웅일경우
-                var drawUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
-                drawUI.cardGrade = grade;
-                drawUI.animationPlay = false;
-                drawUI.cardDesciption = cardDecriptionText;
-                UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+                var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
 
-                yield return new WaitUntil(() => UIManager.Instance.GetUI<CardDrawUI>().specialUI.animationPlay == true);
+                cardFusionUI.uiLoad.cardGrade = grade;
+                cardFusionUI.uiLoad.animationPlay = false;
+                cardFusionUI.uiLoad.fusionAnimation = false;
+                cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
+                cardFusionUI.uiLoad.soNumber = cardObjCardData.soNumber;
+                
+                UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+                yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
 
                 drawUIDarkImage.enabled = false;
                 darkImage.enabled = false;
+
+                AnalyticsManager.Instance.DrawEpic(StageManager.data.drawCount, StageManager.data.CurrentStage, cardObjCardData.soNumber.ToString());
             }
 
             cardCount++;
@@ -219,6 +226,9 @@ public class CardDrawEndUI : PopupUIBase
         clickCheck = true;
         endText.enabled = true;
         wordAnimation.enabled = true;
+
+        AnalyticsManager.Instance.TryCardDraw(StageManager.data.drawCount, StageManager.data.CurrentStage, StageManager.data.RetryCountCurrentStage);
+        GameManager.Instance.GameSave();
     }
 
     private string CardGrades(float value, bool iscoins)

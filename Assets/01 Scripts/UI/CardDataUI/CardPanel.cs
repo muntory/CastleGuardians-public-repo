@@ -11,8 +11,10 @@ public class CardPanel : MonoBehaviour
     [SerializeField] Image cardImg;
     [SerializeField] Image cardImg2;
     [SerializeField] TMP_Text cardName;
-    [SerializeField] TMP_Text cardDescription;
-    [SerializeField] TMP_Text cardDescription2;
+    [SerializeField] public TMP_Text cardDesc1Left;
+    [SerializeField] public TMP_Text cardDesc1Center;
+    [SerializeField] public TMP_Text cardDesc1Right;
+    [SerializeField] public TMP_Text cardDescription2;
 
 
     public void UpdateUI(StructureSO structure)
@@ -23,7 +25,12 @@ public class CardPanel : MonoBehaviour
             cardImg.sprite = null; // 기본 이미지 추가해서 변경해주기
             cardImg.color = Color.gray;
             cardName.text = "";
-            cardDescription.text = "";
+            cardDesc1Center.text = "";
+            cardDesc1Left.text = "";
+            cardDesc1Right.text = "";
+
+            if (cardDescription2 != null)
+                cardDescription2.text = structure.CardDesc;
         }
         else
         {
@@ -36,10 +43,10 @@ public class CardPanel : MonoBehaviour
             // 카드 이름 적용해주기
             cardName.text = structure.CardName;
             // 카드 설명 적용해주기
-            cardDescription.text = $"HP : {structure.currentHealth}\n";
+//            cardDescription.text = $"HP : {structure.currentHealth}\n";
             // 카드 설명 적용해주기
             if(cardDescription2 != null)
-                cardDescription2.text = structure.Desciption;
+                cardDescription2.text = structure.CardDesc;
         }
 
     }

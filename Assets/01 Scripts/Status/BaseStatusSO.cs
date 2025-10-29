@@ -20,4 +20,27 @@ public class BaseStatusSO : ScriptableObject
     {
         return cardGrade;
     }
+
+    public void GetStatusData(int level, out StatusData data)
+    {
+        var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(upgradeDataID);
+
+        data.maxHealth = maxHealth;
+        data.moveSpeed = moveSpeed;
+
+        int startLevel = 2;
+        int endLevel = level;
+        float totalIncrease = 0f;
+
+        for (int i = startLevel; i <= endLevel; i++)
+        {
+            // 10레벨 단위로 증가폭이 커짐
+            int tier = (i) / 10;
+            float increase = upgrade.maxHealthIncrease + (upgrade.maxHealthIncreaseBy10 * tier);
+            totalIncrease += increase;
+        }
+
+        data.maxHealth += totalIncrease;
+        data.currentHealth = data.maxHealth;
+    }
 }

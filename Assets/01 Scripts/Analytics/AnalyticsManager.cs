@@ -6,10 +6,12 @@ using Unity.Services.Authentication;
 using Unity.Services;
 using UnityEngine;
 using System.Text;
+using System.Threading.Tasks;
 
 public class AnalyticsManager : Singleton<AnalyticsManager>
 {
-    // Start is called before the first frame update
+    private bool isInitialized = false;
+
     async void Start()
     {
         await UnityServices.InitializeAsync();
@@ -17,15 +19,23 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
         if (!AuthenticationService.Instance.IsSignedIn)
             await AuthenticationService.Instance.SignInAnonymouslyAsync();
 
-        Debug.Log($"Player ID: {AuthenticationService.Instance.PlayerId}");
-
         AnalyticsService.Instance.StartDataCollection();
+        isInitialized = true;
     }
 
-    private void OnApplicationQuit()
+    private async void OnApplicationQuit()
     {
         AnalyticsService.Instance.Flush();
-        AnalyticsService.Instance.StopDataCollection();
+        await Task.Delay(500);
+    }
+    public void RecordSafeEvent(CustomEvent customEvent)
+    {
+        if (!isInitialized)
+        {
+            Debug.LogWarning("Analytics not initialized yet!");
+            return;
+        }
+        AnalyticsService.Instance.RecordEvent(customEvent);
     }
 
     public void StageTry(int stageN, int retryN)
@@ -37,39 +47,43 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
         };
 
 
-        AnalyticsService.Instance.RecordEvent(customEvent);
-        AnalyticsService.Instance.Flush();
+        RecordSafeEvent(customEvent);
 
 
-        Debug.Log($"Analytics Event Sent: stage_number={stageN}, retry={retryN}");
     }
 
     public void StageEndFlag(int stageN, bool isClear, float playTime)
     {
+        StringBuilder sb = new();
+
+        foreach(var card in StageManager.data.structureCards)
+        {
+            sb.Append(card.Value.ToString());
+            sb.Append(',');
+        }
+
         var customEvent = new CustomEvent("stage_end")
         {
             { "stageNumber", stageN },
             { "isClear", isClear },
             { "playTime", playTime },
+            { "useCards",  sb.ToString() }
         };
 
-        AnalyticsService.Instance.RecordEvent(customEvent);
-        AnalyticsService.Instance.Flush();
+        RecordSafeEvent(customEvent);
 
 
     }
 
-    public void TryCardDraw(int crawCount, int totalDraw, int stageN, int retryN)
+    public void TryCardDraw(int totalDraw, int stageN, int retryN)
     {
         var customEvent = new CustomEvent("card_draw")
         {
             { "stageNumber", stageN },
             { "drawCount", totalDraw },
             { "retryCount", retryN },
-            { "drawCount", crawCount },
         };
-        AnalyticsService.Instance.RecordEvent(customEvent);
-        AnalyticsService.Instance.Flush();
+        RecordSafeEvent(customEvent);
 
     }
 
@@ -81,8 +95,7 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
             { "drawCount", totalDraw },
             { "dataID", ID },
         };
-        AnalyticsService.Instance.RecordEvent(customEvent);
-        AnalyticsService.Instance.Flush();
+        RecordSafeEvent(customEvent);
 
     }
 
@@ -94,29 +107,19 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
             { "retryCount", retryN },
             { "dataID", ID },
         };
-        AnalyticsService.Instance.RecordEvent(customEvent);
-        AnalyticsService.Instance.Flush();
+        RecordSafeEvent(customEvent);
 
     }
 
-    public void CardFusion(int totalDraw, List<string> ids, int grade, string resultID)
+    public void CardFusion(int totalDraw, string grade, string resultID)
     {
-        StringBuilder str = new();
-        foreach(var id in ids)
-        {
-            str.Append(id);
-            str.Append(',');
-        }
-
-        var customEvent = new CustomEvent("card_change")
+        var customEvent = new CustomEvent("card_fusion")
         {
             { "drawCount", totalDraw },
-            { "fusionSources", str.ToString() },
             { "grade", grade },
-            { "resultID" , resultID },
+            { "dataID" , resultID },
         };
-        AnalyticsService.Instance.RecordEvent(customEvent);
-        AnalyticsService.Instance.Flush();
+        RecordSafeEvent(customEvent);
 
     }
 }

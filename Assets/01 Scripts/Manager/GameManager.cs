@@ -25,7 +25,7 @@ public class GameManager : Singleton<GameManager>
     private void Awake()
     {
         //테스트용 더미 카드 생성
-        TestData();
+//        TestData();
         
 
         // 인스펙터용 리스트로 복사
@@ -58,6 +58,11 @@ public class GameManager : Singleton<GameManager>
     private void Start()
     {
         UIManager.Instance.OpenUI<GameplayUI>();
+        // 볼륨 설정값 반영위해서 열었다 닫기
+        UIManager.Instance.GetUI<SettingUI>().OpenUI();
+        UIManager.Instance.GetUI<SettingUI>().CloseUI();
+
+        SoundManager.Instance.PlayBGM("MainBGM");
         TutorialManager test = TutorialManager.Instance;
         //so라벨화 로드
         StartCoroutine(SODataLoad("cardSO", true));
@@ -72,36 +77,42 @@ public class GameManager : Singleton<GameManager>
         StageManager.data.cardInventory[soNumber]++;
     }
 
-    public void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Alpha0))
-        {
-            GameSave();
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha9))
-        {
-            GameLoad();
-            StageManager.Instance.GetGold(0);
-        }
-        
-    }
 
     public void GameSave()
     {
         var data = JsonConvert.SerializeObject(StageManager.data);
         Debug.Log(data);
 
-        string path = string.Concat(Application.persistentDataPath, "/save.dat");
-
         CryptoManager crypt = new();
         var encrypted = crypt.EncryptString(data);
 
+#if UNITY_WEBGL
+        PlayerPrefs.SetString("SaveData", encrypted);
+        PlayerPrefs.Save();
+#else
+        string path = string.Concat(Application.persistentDataPath, "/save.dat");
 
         File.WriteAllText(path, encrypted);
+
+#endif
     }
 
     public void GameLoad()
     {
+
+        string encryptedData = "";
+        string json = "";
+        CryptoManager crypt = new();
+
+#if UNITY_WEBGL
+
+        if (PlayerPrefs.HasKey("SaveData"))
+        {
+            encryptedData = PlayerPrefs.GetString("SaveData");
+        }
+        else
+            return;
+#else
         string path = string.Concat(Application.persistentDataPath, "/save.dat");
 
         if (!File.Exists(path))
@@ -110,12 +121,16 @@ public class GameManager : Singleton<GameManager>
             return;
         }
 
-        string encryptedData = File.ReadAllText(path);
+        encryptedData = File.ReadAllText(path);
+#endif
 
-        CryptoManager crypt = new();
+        if (string.IsNullOrEmpty(encryptedData))
+        {
+            Debug.LogWarning("No valid encrypted data found.");
+            return;
+        }
 
-        string json = crypt.DecryptString(encryptedData);
-
+        json = crypt.DecryptString(encryptedData);
         Debug.Log(json);
 
         try
@@ -156,11 +171,11 @@ public class GameManager : Singleton<GameManager>
                     cardDatas.Add(structure);
                 else
                     StartCardSetting(structure.soNumber);
-            else if (data is BaseWeaponSO weapon)
+            else if (data is WeaponDataSO weapon)
                 if(addData)
                     cardDatas.Add(weapon);
                 else
-                    StartCardSetting(weapon.soNumber);
+                    StartCardSetting(weapon.id);
 
             yield return null; 
         }
@@ -186,5 +201,6 @@ public class GameManager : Singleton<GameManager>
         StageManager.data.cardInventory[330000] = 26;
 
         StageManager.Instance.GetGold(1000,true);
+        StageManager.data.cardDust = 40;
     }
 }

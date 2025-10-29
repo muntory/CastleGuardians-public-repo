@@ -14,6 +14,18 @@ public class CardFusionUI : PopupUIBase
     [SerializeField] private Button CardManagementPanelButton;
     [SerializeField] private Button CardDismantlePanelButton;
 
+    [Header("버튼 사운드")]
+    [SerializeField] private AudioClip onClickButtonSound;
+
+    public CardDrawSpecialUI uiLoad;
+
+    private void Start()
+    {
+
+        uiLoad = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+        uiLoad.CloseUI();
+    }
+
     protected override void OnOpen()
     {
         base.OnOpen();
@@ -43,26 +55,40 @@ public class CardFusionUI : PopupUIBase
     void OnInteractionFinished()
     {
         UIManager.Instance.CloseAllPopupUI();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
     private void DrawCardUIButtonClicked()
     {
         UIManager.Instance.OpenPopupUI<CardMenuUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
     private void CardManagementUIButtonClicked()
     {
+        UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardManagementUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
     private void CardDismantleUIButtonClicked()
     {
+        UIManager.Instance.ClosePopupUI();
         UIManager.Instance.OpenPopupUI<CardDismantleUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
     private void CardSelectFusionUIButtonClicked()
     {
         UIManager.Instance.OpenPopupUI<CardSelectFusionUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
     private void CardDustFusionUIButtonClicked()
     {
         UIManager.Instance.OpenPopupUI<CardSelectDustFusionUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
 

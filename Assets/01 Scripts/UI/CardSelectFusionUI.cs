@@ -22,9 +22,8 @@ public class CardSelectFusionUI : PopupUIBase
 
     private bool createPool;
     private bool newCard;
-
+    private bool isPlaying;
     private Dictionary<string, List<ScriptableObject>> cardData = new();
-    private CardDrawSpecialUI cardDrawSpecialUI;
 
     protected override void OnOpen()
     {
@@ -43,13 +42,16 @@ public class CardSelectFusionUI : PopupUIBase
             ObjectPoolManager.Instance.CreatePool("R_Card", cardSelect, 20);
             ObjectPoolManager.Instance.CreatePool("C_Card", cardSelect, 20);
 
-            cardDrawSpecialUI = UIManager.Instance.GetUI<CardDrawSpecialUI>();
-            cardDrawSpecialUI.CloseUI();
         }
 
         // 버튼에 기능 연결
+        closeButton.onClick.RemoveAllListeners();
+        fusionButton.onClick.RemoveAllListeners();
+
         closeButton.onClick.AddListener(OnInteractionFinished);
+        closeButton.onClick.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
         fusionButton.onClick.AddListener(() => FusionCard(cardCount));
+        fusionButton.onClick.AddListener(() => SoundManager.Instance.PlaySFX("ClickSound"));
 
         //클릭 이미지 어둡게
         fusionImage.color = new Color32(125, 125, 125, 255);
@@ -59,10 +61,6 @@ public class CardSelectFusionUI : PopupUIBase
     protected override void OnClose()
     {
         base.OnClose();
-
-        // 버튼 리스너를 제거하여 메모리 누수 방지
-        closeButton.onClick.RemoveAllListeners();
-        fusionButton.onClick.RemoveAllListeners();
         AllResivePool();
     }
 
@@ -87,17 +85,17 @@ public class CardSelectFusionUI : PopupUIBase
 
 
             StructureSO stSO = null;
-            BaseWeaponSO baSO = null;
+            WeaponDataSO baSO = null;
 
             if (scObj is StructureSO structure)
             {
-                textDecription = structure.Desciption;
+                textDecription = structure.CardDesc;
                 cardGrade = structure.cardGrade.ToString();
                 stSO = structure;
             }
-            else if (scObj is BaseWeaponSO weapon)
+            else if (scObj is WeaponDataSO weapon)
             {
-                textDecription = weapon.Desciption;
+                textDecription = weapon.Description;
                 cardGrade = weapon.cardGrade.ToString();
                 baSO = weapon;
             }
@@ -307,6 +305,9 @@ public class CardSelectFusionUI : PopupUIBase
 
     private IEnumerator CardSet()
     {
+        if (isPlaying) yield break;
+        isPlaying = true;
+
         yield return null;
 
         //딕셔너리 초기화
@@ -335,7 +336,7 @@ public class CardSelectFusionUI : PopupUIBase
                 else if (structure.cardGrade == CardGrade.Common) { no++; cardData["C"].Add(so); }
 
             }
-            else if (so is BaseWeaponSO weapon)
+            else if (so is WeaponDataSO weapon)
             {
                 if (weapon.cardGrade == CardGrade.Legendary) { le++; cardData["L"].Add(so); }
                 else if (weapon.cardGrade == CardGrade.Epic) { he++; cardData["E"].Add(so); }
@@ -368,21 +369,21 @@ public class CardSelectFusionUI : PopupUIBase
                 StageManager.data.cardInventory[structures.soNumber] = new();
                 StageManager.data.cardInventory[structures.soNumber]++;
             }
-            cardDescriptionText = structures.Desciption;
+            cardDescriptionText = structures.CardDesc;
             soNumber = structures.soNumber;
         }
-        else if (cardData[grade][randomCardGradeValue] is BaseWeaponSO weapons)
+        else if (cardData[grade][randomCardGradeValue] is WeaponDataSO weapons)
         {
-            if (StageManager.data.cardInventory.ContainsKey(weapons.soNumber))
-                StageManager.data.cardInventory[weapons.soNumber]++;
+            if (StageManager.data.cardInventory.ContainsKey(weapons.id))
+                StageManager.data.cardInventory[weapons.id]++;
             else
             {
-                StageManager.data.cardInventory[weapons.soNumber] = new();
-                StageManager.data.cardInventory[weapons.soNumber]++;
+                StageManager.data.cardInventory[weapons.id] = new();
+                StageManager.data.cardInventory[weapons.id]++;
                 newCard = true;
             }
-            cardDescriptionText = weapons.Desciption;
-            soNumber = weapons.soNumber;
+            cardDescriptionText = weapons.Description;
+            soNumber = weapons.id;
         }
         else { cardDescriptionText = null; soNumber = 0; }
 
@@ -401,14 +402,18 @@ public class CardSelectFusionUI : PopupUIBase
         shadowImage.enabled = true;
         
         yield return new WaitForSeconds(0.1f);
-        
-        cardDrawSpecialUI.cardGrade = grade;
-        cardDrawSpecialUI.animationPlay = false;
-        cardDrawSpecialUI.cardDesciption = cardDescriptionText;
+
+        var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
+
+        cardFusionUI.uiLoad.cardGrade = grade;
+        cardFusionUI.uiLoad.cardGrade = grade;
+        cardFusionUI.uiLoad.animationPlay = false;
+        cardFusionUI.uiLoad.cardDesciption = cardDescriptionText;
         UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
-        yield return new WaitUntil(() => cardDrawSpecialUI.animationPlay == true);
+        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
 
+        isPlaying = false;
         shadowImage.enabled = false;
         //카드 원복
 
@@ -422,6 +427,9 @@ public class CardSelectFusionUI : PopupUIBase
 
         newCard = false;
         fusionImage.color = new Color32(125, 125, 125, 255);
+
+        AnalyticsManager.Instance.CardFusion(StageManager.data.drawCount, rememberGrade, soNumber.ToString());
+        GameManager.Instance.GameSave();
     }
 
     private string CardGrades(float value)

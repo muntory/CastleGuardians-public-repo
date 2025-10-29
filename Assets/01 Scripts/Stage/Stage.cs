@@ -1,7 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Unity.AI.Navigation;
+using UnityEditor.Build.Pipeline;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Stage : MonoBehaviour
 {
@@ -30,7 +33,7 @@ public class Stage : MonoBehaviour
 
     private void Start()
     {
-        StartMeshBuild();
+//        StartMeshBuild();
     }
 
     private void StartMeshBuild()
@@ -55,7 +58,7 @@ public class Stage : MonoBehaviour
         }
     }
 
-    public void BuildingUpdate(GameObject building)
+    public async void BuildingUpdate(GameObject building)
     {
         if (meshBuildCoroutine != null)
         {
@@ -63,7 +66,9 @@ public class Stage : MonoBehaviour
         }
 
         meshBuildCoroutine = StartCoroutine(BuildMesh(building));
+//        await BuildMeshAsync(building);
     }
+
 
     private IEnumerator BuildMesh(GameObject building)
     {

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,31 +16,56 @@ public class Projectile : MonoBehaviour
 
     // 데이터 변수
     private string poolKey; // 풀링 키
-    private float speed; 
+    private float speed;
     private float arcHeight;
     private float damage;
     public Transform Instigator;
     //private Transform weaponTransform;
+    private int pierceLeft;             // 남은 관통 횟수
+    private AttackMechainc mechanic;    // 발사체의 공격 방식
+    private float aoeRadius;            // 폭발 또는 범위 반경
+    private LayerMask targetLayer;      // 공격해야 할 타겟 레이더
+
 
     // 궤적 계산용 변수
     private float flightDuration;            // 전체 이동해야 할 거리
     private float timeElapsed;
     private Vector3 lastPosition;
 
+    // Explosion 전용
+    [SerializeField] private ExplosionHitbox explosionHitbox;
+    private bool isExploding = false; // 현재 폭발 콜라이더가 활성화 상태인지
 
-    public void Initialize(Transform start, Transform target, float spd, float dmg, float scanRange, float arcHeight, Transform instigator, string key)
+    [SerializeField] TrailRenderer trailRenderer;
+
+    // 매개변수 변경(정진규, 10.27)
+    //public void Initialize(Transform start, Transform target, float spd, float dmg, float scanRange, float arcHeight, Transform instigator, string key)
+    public void Initialize(Transform start, Transform target, WeaponData data, WeaponDataSO soData, Transform instigator)
     {
         // 상태 변수 초기화
         this.transform.position = start.position;
         this.startPosition = start.position;
         this.targetTransform = target;
-
-        // 데이터 변수 초기화
-        this.poolKey = key;
         isBeingReturned = false;
-        this.speed = spd;
-        this.damage = dmg;
+        isExploding = false;        // 폭발 상태 초기화
+        // 데이터 변수 초기화
+        //this.poolKey = key;
+        //this.speed = spd;
+        //this.damage = dmg;
+        this.poolKey = soData.ProjectileID; // SO 데이터에서 받아오기
         this.Instigator = instigator;
+
+        // 레벨업 적용된 데이터 스탯 읽기
+        this.speed = data.ProjectileSpeed;
+        this.damage = data.Damage;
+        this.pierceLeft = data.PierceCount;
+
+        // 원본 데이터 스탯 읽기
+        float scanRange = soData.ScanRange;
+        this.arcHeight = soData.ProjectileArcHeight;
+        this.mechanic = soData.mechainc;                // 공격 방식
+        this.aoeRadius = soData.aoeRadius;
+        this.targetLayer = soData.targetLayer;
 
         // 궤적 계산용 변수 초기화
         this.lastPosition = transform.position;
@@ -52,12 +78,7 @@ public class Projectile : MonoBehaviour
         {
             gameObject.layer = LayerMask.NameToLayer("PlayerAttack");
         }
-        //this.weaponTransform = weaponTransform; // 활 위치는 몰라도 됨
 
-        //if (Instigator.gameObject.layer == LayerMask.NameToLayer("Enemy"))
-        //{
-        //    gameObject.layer = LayerMask.NameToLayer("EnemyAttack");
-        //}
         if (targetTransform != null)
         {
             lastKnownPosition = targetTransform.position;
@@ -74,19 +95,37 @@ public class Projectile : MonoBehaviour
 
             Debug.Log($"[Projectile Init] Speed: {speed}, Distance: {distance}, FlightDuration: {flightDuration}");
         }
+
+        if (trailRenderer == null)
+        {
+            trailRenderer = GetComponentInChildren<TrailRenderer>();
+        }
+
+        if (trailRenderer != null)
+        {
+            trailRenderer.Clear();
+        }
+        
     }
 
 
     private void FixedUpdate()
     {
-        if (isBeingReturned) return;
+        // 이미 반환 중이거나 폭발이 시작되었다면 실행하지 않음
+        if (isBeingReturned || isExploding) return;
 
         timeElapsed += Time.fixedDeltaTime;
         if (timeElapsed >= flightDuration)
         {
-            // 시간이 다 되면, 목표가 있든 없든 무조건 회수됩니다.
-            ReturnToPool();
-            return; // 이후 로직을 실행하지 않고 종료
+            if (mechanic == AttackMechainc.Explosion && !isExploding)
+            {
+                PerformExplosion();
+            }
+            else if (mechanic != AttackMechainc.Explosion)
+            {
+                ReturnToPool();
+            }
+            return;
         }
 
         UpdateTargetPosition();
@@ -147,53 +186,75 @@ public class Projectile : MonoBehaviour
         lastPosition = transform.position;
     }
 
-    // 타겟이 죽어서 마지막 위치에 도달했을 때
-    // 화살이 연달아 두 발 날라갈 때, 한 발 먼저 맞고 죽으면 그 다음 화살이 그 자리에서 멈추는 버그?
-    // 아 화난다 시간, 거리 로직 그냥 뺍니다.
-    private void CheckForArrival()
-    {
-        if (targetTransform != null) return; // 타겟이 살아있다면 OnCollisionEnter가 동작
-
-        float horizontalDistance = Vector3.Distance(
-            new Vector3(transform.position.x, 0, transform.position.z),
-            new Vector3(lastKnownPosition.x, 0, lastKnownPosition.z)
-            );
-        //Debug.Log("거리 or 시간 변수 측정중");
-
-        // 0929: 거리로 확인 로직 + 시간이 지나면 삭제되도록 변경
-        if (horizontalDistance < 0.5f || timeElapsed >= flightDuration)
-        {
-            //gameObject.SetActive(false);
-            //Debug.Log("거리 or 시간 변수 조건 충족");
-            //확인 필요 - SMC
-            ReturnToPool();
-        }
-    }
-
     // 웨이브 종료 시 화살 처리 메서드
     public void ReturnToPool()
     {
         if (isBeingReturned) return; // 이미 회수 절차를 진행했다면
 
         isBeingReturned = true;
+        isExploding = false;
+
         ObjectPoolManager.Instance.ResivePool(this.poolKey, gameObject, null);
     }
 
+    // 폭발 공격 로직
+    private void PerformExplosion()
+    {
+        // 이미 폭발 중이면 실행하지 않는다.
+        if (isExploding) return;
+
+        if (explosionHitbox != null)
+        {
+            isExploding = true;
+
+            // 폭발 히트박스 활성화
+            explosionHitbox.Activate(damage, aoeRadius, targetLayer, Instigator, this);
+            // Todo: 폭발 이펙트/사운드 재생
+        }
+        else if (mechanic == AttackMechainc.Explosion)
+        {
+            ReturnToPool();
+        }
+
+    }
 
     // 살아있는 타겟 공격시 발동
     private void OnTriggerEnter(Collider collision)
     {
         // '플레이 중' 상태가 아니면, 아무것도 하지 않고 즉시 종료
-        if (isBeingReturned || StageManager.Instance.state == StageState.InPlay)
+        if (isBeingReturned || isExploding || StageManager.Instance.state != StageState.InPlay)
         {
-            // 부딪힌 상대가 지정한 타겟이 맞는지 확인
-            if ((targetTransform != null && collision.transform == targetTransform))
+            return;
+        }
+
+
+        // 부딪힌 상대가 지정한 타겟이 맞는지 확인
+        if ((targetLayer.value & (1 << collision.gameObject.layer)) > 0)
+        {
+            // 데미지를 받을 수 있는 대상인지 확인
+            if (collision.gameObject.TryGetComponent<CharacterStats>(out var status))
             {
-                // 타겟이 맞다면 데미지를 준다.
-                if (collision.gameObject.TryGetComponent<CharacterStats>(out var status))
+                // (아군 오폭 방지 로직 추가 위치)
+
+                // ★ isExploding 체크 제거됨 ★
+                // 발사체가 날아가는 중에 충돌한 경우만 처리
+                switch (mechanic)
                 {
-                    status.TakeDamage(Instigator, damage);
-                    ReturnToPool();
+                    case AttackMechainc.Explosion:
+                        // 무조건 정해진 위치까지 날아가야 터진다.
+                        break;
+
+                    case AttackMechainc.Pierce:
+                        status.TakeDamage(Instigator, damage);
+                        pierceLeft--;
+                        if (pierceLeft <= 0) ReturnToPool();
+                        break;
+
+                    case AttackMechainc.Single:
+                    default:
+                        status.TakeDamage(Instigator, damage);
+                        ReturnToPool();
+                        break;
                 }
             }
         }

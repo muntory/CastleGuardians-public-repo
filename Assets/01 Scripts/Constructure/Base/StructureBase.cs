@@ -1,6 +1,8 @@
 using DG.Tweening;
 using System;
 using System.Collections;
+using System.Text;
+using TMPro;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
@@ -28,6 +30,8 @@ public abstract class StructureBase : CharacterStats
 
     private Coroutine modelHitCoroutine;
 
+    [SerializeField] private Transform modelTrans;
+    private Animator anim;
 
     protected int lastLevel = 1;
 
@@ -35,6 +39,7 @@ public abstract class StructureBase : CharacterStats
     {
         base.Awake();
         structureCollider = GetComponent<BoxCollider>();
+        anim = GetComponent<Animator>();
     }
 
     public StructureSO GetSO()
@@ -133,7 +138,9 @@ public abstract class StructureBase : CharacterStats
     }
 
     protected virtual void DestroyEffect()
-    {/*
+    {
+        anim?.Play("DestroyEffect");
+        /*
         Sequence sequence = DOTween.Sequence();
 
         sequence.Join(transform.DOMoveY(transform.position.y - 6f, 1f).SetEase(Ease.InOutQuad));
@@ -185,13 +192,14 @@ public abstract class StructureBase : CharacterStats
         tag = "IsAlive";
 
         StageManager.Instance.Stage.BuildingUpdate(gameObject);
+        anim?.Play("Idle");
     }
 
     // 업그레이드 시도 메서드
     public void TryStartUpgrade()
     {
 
-        var UpgradeTable = DataManager.Instance.GetSOData<StructureTableSO>(399999);
+        var UpgradeTable = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);
         var requireGold = UpgradeTable.GetUpgradeGold(structureData.CurrentLevel);
 
         if (IsCanUpgrade())
@@ -209,19 +217,38 @@ public abstract class StructureBase : CharacterStats
 
         StageManager.data.structureLevels[IndexNumber] = structureData.CurrentLevel;
         //var upgrade = statData.upgradeData;
-        var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
-        if (upgrade == null) return;
-
-
-        // 복제된 SO 데이터의 스탯을 직접 수정합니다.
-        data.maxHealth += upgrade.maxHealthIncrease;
-        data.currentHealth = data.maxHealth;
 
         Debug.Log($"{name.Replace("SO", "(Instance)")} 업그레이드! -> Lv.{structureData.CurrentLevel}");
 
         // 레벨에 맞는 외형으로 교체합니다.
+        SetLevelStatus(structureData.CurrentLevel);
         UpdateModel();
         UpgradeApplyConcreteStructure();
+    }
+
+    public override void SetLevelStatus(int level)
+    {
+        base.SetLevelStatus(level);
+
+        var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
+        if (upgrade == null) return;
+
+        Debug.Log("어디서 호출이냐");
+
+        int startLevel = lastLevel + 1;
+        int endLevel = level;
+        float totalIncrease = 0f;
+
+        for (int i = startLevel; i <= endLevel; i++)
+        {
+            // 10레벨 단위로 증가폭이 커짐
+            int tier = (i) / 10;
+            float increase = upgrade.maxHealthIncrease + (upgrade.maxHealthIncreaseBy10 * tier);
+            totalIncrease += increase;
+        }
+
+        data.maxHealth += totalIncrease;
+        data.currentHealth = data.maxHealth;
     }
 
     public abstract void UpgradeApplyConcreteStructure();
@@ -238,7 +265,7 @@ public abstract class StructureBase : CharacterStats
 
         if (!string.IsNullOrEmpty(modelKey))
         {
-            currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, transform);
+            currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, modelTrans);
             currentModelInstance.transform.localPosition = Vector3.zero;
             currentModelInstance.transform.localRotation = Quaternion.identity;
 
@@ -253,10 +280,11 @@ public abstract class StructureBase : CharacterStats
             if(interactionZone != null)
             {
                 interactionZone.transform.localScale = Vector3.one;
+                interactionZone.transform.rotation = transform.rotation;
             }
             if (meshRender != null && interactionZone != null)
             {
-                interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one;
+                interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one * 3 + Vector3.up * 5;
             }
         }
     }
@@ -266,11 +294,11 @@ public abstract class StructureBase : CharacterStats
     public bool IsCanUpgrade()
     {
         // 임시 제한 레벨 10까지만
-        if (structureData.CurrentLevel >= 10)
-            return false;
+//        if (structureData.CurrentLevel >= 10)
+//            return false;
 
         if (table == null)
-            table = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeSOID);
+            table = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);
         if (this is not BasementStructure)
         {
             if (structureData.CurrentLevel >= StageManager.Instance.Basement.structureData.CurrentLevel)
@@ -294,6 +322,24 @@ public abstract class StructureBase : CharacterStats
         modelHitCoroutine = StartCoroutine(meshRender.HitEffect(t, hitColor));
         yield return null;
     }
+
+    public virtual void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    {
+        if(cardDescTxt != null)
+            cardDescTxt.text = statData.CardDesc;
+    }
+
+    protected void SetDescLine(StringBuilder left, StringBuilder center, StringBuilder right,
+        string lefttxt, string righttxt, bool isCenterColon = true)
+    {
+        left.AppendLine(lefttxt);
+        if(isCenterColon)
+            center.AppendLine(":");
+        else
+            center.AppendLine("");
+        right.AppendLine(righttxt);
+    }
+
 }
 [Serializable]
 public struct StructureData

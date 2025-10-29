@@ -40,6 +40,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
         {
             if (InteractionUI.Instance != null)
             {
+                Debug.Log("Seed 호출");
                 InteractionUI.Instance.ShowPanel(this);
             }
             else
@@ -132,7 +133,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
 
             case ConstructureType.Tower:
                 keyName = "Tower";
-                so = DataManager.Instance.GetSOData<TowerSO>(320000);
+                so = DataManager.Instance.GetSOData<TowerSO>(320005);
                 break;
 
             case ConstructureType.Wall:

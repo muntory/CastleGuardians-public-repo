@@ -57,7 +57,7 @@ MonoBehaviour:
   StructureDetectRange: 0
   AttackRange: 10
   PlayerChaseTime: 10
-  AttackCoolTime: 2
+  AttackCoolTime: 1.2
   TargetGroundDistance: 0
   PlayerLayerMask:
     serializedVersion: 2
@@ -175,7 +175,7 @@ MonoBehaviour:
   gaugebarUI: {fileID: 0}
   hitEffectTime: 1
   body: {fileID: 0}
-  weaponTrans: {fileID: 0}
+  weaponTrans: {fileID: 1125600236850217620}
   spawnWaveIndex: 0
 --- !u!114 &7170341804415748797
 MonoBehaviour:
@@ -314,6 +314,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f8389be59151df741943df654b28183e, type: 3}
+--- !u!4 &1125600236850217620 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5262629222911133118, guid: f8389be59151df741943df654b28183e,
+    type: 3}
+  m_PrefabInstance: {fileID: 5086378271947933482}
+  m_PrefabAsset: {fileID: 0}
 --- !u!137 &3223451195853279041 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7650927328123177067, guid: f8389be59151df741943df654b28183e,
