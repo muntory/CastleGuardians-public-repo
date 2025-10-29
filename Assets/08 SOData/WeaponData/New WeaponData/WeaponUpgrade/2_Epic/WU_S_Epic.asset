@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: WU_S_Epic
   m_EditorClassIdentifier: 
   increaseScanrange: 0.3
-  decreaseAttackCD: 0.2
+  decreaseAttackCD: 0.02
   increaseDamage: 7

@@ -158,6 +158,19 @@ public class CharacterStats : MonoBehaviour
 
     protected virtual void Death()
     {
+        if (hitCoroutine != null)
+        {
+            StopCoroutine(hitCoroutine);
+
+        }
+        var skinnedRenderer = model.GetComponent<SkinnedMeshRenderer>();
+
+        if (skinnedRenderer == null)
+            return;
+
+        var materials = skinnedRenderer.materials;
+        for (int i = 0; i < materials.Length; i++)
+            materials[i].color = Color.white;
 
     }
 

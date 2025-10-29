@@ -43,6 +43,7 @@ public class CardSelectUI : PopupUIBase
         {
             ObjectPoolManager.Instance.ResivePool(cardPrefID, obj, transform);
         }
+        objs.Clear();
     }
 
     public void UpdateUI(StructureBase targetStructure, StructureSO before, StructureSO after = null)
@@ -79,43 +80,50 @@ public class CardSelectUI : PopupUIBase
         ObjectPoolManager.Instance.CreatePool(cardPrefID, transform);
         var cardDict = StageManager.data.cardInventory;
         var cards = cardDict.Keys.ToList();
+        /*
+                cards.Sort((a, b) =>
+                {
+                    int currentType = currentData.soNumber / 10000;
+                    int typeA = a / 10000;
+                    int typeB = b / 10000;
 
-        cards.Sort((a, b) =>
-        {
-            int currentType = currentData.soNumber / 10000;
-            int typeA = a / 10000;
-            int typeB = b / 10000;
+                    // currentData와 같은 유형 우선
+                    bool aSameType = (typeA == currentType);
+                    bool bSameType = (typeB == currentType);
 
-            // currentData와 같은 유형 우선
-            bool aSameType = (typeA == currentType);
-            bool bSameType = (typeB == currentType);
+                    if (aSameType && !bSameType) return -1;
+                    if (!aSameType && bSameType) return 1;
 
-            if (aSameType && !bSameType) return -1;
-            if (!aSameType && bSameType) return 1;
+                    // 유형이 같으면 등급 비교
+                    if (typeA == typeB)
+                    {
+                        int gradeA = (a / 1000) % 10;
+                        int gradeB = (b / 1000) % 10;
 
-            // 유형이 같으면 등급 비교
-            if (typeA == typeB)
-            {
-                int gradeA = (a / 1000) % 10;
-                int gradeB = (b / 1000) % 10;
+                        // 등급 높은 순 (내림차순)
+                        if (gradeA != gradeB)
+                            return gradeB.CompareTo(gradeA);
 
-                // 등급 높은 순 (내림차순)
-                if (gradeA != gradeB)
-                    return gradeB.CompareTo(gradeA);
+                        // 3 등급도 같으면 번호 오름차순
+                        return a.CompareTo(b);
+                    }
 
-                // 3 등급도 같으면 번호 오름차순
-                return a.CompareTo(b);
-            }
+                    // 유형이 다르면 그냥 오름차순 정렬
+                    return a.CompareTo(b);
+                });*/
 
-            // 유형이 다르면 그냥 오름차순 정렬
-            return a.CompareTo(b);
-        });
+        cards.Sort();
 
         foreach (var card in cards)
         {
             var obj = ObjectPoolManager.Instance.GetPool(cardPrefID, transform);
+            if(card == 303000)
+            {
+                Debug.Log("레전 있음");
+            }
             objs.Add(obj);
             obj.transform.SetParent(invenTrans, false);
+            obj.transform.localScale = Vector3.one;
             var isMatch = currentData.soNumber / 10000 == card / 10000;
             obj.GetComponent<CardSlotUI>().SetCardData(card, cardDict[card], isMatch, OnClickCardSlot);
         }
@@ -153,7 +161,7 @@ public class CardSelectUI : PopupUIBase
     {
         foreach(var obj in objs)
         {
-            ObjectPoolManager.Instance.ResivePool(cardPrefID, obj, invenTrans);
+            ObjectPoolManager.Instance.ResivePool(cardPrefID, obj, transform);
         }
         objs.Clear();
         SetCardDatas();

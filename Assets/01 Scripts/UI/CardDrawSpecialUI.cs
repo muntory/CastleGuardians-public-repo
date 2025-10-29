@@ -30,7 +30,7 @@ public class CardDrawSpecialUI : PopupUIBase
     [SerializeField] private Image targeImage;
     private Image inCardImage;
 
-    public int soNumber;
+    public int soNumber { get; set; }
     public bool fusionAnimation = false;
 
     private bool clickCheck;
