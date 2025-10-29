@@ -197,4 +197,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modelY: 0
   modelZ: 0
-  modelScale: {x: 2, y: 2, z: 2}
+  modelScale: {x: 5, y: 5, z: 5}
