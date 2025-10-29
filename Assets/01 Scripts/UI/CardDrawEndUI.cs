@@ -152,7 +152,7 @@ public class CardDrawEndUI : PopupUIBase
         
         for (int i = 0; i < set; i++)
         {
-
+            StageManager.data.drawCount++;
             //yield return new WaitForSeconds(0.02f);
             //카드 확률
             float raw = Random.Range(0, 10001); // 0 ~ 9999 정수
@@ -212,6 +212,8 @@ public class CardDrawEndUI : PopupUIBase
 
                 drawUIDarkImage.enabled = false;
                 darkImage.enabled = false;
+
+                AnalyticsManager.Instance.DrawEpic(StageManager.data.drawCount, StageManager.data.CurrentStage, cardObjCardData.soNumber.ToString());
             }
 
             cardCount++;
@@ -224,6 +226,9 @@ public class CardDrawEndUI : PopupUIBase
         clickCheck = true;
         endText.enabled = true;
         wordAnimation.enabled = true;
+
+        AnalyticsManager.Instance.TryCardDraw(StageManager.data.drawCount, StageManager.data.CurrentStage, StageManager.data.RetryCountCurrentStage);
+        GameManager.Instance.GameSave();
     }
 
     private string CardGrades(float value, bool iscoins)

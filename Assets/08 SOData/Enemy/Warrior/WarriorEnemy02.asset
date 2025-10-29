@@ -20,7 +20,7 @@ MonoBehaviour:
   enemyName: "\uB3C4\uC801\uB2E8 \uC804\uC0AC"
   tier: 1
   damage: 5
-  WeaponID: Pref_500001
+  WeaponID: Pref_510000
   aiSearchType: 1
   targetDetectrange: 10
   playerFollowTime: 10
