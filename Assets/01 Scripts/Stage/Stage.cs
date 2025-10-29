@@ -65,8 +65,8 @@ public class Stage : MonoBehaviour
             StopCoroutine(meshBuildCoroutine);
         }
 
-        //        meshBuildCoroutine = StartCoroutine(BuildMesh(building));
-        await BuildMeshAsync(building);
+        meshBuildCoroutine = StartCoroutine(BuildMesh(building));
+//        await BuildMeshAsync(building);
     }
 
     // 성능 개선 필요
