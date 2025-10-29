@@ -1,5 +1,3 @@
-//using UnityEditor.Animations;
-using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -107,7 +105,7 @@ public class PlayerChangeWeapon : MonoBehaviour
             switch (weaponDataSO.category)
             {
                 case WeaponCategory.Melee:
-                    animator.runtimeAnimatorController = await ResourceManager.Instance.Load<AnimatorController>("AnimControllerMelee");
+                    animator.runtimeAnimatorController = await ResourceManager.Instance.Load<RuntimeAnimatorController>("AnimControllerMelee");
                     break;
                 case WeaponCategory.Ranged:
                     animator.runtimeAnimatorController = await ResourceManager.Instance.Load<AnimatorOverrideController>("AnimControllerRange");
