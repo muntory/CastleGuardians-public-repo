@@ -26,23 +26,8 @@ MonoBehaviour:
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uC2A4\uC640\uC774\uD504\uB85C \uCE90\uB9AD\uD130\uB97C \uC6C0\uC9C1\uC77C
-      \uC218 \uC788\uC5B4\uC694."
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 0
-    Dialogue: "\uCE90\uB9AD\uD130\uB97C \uBAA9\uD45C \uC9C0\uC810\uAE4C\uC9C0 \uC774\uB3D9\uD574\uBCFC\uAE4C\uC694?"
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 0, y: 0, z: 0}
-  - TutorialType: 1
-    Dialogue: 
-    ShouldOpenUIName: 
-    TargetUIElementName: 
-    DestinationPosition: {x: 14, y: -13, z: 35}
-  - TutorialType: 0
-    Dialogue: "\uC798\uD588\uC5B4\uC694!"
+    Dialogue: "\uD654\uBA74\uC744 \uD130\uCE58\uD558\uACE0 \uC2A4\uC640\uC774\uD504\uD558\uC5EC
+      \uCE90\uB9AD\uD130\uB97C \uC6C0\uC9C1\uC77C \uC218 \uC788\uC5B4\uC694."
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}

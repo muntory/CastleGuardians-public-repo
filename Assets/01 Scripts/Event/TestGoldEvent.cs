@@ -7,6 +7,7 @@ using UnityEngine;
 /// </summary>
 public class TestGoldEvent : MonoBehaviour
 {
+/*
     void Update()
     {
         // 스페이스바를 누르면 방송 시작!
@@ -16,4 +17,5 @@ public class TestGoldEvent : MonoBehaviour
             GameEventObserver.CollectGold();
         }
     }
+*/
 }
