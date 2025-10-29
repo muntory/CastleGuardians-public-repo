@@ -65,8 +65,8 @@ public class Projectile : MonoBehaviour
         this.arcHeight = soData.ProjectileArcHeight;
         this.mechanic = soData.mechainc;                // 공격 방식
         this.aoeRadius = soData.aoeRadius;
-        this.targetLayer = target.gameObject.layer;
-
+        this.targetLayer = soData.targetLayer;
+        Debug.Log($"Projectile Initialized. Target Layer Value from SO: {this.targetLayer.value}");
         // 궤적 계산용 변수 초기화
         this.lastPosition = transform.position;
 
