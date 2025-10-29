@@ -147,7 +147,7 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     {
         // 이전에 실행 중이던 애니메이션이 있다면 즉시 중지
         KillTween();
-        currentTween = transform.DOScale(originalScale * scaleDown, pressDuration);
+        currentTween = transform.DOScale(originalScale * scaleDown, pressDuration).SetUpdate(true);
 
         isPointerDown = true;
         isPointerInside = true;
@@ -160,7 +160,7 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         {
             isPointerInside = true;
             KillTween();
-            currentTween = transform.DOScale(originalScale * scaleDown, pressDuration);
+            currentTween = transform.DOScale(originalScale * scaleDown, pressDuration).SetUpdate(true);
         }
     }
 
@@ -187,6 +187,7 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
 
             KillTween(); // 애니메이션 실행
             currentTween = transform.DOPunchScale(punchScale, punchDuration, vibrato, elasticity)
+                .SetUpdate(true)
                 .OnComplete(() => {
                 transform.localScale = originalScale;
                 });
@@ -221,6 +222,7 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         // 알파와 다른 애니메이션을 동시에 실행
         Sequence hideSequence = DOTween.Sequence();
 
+        hideSequence.SetUpdate(true);
         // 페이드 아웃은 항상 실행 (변경가능)
         hideSequence.Join(canvasGroup.DOFade(0f, disappearDuration).SetEase(disappearEase));
 
@@ -271,6 +273,7 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     private void OnDisable()
     {
         KillTween();
+        StopAllCoroutines();
 
         if(isHiding)
         {
