@@ -120,7 +120,8 @@ public abstract class BaseWeapon : MonoBehaviour
 
         Quaternion targetRotation = Quaternion.Euler(0f, targetAngle, 0f);
 
-        transform.DORotateQuaternion(targetRotation, 0.1f).SetEase(Ease.OutSine);
+//        transform.DORotateQuaternion(targetRotation, 0.1f).SetEase(Ease.OutSine);
+        transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
     }
 
     public virtual void OnPoolingDisable()

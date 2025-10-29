@@ -149,7 +149,7 @@ public class GameEndUI : PopupUIBase
         if (defeatCauseText != null) defeatCauseText.text = "";
         if (tipText != null) tipText.text = "";
 
-        if (StageManager.data.CurrentStage == 2)
+        if (StageManager.data.CurrentStage == 2 && lastGameResult)
         {
             TutorialManager.Instance.StartTutorialData(ResourceManager.Instance.Load<SO_TutorialData>("CardTutorial"));
         }

@@ -103,4 +103,9 @@ public class EnemyController : CharacterStats
 
 
     }
+
+    private void OnDisable()
+    {
+        DOTween.Kill(transform);
+    }
 }
