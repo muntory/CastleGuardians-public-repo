@@ -16,6 +16,7 @@ public class TutorialManager : Singleton<TutorialManager>
 
     private void Update()
     {
+/*
         if (Input.GetKeyDown(KeyCode.Alpha5))
         {
             tutorialData = ResourceManager.Instance.Load<SO_TutorialData>("Tutorial2");
@@ -28,6 +29,7 @@ public class TutorialManager : Singleton<TutorialManager>
         {
             GenerateDestination(Vector3.zero);
         }
+*/
     }
 
     public void StartTutorial(SO_TutorialData tutorialData)

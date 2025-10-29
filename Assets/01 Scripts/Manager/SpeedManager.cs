@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 public class SpeedManager : Singleton<SpeedManager>
 {
-    private readonly float[] speedLevels = { 1f, 2f, 4f, 8f };
+    private readonly float[] speedLevels = { 1f, 2f, 4f };
     private int currentSpeedIndex = 0;
 
     public event Action<float> OnSpeedChanged;
