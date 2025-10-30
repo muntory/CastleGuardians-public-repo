@@ -31,7 +31,7 @@ MonoBehaviour:
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
-    Dialogue: "\uC77C\uB2E8 \uBC30\uB7ED \uAC74\uBB3C\uC744 \uAC74\uC124\uD574\uBCFC\uAE4C\uC694?"
+    Dialogue: "\uC77C\uB2E8 \uC6A9\uBCD1 \uAC74\uBB3C\uC744 \uAC74\uC124\uD574\uBCFC\uAE4C\uC694?"
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
