@@ -91,6 +91,7 @@ public class GroundAIController : AIControllerBase
                         minDist = dist;
                         targetIdx = i;
                     }
+
                 }
 
                 if (targetIdx != -1) // 현재 타겟으로 도달 불가능할 때 가장 가까운 적을 타겟으로
@@ -103,6 +104,9 @@ public class GroundAIController : AIControllerBase
                     Target = StageManager.Instance.Basement.transform;
                 }
 
+                targetPosition = Target.position + randomTargetOffset;
+                targetPosition = GetNearestNavMeshPosition(targetPosition);
+                NavMesh.CalculatePath(transform.position, targetPosition, filter, path);
             }
             
             else if (path.status == NavMeshPathStatus.PathInvalid)
@@ -130,6 +134,9 @@ public class GroundAIController : AIControllerBase
                 {
                     Target = StageManager.Instance.Basement.transform;
                 }
+                targetPosition = Target.position + randomTargetOffset;
+                targetPosition = GetNearestNavMeshPosition(targetPosition);
+                NavMesh.CalculatePath(transform.position, targetPosition, filter, path);
             }
 
             agent.SetPath(path);
