@@ -141,7 +141,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8594299454239084391}
   m_Layer: 5
-  m_Name: CardImage_Panel
+  m_Name: CurrentCardImage_Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -315,7 +315,7 @@ GameObject:
   - component: {fileID: 4144776065769200421}
   - component: {fileID: 5747383320261057411}
   m_Layer: 5
-  m_Name: ChangeCardBtn
+  m_Name: CurrentCardChange_Btn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -427,8 +427,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.0000076293945, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -40, y: -40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3559966219556321466
 CanvasRenderer:
@@ -1725,7 +1725,7 @@ GameObject:
   - component: {fileID: 8752165808419601778}
   - component: {fileID: 1876415632011293295}
   m_Layer: 5
-  m_Name: CardName_Image
+  m_Name: CurrentCardName_Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1922,7 +1922,7 @@ GameObject:
   - component: {fileID: 1567442663389355971}
   - component: {fileID: 1631703102130567395}
   m_Layer: 5
-  m_Name: CardDesc
+  m_Name: CurrentCardDesc_Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2022,8 +2022,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.0000076293945, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -40, y: -40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &365154616185715366
 CanvasRenderer:
@@ -2911,7 +2911,7 @@ GameObject:
   - component: {fileID: 8630957296070268296}
   - component: {fileID: 877369726152958204}
   m_Layer: 5
-  m_Name: Main
+  m_Name: Content_Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3526,8 +3526,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.0000076293945, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -40, y: -40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7657060277173888994
 CanvasRenderer:
