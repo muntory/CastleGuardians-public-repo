@@ -70,6 +70,8 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
 
     [Tooltip("카드 하단 설명 패널")]
     [SerializeField] private GameObject descriptionPanel;   // (Description_Panel)
+    [Tooltip("카드 하단 설명 패널 이미지")]
+    [SerializeField] private Image cardDescPanel;           // (Description_Panel)
     [Tooltip("카드 하단 설명 텍스트")]
     [SerializeField] private TMP_Text cardDescTxt;          // (CardDesc_Txt)
 
@@ -135,6 +137,7 @@ public class CardSlotUI : MonoBehaviour, IPointerClickHandler
         {
             cardBorderImage.sprite = await ResourceManager.Instance.Load<Sprite>(grade.ToString());
             cardBorderImage.color = isMatch ? Color.white : Color.gray;
+            cardDescPanel.color = isMatch ? Color.white : Color.gray;
         }
 
         if (descriptionPanel != null && cardDescTxt != null)
