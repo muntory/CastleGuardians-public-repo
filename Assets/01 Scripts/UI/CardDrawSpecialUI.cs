@@ -140,16 +140,34 @@ public class CardDrawSpecialUI : PopupUIBase
 
     private IEnumerator ChangeImage(float delay)
     {
-        UniTask<StructureSO> handle = DataManager.Instance.GetSOData<StructureSO>(soNumber);
+        bool isFinished = false;
+        StructureSO data = null;
+        _ = UniTask.RunOnThreadPool(async () =>
+        {
+            data = await DataManager.Instance.GetSOData<StructureSO>(soNumber);
+            isFinished = true;
+        });
 
-        yield return handle.ToCoroutine();
+        while (!isFinished)
+        {
+            yield return null;
+        }
 
-        var data = handle.GetAwaiter().GetResult();
-        UniTask<Sprite> handle2 = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+        Sprite sprite = null;
+        isFinished = false;
 
-        yield return handle2.ToCoroutine();
+        _ = UniTask.RunOnThreadPool(async () =>
+        {
+            sprite = await ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+            isFinished = true;
+        });
 
-        inCardImage.sprite = handle2.GetAwaiter().GetResult();
+        while (!isFinished)
+        {
+            yield return null;
+        }
+
+        inCardImage.sprite = sprite;
         yield return new WaitForSeconds(delay);
 
         animator.enabled = false;

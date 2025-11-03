@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -388,14 +389,23 @@ public class CardSelectFusionUI : PopupUIBase
         }
         else { cardDescriptionText = null; soNumber = 0; }
 
+        bool isFinished = false;
 
         if (StageManager.data.cardInventory[soNumber] == 1)
         {
-            UniTask<GameObject> handle = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
+            GameObject gamObj = null;
 
-            yield return handle.ToCoroutine();
+            _ = UniTask.RunOnThreadPool(async () =>
+            {
+                gamObj = await ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect); ;
+                isFinished = true;
+            });
 
-            GameObject gamObj = handle.GetAwaiter().GetResult();
+            while (!isFinished)
+            {
+                yield return null;
+            }
+
             CardData gamObjCardData = gamObj.GetComponent<CardData>();
 
             gamObj.name = gamObj.name.Replace("(Clone)", "");
@@ -408,26 +418,47 @@ public class CardSelectFusionUI : PopupUIBase
         
         yield return new WaitForSeconds(0.1f);
 
-        UniTask<CardFusionUI> handle2 = UIManager.Instance.GetUI<CardFusionUI>();
+        CardFusionUI cardFusionUI = null;
+        isFinished = false;
+        _ = UniTask.RunOnThreadPool(async () =>
+        {
+            cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+            isFinished = true;
+        });
 
-        yield return handle2.ToCoroutine();
+        while (!isFinished)
+        {
+            yield return null;
+        }
 
-        var cardFusionUI = handle2.GetAwaiter().GetResult();
         cardFusionUI.uiLoad.cardGrade = grade;
         cardFusionUI.uiLoad.cardGrade = grade;
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.cardDesciption = cardDescriptionText;
         UniTask<CardDrawSpecialUI> uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
-        UniTask<CardDrawSpecialUI> handle3 = UIManager.Instance.GetUI<CardDrawSpecialUI>();
+
+        CardDrawSpecialUI ui = null;
+        isFinished = false;
+        _ = UniTask.RunOnThreadPool(async () =>
+        {
+            ui = await UIManager.Instance.GetUI<CardDrawSpecialUI>();
+            isFinished = true;
+        });
+
+        while (!isFinished)
+        {
+            yield return null;
+        }
+
 
         yield return uiOpenHandle.ToCoroutine();
-        yield return handle3.ToCoroutine();
-
-
-        var ui = handle3.GetAwaiter().GetResult();
         ui.soNumber = soNumber;
 
-        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
+
+        while (!cardFusionUI.uiLoad.animationPlay)
+        {
+            yield return null;
+        }
 
         isPlaying = false;
         shadowImage.enabled = false;
