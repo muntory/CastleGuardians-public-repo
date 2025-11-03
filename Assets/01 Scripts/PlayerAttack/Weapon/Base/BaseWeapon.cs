@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -35,10 +36,10 @@ public abstract class BaseWeapon : MonoBehaviour
     }
 
     // 추가 수정 (정진규, 10/27)
-    public virtual void SetWeaponLevelStatus(int level)
+    public virtual async Task SetWeaponLevelStatus(int level)
     { 
         // 데미지는 레벨업 공식 적용
-        var upgradeSO = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(weaponData.upgradeDataID);
+        var upgradeSO = await DataManager.Instance.GetSOData<WeaponLevelStatusSO>(weaponData.upgradeDataID);
         if (upgradeSO == null)
         {
             // 업그레이드 SO가 없으면 1레벨(원본)로 데이터 초기화
@@ -69,12 +70,13 @@ public abstract class BaseWeapon : MonoBehaviour
 
     // BaseWeaponSO에서 WeaponDataSO로 변경 (정진규, 10/27)
     // 무기 장착 및 초기화
-    public virtual void SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
+    public virtual async Task SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
     {
         this.weaponData = weapon;
         InstigatorTrans = originTrans;
 
-        SetWeaponLevelStatus(currentLevel);
+        await SetWeaponLevelStatus(currentLevel);
+        return;
     }
 
     public void Attack(Transform target)

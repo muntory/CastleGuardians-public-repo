@@ -1,12 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class InPlayScene : SceneBase
 {
-    public override void OnSceneEnter()
+    public async override Task<bool> OnSceneEnter()
     {
-        ResourceManager.Instance.Create<GameObject>("InGame");
+        await ResourceManager.Instance.Create<GameObject>("InGame");
         
 #if UNITY_EDITOR
 #else
@@ -16,15 +17,18 @@ public class InPlayScene : SceneBase
         {
             TutorialManager.Instance.StartTutorial();
         }
+        return true;
     }
 
     public override void OnSceneExit()
     {
+
     }
 
-    public override void SceneLoading()
+    public async override Task<bool> SceneLoading()
     {
-        ResourceManager.Instance.Load<GameObject>("InGame");
+        await ResourceManager.Instance.Load<GameObject>("InGame");
+        return true;
     }
 
 }

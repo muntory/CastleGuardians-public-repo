@@ -67,7 +67,11 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         shadowImage.enabled = true;
 
-        ScriptableObject data = DataManager.Instance.GetSOData<ScriptableObject>(soNum);
+        var handle = DataManager.Instance.GetSOData<ScriptableObject>(soNum);
+
+        yield return new WaitUntil(() => handle.IsCompleted);
+
+        ScriptableObject data = handle.Result;
 
         string cardDecriptionText;
 
@@ -76,14 +80,18 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         yield return new WaitForSeconds(0.1f);
 
-        var cardFusionUI = UIManager.Instance.GetUI<CardFusionUI>();
+        var handle1 = UIManager.Instance.GetUI<CardFusionUI>();
+
+        yield return new WaitUntil(() => handle1.IsCompleted);
+
+        var cardFusionUI = handle1.Result;
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.fusionAnimation = true;
         cardFusionUI.uiLoad.soNumber = soNum;
         cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
-        UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+        var uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
-        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
+        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true && uiOpenHandle.IsCompleted);
 
         isPlaying = false; 
 

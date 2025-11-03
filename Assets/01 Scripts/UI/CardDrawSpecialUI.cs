@@ -2,6 +2,7 @@ using DG.Tweening;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.UI;
 using UnityEngine.UI;
 
 public class CardDrawSpecialUI : PopupUIBase
@@ -103,12 +104,12 @@ public class CardDrawSpecialUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    private void StartShaking()
+    private async void StartShaking()
     {
         //Debug.Log("흔들기");
         exitObject.SetActive(false);
 
-        cardImage.sprite = ResourceManager.Instance.Load<Sprite>("FlibCard_E");
+        cardImage.sprite = await ResourceManager.Instance.Load<Sprite>("FlibCard_E");
 
         shakeTween = rectTransform
     .DORotateQuaternion(
@@ -138,8 +139,16 @@ public class CardDrawSpecialUI : PopupUIBase
 
     private IEnumerator ChangeImage(float delay)
     {
-        var data = DataManager.Instance.GetSOData<StructureSO>(soNumber);
-        inCardImage.sprite = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+        var handle = DataManager.Instance.GetSOData<StructureSO>(soNumber);
+
+        yield return new WaitUntil(() => handle.IsCompleted);
+
+        var data = handle.Result;
+        var handle2 = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+
+        yield return new WaitUntil(() => handle2.IsCompleted);
+
+        inCardImage.sprite = handle2.Result;
         yield return new WaitForSeconds(delay);
 
         animator.enabled = false;

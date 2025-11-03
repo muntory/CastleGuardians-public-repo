@@ -98,14 +98,14 @@ public class Barrack : StructureBase
         }
     }
 
-    private void Spawn(int index)
+    private async void Spawn(int index)
     {
         // 소환 시도 시 풀 생성 안되어있으면 삭제
         if (!ObjectPoolManager.Instance.ContainsPool(barrackData.spawnUnitKey,transform))
         {
             ObjectPoolManager.Instance.CreatePool(barrackData.spawnUnitKey, transform);
         }
-        GameObject obj = ObjectPoolManager.Instance.GetPool(barrackData.spawnUnitKey, transform);
+        GameObject obj = await ObjectPoolManager.Instance.GetPool(barrackData.spawnUnitKey, transform);
         if (obj != null)
         {
             spawnUnits.Add(obj);
@@ -154,10 +154,10 @@ public class Barrack : StructureBase
 
     }
 
-    public override void SetLevelStatus(int level)
+    public override async void SetLevelStatus(int level)
     {
         base.SetLevelStatus(level);
-        var upgradeSO = DataManager.Instance.GetSOData<BarrackUpgradeSO>(statData.upgradeDataID);
+        var upgradeSO = await DataManager.Instance.GetSOData<BarrackUpgradeSO>(statData.upgradeDataID);
         if (upgradeSO == null) return;
 
         barrackData.spawnRate -= (level - lastLevel) * upgradeSO.decreaseSpawnRate;
@@ -227,7 +227,7 @@ public class Barrack : StructureBase
         }
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    public override async void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
         base.DrawDescriptText(descPanel, so, cardDescTxt, tipsTxt);
         StringBuilder[] builders = new StringBuilder[3];
@@ -245,13 +245,13 @@ public class Barrack : StructureBase
         BarrackSO barrackSO = so as BarrackSO;
         if (int.TryParse((barrackSO.unitUseWeaponKey).Replace("Pref_", ""), out int ID))
         {
-            weaponDataSO = DataManager.Instance.GetSOData<WeaponDataSO>(ID + 50000);
+            weaponDataSO = await DataManager.Instance.GetSOData<WeaponDataSO>(ID + 50000);
 
             if (weaponDataSO == null) return;
-            weaponDataSO.GetLevelData(structureData.CurrentLevel, out WeaponData weaponData);
+            var weaponData = await weaponDataSO.GetLevelData(structureData.CurrentLevel);
 
-            barrackSO.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
-            barrackSO.GetBarrackData(structureData.CurrentLevel, out BarrackData uiBData);
+            var uiData = await barrackSO.GetStatusData(structureData.CurrentLevel);
+            var uiBData = await barrackSO.GetBarrackData(structureData.CurrentLevel);
 
 
             SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
@@ -273,11 +273,11 @@ public class Barrack : StructureBase
                     builders[0].AppendLine("");
                     builders[0].AppendLine("다음 업그레이드 수치");
 
-                    so.GetStatusData(structureData.CurrentLevel + 1, out StatusData newUIData);
+                    var newUIData = await so.GetStatusData(structureData.CurrentLevel + 1);
 
                     builders[0].AppendLine($"건물 체력 : {newUIData.maxHealth} (+ {newUIData.maxHealth - uiData.maxHealth})");
 
-                    weaponDataSO.GetLevelData(structureData.CurrentLevel+1, out WeaponData newWeapnonData);
+                    var newWeapnonData = await weaponDataSO.GetLevelData(structureData.CurrentLevel + 1);
 
                     var increaseValue = newWeapnonData.Damage - weaponData.Damage;
 

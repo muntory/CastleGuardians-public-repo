@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class MagicStaff : BaseWeapon
 {
-    protected override void PerformAttack(Transform target)
+    protected override async void PerformAttack(Transform target)
     {
         // SO에 발사체 ID 확인
         if (string.IsNullOrEmpty(weaponData.ProjectileID)) return;
@@ -17,7 +17,7 @@ public class MagicStaff : BaseWeapon
         }
 
         // 오브젝트 풀에서 투사체 가져오기
-        GameObject projectileObj = ObjectPoolManager.Instance.GetPool(weaponData.ProjectileID);
+        GameObject projectileObj = await ObjectPoolManager.Instance.GetPool(weaponData.ProjectileID);
         if (projectileObj == null) return;
 
         // 발사체 컴포넌트 가져오기

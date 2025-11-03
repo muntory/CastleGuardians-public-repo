@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using System.Threading.Tasks;
 
 public class Sword : BaseWeapon
 {
@@ -41,9 +42,9 @@ public class Sword : BaseWeapon
         if (trailRenderer != null) trailRenderer.enabled = false;
     }
 
-    public override void SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
+    public override async Task SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
     {
-        base.SetWeapon(weapon, originTrans, currentLevel);
+        await base.SetWeapon(weapon, originTrans, currentLevel);
 
         // 검의 고유 공격 범위 설정 (일단 무조건 구 콜라이더여야 한다)
         if (attackHitbox is SphereCollider collider)

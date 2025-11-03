@@ -104,7 +104,7 @@ public class CardInventoryUI : PopupUIBase
         loCount = 0;
     }
 
-    private void CardView()
+    private async void CardView()
     {
         foreach (ScriptableObject soObj in GameManager.Instance.cardDatas)
         {
@@ -130,10 +130,10 @@ public class CardInventoryUI : PopupUIBase
 
             if (StageManager.data.cardInventory.ContainsKey(checkSoNumber))
             {
-                if (cardGrade == "Legendary") { gameObj = ObjectPoolManager.Instance.GetPool("L_Card", legenCard); leCount++; CardSlotMax(legenCard, leCount); }
-                else if (cardGrade == "Epic") { gameObj = ObjectPoolManager.Instance.GetPool("E_Card", epicCard); eCount++; CardSlotMax(epicCard, eCount); }
-                else if (cardGrade == "Rare") { gameObj = ObjectPoolManager.Instance.GetPool("R_Card", rareCard); rCount++; CardSlotMax(rareCard, rCount); }
-                else { gameObj = ObjectPoolManager.Instance.GetPool("C_Card", commonCard); cCount++; CardSlotMax(commonCard, cCount); }
+                if (cardGrade == "Legendary") { gameObj = await ObjectPoolManager.Instance.GetPool("L_Card", legenCard); leCount++; CardSlotMax(legenCard, leCount); }
+                else if (cardGrade == "Epic") { gameObj = await ObjectPoolManager.Instance.GetPool("E_Card", epicCard); eCount++; CardSlotMax(epicCard, eCount); }
+                else if (cardGrade == "Rare") { gameObj = await ObjectPoolManager.Instance.GetPool("R_Card", rareCard); rCount++; CardSlotMax(rareCard, rCount); }
+                else { gameObj = await ObjectPoolManager.Instance.GetPool("C_Card", commonCard); cCount++; CardSlotMax(commonCard, cCount); }
 
                 cardData = gameObj.GetComponent<CardData>();
 
@@ -154,10 +154,10 @@ public class CardInventoryUI : PopupUIBase
             }
             else
             {
-                if (cardGrade == "Legendary") gameObj = ObjectPoolManager.Instance.GetPool("L_Card", lockCard);
-                else if (cardGrade == "Epic") gameObj = ObjectPoolManager.Instance.GetPool("E_Card", lockCard);
-                else if (cardGrade == "Rare") gameObj = ObjectPoolManager.Instance.GetPool("R_Card", lockCard);
-                else gameObj = ObjectPoolManager.Instance.GetPool("C_Card", lockCard);
+                if (cardGrade == "Legendary") gameObj = await ObjectPoolManager.Instance.GetPool("L_Card", lockCard);
+                else if (cardGrade == "Epic") gameObj = await ObjectPoolManager.Instance.GetPool("E_Card", lockCard);
+                else if (cardGrade == "Rare") gameObj = await ObjectPoolManager.Instance.GetPool("R_Card", lockCard);
+                else gameObj = await ObjectPoolManager.Instance.GetPool("C_Card", lockCard);
 
                 loCount++;
 

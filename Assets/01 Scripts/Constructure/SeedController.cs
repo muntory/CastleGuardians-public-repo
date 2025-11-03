@@ -9,7 +9,7 @@ public class SeedController : MonoBehaviour
     public Dictionary<int, ConstructureSeed> seeds = new();
 
 
-    private void Awake()
+    private async void Awake()
     {
         foreach(Transform obj in transform)
         {
@@ -21,6 +21,8 @@ public class SeedController : MonoBehaviour
                 seed.GhostVisible();
             }
         }
+        var ui = await UIManager.Instance.GetUI<StructureUpgradeUI>();
+        ui.CloseUI();
     }
 
     private void Start()
@@ -30,7 +32,7 @@ public class SeedController : MonoBehaviour
         StageManager.Instance.OnStageStart += OnStageStart;
     }
 
-    public void LoadStructure()
+    public async void LoadStructure()
     {
         var structureCardDict = StageManager.data.structureCards;
         var structureLvDict = StageManager.data.structureLevels;
@@ -45,12 +47,12 @@ public class SeedController : MonoBehaviour
             }
             else if (seeds[card] != null && seeds[card].gameObject.activeSelf)
             {
-                targetStructure = seeds[card].BuildStructure();
+                targetStructure = await seeds[card].BuildStructure();
             }
 
             if (targetStructure != null)
             {
-                targetStructure.SetDataSO(DataManager.Instance.GetSOData<StructureSO>(structureCardDict[card]));
+                targetStructure.SetDataSO(await DataManager.Instance.GetSOData<StructureSO>(structureCardDict[card]));
                 targetStructure.SetLevelStatus(structureLvDict[card]);
             }
         }

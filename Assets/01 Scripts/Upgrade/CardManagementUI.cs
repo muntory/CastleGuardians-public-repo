@@ -31,6 +31,12 @@ public class CardManagementUI : PopupUIBase
 
     private StructureBase targetSTructure;
 
+    private async void Awake()
+    {
+        var ui = await UIManager.Instance.GetUI<CardMenuUI>();
+        ui.CloseUI();
+    }
+
 
     protected override void OnClose()
     {
@@ -68,11 +74,11 @@ public class CardManagementUI : PopupUIBase
 
     }
 
-    public void TryUpgrade()
+    public async void TryUpgrade()
     {
         if (targetSTructure != null)
         {
-            if (targetSTructure.IsCanUpgrade())
+            if (await targetSTructure.IsCanUpgrade())
             {
                 SoundManager.Instance.PlaySFX(onClickButtonSound);
             }
@@ -83,38 +89,38 @@ public class CardManagementUI : PopupUIBase
             }
             //targetSTructure.TryStartUpgrade();
             //UpdateUI(targetSTructure);
-            ConfirmCancelUI confirmUI = UIManager.Instance.GetUI<ConfirmCancelUI>();
+            ConfirmCancelUI confirmUI = await UIManager.Instance.GetUI<ConfirmCancelUI>();
             confirmUI.Initialize("카드 업그레이드", "카드를 업그레이드 하시겠습니까?", onConfirm: () => { targetSTructure.TryStartUpgrade(); UpdateUI(targetSTructure); }, null, "진행한다");
-            UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
+            await UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
         }
     }
 
-    private void OnClickCardChange()
+    private async void OnClickCardChange()
     {
-        UIManager.Instance.OpenPopupUI<CardSelectUI>();
-        var ui = UIManager.Instance.GetUI<CardSelectUI>();
+        await UIManager.Instance.OpenPopupUI<CardSelectUI>();
+        var ui = await UIManager.Instance.GetUI<CardSelectUI>();
         Debug.Log(targetSTructure);
         ui.UpdateUI(targetSTructure, targetSTructure.GetSO());
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
 
-    private void CardFusionUIButtonClicked()
+    private async void CardFusionUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
-        UIManager.Instance.OpenPopupUI<CardFusionUI>();
+        await UIManager.Instance.OpenPopupUI<CardFusionUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
-    private void CardDismantleUIButtonClicked()
+    private async void CardDismantleUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
-        UIManager.Instance.OpenPopupUI<CardDismantleUI>();
+        await UIManager.Instance.OpenPopupUI<CardDismantleUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
 
-    public void UpdateUI(StructureBase structure)
+    public async void UpdateUI(StructureBase structure)
     {
         var type = structure.GetType();
         switch (type.Name)
@@ -144,7 +150,7 @@ public class CardManagementUI : PopupUIBase
         // 소모 골드 적용해주기
 
         ColorBlock colors = upgradeButton.colors;
-        if (targetSTructure.IsCanUpgrade())
+        if (await targetSTructure.IsCanUpgrade())
         {
             colors.normalColor = Color.white;
             colors.highlightedColor = new Color(1f, 1f, 1f, 0.9f);
@@ -160,7 +166,7 @@ public class CardManagementUI : PopupUIBase
 
         consumeGoldText.text = $"{targetSTructure.table.GetUpgradeGold(structure.structureData.CurrentLevel)} G";
 
-        if (targetSTructure.IsCanUpgrade())
+        if (await targetSTructure.IsCanUpgrade())
         {
             upgradeButtonImage.color = new Color32(255, 255, 255, 255);
             upgradeButton.enabled = true;

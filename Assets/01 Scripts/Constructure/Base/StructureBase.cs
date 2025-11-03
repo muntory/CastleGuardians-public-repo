@@ -2,6 +2,7 @@ using DG.Tweening;
 using System;
 using System.Collections;
 using System.Text;
+using System.Threading.Tasks;
 using TMPro;
 using Unity.AI.Navigation;
 using UnityEngine;
@@ -98,18 +99,18 @@ public abstract class StructureBase : CharacterStats
         StageManager.Instance.OnStageFail += Revive;
     }
 
-    private void SetActiveteInteractUI()
+    private async void SetActiveteInteractUI()
     {
-        var upgradePopup = UIManager.Instance.GetUI<GameplayUI>();
+        var upgradePopup = await UIManager.Instance.GetUI<GameplayUI>();
         if (upgradePopup != null)
         {
             upgradePopup.ActivateStructureButton(this);
         }
     }
 
-    private void SetDeactiveInteractUI()
+    private async void SetDeactiveInteractUI()
     {
-        var upgradePopup = UIManager.Instance.GetUI<GameplayUI>();
+        var upgradePopup = await UIManager.Instance.GetUI<GameplayUI>();
         if (upgradePopup != null)
         {
             upgradePopup.DeactiveStructureButton();
@@ -189,9 +190,13 @@ public abstract class StructureBase : CharacterStats
         {
             modifier.enabled = true;
         }
+
+        if(tag != "IsAlive")
+        {
+            StageManager.Instance.Stage.BuildingUpdate(gameObject);
+        }
         tag = "IsAlive";
 
-        StageManager.Instance.Stage.BuildingUpdate(gameObject);
         if (anim != null && anim.gameObject.activeInHierarchy)
         {
             anim.Play("Idle");
@@ -199,13 +204,13 @@ public abstract class StructureBase : CharacterStats
     }
 
     // 업그레이드 시도 메서드
-    public void TryStartUpgrade()
+    public async void TryStartUpgrade()
     {
 
-        var UpgradeTable = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);
+        var UpgradeTable = await DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);
         var requireGold = UpgradeTable.GetUpgradeGold(structureData.CurrentLevel);
 
-        if (IsCanUpgrade())
+        if (await IsCanUpgrade())
         {
             StageManager.Instance.ConsumeResource(requireGold);
             ConfirmUpgrade();
@@ -229,11 +234,11 @@ public abstract class StructureBase : CharacterStats
         UpgradeApplyConcreteStructure();
     }
 
-    public override void SetLevelStatus(int level)
+    public override async void SetLevelStatus(int level)
     {
         base.SetLevelStatus(level);
 
-        var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
+        var upgrade = await DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
         if (upgrade == null) return;
 
         Debug.Log("어디서 호출이냐");
@@ -257,25 +262,40 @@ public abstract class StructureBase : CharacterStats
     public abstract void UpgradeApplyConcreteStructure();
 
     // 외형 오브젝트 업그레이드
-    private void UpdateModel()
+    private async void UpdateModel()
     {
+
+        string modelKey = statData.levelProgressionData[((structureData.CurrentLevel - 1) / 10)].modelAddressableKey;
+
+        string prevKey = statData.levelProgressionData[((structureData.CurrentLevel) / 10)].modelAddressableKey;
+
+        if (modelKey.Equals(prevKey) && currentModelInstance != null)
+        {
+            return;
+        }
+
         if (currentModelInstance != null)
         {
             Destroy(currentModelInstance); // 오브젝트 풀로 교체 필요?
         }
-        string modelKey = statData.levelProgressionData[((structureData.CurrentLevel - 1) / 10)].modelAddressableKey;
-
 
         if (!string.IsNullOrEmpty(modelKey))
         {
-            currentModelInstance = ResourceManager.Instance.Create<GameObject>(modelKey, modelTrans);
+            currentModelInstance = await ResourceManager.Instance.Create<GameObject>(modelKey, modelTrans);
             currentModelInstance.transform.localPosition = Vector3.zero;
             currentModelInstance.transform.localRotation = Quaternion.identity;
 
             meshRender = currentModelInstance.GetComponent<ConstructureModel>();
             if(meshRender != null)
             {
-                meshRender.Initialize();
+                meshRender.Initialize(); 
+                if (gaugebarUI == null)
+                {
+                    ObjectPoolManager.Instance.CreatePool("Pref_110000", transform);
+
+                    GameObject obj = await ObjectPoolManager.Instance.GetPool("Pref_110000", transform);
+                    gaugebarUI = obj.GetComponent<GaugeBarUI>();
+                }
                 gaugebarUI.offset.y = meshRender.modelY;
                 structureCollider.size = meshRender.modelScale;
                 navMeshModifiers = meshRender.GetComponentsInChildren<NavMeshModifierVolume>();
@@ -289,19 +309,21 @@ public abstract class StructureBase : CharacterStats
             {
                 interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one * 3 + Vector3.up * 5;
             }
+
+            StageManager.Instance.Stage.BuildingUpdate(gameObject);
         }
     }
 
     protected virtual void OnReturnToPool() { }
 
-    public bool IsCanUpgrade()
+    public async Task<bool> IsCanUpgrade()
     {
         // 임시 제한 레벨 10까지만
 //        if (structureData.CurrentLevel >= 10)
 //            return false;
 
         if (table == null)
-            table = DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);
+            table = await DataManager.Instance.GetSOData<StructureTableSO>(statData.upgradeGoldTableSOID);
         if (this is not BasementStructure)
         {
             if (structureData.CurrentLevel >= StageManager.Instance.Basement.structureData.CurrentLevel)

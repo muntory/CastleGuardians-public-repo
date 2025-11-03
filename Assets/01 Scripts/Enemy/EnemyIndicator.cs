@@ -35,7 +35,7 @@ public class EnemyIndicator : MonoBehaviour
         }
     }
 
-    private void UpdateIndicators()
+    private async void UpdateIndicators()
     {
         List<IndicatorGroup> groups = CreateIndicatorGroups();
 
@@ -43,7 +43,7 @@ public class EnemyIndicator : MonoBehaviour
         {
             if (group.indicator == null)
             {
-                group.indicator = ObjectPoolManager.Instance.GetPool("Pref_000000", monsterArrowBox);
+                group.indicator = await ObjectPoolManager.Instance.GetPool("Pref_000000", monsterArrowBox);
             }
 
             group.indicator.SetActive(true);
@@ -171,7 +171,16 @@ public class EnemyIndicator : MonoBehaviour
 
     private string GetName(Transform enemy)
     {
-        return enemy.GetComponent<EnemyController>().enemyData.enemyName;
+        try
+        {
+            return enemy.GetComponent<EnemyController>().enemyData.enemyName;
+
+        }
+        catch
+        {
+
+            return "";
+        }
     }
 
     //private string ChangeName(string rawName)

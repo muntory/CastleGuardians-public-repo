@@ -20,7 +20,7 @@ public class BarrackUnitStatus : CharacterStats
         body.isKinematic = true;
     }
 
-    public void Initialize(int lv, string weaponKey)
+    public async void Initialize(int lv, string weaponKey)
     {
         unitData = originData as EnemyData;
 
@@ -30,7 +30,7 @@ public class BarrackUnitStatus : CharacterStats
         }
 
         ObjectPoolManager.Instance.CreatePool(weaponKey, weaponTrans, 1);
-        var obj = ObjectPoolManager.Instance.GetPool(weaponKey, weaponTrans);
+        var obj = await ObjectPoolManager.Instance.GetPool(weaponKey, weaponTrans);
         if (obj != null)
         {
             weapon = obj.GetComponent<BaseWeapon>();
@@ -70,10 +70,10 @@ public class BarrackUnitStatus : CharacterStats
     }
 
 
-    public override void SetLevelStatus(int level)
+    public async override void SetLevelStatus(int level)
     {
         base.SetLevelStatus(level);
-        weapon?.SetWeaponLevelStatus(level);
+        await weapon?.SetWeaponLevelStatus(level);
         // 레벨별 스테이터스 증감 추가
 
     }

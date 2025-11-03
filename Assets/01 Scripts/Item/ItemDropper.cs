@@ -51,11 +51,11 @@ public class ItemDropper : MonoBehaviour
         stats.OnDeath -= DropItem;
     }
 
-    private void CreateDropItem(string id)
+    private async void CreateDropItem(string id)
     {
         ObjectPoolManager.Instance.CreatePool(id, StageManager.Instance.Stage.ObjDropTrans, 10);
 
-        var go = ObjectPoolManager.Instance.GetPool(id, StageManager.Instance.Stage.ObjDropTrans);
+        var go = await ObjectPoolManager.Instance.GetPool(id, StageManager.Instance.Stage.ObjDropTrans);
         go.transform.position = transform.position;
         go.transform.rotation = transform.rotation;
     }

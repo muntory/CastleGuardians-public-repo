@@ -30,13 +30,13 @@ public class CardSelectUI : PopupUIBase
         applyBtn.onClick.AddListener(OnClickConfirm);
     }
 
-    protected override void OnClose()
+    protected override async void OnClose()
     {
         base.OnClose();
         closeBtn.onClick.RemoveAllListeners();
         applyBtn.onClick.RemoveAllListeners();
 
-        var ui = UIManager.Instance.GetUI<CardManagementUI>();
+        var ui = await UIManager.Instance.GetUI<CardManagementUI>();
         ui.UpdateUI(targetStructure);
 
         foreach(var obj in objs)
@@ -75,7 +75,7 @@ public class CardSelectUI : PopupUIBase
         UIManager.Instance.ClosePopupUI();
     }
 
-    private void SetCardDatas()
+    private async void SetCardDatas()
     {
         ObjectPoolManager.Instance.CreatePool(cardPrefID, transform);
         var cardDict = StageManager.data.cardInventory;
@@ -115,7 +115,7 @@ public class CardSelectUI : PopupUIBase
 
         foreach (var card in cards)
         {
-            var obj = ObjectPoolManager.Instance.GetPool(cardPrefID, transform);
+            var obj = await ObjectPoolManager.Instance.GetPool(cardPrefID, transform);
             if(card == 303000)
             {
                 Debug.Log("레전 있음");
@@ -128,14 +128,14 @@ public class CardSelectUI : PopupUIBase
         }
     }
 
-    private void OnClickCardSlot(int id, int quentity)
+    private async void OnClickCardSlot(int id, int quentity)
     {
         if (currentData.soNumber == id) return;
 
         if (currentData.soNumber / 10000 != id / 10000)
             return;
 
-        var so = DataManager.Instance.GetSOData<StructureSO>(id);
+        var so = await DataManager.Instance.GetSOData<StructureSO>(id);
         selectData = so;
         UpdateSelectCard(currentData, so);
     }

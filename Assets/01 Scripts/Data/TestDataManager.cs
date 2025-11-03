@@ -6,8 +6,8 @@ public class TestDataManager : MonoBehaviour
 {
     
     // Update is called once per frame
-    async void Update()
-    {
+    void Update()
+    {/*
         if (Input.GetKeyDown(KeyCode.O))
         {
             List<MonsterSpawnInfo> dataTest = await DataLoadManager.Instance.LoadJsonAsync<List<MonsterSpawnInfo>>("StageWaveData");
@@ -27,7 +27,7 @@ public class TestDataManager : MonoBehaviour
                 Debug.Log($"ID:{data2.ID}, {data2.checkPrevWaveIndexes.Count}");
             }
         }
-
+        */
         
     }
 }

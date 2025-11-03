@@ -22,7 +22,7 @@ public class CharacterStats : MonoBehaviour
 
     [SerializeField] private float hitEffectTime = 1f;
 
-    protected virtual void Awake()
+    protected virtual async void Awake()
     {
         aiController = GetComponent<AIControllerBase>();
         
@@ -35,18 +35,19 @@ public class CharacterStats : MonoBehaviour
 
         }
 
+        
+    }
+
+    protected async virtual void OnEnable()
+    {
         if (gaugebarUI == null)
         {
             ObjectPoolManager.Instance.CreatePool("Pref_110000", transform);
 
-            GameObject obj = ObjectPoolManager.Instance.GetPool("Pref_110000", transform);
+            GameObject obj = await ObjectPoolManager.Instance.GetPool("Pref_110000", transform);
             gaugebarUI = obj.GetComponent<GaugeBarUI>();
         }
-        
-    }
 
-    protected virtual void OnEnable()
-    {
         if (gaugebarUI != null)
         {
             gaugebarUI.SetFillPercent(1f);
@@ -84,9 +85,10 @@ public class CharacterStats : MonoBehaviour
 
     public void TakeDamage(Transform instigator, float damageAmount)
     {
-        if (instigator.TryGetComponent<PlayerAttack>(out var playerAttack))
+        BaseWeapon baseWeapon = instigator.GetComponentInChildren<BaseWeapon>();
+        if (baseWeapon != null)
         {
-            SoundManager.Instance.PlaySFXRandom(playerAttack.currentWeapon.GetWeaponData().impact_fx);
+            SoundManager.Instance.PlaySFXRandom(baseWeapon.GetWeaponData().impact_fx);
         }
         if (hitCoroutine != null)
         {

@@ -48,10 +48,10 @@ public class CardData : MonoBehaviour, IPointerClickHandler
         else return CardGrade.Common;
     }
 
-    public void SetCardData(int soNumber)
+    public async void SetCardData(int soNumber)
     {
         this.soNumber = soNumber;
-        var data = DataManager.Instance.GetSOData<StructureSO>(soNumber);
-        mainImage.sprite = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+        var data = await DataManager.Instance.GetSOData<StructureSO>(soNumber);
+        mainImage.sprite = await ResourceManager.Instance.Load<Sprite>(data.SpriteID);
     }
 }

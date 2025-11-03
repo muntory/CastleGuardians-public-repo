@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public enum WeaponCategory { Melee, Ranged, Magic }
@@ -51,14 +52,14 @@ public class WeaponDataSO : ScriptableObject
 
 
 
-    public void GetLevelData(int level, out WeaponData data)
+    public async Task<WeaponData> GetLevelData(int level)
     {
-        data = new();
+        WeaponData data = new();
         data.AttackRate = AttackCooldown;
         data.Damage = Damage;
         data.ScanRange = ScanRange;
 
-        var upgradeData = DataManager.Instance.GetSOData<WeaponLevelStatusSO>(upgradeDataID);
+        var upgradeData = await DataManager.Instance.GetSOData<WeaponLevelStatusSO>(upgradeDataID);
         if (upgradeData != null)
         {
             data.Damage += (level - 1) * upgradeData.increaseDamage;
@@ -67,5 +68,7 @@ public class WeaponDataSO : ScriptableObject
         }
 
         data.AttackRate = Mathf.Max(.1f, data.AttackRate);
+
+        return data;
     }
 }

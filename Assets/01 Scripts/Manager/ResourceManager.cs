@@ -8,17 +8,21 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 public class ResourceManager : Singleton<ResourceManager>
 {
     private Dictionary<string, AsyncOperationHandle> handleDict = new();
-
-    public T Load<T>(string prefName) where T : Object
+    public Dictionary<string, bool> isLoadDict { get; private set; } = new();
+    
+    public async Task<T> Load<T>(string prefName) where T : Object
     {
-        var handle = Addressables.LoadAssetAsync<T>(prefName); 
+        var handle = Addressables.LoadAssetAsync<T>(prefName);
+        isLoadDict[prefName] = true;
         // 저장 안된 path는 dict에 저장
         if (!handleDict.ContainsKey(prefName))
         {
             handleDict.Add(prefName, handle);
         }
-        var ret = handle.WaitForCompletion();
-        return ret;
+
+        var result = await handle.Task;
+        isLoadDict.Remove(prefName);
+        return result;
     }
 
     public void Release(string prefName)
@@ -32,9 +36,9 @@ public class ResourceManager : Singleton<ResourceManager>
     }
 
 
-    public T Create<T>(string path, Transform parent = null) where T : Object
+    public async Task<T> Create<T>(string path, Transform parent = null) where T : Object
     {
-        T res = Load<T>(path);
+        T res = await Load<T>(path);
         if (res == null)
         {
             Debug.Log($"프리팹이 없습니다. : {path}");
@@ -45,23 +49,23 @@ public class ResourceManager : Singleton<ResourceManager>
         return obj;
     }
     
-    public T Create<T>(string prefKey, string path, Transform parent = null) where T : Object
+    public Task<T> Create<T>(string prefKey, string path, Transform parent = null) where T : Object
     {
         string key = prefKey + path;
         return Create<T>(key, parent);
     }
 
-    public T CreateCharacter<T>(string prefName, Transform parent = null)  where T : Object
+    public Task<T> CreateCharacter<T>(string prefName, Transform parent = null)  where T : Object
     {
         return Create<T>(Path.Character, prefName, parent);
     }
     
-    public T CreateMap<T>(string prefName, Transform parent = null)  where T : Object
+    public Task<T> CreateMap<T>(string prefName, Transform parent = null)  where T : Object
     {
         return Create<T>(Path.Map, prefName, parent);
     }
     
-    public T CreateUI<T>(string prefName, Transform parent = null)  where T : Object
+    public Task<T> CreateUI<T>(string prefName, Transform parent = null)  where T : Object
     {
         return Create<T>(Path.UI, prefName, parent);
     }

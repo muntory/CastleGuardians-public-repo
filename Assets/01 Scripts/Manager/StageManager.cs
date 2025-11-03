@@ -101,18 +101,28 @@ public class StageManager : Singleton<StageManager>
         ConsumeResource(data.getGoldCurrentStage);
     }
 
-    public void NextStage()
+    public async void NextStage()
     {
-        EnemySpawn.Instance.StartStage(data.CurrentStage);
-        data.getGoldCurrentStage = 0;
-        OnStageStart?.Invoke();
+        Debug.Log(data.CurrentStage);
+        if(data.CurrentStage == 11)
+        {
+            var ui = await UIManager.Instance.GetUI<ConfirmCancelUI>();
+            ui.Initialize("클리어!", "축하합니다! \n유저 테스트 버전을 위해 준비된 스테이지를 모두 클리어 했습니다! \n해당 스크린샷을 포함해 구글 폼에 제출한 선착순 1명에게 추가 상품을 드립니다.", null);
+            await UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
+        }
+        else
+        {
+            EnemySpawn.Instance.StartStage(data.CurrentStage);
+            data.getGoldCurrentStage = 0;
+            OnStageStart?.Invoke();
 
-        enemiesDefeatedThisStage.Clear();
-        stageStartTime = Time.time;
+            enemiesDefeatedThisStage.Clear();
+            stageStartTime = Time.time;
 
-        AnalyticsManager.Instance.StageTry(data.CurrentStage, data.RetryCountCurrentStage);
+            AnalyticsManager.Instance.StageTry(data.CurrentStage, data.RetryCountCurrentStage);
 
-        GameManager.Instance.GameSave();
+            GameManager.Instance.GameSave();
+        }
     }
 
     public void GetGold(int amount, bool coin = false)
@@ -198,9 +208,9 @@ public class StageManager : Singleton<StageManager>
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 
-    private void ShowGameClearUI()
+    private async void ShowGameClearUI()
     {
-        GameEndUI gameEndPopup = UIManager.Instance.GetUI<GameEndUI>();
+        GameEndUI gameEndPopup = await UIManager.Instance.GetUI<GameEndUI>();
         gameEndPopup.SetResult(true); // 승리면 true, 실패면 false
 
         float timeTaken = Time.time - stageStartTime;
@@ -228,19 +238,19 @@ public class StageManager : Singleton<StageManager>
 
         GetGold(clearGold);
 
-        UIManager.Instance.OpenPopupUI<GameEndUI>();
+        await UIManager.Instance.OpenPopupUI<GameEndUI>();
     }
 
-    private void ShowGameFailUI()
+    private async void ShowGameFailUI()
     {
-        GameEndUI gameEndPopup = UIManager.Instance.GetUI<GameEndUI>();
+        GameEndUI gameEndPopup = await UIManager.Instance.GetUI<GameEndUI>();
         gameEndPopup.SetResult(false);
 
         string cause = $"패배 요인: {currentDefeatCause}";
 
         gameEndPopup.SetDefeatData(cause); // 팁 전달 안 함
 
-        UIManager.Instance.OpenPopupUI<GameEndUI>();
+        await UIManager.Instance.OpenPopupUI<GameEndUI>();
     }
 
     public void AddKillCount(string key, string displayName, int amount = 1)

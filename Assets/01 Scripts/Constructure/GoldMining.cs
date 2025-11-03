@@ -68,10 +68,10 @@ public class GoldMining : StructureBase
     {
     }
 
-    public override void SetLevelStatus(int level)
+    public override async void SetLevelStatus(int level)
     {
         base.SetLevelStatus(level);
-        var upgradeSO = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(statData.upgradeDataID);
+        var upgradeSO = await DataManager.Instance.GetSOData<GoldminingUpgradeSO>(statData.upgradeDataID);
         if (upgradeSO == null) return;
 
         int increaseLevels = level - lastLevel;
@@ -92,7 +92,7 @@ public class GoldMining : StructureBase
         lastLevel = level;
     }
 
-    public override void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
+    public override async void DrawDescriptText(CardPanel descPanel, StructureSO so = null, TMP_Text cardDescTxt = null, TMP_Text tipsTxt = null)
     {
         base.DrawDescriptText(descPanel, so, cardDescTxt, tipsTxt);
 
@@ -107,10 +107,10 @@ public class GoldMining : StructureBase
             so = statData;
         }
 
-        so.GetStatusData(structureData.CurrentLevel, out StatusData uiData);
+        var uiData = await so.GetStatusData(structureData.CurrentLevel);
         GoldMiningSO goldSO = so as GoldMiningSO;
 
-        goldSO.GetGoldData(structureData.CurrentLevel, out GoldMiningData goldData);
+        var goldData = await goldSO.GetGoldData(structureData.CurrentLevel);
 
         SetDescLine(builders[0], builders[1], builders[2], "", "", false);
 
@@ -122,13 +122,13 @@ public class GoldMining : StructureBase
 
         if(cardDescTxt != null)
         {
-            var upgrade = DataManager.Instance.GetSOData<GoldminingUpgradeSO>(so.upgradeDataID);
+            var upgrade = await DataManager.Instance.GetSOData<GoldminingUpgradeSO>(so.upgradeDataID);
 
             if (upgrade != null)
             {
                 builders[0].AppendLine("");
                 builders[0].AppendLine("다음 업그레이드 수치");
-                so.GetStatusData(structureData.CurrentLevel + 1, out StatusData newUIData);
+                var newUIData = await goldSO.GetStatusData(structureData.CurrentLevel + 1);
 
                 builders[0].AppendLine($"건물 체력 : {newUIData.maxHealth} (+ {newUIData.maxHealth - uiData.maxHealth})");
 

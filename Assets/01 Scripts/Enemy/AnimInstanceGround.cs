@@ -12,7 +12,7 @@ public class AnimInstanceGround : MonoBehaviour
 
     public bool IsMoving { get; private set; }
 
-    private void Awake()
+    private async void Awake()
     {
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
@@ -25,7 +25,7 @@ public class AnimInstanceGround : MonoBehaviour
 
         if (model.childCount == 0)
         {
-            ResourceManager.Instance.Create<GameObject>("Character/Range01", model);
+            await ResourceManager.Instance.Create<GameObject>("Character/Range01", model);
         }
     }
 
