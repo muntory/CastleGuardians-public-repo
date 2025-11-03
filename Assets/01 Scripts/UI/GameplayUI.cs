@@ -246,19 +246,19 @@ public class GameplayUI : UIBase
         switch (type)
         {
             case "Barrack" :
-                path = "Spr_Barrack";
+                path = "Spr_BarrackIcon";
                 break;
             case "BasementStructure":
-                path = "Spr_Castle";
+                path = "Spr_CastleIcon";
                 break;
             case "GoldMining":
-                path = "Spr_House";
+                path = "Spr_HouseIcon";
                 break;
             case "Tower":
-                path = "Spr_Tower";
+                path = "Spr_TowerIcon";
                 break;
             case "Wall":
-                path = "Spr_Wall";
+                path = "Spr_WallIcon";
                 break;
         }
 
