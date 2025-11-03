@@ -13,7 +13,7 @@ public class InputUIBase : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
         rect = GetComponent<RectTransform>();
         Resolution resolution = Screen.currentResolution;
-        rect.sizeDelta = new Vector2(resolution.width, resolution.height / 2); // 왼쪽 아래에 입력 범위 설정
+        rect.sizeDelta = new Vector2(resolution.width, resolution.height); // 왼쪽 아래에 입력 범위 설정
     }
 
     public void OnDrag(PointerEventData eventData)
