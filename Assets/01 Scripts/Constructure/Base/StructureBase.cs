@@ -176,7 +176,7 @@ public abstract class StructureBase : CharacterStats
         isAlive = false;
         DestroyEffect();
 
-        StageManager.Instance.Stage.BuildingUpdate(gameObject);
+//        StageManager.Instance.Stage.BuildingUpdate(gameObject);
     }
 
     protected override void Revive()
@@ -193,7 +193,7 @@ public abstract class StructureBase : CharacterStats
 
         if(tag != "IsAlive")
         {
-            StageManager.Instance.Stage.BuildingUpdate(gameObject);
+//            StageManager.Instance.Stage.BuildingUpdate(gameObject);
         }
         tag = "IsAlive";
 
@@ -310,7 +310,7 @@ public abstract class StructureBase : CharacterStats
                 interactionZone.GetComponent<BoxCollider>().size = meshRender.modelScale + Vector3.one * 3 + Vector3.up * 5;
             }
 
-            StageManager.Instance.Stage.BuildingUpdate(gameObject);
+//            StageManager.Instance.Stage.BuildingUpdate(gameObject);
         }
     }
 
