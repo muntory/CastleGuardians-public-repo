@@ -302,6 +302,12 @@ public class UIManager : Singleton<UIManager>
 
         foreach (RectTransform rect in _uiRoot)
         {
+            if (rect.name == name)
+            {
+                target = rect;
+                break;
+            }
+
             target = FindChildByName(rect, name);
             if (target != null)
             {
@@ -313,16 +319,23 @@ public class UIManager : Singleton<UIManager>
         if (target == null)
         {
             Debug.Log("target find fail");
+            return;
         }
+
         UnmaskedPanel unmaskedPanel = await GetUI<UnmaskedPanel>();
         
         if (target != null && unmaskedPanel != null)
         {
-            //if (!target.gameObject.activeInHierarchy)
-            //{
-            //    target.gameObject.SetActive(true);
-            //}
-            unmaskedPanel.transform.SetParent(parent, false);
+            if (parent == null)
+            {
+                unmaskedPanel.transform.SetParent(_uiRoot, false);
+
+            }
+            else
+            {
+                unmaskedPanel.transform.SetParent(parent, false);
+            }
+
             unmaskedPanel.SetTarget(target);
             unmaskedPanel.OpenUI();
         }
@@ -388,5 +401,18 @@ public class UIManager : Singleton<UIManager>
 
         }
         return null;
+    }
+
+    public async void BlockTouch()
+    {
+        BlockerPopupUI ui = await GetUI<BlockerPopupUI>();
+        ui.transform.SetParent(_uiRoot, false);
+        ui.OpenUI();
+    }
+
+    public async void EnableTouch()
+    {
+        BlockerPopupUI ui = await GetUI<BlockerPopupUI>();
+        ui.CloseUI();
     }
 }
