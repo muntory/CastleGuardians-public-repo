@@ -34,7 +34,7 @@ public class ItemDropper : MonoBehaviour
     {
         if (dropData == null || dropData.ItemAddress == "")
         {
-            Debug.LogWarning($"{gameObject.name}에 드롭할 아이템이 지정되지 않음");
+           // Debug.LogWarning($"{gameObject.name}에 드롭할 아이템이 지정되지 않음");
             return;
         }
 

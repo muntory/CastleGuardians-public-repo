@@ -101,7 +101,6 @@ public class FlyingAIController : AIControllerBase
             weapon.Attack(Target);
         }
 
-        Debug.Log("공격");
         Debug.DrawRay(transform.position, Target.position - transform.position, Color.red, 3f);
         attackCoolDown = AttackCoolTime;
     }

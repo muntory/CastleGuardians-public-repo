@@ -227,7 +227,7 @@ public abstract class StructureBase : CharacterStats
         StageManager.data.structureLevels[IndexNumber] = structureData.CurrentLevel;
         //var upgrade = statData.upgradeData;
 
-        Debug.Log($"{name.Replace("SO", "(Instance)")} 업그레이드! -> Lv.{structureData.CurrentLevel}");
+        // Debug.Log($"{name.Replace("SO", "(Instance)")} 업그레이드! -> Lv.{structureData.CurrentLevel}");
 
         // 레벨에 맞는 외형으로 교체합니다.
         SetLevelStatus(structureData.CurrentLevel);
@@ -242,7 +242,6 @@ public abstract class StructureBase : CharacterStats
         var upgrade = await DataManager.Instance.GetSOData<UpgradeDataSO>(statData.upgradeDataID);
         if (upgrade == null) return;
 
-        Debug.Log("어디서 호출이냐");
 
         int startLevel = lastLevel + 1;
         int endLevel = level;

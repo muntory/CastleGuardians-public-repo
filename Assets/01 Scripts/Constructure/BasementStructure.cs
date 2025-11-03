@@ -23,7 +23,6 @@ public class BasementStructure : StructureBase
 
     public override void SetDataSO(StructureSO statData)
     {
-        Debug.Log("베이스 SO 데이터 설정");
         base.SetDataSO(statData);
         GameManager.Instance.Player.GetComponent<PlayerChangeWeapon>().ChangeWeapon((statData as BasementSO).WeaponID);
         //GameManager.Instance.Player.GetComponent<PlayerAttack>().currentWeapon.SetWeaponLevelStatus(structureData.CurrentLevel);
@@ -93,7 +92,6 @@ public class BasementStructure : StructureBase
     protected override void Death()
     {
         base.Death();
-        Debug.Log("베이스먼트 데스 함수");
         StageManager.Instance.FailStage(true);
 
     }

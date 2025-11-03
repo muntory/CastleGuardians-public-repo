@@ -91,7 +91,7 @@ public class Sword : BaseWeapon
         trailRenderer.enabled = true;
         yield return new WaitForSeconds(weaponData.hitboxActiveDuration);
 
-        Debug.Log($"검 휘두르기 종료, 총 {targetsHitThisSwing.Count}명의 적을 타격했습니다.");
+        // Debug.Log($"검 휘두르기 종료, 총 {targetsHitThisSwing.Count}명의 적을 타격했습니다.");
 
         attackHitbox.enabled = false;
         trailRenderer.enabled = false;

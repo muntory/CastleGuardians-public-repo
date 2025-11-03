@@ -144,7 +144,7 @@ public class UIManager : Singleton<UIManager>
         
         if (prefab == null)
         {
-            Debug.LogError($"[UIManager] Prefab not found: {path}");
+           // Debug.LogError($"[UIManager] Prefab not found: {path}");
             return null;
         }
         
@@ -152,7 +152,7 @@ public class UIManager : Singleton<UIManager>
         T ui = prefab.GetComponent<T>();
         if (ui == null)
         {
-            Debug.LogError($"[UIManager] Prefab has no component : {uiName}");
+           // Debug.LogError($"[UIManager] Prefab has no component : {uiName}");
             Destroy(prefab);
             return null;
         }
@@ -171,7 +171,7 @@ public class UIManager : Singleton<UIManager>
         GameObject prefab = await ResourceManager.Instance.CreateUI<GameObject>(path, parent);
         if (prefab == null)
         {
-            Debug.LogError($"[UIManager] Prefab not found: {path}");
+           // Debug.LogError($"[UIManager] Prefab not found: {path}");
             return null;
         }
 

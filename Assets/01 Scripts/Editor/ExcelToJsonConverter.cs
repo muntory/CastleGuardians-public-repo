@@ -101,10 +101,10 @@ public class ExcelToJsonConverter : EditorWindow
     void ConvertAll()
     {
         string[] excelFiles = Directory.GetFiles(excelFolder, "*.xlsx");
-        Debug.Log(excelFiles.Length);
+        // Debug.Log(excelFiles.Length);
         foreach (string excelFile in excelFiles)
         {
-            Debug.Log(excelFile);
+            // Debug.Log(excelFile);
             ConvertExcelToJson(excelFile);
         }
     }

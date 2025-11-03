@@ -197,7 +197,7 @@ public class EnemySpawn : Singleton<EnemySpawn>
             yield return new WaitForSeconds(info.delayBetweenSpawnRepeat);
         }
         isActivateWave[waveIndex] = true;
-        Debug.Log($"{waveIndex} 활성화 트리거 작동");
+        // Debug.Log($"{waveIndex} 활성화 트리거 작동");
     }
 
     private Vector3 SpawnOutRange(BoxCollider boxcoll,List<Vector3> position,float distanceMin)
@@ -297,7 +297,7 @@ public class EnemySpawn : Singleton<EnemySpawn>
     {
         waveSpawnDict[waveIndex].Remove(go);
         go.GetComponent<EnemyController>().OnDeathStageHandler -= OnWaveEnemyDeath;
-        Debug.Log($"{waveIndex} instance Death waveSpawnDict Count : {waveSpawnDict[waveIndex].Count}");
+        // Debug.Log($"{waveIndex} instance Death waveSpawnDict Count : {waveSpawnDict[waveIndex].Count}");
         ResiveEnemyPool(go);
         if (CheckStageClear())
         {

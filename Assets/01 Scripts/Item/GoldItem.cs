@@ -100,7 +100,7 @@ public class GoldItem : MonoBehaviour
         // 중복 실행 방지
         if (!gameObject.activeSelf) return;
 
-        Debug.Log($"'{poolKey}' 얻음");
+        // Debug.Log($"'{poolKey}' 얻음");
 
         // 오브젝트 풀로 반환.
         // ObjectPoolManager.Instance.ResivePool(poolKey, gameObject);

@@ -27,11 +27,11 @@ public class BarrackUnitAI : AIControllerBase
     {
         if (!NavMesh.SamplePosition(transform.position, out var hit, 1f, NavMesh.AllAreas))
         {
-            Debug.LogError($"[Agent] NavMesh 위에 있지 않음! pos={transform.position}");
+            // Debug.LogError($"[Agent] NavMesh 위에 있지 않음! pos={transform.position}");
         }
         else
         {
-            Debug.Log($"[Agent] NavMesh 위에 정상 배치됨: {hit.position}");
+            // Debug.Log($"[Agent] NavMesh 위에 정상 배치됨: {hit.position}");
             agent.Warp(hit.position);
         }
     }
@@ -132,7 +132,7 @@ public class BarrackUnitAI : AIControllerBase
                 }
                 else
                 {
-                    Debug.LogWarning("Target이 현재 Agent NavMesh 위에 없음 — 근처 유효 지점 찾기 실패");
+                    // Debug.LogWarning("Target이 현재 Agent NavMesh 위에 없음 — 근처 유효 지점 찾기 실패");
                 }
             }
         }
