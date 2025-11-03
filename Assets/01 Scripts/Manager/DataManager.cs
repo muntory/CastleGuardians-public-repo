@@ -31,7 +31,7 @@ public class DataManager : Singleton<DataManager>
             }
             else
             {
-                Debug.LogError($"{ID} instance is not {typeof(T).Name} Data");
+               // Debug.LogError($"{ID} instance is not {typeof(T).Name} Data");
                 return null;
             }
         }
@@ -39,7 +39,7 @@ public class DataManager : Singleton<DataManager>
         var data = await ResourceManager.Instance.Load<T>(ID);
         if (data == null)
         {
-            Debug.LogError($"Failed Load {ID} Data");
+           // Debug.LogError($"Failed Load {ID} Data");
             return null;
         }
 
@@ -51,7 +51,7 @@ public class DataManager : Singleton<DataManager>
         }
         else
         {
-            Debug.LogError($"{ID} instance is not {typeof(T).Name} Data");
+          //  Debug.LogError($"{ID} instance is not {typeof(T).Name} Data");
             return null;
         }
     }
@@ -78,7 +78,7 @@ public class DataManager : Singleton<DataManager>
             }
             else
             {
-                Debug.LogError($"[DataManager] Failed to load assets with label: {label}");
+              // Debug.LogError($"[DataManager] Failed to load assets with label: {label}");
                 onLoaded?.Invoke(null);
             }
         };

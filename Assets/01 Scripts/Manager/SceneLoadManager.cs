@@ -36,7 +36,7 @@ public class SceneLoadManager : Singleton<SceneLoadManager>
         // 로드할 씬이 등록되었는지 확인
         if (!_scenes.TryGetValue(sceneType, out var scene))
         {
-            Debug.LogError($"SceneType 이 없습니다. : {sceneType}");
+          //  Debug.LogError($"SceneType 이 없습니다. : {sceneType}");
             return;
         }
         

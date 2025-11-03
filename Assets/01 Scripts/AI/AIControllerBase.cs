@@ -178,14 +178,7 @@ public abstract class AIControllerBase : MonoBehaviour
     public virtual void OnHit(Transform instigator)
     {
         if (SearchType == AISearchType.BaseOnly) return;
-        {
-            Debug.Log($"{instigator.name} 한테 맞았음");
-        } 
-
-        if (SearchType == AISearchType.General)
-        {
-            Debug.Log($"{instigator.name} 한테 맞았음");
-        }
+        
         if (instigator.CompareTag("Player"))
         {
             playerChaseElapseTime = 0f;
@@ -223,7 +216,6 @@ public abstract class AIControllerBase : MonoBehaviour
             animInstance.PlayAttackAnimation();
         }
 
-        Debug.Log("공격");
         Debug.DrawRay(transform.position, Target.position - transform.position, Color.red, 3f);
         attackCoolDown = AttackCoolTime;
     }

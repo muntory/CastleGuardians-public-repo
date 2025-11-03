@@ -33,7 +33,7 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
     {
         if (!isInitialized)
         {
-            Debug.LogWarning("Analytics not initialized yet!");
+            // Debug.LogWarning("Analytics not initialized yet!");
             return;
         }
         AnalyticsService.Instance.RecordEvent(customEvent);

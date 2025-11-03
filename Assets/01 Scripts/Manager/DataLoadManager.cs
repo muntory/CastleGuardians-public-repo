@@ -49,7 +49,7 @@ public class DataLoadManager : Singleton<DataLoadManager>
             await sw.WriteAsync(json);
         }
 
-        Debug.Log($"Json 저장 완료: {path}");
+        //Debug.Log($"Json 저장 완료: {path}");
     }
 
     public void RegisterTable<T>(List<T> list) where T : DataClassBase
@@ -82,7 +82,7 @@ public class DataLoadManager : Singleton<DataLoadManager>
     {
         if (!dataTables.ContainsKey(typeof(T)))
         {
-            Debug.Log("잘못된 타입 입력: 데이터 테이블에 해당 클래스 관련 테이블 없음");
+            //Debug.Log("잘못된 타입 입력: 데이터 테이블에 해당 클래스 관련 테이블 없음");
         }
 
         dataTables.Remove(typeof(T));
@@ -92,7 +92,7 @@ public class DataLoadManager : Singleton<DataLoadManager>
     {
         if (!dataTables.TryGetValue(typeof(T), out var dict))
         {
-            Debug.LogError("잘못된 타입");
+            //Debug.LogError("잘못된 타입");
             return null;
         }
 

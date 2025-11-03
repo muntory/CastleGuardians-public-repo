@@ -65,7 +65,7 @@ public class StageManager : Singleton<StageManager>
             currentDefeatCause = "플레이어가 사망했습니다";
         }
         //currentDefeatCause = "실패원인"; // 실패 원인 추가하는 것 필요합니다.
-        Debug.Log("스테이지 실패. 3초 후 관련함수 호출");
+      //  Debug.Log("스테이지 실패. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageFail, 3f));
     }
 
@@ -80,7 +80,7 @@ public class StageManager : Singleton<StageManager>
 
         
 
-        Debug.Log("스테이지 클리어. 3초 후 관련함수 호출");
+      //  Debug.Log("스테이지 클리어. 3초 후 관련함수 호출");
         StartCoroutine(CallActionAfterDelay(OnStageClear, 3f));
         GetGold(5, true);
         GameManager.Instance.GameSave();
@@ -103,7 +103,7 @@ public class StageManager : Singleton<StageManager>
 
     public async void NextStage()
     {
-        Debug.Log(data.CurrentStage);
+       // Debug.Log(data.CurrentStage);
         if(data.CurrentStage == 11)
         {
             var ui = await UIManager.Instance.GetUI<ConfirmCancelUI>();
@@ -132,7 +132,7 @@ public class StageManager : Singleton<StageManager>
         if (coin)
         {
             getResource = (int)(amount * (1 + data.AddCoinGetRate));
-            Debug.Log($"{data.AddCoinGetRate} {getResource}");
+          //  Debug.Log($"{data.AddCoinGetRate} {getResource}");
             data.Coin += getResource;
             data.CollectedCoins += getResource;
 
@@ -142,7 +142,7 @@ public class StageManager : Singleton<StageManager>
         else
         {
             getResource = (int)(amount * (1 + data.AddGoldGetRate));
-            Debug.Log($"{data.AddGoldGetRate} {getResource}");
+          //  Debug.Log($"{data.AddGoldGetRate} {getResource}");
             data.Gold += getResource;
             data.CollectedGolds += getResource;
 
@@ -184,13 +184,8 @@ public class StageManager : Singleton<StageManager>
         if (!isActiveStageEndHandle)
         {
             isActiveStageEndHandle = true;
-            Debug.Log($"{delay}초 기다리는 중..");
             yield return new WaitForSeconds(delay);
-            Debug.Log($"{delay}초 지남. 호출");
-            foreach (var d in action.GetInvocationList())
-            {
-                Debug.Log($"구독된 메서드: {d.Method.Name}, 대상: {d.Target}");
-            }
+            
 
             action.Invoke();
             isActiveStageEndHandle = false;
@@ -199,7 +194,6 @@ public class StageManager : Singleton<StageManager>
 
     public void PerformRebirth()
     {
-        Debug.Log("환생 드가쟈~");
 
         data = new GameData();
         data.CurrentStage = 1;

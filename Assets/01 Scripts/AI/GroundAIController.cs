@@ -185,7 +185,6 @@ public class GroundAIController : AIControllerBase
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("EnemyOnlyObstacle"))
         {
-            Debug.Log("벽 부서짐");
             isHitWall = false;
         }
     }

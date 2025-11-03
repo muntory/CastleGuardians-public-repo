@@ -23,7 +23,7 @@ public class DynamicCameraZoom : MonoBehaviour
         mainCamera = GetComponent<Camera>();
         if (mainCamera == null)
         {
-            Debug.LogError("Camera 컴포넌트를 찾을 수 없습니다! 이 스크립트를 카메라에 붙여주세요.");
+            // Debug.LogError("Camera 컴포넌트를 찾을 수 없습니다! 이 스크립트를 카메라에 붙여주세요.");
             return;
         }
 
@@ -58,7 +58,7 @@ public class DynamicCameraZoom : MonoBehaviour
     {
         if (PlayerController.Instance == null)
         {
-            Debug.LogWarning("PlayerController 인스턴스를 찾을 수 없어 카메라 줌 이벤트 구독 실패!");
+            // Debug.LogWarning("PlayerController 인스턴스를 찾을 수 없어 카메라 줌 이벤트 구독 실패!");
             return;
         }
         PlayerController.Instance.OnMovementStarted += HandleMovementStarted;

@@ -42,12 +42,12 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
         {
             if (InteractionUI.Instance != null)
             {
-                Debug.Log("Seed 호출");
+                // Debug.Log("Seed 호출");
                 InteractionUI.Instance.ShowPanel(this);
             }
             else
             {
-                Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
+                // Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
             }
         }
     }
@@ -62,7 +62,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
             }
             else
             {
-                Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
+                // Debug.LogError("[ConstructureSeed] InteractionUI.Instance가 null입니다!");
             }
         }
     }
@@ -71,14 +71,14 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     {
         if (StageManager.Instance != null && StageManager.Instance.state == StageState.InPlay)
         {
-            Debug.Log("스테이지 진행 중이라 건설 시작 불가.");
+            // Debug.Log("스테이지 진행 중이라 건설 시작 불가.");
             InteractionUI.Instance.HidePanel(); // UI 닫음
             return; // 함수 실행 중단
         }
         
         if (StageManager.Instance.ConsumeResource(goldCost) == false) 
         {
-            Debug.Log($"골드가 부족합니다! ({goldCost} 필요)");
+            // Debug.Log($"골드가 부족합니다! ({goldCost} 필요)");
             return;
         }
         
