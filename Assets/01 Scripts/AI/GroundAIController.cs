@@ -10,6 +10,9 @@ public class GroundAIController : AIControllerBase
     NavMeshPath path;
     NavMeshHit navHit;
     NavMeshQueryFilter filter;
+
+    bool isHitWall = false;
+
     protected override void Awake()
     {
         base.Awake();
@@ -31,6 +34,14 @@ public class GroundAIController : AIControllerBase
     {
         base.Update();
         
+    }
+
+    public override void OnHit(Transform instigator)
+    {
+        if (!isHitWall)
+        {
+            base.OnHit(instigator);
+        }
     }
 
     protected override bool IsAttackable()
@@ -55,6 +66,11 @@ public class GroundAIController : AIControllerBase
 
     protected override void ChaseTarget()
     {
+        if(isHitWall && !Target.gameObject.activeSelf)
+        {
+            Target = null;
+        }
+
         if (Target == null)
         {
             return;
@@ -69,7 +85,7 @@ public class GroundAIController : AIControllerBase
             targetPosition = Target.position + randomTargetOffset;
             targetPosition = GetNearestNavMeshPosition(targetPosition);
             NavMesh.CalculatePath(transform.position, targetPosition, filter, path);
-
+/*
             if(path.status == NavMeshPathStatus.PathPartial)
             {
                 Vector3 position = path.corners[path.corners.Length - 1];
@@ -91,6 +107,7 @@ public class GroundAIController : AIControllerBase
                         minDist = dist;
                         targetIdx = i;
                     }
+
                 }
 
                 if (targetIdx != -1) // 현재 타겟으로 도달 불가능할 때 가장 가까운 적을 타겟으로
@@ -103,6 +120,9 @@ public class GroundAIController : AIControllerBase
                     Target = StageManager.Instance.Basement.transform;
                 }
 
+                targetPosition = Target.position + randomTargetOffset;
+                targetPosition = GetNearestNavMeshPosition(targetPosition);
+                NavMesh.CalculatePath(transform.position, targetPosition, filter, path);
             }
             
             else if (path.status == NavMeshPathStatus.PathInvalid)
@@ -130,7 +150,10 @@ public class GroundAIController : AIControllerBase
                 {
                     Target = StageManager.Instance.Basement.transform;
                 }
-            }
+                targetPosition = Target.position + randomTargetOffset;
+                targetPosition = GetNearestNavMeshPosition(targetPosition);
+                NavMesh.CalculatePath(transform.position, targetPosition, filter, path);
+            }*/
 
             agent.SetPath(path);
             //agent.SetDestination(targetPosition);
@@ -147,5 +170,23 @@ public class GroundAIController : AIControllerBase
 
         return Vector3.zero;
     }
-    
+
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.gameObject.layer == LayerMask.NameToLayer("EnemyOnlyObstacle"))
+        {
+            Target = other.transform;
+            isHitWall = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.layer == LayerMask.NameToLayer("EnemyOnlyObstacle"))
+        {
+            Debug.Log("벽 부서짐");
+            isHitWall = false;
+        }
+    }
 }

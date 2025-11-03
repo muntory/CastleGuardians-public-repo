@@ -254,7 +254,7 @@ public class Barrack : StructureBase
             var uiBData = await barrackSO.GetBarrackData(structureData.CurrentLevel);
 
 
-            SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
+            //SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
             SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
             SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 수", $"{uiBData.spawnCount}");
             SetDescLine(builders[0], builders[1], builders[2], "유닛 소환 주기", $"{uiBData.spawnRate}");

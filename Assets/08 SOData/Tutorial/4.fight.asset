@@ -20,7 +20,8 @@ MonoBehaviour:
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uCE90\uB9AD\uD130\uB294 \uAC00\uAE4C\uC6B4 \uC801\uBD80\uD130 \uC790\uB3D9\uC73C\uB85C
-      \uACF5\uACA9\uD574\uC694. \uD3EC\uC9C0\uC154\uB2DD\uC774 \uC911\uC694\uD558\uACA0\uC8E0?"
+      \uACF5\uACA9\uD574\uC694. \uC790\uB9AC\uB97C \uBA3C\uC800 \uC7A1\uB294\uAC8C
+      \uC911\uC694\uD558\uACA0\uC8E0?"
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}

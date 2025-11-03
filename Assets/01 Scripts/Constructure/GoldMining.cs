@@ -112,7 +112,7 @@ public class GoldMining : StructureBase
 
         var goldData = await goldSO.GetGoldData(structureData.CurrentLevel);
 
-        SetDescLine(builders[0], builders[1], builders[2], "", "", false);
+        //SetDescLine(builders[0], builders[1], builders[2], "", "", false);
 
         SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
 
