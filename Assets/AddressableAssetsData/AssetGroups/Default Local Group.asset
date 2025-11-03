@@ -562,6 +562,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c936c0c3b0af8b647b0c40c8ff03cf0b
+    m_Address: UI/Elements/BlockerPopupUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cafcfa251cd17ec41be29ca6e6299c98
     m_Address: SO_551000
     m_ReadOnly: 0
