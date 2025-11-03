@@ -115,6 +115,8 @@ public class CardSelectUI : PopupUIBase
 
         foreach (var card in cards)
         {
+            var isMatch = currentData.soNumber / 10000 == card / 10000;
+            if (!isMatch || card == currentData.soNumber) continue;
             var obj = await ObjectPoolManager.Instance.GetPool(cardPrefID, transform);
             if(card == 303000)
             {
@@ -123,7 +125,6 @@ public class CardSelectUI : PopupUIBase
             objs.Add(obj);
             obj.transform.SetParent(invenTrans, false);
             obj.transform.localScale = Vector3.one;
-            var isMatch = currentData.soNumber / 10000 == card / 10000;
             obj.GetComponent<CardSlotUI>().SetCardData(card, cardDict[card], isMatch, OnClickCardSlot);
         }
     }
