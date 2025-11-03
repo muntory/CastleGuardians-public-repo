@@ -1,8 +1,6 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerAttack))]
@@ -20,6 +18,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform modelTrans;
     [SerializeField] private float MoveSpeed = 5f;
     [SerializeField] private OrderCollider orderCollider;
+    [SerializeField] private NavMeshAgent agent;
     private bool isOrdering = false;
 
     PlayerAttack playerAttack;
@@ -44,6 +43,7 @@ public class PlayerController : MonoBehaviour
         
         playerAttack = GetComponent<PlayerAttack>();
         playerCollider = GetComponent<Collider>();
+        agent = GetComponent<NavMeshAgent>();
     }
 
     private void Start()
@@ -104,6 +104,16 @@ public class PlayerController : MonoBehaviour
             {
                 modelTrans.rotation = Quaternion.Lerp(modelTrans.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
             }
+        }
+
+        if (!agent.pathPending && agent.hasPath)
+        {
+            Vector3 dir = agent.desiredVelocity;
+            dir.y = 0f;
+            Quaternion targetRotation = Quaternion.LookRotation(dir);
+            horseTrans.rotation = Quaternion.Lerp(horseTrans.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
+            modelTrans.rotation = Quaternion.Lerp(modelTrans.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
+
         }
     }
     
