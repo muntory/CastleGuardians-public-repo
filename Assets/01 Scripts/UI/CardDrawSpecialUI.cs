@@ -32,6 +32,10 @@ public class CardDrawSpecialUI : PopupUIBase
     [SerializeField] private Image targeImage;
     private Image inCardImage;
 
+    [SerializeField] private Image iconImage;
+    [SerializeField] private Image iconBorder;
+    [SerializeField] private Image iconBG;
+
     public int soNumber { get; set; }
     public bool fusionAnimation = false;
 
@@ -63,6 +67,9 @@ public class CardDrawSpecialUI : PopupUIBase
             textSet.text = "";
 
             inCardImage.enabled = false;
+            iconBorder.enabled = false;
+            iconImage.enabled = false;
+            iconBG.enabled = false;
             if (!fusionAnimation)
             {
                 StartShaking();
@@ -128,6 +135,9 @@ public class CardDrawSpecialUI : PopupUIBase
 
             targeImage.enabled = false;
             inCardImage.enabled = false;
+            iconBorder.enabled = false;
+            iconImage.enabled = false;
+            iconBG.enabled = false;
             animator.enabled = true;
 
             //애니메이션 실행
@@ -156,9 +166,35 @@ public class CardDrawSpecialUI : PopupUIBase
         Sprite sprite = null;
         isFinished = false;
 
+        Sprite iconSprite = null;
+
         _ = UniTask.RunOnThreadPool(async () =>
         {
-            sprite = await ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+            var sprHandle = ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+            string sprPath = null;
+
+            switch (soNumber / 10000)
+            {
+                case 30:
+                    sprPath = "Spr_CastleIcon";
+                    break;
+                case 31:
+                    sprPath = "Spr_HouseIcon";
+                    break;
+                case 32:
+                    sprPath = "Spr_TowerIcon";
+                    break;
+                case 33:
+                    sprPath = "Spr_BarrackIcon";
+                    break;
+                case 34:
+                    sprPath = "Spr_WallIcon";
+                    break;
+            }
+
+            iconSprite = await ResourceManager.Instance.Load<Sprite>(sprPath);
+            sprite = await sprHandle;
+
             isFinished = true;
         });
 
@@ -168,6 +204,7 @@ public class CardDrawSpecialUI : PopupUIBase
         }
 
         inCardImage.sprite = sprite;
+        iconImage.sprite = iconSprite;
         yield return new WaitForSeconds(delay);
 
         animator.enabled = false;
@@ -175,6 +212,9 @@ public class CardDrawSpecialUI : PopupUIBase
         //카드 정보
         textSet.enabled = true;
         inCardImage.enabled = true;
+        iconImage.enabled = true;
+        iconBorder.enabled = true;
+        iconBG.enabled = true;
         textSet.text = cardDesciption;
         targeImage.enabled = true;
         clickCheck = true;

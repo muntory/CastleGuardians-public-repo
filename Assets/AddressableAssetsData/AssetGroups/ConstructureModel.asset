@@ -102,6 +102,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - cardSO
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ea5795959b94734aa12701c596578c4
+    m_Address: Spr_TowerIcon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2edcde5283d756243af4ef2645c7606e
     m_Address: Pref_210000
     m_ReadOnly: 0
@@ -112,6 +117,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - cardSO
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33f798be886402f4786085d810098289
+    m_Address: Spr_HouseIcon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 34aaeae52dd53384b82079f1a975bc5d
     m_Address: SO_300012
@@ -166,6 +176,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - cardSO
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44f20215f748e7845847d888ac54c268
+    m_Address: Spr_CastleIcon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 46744f12c9b55304f9f54acfb50f08af
+    m_Address: Spr_BarrackIcon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4a93cb978019483478774df40b70e5bc
     m_Address: SO_331008
@@ -455,6 +475,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - cardSO
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a49a33c8908ee5648b1df34d914e2331
+    m_Address: Spr_WallIcon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a61ed8b995f8faa49aa9fa0c1de6c772
     m_Address: SO_301003
