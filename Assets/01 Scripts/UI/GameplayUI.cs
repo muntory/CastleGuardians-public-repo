@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Cysharp.Threading.Tasks;
 
 public class GameplayUI : UIBase
 {
@@ -229,17 +230,51 @@ public class GameplayUI : UIBase
     {
         //goldText.text = newGoldAmount.ToString();
     }
-  
 
-    public void ActivateStructureButton(StructureBase structure)
+    bool isShowing;
+
+    public async void ActivateStructureButton(StructureBase structure)
     {
+        isShowing = true;
         targetStructure = structure;
         //structureBtn.gameObject.SetActive(true);
+
+        string path = null;
+
+        var type = structure.GetType().Name;
+
+        switch (type)
+        {
+            case "Barrack" :
+                path = "Spr_Barrack";
+                break;
+            case "BasementStructure":
+                path = "Spr_Castle";
+                break;
+            case "GoldMining":
+                path = "Spr_House";
+                break;
+            case "Tower":
+                path = "Spr_Tower";
+                break;
+            case "Wall":
+                path = "Spr_Wall";
+                break;
+        }
+
+        Sprite spr = await ResourceManager.Instance.Load<Sprite>(path);
+
+        interactionBtn.ChangeButtonSprite(spr);
         interactionBtn.gameObject.SetActive(true);
+        isShowing = false;
     }
 
-    public void DeactiveStructureButton()
+    public async void DeactiveStructureButton()
     {
+        while (isShowing)
+        {
+            await UniTask.Yield();
+        }
         targetStructure = null;
         //structureBtn.gameObject.SetActive(false);
         //interactionBtn.gameObject.SetActive(false);
