@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 
 public class Sword : BaseWeapon
 {
@@ -42,7 +43,7 @@ public class Sword : BaseWeapon
         if (trailRenderer != null) trailRenderer.enabled = false;
     }
 
-    public override async Task SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
+    public override async UniTask SetWeapon(WeaponDataSO weapon, Transform originTrans, int currentLevel)
     {
         await base.SetWeapon(weapon, originTrans, currentLevel);
 

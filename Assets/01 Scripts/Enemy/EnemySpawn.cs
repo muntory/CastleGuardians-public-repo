@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -153,13 +154,20 @@ public class EnemySpawn : Singleton<EnemySpawn>
 
             for (int i = 0; i < info.spawnEnemyCount; i++)
             {
-                //오브젝트 풀에서 name키값의 오브젝트 가져옮
-                //가져오면서 active ture로 변하니 따로 설정할필요 X
-                var handle = ObjectPoolManager.Instance.GetPool(info.keyName, enemyTransform);
+                GameObject enemy = null;
+                bool isFinished = false;
 
-                yield return new WaitUntil(() => handle.IsCompleted);
+                _ = UniTask.RunOnThreadPool(async () =>
+                {
+                    enemy = await ObjectPoolManager.Instance.GetPool(info.keyName, enemyTransform);
+                    isFinished = true;
+                });
 
-                GameObject enemy = handle.Result;
+                while (!isFinished)
+                {
+                    yield return null;
+                }
+
                 
                 if (enemy != null)
                 {
@@ -289,6 +297,7 @@ public class EnemySpawn : Singleton<EnemySpawn>
     {
         waveSpawnDict[waveIndex].Remove(go);
         go.GetComponent<EnemyController>().OnDeathStageHandler -= OnWaveEnemyDeath;
+        Debug.Log($"{waveIndex} instance Death waveSpawnDict Count : {waveSpawnDict[waveIndex].Count}");
         ResiveEnemyPool(go);
         if (CheckStageClear())
         {

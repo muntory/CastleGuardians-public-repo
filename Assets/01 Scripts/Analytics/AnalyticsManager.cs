@@ -7,11 +7,12 @@ using Unity.Services;
 using UnityEngine;
 using System.Text;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 
 public class AnalyticsManager : Singleton<AnalyticsManager>
 {
     private bool isInitialized = false;
-
+    
     async void Start()
     {
         await UnityServices.InitializeAsync();
@@ -26,7 +27,7 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
     private async void OnApplicationQuit()
     {
         AnalyticsService.Instance.Flush();
-        await Task.Delay(500);
+        await UniTask.Delay(500);
     }
     public void RecordSafeEvent(CustomEvent customEvent)
     {
