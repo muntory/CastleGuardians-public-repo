@@ -66,7 +66,7 @@ public class Projectile : MonoBehaviour
         this.mechanic = soData.mechainc;                // 공격 방식
         this.aoeRadius = soData.aoeRadius;
         this.targetLayer = soData.targetLayer;
-        Debug.Log($"Projectile Initialized. Target Layer Value from SO: {this.targetLayer.value}");
+        // Debug.Log($"Projectile Initialized. Target Layer Value from SO: {this.targetLayer.value}");
         // 궤적 계산용 변수 초기화
         this.lastPosition = transform.position;
 
@@ -93,7 +93,7 @@ public class Projectile : MonoBehaviour
                                                           //만약 speed가 0이 되어도 아주 작은 값을 더해 오류가 발생하는 것을 막음
             timeElapsed = 0f;
 
-            Debug.Log($"[Projectile Init] Speed: {speed}, Distance: {distance}, FlightDuration: {flightDuration}");
+            // Debug.Log($"[Projectile Init] Speed: {speed}, Distance: {distance}, FlightDuration: {flightDuration}");
         }
 
         if (trailRenderer == null)
@@ -229,7 +229,7 @@ public class Projectile : MonoBehaviour
 
         if(collision.transform == targetTransform)
         {
-            Debug.Log("Hit Target");
+            // Debug.Log("Hit Target");
         }
 
 

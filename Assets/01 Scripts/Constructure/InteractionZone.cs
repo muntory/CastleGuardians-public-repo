@@ -46,7 +46,6 @@ public class InteractionZone : MonoBehaviour
 
                 if (elapsedTime >= InteractionTime)
                 {
-                    Debug.Log("인터랙션 호출하기");
                     OnInteract?.Invoke();
                     progressValue = 0f;
                     shouldInteract = false;
@@ -70,7 +69,6 @@ public class InteractionZone : MonoBehaviour
         elapsedTime = 0;
         shouldInteract = true;
         progressValue = 0f;
-        Debug.Log("인터랙션 존 들어감");
     }
 
     private void OnTriggerExit(Collider other)
@@ -80,6 +78,5 @@ public class InteractionZone : MonoBehaviour
         OnInteractionZoneExit?.Invoke();
         progressValue = 0f;
         progressImage.fillAmount = progressValue;
-        Debug.Log("인터랙션 존 나감");
     }
 }

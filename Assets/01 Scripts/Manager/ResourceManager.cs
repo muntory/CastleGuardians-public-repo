@@ -34,7 +34,7 @@ public class ResourceManager : Singleton<ResourceManager>
         {
             Addressables.Release(handleDict[prefName]);
             handleDict.Remove(prefName);
-            Debug.Log($"{prefName} 인스턴스가 Release 되었습니다.");
+           // Debug.Log($"{prefName} 인스턴스가 Release 되었습니다.");
         }
     }
 
@@ -44,7 +44,7 @@ public class ResourceManager : Singleton<ResourceManager>
         T res = await Load<T>(path);
         if (res == null)
         {
-            Debug.Log($"프리팹이 없습니다. : {path}");
+           // Debug.Log($"프리팹이 없습니다. : {path}");
             return null;
         }
         

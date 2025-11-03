@@ -20,7 +20,7 @@ public abstract class Singleton<T> : MonoBehaviour where T : Component
                 {
                     if (isQuitting)
                     {
-                        Debug.Log("게임 종료 중에 singleton에 접근");
+                       // Debug.Log("게임 종료 중에 singleton에 접근");
                         return null;
                     }
 
