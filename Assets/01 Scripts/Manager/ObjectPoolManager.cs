@@ -113,7 +113,7 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
         if (!stack.ContainsKey(addressableKey))
         {
             //키값 없음 , 오브젝트 파괴
-            Debug.Log("ResivePool : 키값 없음 오브젝트 파괴");
+          //  Debug.Log("ResivePool : 키값 없음 오브젝트 파괴");
             Destroy(obj);
             return;
         }
@@ -133,13 +133,13 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
 
         if (!stack.ContainsKey(addressableKey))
         {
-            Debug.Log("ClearPool : 키 못찾음");
+           // Debug.Log("ClearPool : 키 못찾음");
             return;
         }
         //오브젝트 삭제
         foreach (GameObject obj in stack[addressableKey])
         {
-            Debug.Log("삭제");
+          //  Debug.Log("삭제");
             Destroy(obj);
         }
 

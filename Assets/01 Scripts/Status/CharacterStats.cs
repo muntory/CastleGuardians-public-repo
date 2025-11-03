@@ -101,8 +101,8 @@ public class CharacterStats : MonoBehaviour
         data.currentHealth -= damageAmount;
         data.currentHealth = Mathf.Clamp(data.currentHealth, 0, data.maxHealth);
 
-        Debug.Log("때리는 주체 : " + instigator);
-        Debug.Log(data.currentHealth);
+        // Debug.Log("때리는 주체 : " + instigator);
+        // Debug.Log(data.currentHealth);
 
         float percent = data.currentHealth / data.maxHealth;
         OnHealthChanged?.Invoke(percent);

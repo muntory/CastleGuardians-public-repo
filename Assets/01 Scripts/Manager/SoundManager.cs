@@ -72,7 +72,7 @@ public class SoundManager : Singleton<SoundManager>
         AudioClip clip = await ResourceManager.Instance.Load<AudioClip>(path);
         if (clip == null)
         {
-            Debug.Log("clip load failed.");
+           // Debug.Log("clip load failed.");
         }
         PlayBGM(clip, loop, fadeDuration);
     }

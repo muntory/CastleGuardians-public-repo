@@ -48,7 +48,7 @@ public class InteractionUI : MonoBehaviour
 
     public async void ShowPanel(IInteractable interactable)
     {
-        Debug.Log("호출");
+        // Debug.Log("호출");
         await UIManager.Instance.OpenPopupUI<StructureUpgradeUI>();
         var ui = await UIManager.Instance.GetUI<StructureUpgradeUI>();
         ui.ShowPanel(interactable);

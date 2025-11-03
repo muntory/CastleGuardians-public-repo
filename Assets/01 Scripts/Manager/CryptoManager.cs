@@ -69,11 +69,11 @@ public class CryptoManager
         }
         catch (CryptographicException ex)
         {
-            Debug.LogError($"[EncryptString] 암호화 실패: {ex.Message}");
+           // Debug.LogError($"[EncryptString] 암호화 실패: {ex.Message}");
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[EncryptString] 일반 예외 발생: {ex.Message}");
+           // Debug.LogError($"[EncryptString] 일반 예외 발생: {ex.Message}");
         }
 
         return null;
@@ -98,17 +98,17 @@ public class CryptoManager
         }
         catch (CryptographicException ex)
         {
-            Debug.LogError($"[DecryptString] 복호화 실패 (키/IV 불일치 가능성): {ex.Message}");
+            //Debug.LogError($"[DecryptString] 복호화 실패 (키/IV 불일치 가능성): {ex.Message}");
             DeleteCorruptedSave();
         }
         catch (FormatException ex)
         {
-            Debug.LogError($"[DecryptString] Base64 포맷 오류: {ex.Message}");
+           // Debug.LogError($"[DecryptString] Base64 포맷 오류: {ex.Message}");
             DeleteCorruptedSave();
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[DecryptString] 일반 예외 발생: {ex.Message}");
+            //Debug.LogError($"[DecryptString] 일반 예외 발생: {ex.Message}");
             DeleteCorruptedSave();
         }
 
@@ -128,7 +128,7 @@ public class CryptoManager
         if (File.Exists(path))
         {
             File.Delete(path);
-            Debug.LogWarning("[CryptoManager] 손상된 save.dat 삭제 완료");
+           // Debug.LogWarning("[CryptoManager] 손상된 save.dat 삭제 완료");
         }
 #endif
     }

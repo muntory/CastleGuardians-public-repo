@@ -82,7 +82,7 @@ public class GameManager : Singleton<GameManager>
     public void GameSave()
     {
         var data = JsonConvert.SerializeObject(StageManager.data);
-        Debug.Log(data);
+      //  Debug.Log(data);
 
         CryptoManager crypt = new();
         var encrypted = crypt.EncryptString(data);
@@ -118,7 +118,7 @@ public class GameManager : Singleton<GameManager>
 
         if (!File.Exists(path))
         {
-            Debug.Log("There is no save data");
+         //   Debug.Log("There is no save data");
             return;
         }
 
@@ -127,27 +127,27 @@ public class GameManager : Singleton<GameManager>
 
         if (string.IsNullOrEmpty(encryptedData))
         {
-            Debug.LogWarning("No valid encrypted data found.");
+           // Debug.LogWarning("No valid encrypted data found.");
             return;
         }
 
         json = crypt.DecryptString(encryptedData);
-        Debug.Log(json);
+       // Debug.Log(json);
 
         try
         {
             var data = JsonConvert.DeserializeObject<GameData>(json);
-            Debug.Log(data.structureCards.Count);
+           // Debug.Log(data.structureCards.Count);
             foreach (var d in data.structureCards.Keys)
             {
-                Debug.Log(d);
+               // Debug.Log(d);
             }
             StageManager.data = data;
             StageManager.Instance.Stage.seedController.LoadStructure();
         }
         catch (Exception e)
         {
-            Debug.LogError($"Load Game Data Fail. Error : {e.Message} exception!");
+          //  Debug.LogError($"Load Game Data Fail. Error : {e.Message} exception!");
         }
     }
 
