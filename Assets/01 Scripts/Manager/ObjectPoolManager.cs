@@ -92,7 +92,9 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
 
             return obj; // 바로 반환
         }
-         
+
+        await UniTask.SwitchToMainThread();
+
         //오브젝트 활성화 및 반환 (새로 생성했으면 바로 반환)
         GameObject otherObj = stack[addressableKey].Pop();
         otherObj.SetActive(true);

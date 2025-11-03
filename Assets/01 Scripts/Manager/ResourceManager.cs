@@ -13,6 +13,8 @@ public class ResourceManager : Singleton<ResourceManager>
     
     public async UniTask<T> Load<T>(string prefName) where T : Object
     {
+        await UniTask.SwitchToMainThread();
+
         var handle = Addressables.LoadAssetAsync<T>(prefName);
         isLoadDict[prefName] = true;
         // 저장 안된 path는 dict에 저장
