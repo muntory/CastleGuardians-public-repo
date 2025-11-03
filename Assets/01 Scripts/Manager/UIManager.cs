@@ -340,32 +340,32 @@ public class UIManager : Singleton<UIManager>
             unmaskedPanel.SetTarget(target);
             unmaskedPanel.OpenUI();
         }
-        
-        
-        
 
-        //if (!target.TryGetComponent<UIEffect>(out var uiEffect))
-        //{
-        //    uiEffect = target.AddComponent<UIEffect>();
-        //}
+        if (!target.TryGetComponent<UIEffect>(out var uiEffect))
+        {
+            uiEffect = target.AddComponent<UIEffect>();
+        }
 
-        //uiEffect.edgeMode = EdgeMode.Shiny;
-        //uiEffect.edgeWidth = 0.03f;
+        uiEffect.edgeMode = EdgeMode.Shiny;
+        uiEffect.edgeWidth = 0.01f;
 
-        //uiEffect.enabled = false;
-        //uiEffect.enabled = true;
+        uiEffect.enabled = false;
+        uiEffect.enabled = true;
 
         if (target.TryGetComponent<ButtonAnimator>(out var buttonAnimator))
         {
             buttonAnimator.OnClickAnimationComplete.AddListener(OnClickUITutorial);
-            
+            buttonAnimator.OnClickAnimationComplete.AddListener(() => uiEffect.Clear());
+
         }
         else 
         {
             Button button = target.GetOrAddComponent<Button>();
             button.onClick.AddListener(OnClickUITutorial);
+            button.onClick.AddListener(() => uiEffect.Clear());
+
         }
-        
+
     }
 
     public async void OnClickUITutorial()
@@ -373,7 +373,7 @@ public class UIManager : Singleton<UIManager>
         TutorialManager.Instance.doNextTutorial = true;
         UnmaskedPanel unmaskedPanel = await GetUI<UnmaskedPanel>();
         unmaskedPanel.CloseUI();
-
+        
     }
 
     public RectTransform FindChildByNameInRoot(string name)
