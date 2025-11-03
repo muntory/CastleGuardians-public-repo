@@ -193,7 +193,7 @@ public class Tower : StructureBase
 
             if (weaponDataSO == null) return;
 
-            SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
+            //SetDescLine(builders[0], builders[1], builders[2], "", $"", false);
             SetDescLine(builders[0], builders[1], builders[2], "건물 체력", $"{uiData.maxHealth}");
 
             var weaponData = await weaponDataSO.GetLevelData(structureData.CurrentLevel);

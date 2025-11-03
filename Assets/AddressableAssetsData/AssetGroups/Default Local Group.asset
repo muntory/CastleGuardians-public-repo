@@ -102,6 +102,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f09e5586a0480943ae77d1fd3fdbbb4
+    m_Address: UI_Card
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 20857914b8a4c1c4eb65807660ea048c
     m_Address: UI/Elements/CardSelectUI
     m_ReadOnly: 0
@@ -524,11 +529,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bad5794a53f5c3645bb444b3a040ba01
     m_Address: Pref_Plexus
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bcc96a0d5d6129a449b033ee002a7cc9
-    m_Address: UI_Card
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

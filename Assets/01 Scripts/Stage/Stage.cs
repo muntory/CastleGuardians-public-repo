@@ -58,9 +58,9 @@ public class Stage : MonoBehaviour
     }
     private HashSet<GameObject> dirtyBuildings = new HashSet<GameObject>();
     private Coroutine meshUpdateCoroutine;
-
+/*
     public void BuildingUpdate(GameObject building)
-    {
+    {*//*
         // 변경된 건물 목록에 추가
         dirtyBuildings.Add(building);
 
@@ -68,7 +68,7 @@ public class Stage : MonoBehaviour
         if (meshUpdateCoroutine == null)
         {
             meshUpdateCoroutine = StartCoroutine(CoalescedMeshUpdate());
-        }
+        }*//*
     }
 
     private IEnumerator CoalescedMeshUpdate()
@@ -112,7 +112,7 @@ public class Stage : MonoBehaviour
         }
 
         Bounds bounds = box.bounds;
-/*
+*//*
         // 2. NavMeshModifiers 적용 (필요한 경우)
         if (navMeshModifiers != null && navMeshModifiers.Length > 0)
         {
@@ -121,7 +121,7 @@ public class Stage : MonoBehaviour
                 // Modifier가 NavMeshSurface에 반영되도록 강제
                 modifier.ForceUpdate();
             }
-        }*/
+        }*//*
 
         // 3. 부분 NavMesh 갱신 (비동기)
         var playerOp = playerSurface.UpdateNavMesh(playerSurface.navMeshData);
@@ -135,7 +135,7 @@ public class Stage : MonoBehaviour
 
         Debug.Log($"NavMesh updated for building: {building.name}");
     }
-
+*/
     public List<Wall> GetWalls()
     {
         return activateWallObjs;
