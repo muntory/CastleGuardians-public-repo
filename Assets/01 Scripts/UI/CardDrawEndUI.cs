@@ -107,10 +107,19 @@ public class CardDrawEndUI : PopupUIBase
             }
 
         //CardList SO Data 가져오기
-        UniTask<CardMenuUI> task = UIManager.Instance.GetUI<CardMenuUI>();
 
-        yield return task.ToCoroutine();
-        CardMenuUI ui = task.GetAwaiter().GetResult();
+        CardMenuUI cardmenuui = null;
+        bool isFinished = false;
+        _ = UniTask.RunOnThreadPool(async () =>
+        {
+            cardmenuui = await UIManager.Instance.GetUI<CardMenuUI>();
+            isFinished = true;
+        });
+
+        while (!isFinished)
+        {
+            yield return null;
+        }
 
         List <ScriptableObject> soData = GameManager.Instance.cardDatas;
 
@@ -171,11 +180,20 @@ public class CardDrawEndUI : PopupUIBase
             //나온 카드 등급만큼 랜덤 수 찾기
             int randomCardGradeValue = Random.Range(0, cardData[grade].Count);
 
-            UniTask<GameObject> handle = ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
+            GameObject cardObj = null;
+            isFinished = false;
 
-            yield return handle.ToCoroutine();
+            _ = UniTask.RunOnThreadPool(async () =>
+            {
+                cardObj = await ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
+                isFinished = true;
+            });
 
-            GameObject cardObj = handle.GetAwaiter().GetResult();
+            while (!isFinished)
+            {
+                yield return null;
+            }
+
 
             cardObj.transform.SetSiblingIndex(i);
 
@@ -210,11 +228,21 @@ public class CardDrawEndUI : PopupUIBase
                 yield return new WaitForSeconds(0.1f);
 
                 //전설 또는 영웅일경우
-                UniTask<CardFusionUI> newhandle = UIManager.Instance.GetUI<CardFusionUI>();
 
-                yield return newhandle.ToCoroutine();
+                CardFusionUI cardFusionUI = null;
+                isFinished = false;
+                _ = UniTask.RunOnThreadPool(async () =>
+                {
+                    cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+                    isFinished = true;
+                });
 
-                var cardFusionUI = newhandle.GetAwaiter().GetResult();
+                while (!isFinished)
+                {
+                    yield return null;
+                }
+
+
                 cardFusionUI.uiLoad.cardGrade = grade;
                 cardFusionUI.uiLoad.animationPlay = false;
                 cardFusionUI.uiLoad.fusionAnimation = false;
@@ -223,7 +251,11 @@ public class CardDrawEndUI : PopupUIBase
                 
                 var uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
                 yield return uiOpenHandle.ToCoroutine();
-                yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
+
+                while (!cardFusionUI.uiLoad.animationPlay)
+                {
+                    yield return null;
+                }
 
                 drawUIDarkImage.enabled = false;
                 darkImage.enabled = false;

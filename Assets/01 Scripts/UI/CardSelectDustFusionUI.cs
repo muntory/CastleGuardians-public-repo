@@ -68,11 +68,19 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         shadowImage.enabled = true;
 
-        UniTask<ScriptableObject> handle = DataManager.Instance.GetSOData<ScriptableObject>(soNum);
+        ScriptableObject data = null;
+        bool isFinished = false;
 
-        yield return handle.ToCoroutine();
+        _ = UniTask.RunOnThreadPool(async () =>
+        {
+            data = await DataManager.Instance.GetSOData<ScriptableObject>(soNum);
+            isFinished = true;
+        });
 
-        ScriptableObject data = handle.GetAwaiter().GetResult();
+        while (!isFinished)
+        {
+            yield return null;
+        }
 
         string cardDecriptionText;
 
@@ -81,21 +89,34 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         yield return new WaitForSeconds(0.1f);
 
-        UniTask<CardFusionUI> handle1 = UIManager.Instance.GetUI<CardFusionUI>();
+        CardFusionUI cardFusionUI = null;
+        isFinished = false;
+        _ = UniTask.RunOnThreadPool(async () =>
+        {
+            cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+            isFinished = true;
+        });
 
-        yield return handle1.ToCoroutine();
+        while (!isFinished)
+        {
+            yield return null;
+        }
 
-        var cardFusionUI = handle1.GetAwaiter().GetResult(); ;
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.fusionAnimation = true;
         cardFusionUI.uiLoad.soNumber = soNum;
         cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
+
+
         UniTask<CardDrawSpecialUI> uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
         
         yield return uiOpenHandle.ToCoroutine();
 
+        while (!cardFusionUI.uiLoad.animationPlay)
+        {
+            yield return null;
+        }
 
-        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true);
 
         isPlaying = false; 
 
