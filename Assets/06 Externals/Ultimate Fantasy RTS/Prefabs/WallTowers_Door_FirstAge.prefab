@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4080196462306402390}
   - component: {fileID: 374927106163057637}
+  - component: {fileID: 1737271372157254591}
   m_Layer: 17
   m_Name: GameObject (1)
   m_TagString: Untagged
@@ -39,7 +40,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2194057074403823748}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35e95dc5ff2b64380880dd7ac5922847, type: 3}
   m_Name: 
@@ -48,6 +49,22 @@ MonoBehaviour:
   m_Center: {x: 0.5741769, y: 0.2665822, z: -0.011041641}
   m_Area: 1
   m_AffectedAgents: ffffffff
+--- !u!208 &1737271372157254591
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2194057074403823748}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.43374884, y: 0.29651415, z: 0.17663}
+  m_MoveThreshold: 0.1
+  m_Carve: 0
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.5741769, y: 0.2665822, z: -0.01104164}
+  m_TimeToStationary: 0.5
 --- !u!1 &5858985195124956729
 GameObject:
   m_ObjectHideFlags: 0
@@ -58,6 +75,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4028383565604567616}
   - component: {fileID: 8377348062624646284}
+  - component: {fileID: 7101480171113320099}
   m_Layer: 17
   m_Name: GameObject
   m_TagString: Untagged
@@ -87,7 +105,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5858985195124956729}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35e95dc5ff2b64380880dd7ac5922847, type: 3}
   m_Name: 
@@ -96,6 +114,22 @@ MonoBehaviour:
   m_Center: {x: -0.5741769, y: 0.2665822, z: -0.011041641}
   m_Area: 1
   m_AffectedAgents: ffffffff
+--- !u!208 &7101480171113320099
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5858985195124956729}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.43374884, y: 0.29651415, z: 0.17663}
+  m_MoveThreshold: 0.1
+  m_Carve: 0
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.5741769, y: 0.2665822, z: -0.01104164}
+  m_TimeToStationary: 0.5
 --- !u!1 &5868617511712657122
 GameObject:
   m_ObjectHideFlags: 0
@@ -106,6 +140,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1773329849363630313}
   - component: {fileID: 7017204396704673512}
+  - component: {fileID: 4615361551928266341}
   m_Layer: 16
   m_Name: GameObject (2)
   m_TagString: Untagged
@@ -135,7 +170,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5868617511712657122}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35e95dc5ff2b64380880dd7ac5922847, type: 3}
   m_Name: 
@@ -144,6 +179,27 @@ MonoBehaviour:
   m_Center: {x: -0.0016483068, y: 0.2637428, z: 0}
   m_Area: 1
   m_AffectedAgents: ffffffff
+--- !u!65 &4615361551928266341
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5868617511712657122}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 0.5930283, z: 0.35326}
+  m_Center: {x: -0.001648307, y: 0.2637428, z: 0}
 --- !u!1001 &3439597136443181945
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -254,6 +310,9 @@ MonoBehaviour:
   modelY: 0
   modelZ: 0
   modelScale: {x: 20, y: 10, z: 10}
+  obstacles:
+  - {fileID: 7101480171113320099}
+  - {fileID: 1737271372157254591}
 --- !u!4 &2896199536816483474 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fd2f2dc9361aeca46ae4a9407cc4ee82,

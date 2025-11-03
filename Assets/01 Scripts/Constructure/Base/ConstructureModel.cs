@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class ConstructureModel : MonoBehaviour
 {
@@ -9,11 +10,39 @@ public class ConstructureModel : MonoBehaviour
     public float modelZ;
 
     [SerializeField] public Vector3 modelScale;
-
+    [SerializeField] private List<NavMeshObstacle> obstacles = new();
     private Color[] materialColors;
 
-    public void Initialize()
+    public void Initialize(bool isGhost = false)
     {
+        if (!isGhost)
+        {
+            if (obstacles.Count == 0)
+            {
+                var objs = GetComponent<NavMeshObstacle>();
+                if(objs != null)
+                {
+                    obstacles.Add(objs);
+                }
+                else
+                {
+                    obstacles.Add(gameObject.AddComponent<NavMeshObstacle>());
+                }
+            }
+
+            foreach(NavMeshObstacle obstacle in obstacles)
+            {
+                obstacle.carving = true;
+                obstacle.enabled = true;
+            }
+        }
+        else
+        {
+            foreach (NavMeshObstacle obstacle in obstacles)
+            {
+                obstacle.enabled = false;
+            }
+        }
         modelScale = Vector3.Max(modelScale, Vector3.one);
         transform.localScale = modelScale;
         model = GetComponentInChildren<Renderer>();
@@ -34,6 +63,10 @@ public class ConstructureModel : MonoBehaviour
         {
             model.materials[i].color = materialColors[i];
         }
+        foreach (NavMeshObstacle objstacle in obstacles)
+        {
+            objstacle.enabled = true;
+        }
     }
 
     public void SetDeActive()
@@ -41,6 +74,10 @@ public class ConstructureModel : MonoBehaviour
         for (int i = 0; i < model.materials.Length; i++)
         {
             model.materials[i].color = Color.red;
+        }
+        foreach(NavMeshObstacle objstacle in obstacles)
+        {
+            objstacle.enabled = false;
         }
     }
 
