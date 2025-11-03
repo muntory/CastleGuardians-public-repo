@@ -33,7 +33,7 @@ public class CardFusionUI : PopupUIBase
         // 버튼에 기능 연결
         closeButton.onClick.AddListener(OnInteractionFinished);
         cardDrawButton.onClick.AddListener(DrawCardUIButtonClicked);
-        CardManagementPanelButton.onClick.AddListener(CardManagementUIButtonClicked);
+        CardManagementPanelButton.onClick.AddListener(CardMenuUIButtonClicked);
         CardDismantlePanelButton.onClick.AddListener(CardDismantleUIButtonClicked);
         cardFusionButton.onClick.AddListener(CardSelectFusionUIButtonClicked);
         cardDustButton.onClick.AddListener(CardDustFusionUIButtonClicked);
@@ -64,10 +64,10 @@ public class CardFusionUI : PopupUIBase
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
-    private async void CardManagementUIButtonClicked()
+    private async void CardMenuUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
-        await UIManager.Instance.OpenPopupUI<CardManagementUI>();
+        await UIManager.Instance.OpenPopupUI<CardMenuUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }

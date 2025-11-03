@@ -10,7 +10,7 @@ public class CardDismantleUI : PopupUIBase
     [SerializeField] private Button cardSelectDismantleButton;
 
     [Header("UI")]
-    [SerializeField] private Button CardManagementPanelButton;
+    [SerializeField] private Button CardMenuPanelButton;
     [SerializeField] private Button CardFusionPanelButton;
 
     [Header("버튼 사운드")]
@@ -21,7 +21,7 @@ public class CardDismantleUI : PopupUIBase
         
         closeButton.onClick.AddListener(OnInteractionFinished);
         cardSelectDismantleButton.onClick.AddListener(cardSelectDismantleButtonCliked);
-        CardManagementPanelButton.onClick.AddListener(CardManagementUIButtonClicked);
+        CardMenuPanelButton.onClick.AddListener(CardMenuUIButtonClicked);
         CardFusionPanelButton.onClick.AddListener(CardFusionPanelUIButton);
     }
     protected override void OnClose()
@@ -32,7 +32,7 @@ public class CardDismantleUI : PopupUIBase
 
         closeButton.onClick.RemoveAllListeners();
         cardSelectDismantleButton.onClick.RemoveAllListeners();
-        CardManagementPanelButton.onClick.RemoveAllListeners();
+        CardMenuPanelButton.onClick.RemoveAllListeners();
         CardFusionPanelButton.onClick.RemoveAllListeners();
     }
 
@@ -50,10 +50,10 @@ public class CardDismantleUI : PopupUIBase
 
 
     }
-    private async void CardManagementUIButtonClicked()
+    private async void CardMenuUIButtonClicked()
     {
         UIManager.Instance.ClosePopupUI();
-        await UIManager.Instance.OpenPopupUI<CardManagementUI>();
+        await UIManager.Instance.OpenPopupUI<CardMenuUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }

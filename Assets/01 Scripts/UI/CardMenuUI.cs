@@ -7,6 +7,10 @@ public class CardMenuUI : PopupUIBase
 {
     [SerializeField] private TextMeshProUGUI titleText;
 
+    [Header("UI 이동 버튼")]
+    [SerializeField] private Button cardFusionBtn;
+    [SerializeField] private Button cardDismantleBtn;
+
     [Header("버튼 그룹")]
     [SerializeField] private Button goldButton; // 골드
     [SerializeField] private Button goldButton2; // 골드
@@ -17,6 +21,10 @@ public class CardMenuUI : PopupUIBase
     [Header("재화")]
     [SerializeField] private TextMeshProUGUI goldText; 
     [SerializeField] private TextMeshProUGUI coinText;
+
+    [Header("버튼 사운드")]
+    [SerializeField] private AudioClip onClickButtonSound;
+    [SerializeField] private AudioClip onClickButtonFailSound;
 
     private CardDrawUI drawUI;
 
@@ -41,6 +49,9 @@ public class CardMenuUI : PopupUIBase
         coinButton.onClick.AddListener(() => OnButtonClicked(1,true));
         coinButton2.onClick.AddListener(() => OnButtonClicked(10,true));
 
+        cardFusionBtn.onClick.AddListener(() => CardFusionUIButtonClicked());
+        cardDismantleBtn.onClick.AddListener(() => CardDismantleUIButtonClicked());
+
         RefreshText(true);
         RefreshText(false);
     }
@@ -62,12 +73,30 @@ public class CardMenuUI : PopupUIBase
         goldButton2.onClick.RemoveAllListeners();
         coinButton.onClick.RemoveAllListeners();
         coinButton2.onClick.RemoveAllListeners();
+        cardFusionBtn.onClick.RemoveAllListeners();
+        cardDismantleBtn.onClick.RemoveAllListeners();
     }
 
     private void OnContinueButtonClicked()
     {
         // UIManager에게 팝업을 닫아달라고 요청
         UIManager.Instance.ClosePopupUI();
+    }
+
+    private async void CardFusionUIButtonClicked()
+    {
+        UIManager.Instance.ClosePopupUI();
+        await UIManager.Instance.OpenPopupUI<CardFusionUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
+    }
+
+    private async void CardDismantleUIButtonClicked()
+    {
+        UIManager.Instance.ClosePopupUI();
+        await UIManager.Instance.OpenPopupUI<CardDismantleUI>();
+        SoundManager.Instance.PlaySFX(onClickButtonSound);
+
     }
 
     public void RefreshText(bool coinUse)
@@ -78,7 +107,7 @@ public class CardMenuUI : PopupUIBase
 
             int currentGold = StageManager.data.Gold;
             int displayGold = Mathf.Min(currentGold, 999999);
-            goldText.text = displayGold.ToString("D6");
+            goldText.text = displayGold.ToString();
         }
         else /*coinText.text = StageManager.data.Coin.ToString("D6") ;*/
         {
@@ -86,7 +115,7 @@ public class CardMenuUI : PopupUIBase
 
             int currentCoin = StageManager.data.Coin;
             int displayCoin = Mathf.Min(currentCoin, 999999);
-            coinText.text = displayCoin.ToString("D6");
+            coinText.text = displayCoin.ToString();
         }
     }
 }
