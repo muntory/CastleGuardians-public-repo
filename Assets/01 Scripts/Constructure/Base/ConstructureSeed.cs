@@ -225,7 +225,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
                     break;
             }
             ghostObj = await ResourceManager.Instance.Create<GameObject>(key, transform);
-            ghostObj.GetComponent<ConstructureModel>()?.Initialize();
+            ghostObj.GetComponent<ConstructureModel>()?.Initialize(true);
             ghostObj.transform.localScale = ghostObj.transform.localScale * 2;
         }
 
