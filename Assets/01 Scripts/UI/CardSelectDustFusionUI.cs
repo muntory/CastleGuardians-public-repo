@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -67,11 +68,19 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         shadowImage.enabled = true;
 
-        var handle = DataManager.Instance.GetSOData<ScriptableObject>(soNum);
+        ScriptableObject data = null;
+        bool isFinished = false;
 
-        yield return new WaitUntil(() => handle.IsCompleted);
+        _ = UniTask.RunOnThreadPool(async () =>
+        {
+            data = await DataManager.Instance.GetSOData<ScriptableObject>(soNum);
+            isFinished = true;
+        });
 
-        ScriptableObject data = handle.Result;
+        while (!isFinished)
+        {
+            yield return null;
+        }
 
         string cardDecriptionText;
 
@@ -80,18 +89,34 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         yield return new WaitForSeconds(0.1f);
 
-        var handle1 = UIManager.Instance.GetUI<CardFusionUI>();
+        CardFusionUI cardFusionUI = null;
+        isFinished = false;
+        _ = UniTask.RunOnThreadPool(async () =>
+        {
+            cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+            isFinished = true;
+        });
 
-        yield return new WaitUntil(() => handle1.IsCompleted);
+        while (!isFinished)
+        {
+            yield return null;
+        }
 
-        var cardFusionUI = handle1.Result;
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.fusionAnimation = true;
         cardFusionUI.uiLoad.soNumber = soNum;
         cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
-        var uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
 
-        yield return new WaitUntil(() => cardFusionUI.uiLoad.animationPlay == true && uiOpenHandle.IsCompleted);
+
+        UniTask<CardDrawSpecialUI> uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+        
+        yield return uiOpenHandle.ToCoroutine();
+
+        while (!cardFusionUI.uiLoad.animationPlay)
+        {
+            yield return null;
+        }
+
 
         isPlaying = false; 
 

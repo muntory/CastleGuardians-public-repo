@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -52,7 +53,7 @@ public class WeaponDataSO : ScriptableObject
 
 
 
-    public async Task<WeaponData> GetLevelData(int level)
+    public async UniTask<WeaponData> GetLevelData(int level)
     {
         WeaponData data = new();
         data.AttackRate = AttackCooldown;

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 using System.Collections;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 
 public class SoundManager : Singleton<SoundManager>
 {
@@ -160,7 +161,7 @@ public class SoundManager : Singleton<SoundManager>
     }
 
 
-    private async Task<AudioSource> GetAvailableSFXSource()
+    private async UniTask<AudioSource> GetAvailableSFXSource()
     {
         if (soundRoot == null)
             soundRoot = new GameObject("@SoundRoot").transform;

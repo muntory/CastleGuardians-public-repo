@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -52,11 +53,11 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
     }
 
     //풀에서 오브젝트 가져오기
-    public async Task<GameObject> GetPool(string _addressableName, Transform _defaultTransform = null)
+    public async UniTask<GameObject> GetPool(string _addressableName, Transform _defaultTransform = null)
     {
         while (ResourceManager.Instance.isLoadDict.ContainsKey(_addressableName))
         {
-            await Task.Yield();
+            await UniTask.Yield(PlayerLoopTiming.Update);
         }
         var addressableKey = (_addressableName, _defaultTransform);
 
@@ -69,7 +70,7 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
 
         while (!stack.ContainsKey(addressableKey))
         {
-            await Task.Yield();
+            await UniTask.Yield(PlayerLoopTiming.Update);
         }
 
         if (stack[addressableKey].Count == 0)
@@ -91,7 +92,9 @@ public class ObjectPoolManager : Singleton<ObjectPoolManager>
 
             return obj; // 바로 반환
         }
-         
+
+        await UniTask.SwitchToMainThread();
+
         //오브젝트 활성화 및 반환 (새로 생성했으면 바로 반환)
         GameObject otherObj = stack[addressableKey].Pop();
         otherObj.SetActive(true);

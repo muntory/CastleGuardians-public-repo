@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System;
 using System.Collections;
@@ -108,8 +109,8 @@ public class SceneLoadManager : Singleton<SceneLoadManager>
 
         // 씬 로드하면서 불러올 데이터가 있으면 로딩
         // API 및 어드레서블등의 비동기 사용을 안하고 있어서 예제에서는 불필요
-        var loadHandle = _currentScene.SceneLoading();
-        yield return new WaitUntil(()=>loadHandle.IsCompleted);
+        UniTask<bool> loadHandle = _currentScene.SceneLoading();
+        yield return loadHandle.ToCoroutine();
 
         // 씬 로딩 시작
         var operation = SceneManager.LoadSceneAsync(sceneType.ToString() + "Scene");
@@ -176,8 +177,8 @@ public class SceneLoadManager : Singleton<SceneLoadManager>
         // 씬 진입 처리
         yield return null;
 
-        var enterHandle = _currentScene.OnSceneEnter();
-        yield return new WaitUntil(() => enterHandle.IsCompleted);
+        UniTask<bool> enterHandle = _currentScene.OnSceneEnter();
+        yield return enterHandle.ToCoroutine();
         _loadingCoroutine = null;
     }
 }

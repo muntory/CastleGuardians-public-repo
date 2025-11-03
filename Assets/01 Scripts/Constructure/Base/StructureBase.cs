@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System;
 using System.Collections;
@@ -316,7 +317,7 @@ public abstract class StructureBase : CharacterStats
 
     protected virtual void OnReturnToPool() { }
 
-    public async Task<bool> IsCanUpgrade()
+    public async UniTask<bool> IsCanUpgrade()
     {
         // 임시 제한 레벨 10까지만
 //        if (structureData.CurrentLevel >= 10)

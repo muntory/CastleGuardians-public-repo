@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
@@ -22,7 +23,7 @@ public class DataLoadManager : Singleton<DataLoadManager>
         return obj;
     }
 
-    public async Task<T> LoadJsonAsync<T>(string address)
+    public async UniTask<T> LoadJsonAsync<T>(string address)
     {
         var handle = Addressables.LoadAssetAsync<TextAsset>(address);
         TextAsset jsonAsset = await handle.Task;
@@ -33,7 +34,7 @@ public class DataLoadManager : Singleton<DataLoadManager>
         return data;
     }
 
-    public async Task SaveJsonAsync<T>(string fileName, T data)
+    public async UniTask SaveJsonAsync<T>(string fileName, T data)
     {
         if (!fileName.Contains(".json"))
         {

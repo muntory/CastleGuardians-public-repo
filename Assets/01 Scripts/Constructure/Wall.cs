@@ -55,7 +55,7 @@ public class Wall : StructureBase
 
         if(cardDescTxt != null)
         {
-            var upgrade = DataManager.Instance.GetSOData<WallUpgradeSO>(so.upgradeDataID);
+            var upgrade = await DataManager.Instance.GetSOData<WallUpgradeSO>(so.upgradeDataID);
 
             if (upgrade != null)
             {

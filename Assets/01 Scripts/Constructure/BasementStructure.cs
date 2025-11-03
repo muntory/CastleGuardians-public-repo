@@ -137,7 +137,7 @@ public class BasementStructure : StructureBase
 
             if (cardDescTxt != null)
             {
-                var upgrade = DataManager.Instance.GetSOData<UpgradeDataSO>(so.upgradeDataID);
+                var upgrade = await DataManager.Instance.GetSOData<UpgradeDataSO>(so.upgradeDataID);
 
                 if (weaponDataSO != null && upgrade != null)
                 {

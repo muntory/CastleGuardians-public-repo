@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -5,7 +6,7 @@ using UnityEngine;
 
 public class IntroScene : SceneBase
 {
-    public override Task<bool> OnSceneEnter()
+    public override UniTask<bool> OnSceneEnter()
     {
         throw new System.NotImplementedException();
     }
@@ -15,7 +16,7 @@ public class IntroScene : SceneBase
         throw new System.NotImplementedException();
     }
 
-    public override Task<bool> SceneLoading()
+    public override UniTask<bool> SceneLoading()
     {
         throw new System.NotImplementedException();
     }
