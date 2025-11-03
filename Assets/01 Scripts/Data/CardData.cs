@@ -25,6 +25,8 @@ public class CardData : MonoBehaviour, IPointerClickHandler
 
     public bool cardSelect;
 
+    [SerializeField] private Image structureIcon;
+
     public void OnPointerClick(PointerEventData eventData)
     {
         onclickAction?.Invoke(soNumber,gameObject, GetCardGrade());
@@ -53,5 +55,37 @@ public class CardData : MonoBehaviour, IPointerClickHandler
         this.soNumber = soNumber;
         var data = await DataManager.Instance.GetSOData<StructureSO>(soNumber);
         mainImage.sprite = await ResourceManager.Instance.Load<Sprite>(data.SpriteID);
+        if(structureIcon != null)
+        {
+            string sprPath = null;
+            Sprite spr = null;
+
+            switch (soNumber / 10000)
+            {
+                case 30:
+                    sprPath = "Spr_CastleIcon";
+                    break;
+                case 31:
+                    sprPath = "Spr_HouseIcon";
+                    break;
+                case 32:
+                    sprPath = "Spr_TowerIcon";
+                    break;
+                case 33:
+                    sprPath = "Spr_BarrackIcon";
+                    break;
+                case 34:
+                    sprPath = "Spr_WallIcon";
+                    break;
+            }
+            if (sprPath != null)
+            {
+                spr = await ResourceManager.Instance.Load<Sprite>(sprPath);
+                structureIcon.sprite = spr;
+
+            }
+
+        }
+
     }
 }

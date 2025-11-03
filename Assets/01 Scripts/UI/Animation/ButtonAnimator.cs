@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
@@ -75,11 +76,17 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     private CanvasGroup canvasGroup;
     private bool isHiding = false;
 
+    private Image sprite;
+
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         originalScale = transform.localScale;
         canvasGroup = GetComponent<CanvasGroup>();
+        if(sprite == null)
+        {
+            sprite = GetComponent<Image>();
+        }
     }
 
     //private void Start()
@@ -87,6 +94,14 @@ public class ButtonAnimator : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     //    transform.DOScale(originalScale * 1.5f, 1f).SetLoops(-1, LoopType.Yoyo); // 테스트 코드
     //    Debug.Log($"[{gameObject.name}] DoTween Test Fired!");
     //}
+
+    public void ChangeButtonSprite(Sprite spr)
+    {
+        if(sprite != null)
+        {
+            sprite.sprite = spr;
+        }
+    }
 
     private void OnEnable()
     {

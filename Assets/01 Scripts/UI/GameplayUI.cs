@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Cysharp.Threading.Tasks;
 
 public class GameplayUI : UIBase
 {
@@ -37,7 +38,7 @@ public class GameplayUI : UIBase
     protected override void OnOpen()
     {
         base.OnOpen();
-        if(settingsBtn != null) settingsBtn.OnClickAnimationComplete.AddListener(OnSettingsButtonClicked);
+        if (settingsBtn != null) settingsBtn.OnClickAnimationComplete.AddListener(OnSettingsButtonClicked);
         if (cardManagementBtn != null) cardManagementBtn.OnClickAnimationComplete.AddListener(OnCardManagementButtonClicked);
         if (reincarnationBtn != null) reincarnationBtn.OnClickAnimationComplete.AddListener(OnReincarnationButtonClicked);
         if (speedBtn != null) speedBtn.OnClickAnimationComplete.AddListener(OnSpeedButtonClicked);
@@ -46,15 +47,6 @@ public class GameplayUI : UIBase
 
         interactionBtn.gameObject.SetActive(false);
         
-
-        //settingsBtn.onClick.AddListener(OnSettingsButtonClicked);
-        //cardManagementBtn.onClick.AddListener(OnCardManagementButtonClicked);
-        //reincarnationBtn.onClick.AddListener(OnReincarnationButtonClicked); 
-        //speedBtn.onClick.AddListener(OnSpeedButtonClicked); 
-
-        //interactionBtn.onClick.AddListener(OnClickStructureButton);
-        //weaponCardBtn.onClick.AddListener(OnWeaponCardButtonClicked);        // G (삭제됨)
-        //commandBtn.onClick.AddListener(OnCommandButtonClicked);
         OnStageEnd();
 
         StageManager.Instance.OnGoldChanged += UpdateGoldText;
@@ -64,9 +56,6 @@ public class GameplayUI : UIBase
         UpdateGoldText(StageManager.data.Gold); // 처음 UI가 켜길 때, 한 번 업데이트
 
         SpeedManager.Instance.OnSpeedChanged += UpdateSpeedText;
-
-        //structureBtn.onClick.AddListener(OnClickStructureButton);
-        //structureBtn.gameObject.SetActive(false);
 
         UpdateGoldText(StageManager.data.Gold);
         UpdateSpeedText(1.0f); // 기본 배속 1.0f로 텍스트 초기화
@@ -81,15 +70,6 @@ public class GameplayUI : UIBase
         if (speedBtn != null) speedBtn.OnClickAnimationComplete.RemoveAllListeners();
         if (interactionBtn != null) interactionBtn.OnClickAnimationComplete.RemoveAllListeners();
         if (commandBtn != null) commandBtn.OnClickAnimationComplete.RemoveAllListeners();
-
-        //settingsBtn.onClick.RemoveAllListeners();
-        //cardManagementBtn.onClick.RemoveAllListeners();     // B
-        //reincarnationBtn.onClick.RemoveAllListeners();      // C
-        //speedBtn.onClick.RemoveAllListeners();              // E
-
-        //interactionBtn.onClick.RemoveAllListeners();        // F
-        //weaponCardBtn.onClick.RemoveAllListeners();         // G (삭제됨)
-        //commandBtn.onClick.RemoveAllListeners();            // H
 
         if (StageManager.IsCreatedInstance()) // StageManager가 파괴되었을 경우를 대비
         {
@@ -140,9 +120,8 @@ public class GameplayUI : UIBase
     private async void OnCardManagementButtonClicked()
     {
         // Todo : 카드를 보관, 뽑기 등등 팝업 UI 활성화
-        await UIManager.Instance.OpenPopupUI<CardInventoryUI>();
+        await UIManager.Instance.OpenPopupUI<CardMenuUI>();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
-
     }
 
     // C. 환생
@@ -229,17 +208,51 @@ public class GameplayUI : UIBase
     {
         //goldText.text = newGoldAmount.ToString();
     }
-  
 
-    public void ActivateStructureButton(StructureBase structure)
+    bool isShowing;
+
+    public async void ActivateStructureButton(StructureBase structure)
     {
+        isShowing = true;
         targetStructure = structure;
         //structureBtn.gameObject.SetActive(true);
+
+        string path = null;
+
+        var type = structure.GetType().Name;
+
+        switch (type)
+        {
+            case "Barrack" :
+                path = "Spr_BarrackIcon";
+                break;
+            case "BasementStructure":
+                path = "Spr_CastleIcon";
+                break;
+            case "GoldMining":
+                path = "Spr_HouseIcon";
+                break;
+            case "Tower":
+                path = "Spr_TowerIcon";
+                break;
+            case "Wall":
+                path = "Spr_WallIcon";
+                break;
+        }
+
+        Sprite spr = await ResourceManager.Instance.Load<Sprite>(path);
+
+        interactionBtn.ChangeButtonSprite(spr);
         interactionBtn.gameObject.SetActive(true);
+        isShowing = false;
     }
 
-    public void DeactiveStructureButton()
+    public async void DeactiveStructureButton()
     {
+        while (isShowing)
+        {
+            await UniTask.Yield();
+        }
         targetStructure = null;
         //structureBtn.gameObject.SetActive(false);
         //interactionBtn.gameObject.SetActive(false);
