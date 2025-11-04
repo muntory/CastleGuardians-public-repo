@@ -171,31 +171,36 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     {
         string title = "";
         string description = "";
-
+        string spritePath = "";
         switch (type)
         {
             case ConstructureType.Tower:
                 title = "포탑 건설";
                 description = $"짱 쎈 포탑을 건설.";
+                spritePath = "Spr_TowerIcon";
                 break;
             case ConstructureType.Barrack:
                 title = "배럭 건설";
                 description = $"도와줘! 친구들!.";
+                spritePath = "Spr_BarrackIcon";
                 break;
             case ConstructureType.GoldMining:
                 title = "금광 건설";
                 description = $"히히 돈 조아.";
+                spritePath = "Spr_HouseIcon";
                 break;
             case ConstructureType.Wall:
                 title = "방벽 건설";
                 description = $"넌 못 지나간다.";
+                spritePath = "Spr_WallIcon";
                 break;
         }
-        
+
         var data = new InteractionData
         {
             Title = title,
             Description = description,
+            spritePath = spritePath,
             ButtonActions = new List<(string, UnityAction)>
             {
                 ("건설(2골드)", StartConstruction),
