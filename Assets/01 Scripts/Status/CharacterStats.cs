@@ -108,6 +108,13 @@ public class CharacterStats : MonoBehaviour
         OnHealthChanged?.Invoke(percent);
         //데미지를 받을때 여기밖에 안거치는거같음
         // UpdateHealthUI(percent);
+        
+        if (gameObject.CompareTag("Player") && PlayerController.Instance != null)
+        {
+            // PlayerController의 사운드 재생 함수를 호출
+            PlayerController.Instance.PlayHitSound();
+        }
+        
         if (aiController != null)
         {
             aiController.OnHit(instigator);
@@ -178,9 +185,6 @@ public class CharacterStats : MonoBehaviour
         }
 
     }
-
-
-
     private void UpdateHealthUI(float percent)
     {
         gaugebarUI.SetFillPercent(percent);
