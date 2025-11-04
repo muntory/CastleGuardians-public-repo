@@ -58,7 +58,7 @@ public class TutorialManager : Singleton<TutorialManager>
     public void StartTutorialData(SO_TutorialData tutorialData, Action callback = null)
     {
         if (tutorialData == null || tutorialData.Data.Count < 1) return;
-
+        StageManager.Instance.isPlayCanMove = false;
         StartCoroutine(RunTutorial(tutorialData, callback));
     }
 
@@ -84,6 +84,7 @@ public class TutorialManager : Singleton<TutorialManager>
         }
         isCompletePreviousTutorial = true;
         callback?.Invoke();
+        StageManager.Instance.isPlayCanMove = true;
     }
 
     async void ProcessTutorialPageData(TutorialPageData tutorialData)
