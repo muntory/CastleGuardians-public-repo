@@ -19718,7 +19718,11 @@ MonoBehaviour:
   modelTrans: {fileID: 2349077129474816877}
   MoveSpeed: 5
   orderCollider: {fileID: 1006587404940972666}
+  agent: {fileID: 0}
   playerCollider: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: dfdaa8c42e572714499cce0fafed8676, type: 3}
+  sfxPrefab: {fileID: 5360042446502098430, guid: 582f5e6393d80ca47ab97d1a3cb0de46,
+    type: 3}
 --- !u!114 &3268521792759686430
 MonoBehaviour:
   m_ObjectHideFlags: 0
