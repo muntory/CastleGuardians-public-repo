@@ -31,6 +31,16 @@ MonoBehaviour:
     ShouldOpenUIName: 
     TargetUIElementName: 
     DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 2
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: CloseDraw
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 2
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: CloseMenu
+    DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 1
     Dialogue: 
     ShouldOpenUIName: 
@@ -48,8 +58,8 @@ MonoBehaviour:
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uAC74\uBB3C \uAD00\uB9AC\uCC3D\uC5D0\uC11C \uD604\uC7AC \uC801\uC6A9\uB418\uC5B4
-      \uC788\uB294 \uCE74\uB4DC\uC640 \uC5C5\uADF8\uB808\uC774\uB4DC \uC218\uCE58,
-      \uADF8\uB9AC\uACE0 \uC5C5\uADF8\uB808\uC774\uB4DC\uB97C \uC9C4\uD589\uD560
+      \uC788\uB294 \uCE74\uB4DC\uC640 \uC5C5\uADF8\uB808\uC774\uB4DC \uC218\uCE58\uB97C
+      \uD655\uC778\uD558\uACE0 \uC5C5\uADF8\uB808\uC774\uB4DC\uB97C \uC9C4\uD589\uD560
       \uC218 \uC788\uC5B4\uC694!"
     ShouldOpenUIName: 
     TargetUIElementName: 
@@ -64,6 +74,11 @@ MonoBehaviour:
     Dialogue: 
     ShouldOpenUIName: 
     TargetUIElementName: UpgradeBtn
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 2
+    Dialogue: 
+    ShouldOpenUIName: Confirm_Btn
+    TargetUIElementName: Confirm_Btn
     DestinationPosition: {x: 0, y: 0, z: 0}
   - TutorialType: 0
     Dialogue: "\uC798\uD588\uC5B4\uC694! \uBCA0\uC774\uC2A4 \uAC74\uBB3C \uAC15\uD654\uB97C

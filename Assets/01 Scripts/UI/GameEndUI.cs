@@ -151,7 +151,8 @@ public class GameEndUI : PopupUIBase
 
         if (StageManager.data.CurrentStage == 2 && lastGameResult)
         {
-            TutorialManager.Instance.StartTutorialData(await ResourceManager.Instance.Load<SO_TutorialData>("CardTutorial"));
+            TutorialManager.Instance.StartTutorialData(await ResourceManager.Instance.Load<SO_TutorialData>("CardTutorial"), async () => { TutorialManager.Instance.StartTutorialData(await ResourceManager.Instance.Load<SO_TutorialData>("EnhanceTutorial")); });
+            
         }
     }
 

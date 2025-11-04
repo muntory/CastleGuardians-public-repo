@@ -111,11 +111,11 @@ public class StructureUpgradeUI : PopupUIBase
 
         foreach (ButtonAnimator button in actionButtons)
         {
-            if (button != null)
-            {
-                button.OnClickAnimationComplete.RemoveAllListeners();
-                button.gameObject.SetActive(false);
-            }
+            //if (button != null)
+            //{
+            //    button.OnClickAnimationComplete.RemoveAllListeners();
+            //    button.gameObject.SetActive(false);
+            //}
         }
 
         for (int i = 0; i < data.ButtonActions.Count; i++)
