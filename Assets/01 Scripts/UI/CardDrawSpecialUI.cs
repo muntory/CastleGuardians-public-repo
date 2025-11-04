@@ -141,8 +141,21 @@ public class CardDrawSpecialUI : PopupUIBase
             animator.enabled = true;
 
             //애니메이션 실행
-            if (cardGrade == "L") animator.Play("Legendary");
-            else animator.Play("Epic");
+            switch (cardGrade)
+            {
+                case "L":
+                    animator.Play("Legendary");
+                    break;
+                case "E":
+                    animator.Play("Epic");
+                    break;
+                case "R":
+                    animator.Play("Rare");
+                    break;
+                case "C":
+                    animator.Play("Normal");
+                    break;
+            }
 
             StartCoroutine(ChangeImage(0.85f));
         }
