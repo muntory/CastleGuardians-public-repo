@@ -67,7 +67,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        TargetVelocity = context.ReadValue<Vector2>();
+        if (StageManager.Instance.isPlayCanMove)
+            TargetVelocity = context.ReadValue<Vector2>();
     }
 
 

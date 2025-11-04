@@ -18,6 +18,7 @@ public class StageManager : Singleton<StageManager>
     public event Action OnStageStart;
 
     public static GameData data;
+    public bool isPlayCanMove;
 
     public StageState state = StageState.Ready;
 
@@ -46,6 +47,7 @@ public class StageManager : Singleton<StageManager>
         OnStageClear += ShowGameClearUI;
         OnStageFail += FailCallback;
         OnStageFail += ShowGameFailUI;
+        isPlayCanMove = true;
     }
 
     public void FailStage(bool isBaseDeath)

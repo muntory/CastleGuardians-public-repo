@@ -102,13 +102,17 @@ public class StructureUpgradeUI : PopupUIBase
     [SerializeField] private TextMeshProUGUI descriptionText;
     [SerializeField] private List<ButtonAnimator> actionButtons;
 
-    public void ShowPanel(IInteractable interactable)
+    public async void ShowPanel(IInteractable interactable)
     {
         currentInteractable = interactable;
         var data = currentInteractable.GetInteractionData();
 
+        var handle = ResourceManager.Instance.Load<Sprite>(data.spritePath);
+
         if (titleText != null) titleText.text = data.Title;
         if (descriptionText != null) descriptionText.text = data.Description;
+
+        structureImage.sprite = await handle;
 
         foreach (ButtonAnimator button in actionButtons)
         {
@@ -132,7 +136,7 @@ public class StructureUpgradeUI : PopupUIBase
             UnityAction action = data.ButtonActions[i].action;
             if (action != null) currentButton.OnClickAnimationComplete.AddListener(action);
         }
-
+        
     }
 
 }
