@@ -72,10 +72,15 @@ public class GoldItem : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // 직접 부딧친게 플레이어라면 즉시 수집
+        // 흡수 중일때만 수집 가능.
         if (other.CompareTag("Player"))
         {
-            Collect();
+            if (isAbsorbing)
+            {
+                Collect();
+            }
+            
+            // isAbsorbing == false 일 경우 닿는 경우 무시.
         }
     }
 
