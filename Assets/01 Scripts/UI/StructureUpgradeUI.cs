@@ -33,7 +33,6 @@ public class StructureUpgradeUI : PopupUIBase
 
     private int currentUpgradeCost; // 업그레이드에 필요한 재료
     private int currentPlayerGold;  // 현재 플레이어가 가진 재료
-    [SerializeField] private Button backgroundClosePanelButton;
 
     protected override void OnOpen()
     {
@@ -44,10 +43,7 @@ public class StructureUpgradeUI : PopupUIBase
             StageManager.Instance.OnGoldChanged -= OnPlayerGoldChanged;
             OnPlayerGoldChanged(StageManager.data.Gold);
         }
-        if (backgroundClosePanelButton != null)
-        {
-            backgroundClosePanelButton.onClick.AddListener(HidePanel);
-        }
+        
     }
     public void HidePanel()
     {
@@ -66,8 +62,7 @@ public class StructureUpgradeUI : PopupUIBase
         {
             StageManager.Instance.OnGoldChanged -= OnPlayerGoldChanged;
         }
-        if(backgroundClosePanelButton != null)
-            backgroundClosePanelButton.onClick.RemoveAllListeners();
+
     }
     // ----- 기능 구현 -----
     // 외부에서 호출할 메인 메서드

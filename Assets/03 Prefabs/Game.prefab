@@ -8673,6 +8673,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: StructureUpgradeUI
       objectReference: {fileID: 0}
+    - target: {fileID: 254283327507752443, guid: 5a10864b26865bd478d4fb6062b73321,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
         type: 3}
       propertyPath: m_Pivot.x
@@ -8726,7 +8731,7 @@ PrefabInstance:
     - target: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 14.644341
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
         type: 3}
@@ -8736,27 +8741,27 @@ PrefabInstance:
     - target: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 16.680641
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -13.156567
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
         type: 3}

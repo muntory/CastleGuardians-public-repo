@@ -618,6 +618,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: de7982ced5f75bb4a80c551ad5bbb6c9
+    m_Address: EnhanceTutorial
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e0cac6a3b953fc647be10a302a290d23
     m_Address: Pref_400002
     m_ReadOnly: 0
