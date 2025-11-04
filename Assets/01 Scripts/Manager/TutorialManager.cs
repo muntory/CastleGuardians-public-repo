@@ -88,29 +88,32 @@ public class TutorialManager : Singleton<TutorialManager>
 
     async void ProcessTutorialPageData(TutorialPageData tutorialData)
     {
-        doNextTutorial = false;
 
         if (tutorialData.TutorialType == TutorialType.Dialogue)
         {
             DialoguePopupUI dialoguePopupUI = await UIManager.Instance.GetUI<DialoguePopupUI>();
             await UIManager.Instance.OpenPopupUI<DialoguePopupUI>(true);
             dialoguePopupUI.StartTyping(tutorialData.Dialogue);
-            return;
         }
 
         if (tutorialData.TutorialType == TutorialType.Destination)
         {
             GenerateDestination(tutorialData.DestinationPosition);
-            return;
         }
 
         if (tutorialData.TutorialType == TutorialType.ClickUI)
         {
+            if (tutorialData.TargetUIElementName.Length < 1)
+            {
+                return;
+            }
             UIManager.Instance.HighlightUIElement(tutorialData.TargetUIElementName);
-            return;
         }
+
+        doNextTutorial = false;
+
     }
-    
+
 
     async UniTask<DialoguePopupUI> GetDialoguePopupUI()
     {
