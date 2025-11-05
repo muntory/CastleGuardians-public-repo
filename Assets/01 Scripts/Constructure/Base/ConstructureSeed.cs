@@ -119,9 +119,14 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
         await BuildStructure();
     }
 
-    public async UniTask<StructureBase> BuildStructure()
+    public async UniTask<StructureBase> BuildStructure(bool isLoad = false)
     {
         string keyName = "";
+
+        if (!isLoad)
+        {
+
+        }
         StructureSO so = null;
         switch (type)
         {
@@ -157,7 +162,8 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
             if (structure != null)
             {
                 obj.GetComponent<StructureBase>().IndexNumber = indexNumber;
-                obj.GetComponent<StructureBase>().SetDataSO(so);
+                if(!isLoad)
+                    obj.GetComponent<StructureBase>().SetDataSO(so);
                 Destroy(gameObject);
                 return structure;
             }

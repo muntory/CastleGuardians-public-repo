@@ -247,40 +247,26 @@ public class CardDrawEndUI : PopupUIBase
 
                 //전설 또는 영웅일경우
 
-                CardFusionUI cardFusionUI = null;
+                CardDrawSpecialUI specialdraw = null;
                 isFinished = false;
 
-                _ = UniTask.Create(async () =>
+                _ = UniTask.Create(async () => 
                 {
-#if UNITY_WEBGL
-                    cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+                    specialdraw = await UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+                    specialdraw.cardGrade = grade;
+                    specialdraw.animationPlay = false;
+                    specialdraw.fusionAnimation = false;
+                    specialdraw.cardDesciption = cardDecriptionText;
+                    specialdraw.soNumber = cardObjCardData.soNumber;
                     isFinished = true;
-#else
-                    await UniTask.RunOnThreadPool(async () =>
-                    {
-                        cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
-                        isFinished = true;
-                    });
-#endif
                 });
-
 
                 while (!isFinished)
                 {
                     yield return null;
                 }
-
-
-                cardFusionUI.uiLoad.cardGrade = grade;
-                cardFusionUI.uiLoad.animationPlay = false;
-                cardFusionUI.uiLoad.fusionAnimation = false;
-                cardFusionUI.uiLoad.cardDesciption = cardDecriptionText;
-                cardFusionUI.uiLoad.soNumber = cardObjCardData.soNumber;
                 
-                var uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
-                yield return uiOpenHandle.ToCoroutine();
-
-                while (!cardFusionUI.uiLoad.animationPlay)
+                while (!specialdraw.animationPlay)
                 {
                     yield return null;
                 }

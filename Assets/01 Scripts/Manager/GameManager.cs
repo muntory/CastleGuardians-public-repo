@@ -55,6 +55,14 @@ public class GameManager : Singleton<GameManager>
        
     }
 
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            GameLoad();
+        }
+    }
     private async void Start()
     {
         UIManager.Instance.OpenUI<GameplayUI>();
@@ -82,7 +90,7 @@ public class GameManager : Singleton<GameManager>
     public void GameSave()
     {
         var data = JsonConvert.SerializeObject(StageManager.data);
-      //  Debug.Log(data);
+        Debug.Log(data);
 
         CryptoManager crypt = new();
         var encrypted = crypt.EncryptString(data);
@@ -132,7 +140,7 @@ public class GameManager : Singleton<GameManager>
         }
 
         json = crypt.DecryptString(encryptedData);
-       // Debug.Log(json);
+        Debug.Log(json);
 
         try
         {
@@ -162,7 +170,10 @@ public class GameManager : Singleton<GameManager>
             isDone = true;
         });
 
-        yield return new WaitUntil(() => isDone);
+        while (!isDone)
+        {
+            yield return null;
+        }
 
         
         foreach (ScriptableObject data in loadedList)

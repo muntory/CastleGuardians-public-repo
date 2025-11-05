@@ -427,18 +427,44 @@ public class CardSelectFusionUI : PopupUIBase
         
         yield return new WaitForSeconds(0.1f);
 
+
+        CardDrawSpecialUI specialdraw = null;
+        isFinished = false;
+
+        _ = UniTask.Create(async () =>
+        {
+            specialdraw = await UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
+            specialdraw.cardGrade = grade;
+            specialdraw.animationPlay = false;
+            specialdraw.fusionAnimation = false;
+            specialdraw.cardDesciption = cardDescriptionText;
+            specialdraw.soNumber = soNumber;
+            isFinished = true;
+        });
+
+        while (!isFinished)
+        {
+            yield return null;
+        }
+
+        while (!specialdraw.animationPlay)
+        {
+            yield return null;
+        }
+/*
+
         CardFusionUI cardFusionUI = null;
         isFinished = false;
 
         _ = UniTask.Create(async () =>
         {
 #if UNITY_WEBGL
-            cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+            cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>(false);
             isFinished = true;
 #else
             await UniTask.RunOnThreadPool(async () =>
             {
-                cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+                cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>(false);
                 isFinished = true;
             });
 #endif
@@ -487,7 +513,7 @@ public class CardSelectFusionUI : PopupUIBase
         {
             yield return null;
         }
-
+*/
         isPlaying = false;
         shadowImage.enabled = false;
         //카드 원복
