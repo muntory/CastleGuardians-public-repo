@@ -72,6 +72,7 @@ public class GameManager : Singleton<GameManager>
     public void ResetGame()
     {
         isReset = true;
+        SpeedManager.Instance.ResetSpeed();
         SceneLoadManager.Instance.LoadScene(SceneType.Title, true);
 
 
