@@ -51,6 +51,8 @@ public class StageManager : Singleton<StageManager>
         data = new GameData();
         data.CurrentStage = 1;
         state = StageState.Ready;
+        OnStageClear = null;
+        OnStageFail = null;
         GetGold(1000);
     }
 

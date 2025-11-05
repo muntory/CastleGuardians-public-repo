@@ -27,7 +27,7 @@ public class GameManager : Singleton<GameManager>
     private void Awake()
     {
         //테스트용 더미 카드 생성
-        TestData();
+//        TestData();
         
 
         // 인스펙터용 리스트로 복사
@@ -55,7 +55,7 @@ public class GameManager : Singleton<GameManager>
     public async UniTask GameStart()
     {
 
-        UIManager.Instance.OpenUI<GameplayUI>();
+        await UIManager.Instance.OpenUI<GameplayUI>();
         // 볼륨 설정값 반영위해서 열었다 닫기
         var ui = await UIManager.Instance.GetUI<SettingUI>();
         ui.OpenUI();

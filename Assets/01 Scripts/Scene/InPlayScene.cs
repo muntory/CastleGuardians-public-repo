@@ -10,10 +10,6 @@ public class InPlayScene : SceneBase
     {
         await ResourceManager.Instance.Create<GameObject>("InGame");
         await GameManager.Instance.GameStart();
-
-        GameManager.Instance.isReset = false;
-#if UNITY_EDITOR
-#else
         if (GameManager.Instance.isReset)
         {
             StageManager.Instance.NewData();
@@ -21,11 +17,15 @@ public class InPlayScene : SceneBase
         else
             GameManager.Instance.GameLoad();
 
+#if UNITY_EDITOR
+#else
+
 #endif        
         if (StageManager.data.ShouldTutorial)
         {
             TutorialManager.Instance.StartTutorial();
         }
+        GameManager.Instance.isReset = false;
         return true;
     }
 
