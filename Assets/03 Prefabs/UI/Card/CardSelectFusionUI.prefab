@@ -153,6 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe285ff3a3e1bbb49a5c32d77645d94b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   closeButton: {fileID: 6305481683373295128}
   fusionButton: {fileID: 6413645694291746401}
   cardMain: {fileID: 6037453349024759215}

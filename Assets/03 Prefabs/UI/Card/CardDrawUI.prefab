@@ -117,6 +117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2745e81062246bf488089fc169db8fb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   exitButton: {fileID: 3922171406290171080}
   drawButton: {fileID: 7954776010178326952}
   titleText: {fileID: 1997462211097782844}

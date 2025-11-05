@@ -117,6 +117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 264a8215439e54d4a90f4b979c9dd803, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   panel: {fileID: 3834538038433348490}
   typeName: {fileID: 1498256772717071641}
   structureLv: {fileID: 7999034868712586549}
