@@ -117,6 +117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 715ee99905e47064fb803e9c498b38f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   exitButton: {fileID: 1257589446355825970}
   cardClickButton: {fileID: 3840673992182102137}
   textSet: {fileID: 741454559134295178}
@@ -131,7 +132,6 @@ MonoBehaviour:
   iconBG: {fileID: 1094028624981073280}
   fusionAnimation: 0
   animationPlay: 0
-  cardGrade: 
   cardDesciption: 
 --- !u!1 &1557231216558815609
 GameObject:

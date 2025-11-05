@@ -191,6 +191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0006555ddae92b64a8713af17bddaa0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   exitButton: {fileID: 6196387896554805065}
   commonCard: {fileID: 6288104283373152069}
   rareCard: {fileID: 6200002052181026485}

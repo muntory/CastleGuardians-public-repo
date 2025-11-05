@@ -332,6 +332,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0b1e22ee4d188244a6c6b5e675138a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   closeButton: {fileID: 6305481683373295128}
   fusionButton: {fileID: 6413645694291746401}
   dustCountNumText: {fileID: 8392459023698008459}

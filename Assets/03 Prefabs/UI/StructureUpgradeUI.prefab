@@ -130,6 +130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c299d09518fc98340addbb3431328c31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   structureImage: {fileID: 6794597722399390813}
   levelText: {fileID: 0}
   statText: {fileID: 0}
@@ -139,7 +140,6 @@ MonoBehaviour:
   backBtn: {fileID: 5330831371784342689}
   cancelBtn: {fileID: 7636159244555975032}
   acceptBtn: {fileID: 313901794314752966}
-  backgroundClosePanelButton: {fileID: 0}
   titleText: {fileID: 4016855230038860092}
   descriptionText: {fileID: 5664513626284783132}
   actionButtons:

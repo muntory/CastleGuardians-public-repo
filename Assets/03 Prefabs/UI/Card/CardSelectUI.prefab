@@ -455,6 +455,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af7e63f1f21339642867b929c44b4ba6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   beforeCard: {fileID: 8831307355034013289}
   afterCard: {fileID: 6871275779410749576}
   closeBtn: {fileID: 2831311480002482952}

@@ -4,6 +4,7 @@ using Cysharp.Threading.Tasks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -27,7 +28,7 @@ public class UIManager : Singleton<UIManager>
     int sortOrder = 10;
     Stack<PopupUIBase> popupStack = new Stack<PopupUIBase>();
     public int PopupStackCount => popupStack.Count;
-
+    private float prevTimeScale = 1.0f;
 
 
     private void OnEnable()
@@ -66,6 +67,11 @@ public class UIManager : Singleton<UIManager>
         {
             popupStack.Push(ui);
 
+            if (ui.pauseGameWhenOpen && Time.timeScale != 0f)
+            {
+                prevTimeScale = Time.timeScale;
+                Time.timeScale = 0f;
+            }
         }
         return ui;
     }
@@ -92,7 +98,11 @@ public class UIManager : Singleton<UIManager>
 
         --sortOrder;
 
-        if (popupStack.Count > 0)
+        if (ui != null && ui.pauseGameWhenOpen && !popupStack.Any(p => p.pauseGameWhenOpen))
+        {
+            Time.timeScale = prevTimeScale;
+        }
+        else if(popupStack.Count > 0)
         {
             var newTopUI = popupStack.Peek();
             newTopUI.gameObject.SetActive(true);

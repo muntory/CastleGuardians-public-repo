@@ -253,6 +253,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 919a330be99f5084d93ee06f6a6de016, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   textUI: {fileID: 7414470355605271733}
   typingSpeed: 0.05
   touchCatcher: {fileID: 5054925556335335094}
