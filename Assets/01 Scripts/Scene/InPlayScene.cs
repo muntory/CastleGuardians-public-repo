@@ -9,15 +9,22 @@ public class InPlayScene : SceneBase
     public async override UniTask<bool> OnSceneEnter()
     {
         await ResourceManager.Instance.Create<GameObject>("InGame");
-        
+        await GameManager.Instance.GameStart();
+        if (GameManager.Instance.isReset)
+        {
+            StageManager.Instance.NewData();
+        }
+        else
+            GameManager.Instance.GameLoad();
+        GameManager.Instance.isReset = false;
 #if UNITY_EDITOR
 #else
-        GameManager.Instance.GameLoad();
-#endif
+
         if (StageManager.data.ShouldTutorial)
         {
             TutorialManager.Instance.StartTutorial();
         }
+#endif
         return true;
     }
 

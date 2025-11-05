@@ -53,7 +53,6 @@ public class SeedController : MonoBehaviour
             if (targetStructure != null)
             {
                 int id = structureCardDict[card];
-                Debug.Log($"{card} : {structureCardDict[card]} {StageManager.data.structureLevels[card]}");
                 StructureSO soData = await DataManager.Instance.GetSOData<StructureSO>(id);
                 targetStructure.SetDataSO(soData);
                 targetStructure.SetLevelStatus(structureLvDict[card]);

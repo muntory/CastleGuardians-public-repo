@@ -10,6 +10,9 @@ public class TitleScene : SceneBase
     {
         // Todo: UIManager로 타이틀 UI 불러오기
         await UIManager.Instance.GetUI<TitleUI>();
+        UIManager.Instance.OnSceneUnloaded();
+        DataManager.Instance.ReleaseAllData();
+        ResourceManager.Instance.ReleaseAll();
         // Todo: 배경음악? 로드
         return true;
     }
