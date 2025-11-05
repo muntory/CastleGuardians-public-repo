@@ -412,14 +412,14 @@ public class UIManager : Singleton<UIManager>
         return null;
     }
 
-    public async void BlockTouch()
+    public async Task BlockTouch()
     {
         BlockerPopupUI ui = await GetUI<BlockerPopupUI>();
         ui.transform.SetParent(_uiRoot, false);
         ui.OpenUI();
     }
 
-    public async void EnableTouch()
+    public async Task EnableTouch()
     {
         BlockerPopupUI ui = await GetUI<BlockerPopupUI>();
         ui.CloseUI();
