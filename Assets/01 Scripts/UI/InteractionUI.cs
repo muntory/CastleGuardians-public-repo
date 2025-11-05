@@ -38,9 +38,9 @@ public class InteractionUI : MonoBehaviour
     public async void ShowPanel(IInteractable interactable)
     {
         // Debug.Log("호출");
-        await UIManager.Instance.OpenPopupUI<StructureUpgradeUI>();
         var ui = await UIManager.Instance.GetUI<StructureUpgradeUI>();
-        ui.ShowPanel(interactable);
+        await ui.ShowPanel(interactable);
+        await UIManager.Instance.OpenPopupUI<StructureUpgradeUI>();
         /*
         if (interactionPanel == null) { Debug.LogError("[InteractionUI] Interaction Panel 미연결!"); return; }
         if (interactable == null) { Debug.LogError("[InteractionUI] 상호작용 대상(interactable) null!"); return; }

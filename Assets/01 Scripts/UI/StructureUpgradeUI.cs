@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -97,7 +98,7 @@ public class StructureUpgradeUI : PopupUIBase
     [SerializeField] private TextMeshProUGUI descriptionText;
     [SerializeField] private List<ButtonAnimator> actionButtons;
 
-    public async void ShowPanel(IInteractable interactable)
+    public async UniTask ShowPanel(IInteractable interactable)
     {
         currentInteractable = interactable;
         var data = currentInteractable.GetInteractionData();
