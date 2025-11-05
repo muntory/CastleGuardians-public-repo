@@ -71,11 +71,21 @@ public class CardSelectDustFusionUI : PopupUIBase
         ScriptableObject data = null;
         bool isFinished = false;
 
-        _ = UniTask.RunOnThreadPool(async () =>
+        _ = UniTask.Create(async () =>
         {
+#if UNITY_WEBGL
             data = await DataManager.Instance.GetSOData<ScriptableObject>(soNum);
             isFinished = true;
+#else
+            await UniTask.RunOnThreadPool(async () =>
+            {
+                data = await DataManager.Instance.GetSOData<ScriptableObject>(soNum);
+                isFinished = true;
+            });
+
+#endif
         });
+
 
         while (!isFinished)
         {
@@ -91,10 +101,21 @@ public class CardSelectDustFusionUI : PopupUIBase
 
         CardFusionUI cardFusionUI = null;
         isFinished = false;
-        _ = UniTask.RunOnThreadPool(async () =>
+
+        _ = UniTask.Create(async () =>
         {
+#if UNITY_WEBGL
             cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
             isFinished = true;
+#else
+            await UniTask.RunOnThreadPool(async () =>
+            {
+                cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+                isFinished = true;
+            });
+
+#endif
+
         });
 
         while (!isFinished)

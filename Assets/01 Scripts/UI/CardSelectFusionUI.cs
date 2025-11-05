@@ -395,10 +395,19 @@ public class CardSelectFusionUI : PopupUIBase
         {
             GameObject gamObj = null;
 
-            _ = UniTask.RunOnThreadPool(async () =>
+            _ = UniTask.Create(async () =>
             {
-                gamObj = await ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect); ;
+#if UNITY_WEBGL
+                gameObj = await ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
                 isFinished = true;
+#else
+                await UniTask.RunOnThreadPool(async () =>
+                {
+                    gamObj = await ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
+                    isFinished = true;
+                });
+
+#endif
             });
 
             while (!isFinished)
@@ -420,11 +429,21 @@ public class CardSelectFusionUI : PopupUIBase
 
         CardFusionUI cardFusionUI = null;
         isFinished = false;
-        _ = UniTask.RunOnThreadPool(async () =>
+
+        _ = UniTask.Create(async () =>
         {
-            cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+#if UNITY_WEBGL
+            cardFusionUI = = await UIManager.Instance.GetUI<CardFusionUI>();
             isFinished = true;
+#else
+            await UniTask.RunOnThreadPool(async () =>
+            {
+                cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+                isFinished = true;
+            });
+#endif
         });
+
 
         while (!isFinished)
         {
@@ -438,10 +457,20 @@ public class CardSelectFusionUI : PopupUIBase
 
         CardDrawSpecialUI ui = null;
         isFinished = false;
-        _ = UniTask.RunOnThreadPool(async () =>
+
+        _ = UniTask.Create(async () =>
         {
+#if UNITY_WEBGL
             ui = await UIManager.Instance.GetUI<CardDrawSpecialUI>();
             isFinished = true;
+#else
+
+            await UniTask.RunOnThreadPool(async () =>
+            {
+                ui = await UIManager.Instance.GetUI<CardDrawSpecialUI>();
+                isFinished = true;
+            });
+#endif
         });
 
         while (!isFinished)
