@@ -59,7 +59,7 @@ public class TutorialManager : Singleton<TutorialManager>
 
     }
 
-    public void StartTutorialData(SO_TutorialData tutorialData, Action callback = null)
+    public async void StartTutorialData(SO_TutorialData tutorialData, Action callback = null)
     {
         IsPlayingTutorial = true;
         if (tutorialData == null || tutorialData.Data.Count < 1) return;
@@ -71,6 +71,9 @@ public class TutorialManager : Singleton<TutorialManager>
     {
         for (int i = 0; i < tutorialData.Data.Count; ++i)
         {
+            Task task = UIManager.Instance.BlockTouch();
+            yield return new WaitUntil(() => task.IsCompleted);
+
             if (tutorialData.Data[i].ShouldOpenUIName.Length > 0)
             {
                 while (UIManager.Instance.FindChildByNameInRoot(tutorialData.Data[i].ShouldOpenUIName) == null)
@@ -98,6 +101,7 @@ public class TutorialManager : Singleton<TutorialManager>
 
         if (tutorialData.TutorialType == TutorialType.Dialogue)
         {
+            await UIManager.Instance.EnableTouch();
             DialoguePopupUI dialoguePopupUI = await UIManager.Instance.GetUI<DialoguePopupUI>();
             await UIManager.Instance.OpenPopupUI<DialoguePopupUI>(true);
             dialoguePopupUI.StartTyping(tutorialData.Dialogue);
@@ -114,6 +118,8 @@ public class TutorialManager : Singleton<TutorialManager>
             {
                 return;
             }
+            await UIManager.Instance.EnableTouch();
+
             UIManager.Instance.HighlightUIElement(tutorialData.TargetUIElementName);
         }
 
@@ -141,6 +147,7 @@ public class TutorialManager : Singleton<TutorialManager>
             doNextTutorial = true;
             GameManager.Instance.Player.GetComponent<PlayerInput>().enabled = true;
             GameManager.Instance.Player.GetComponent<NavMeshAgent>().ResetPath();
+            UIManager.Instance.EnableTouch();
 
 
         }, Vector3.one * 0.3f);
