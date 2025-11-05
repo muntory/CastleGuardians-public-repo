@@ -61,10 +61,17 @@ public class TutorialManager : Singleton<TutorialManager>
 
     public async void StartTutorialData(SO_TutorialData tutorialData, Action callback = null)
     {
-        IsPlayingTutorial = true;
         if (tutorialData == null || tutorialData.Data.Count < 1) return;
+
+        IsPlayingTutorial = true;
         StageManager.Instance.isPlayCanMove = false;
+        bool isOpenUI = await UIManager.Instance.IsActiveUI<StructureUpgradeUI>();
+        if (isOpenUI)
+        {
+            UIManager.Instance.ClosePopupUI();
+        }
         StartCoroutine(RunTutorial(tutorialData, callback));
+        
     }
 
     IEnumerator RunTutorial(SO_TutorialData tutorialData, Action callback = null)
