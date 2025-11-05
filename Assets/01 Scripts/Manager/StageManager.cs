@@ -51,8 +51,8 @@ public class StageManager : Singleton<StageManager>
         data = new GameData();
         data.CurrentStage = 1;
         state = StageState.Ready;
-        OnStageClear = null;
-        OnStageFail = null;
+
+        isPlayCanMove = true;
         GetGold(1000);
     }
 
@@ -60,6 +60,8 @@ public class StageManager : Singleton<StageManager>
     {
         if (state != StageState.InPlay) return;
         state = StageState.None;
+
+        Debug.Log("Stage Fail");
 
         SoundManager.Instance.StopBGM();
         SoundManager.Instance.PlaySFX("StageFail");
@@ -104,6 +106,7 @@ public class StageManager : Singleton<StageManager>
 
     private void FailCallback()
     {
+        Debug.Log("FailCallback");
         state = StageState.Ready;
         AnalyticsManager.Instance.StageEndFlag(data.CurrentStage, false, Time.time - stageStartTime);
         ConsumeResource(data.getGoldCurrentStage);
@@ -212,6 +215,7 @@ public class StageManager : Singleton<StageManager>
 
     private async void ShowGameClearUI()
     {
+        Debug.Log("StageEndUI");
         GameEndUI gameEndPopup = await UIManager.Instance.GetUI<GameEndUI>();
         gameEndPopup.SetResult(true); // 승리면 true, 실패면 false
 

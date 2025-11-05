@@ -131,9 +131,13 @@ public class GameplayUI : UIBase
     }
 
     // C. 환생
-    private void OnReincarnationButtonClicked()
+    private async void OnReincarnationButtonClicked()
     {
         // Todo : 환생에 대한 팝업 UI 열기 버튼
+        ConfirmCancelUI ui = await UIManager.Instance.OpenPopupUI<ConfirmCancelUI>();
+        ui.Initialize("환생", "스테이지의 진행도를 초기화 합니다.\n(보유한 재화와 카드 정보는 유지됩니다)",
+            GameManager.Instance.ResetGame, null, "환생하기");
+
         GameManager.Instance.ResetGame();
 //        StageManager.Instance.PerformRebirth();
         SoundManager.Instance.PlaySFX(onClickButtonSound);

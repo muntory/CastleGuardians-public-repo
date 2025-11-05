@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f0967386374f754cb894d8d04b43fcd, type: 3}
+  m_Name: 8.Reincarnation
+  m_EditorClassIdentifier: 
+  Data:
+  - TutorialType: 0
+    Dialogue: "\uC2A4\uD14C\uC774\uC9C0 \uD074\uB9AC\uC5B4\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4...."
+    ShouldOpenUIName: 
+    TargetUIElementName: 
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: "\uD658\uC0DD \uAE30\uB2A5\uC744 \uC18C\uAC1C\uD560\uAC8C\uC694!"
+    ShouldOpenUIName: 
+    TargetUIElementName: 
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 2
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: Reincarnation_Btn
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: 
+    ShouldOpenUIName: ConfirmCancelUI(Clone)
+    TargetUIElementName: 
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: "\uC5EC\uAE30\uC11C \uD658\uC0DD\uC744 \uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: "\uD658\uC0DD \uC2DC \uC9C4\uD589 \uC2A4\uD14C\uC774\uC9C0\uAC00
+      \uCD08\uAE30\uD654\uB429\uB2C8\uB2E4."
+    DestinationPosition: {x: 0, y: 0, z: 0}
+  - TutorialType: 0
+    Dialogue: 
+    ShouldOpenUIName: 
+    TargetUIElementName: "\uBCF4\uC720\uD55C \uC7AC\uD654\uC640 \uCE74\uB4DC \uB370\uC774\uD130\uB294
+      \uBAA8\uB450 \uB0A8\uC544\uC788\uC73C\uB2C8 \uC2A4\uD14C\uC774\uC9C0 \uC9C4\uD589\uC774
+      \uC5B4\uB824\uC6CC\uC84C\uC744 \uB54C \uD65C\uC6A9\uD574\uBCF4\uC138\uC694!"
+    DestinationPosition: {x: 0, y: 0, z: 0}

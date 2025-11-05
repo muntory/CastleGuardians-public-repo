@@ -68,35 +68,9 @@ public class GameManager : Singleton<GameManager>
         StartCoroutine(SODataLoad("cardSO", true));
 
     }
-    public bool isReset = false;
     public void ResetGame()
     {
-        isReset = true;
-        SpeedManager.Instance.ResetSpeed();
-        SceneLoadManager.Instance.LoadScene(SceneType.Title, true);
-
-
-#if UNITY_WEBGL
-
-        if (PlayerPrefs.HasKey("SaveData"))
-        {
-            PlayerPrefs.DeleteKey("SaveData");
-        }
-#else
-        string path = string.Concat(Application.persistentDataPath, "/save.dat");
-        if (File.Exists(path))
-        {
-            //   Debug.Log("There is no save data");
-            File.Delete(path);
-            return;
-        }
-#endif
-    }
-
-    private async void Start()
-    {
-        //처음 가지고 있는 카드 세팅 해야함
-        //StartCoroutine(SODataLoad("startCardSO", true));
+        StageManager.data.CurrentStage = 1;
     }
 
     private void StartCardSetting(int soNumber)
@@ -122,6 +96,31 @@ public class GameManager : Singleton<GameManager>
 
         File.WriteAllText(path, encrypted);
 
+#endif
+    }
+
+    public void RemoveSave()
+    {
+
+#if UNITY_WEBGL
+
+
+        if (PlayerPrefs.HasKey("SaveData"))
+        {
+            PlayerPrefs.DeleteKey("SaveData");
+        }
+        else
+            return;
+
+#else
+        string path = string.Concat(Application.persistentDataPath, "/save.dat");
+
+        if (File.Exists(path))
+        {
+            //   Debug.Log("There is no save data");
+            File.Delete(path);
+            return;
+        }
 #endif
     }
 
