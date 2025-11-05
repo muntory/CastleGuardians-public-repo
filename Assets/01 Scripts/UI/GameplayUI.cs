@@ -112,16 +112,22 @@ public class GameplayUI : UIBase
     // A. 환경 설정
     private async void OnSettingsButtonClicked()
     {
-        await UIManager.Instance.OpenPopupUI<SettingUI>();
-        SoundManager.Instance.PlaySFX(onClickButtonSound);
+        if (!TutorialManager.Instance.IsPlayingTutorial)
+        {
+            await UIManager.Instance.OpenPopupUI<SettingUI>();
+            SoundManager.Instance.PlaySFX(onClickButtonSound);
+        }
     }
 
     // B. 카드 관리
     private async void OnCardManagementButtonClicked()
     {
-        // Todo : 카드를 보관, 뽑기 등등 팝업 UI 활성화
-        await UIManager.Instance.OpenPopupUI<CardMenuUI>();
-        SoundManager.Instance.PlaySFX(onClickButtonSound);
+        if(StageManager.Instance.state == StageState.Ready)
+        {
+            // Todo : 카드를 보관, 뽑기 등등 팝업 UI 활성화
+            await UIManager.Instance.OpenPopupUI<CardMenuUI>();
+            SoundManager.Instance.PlaySFX(onClickButtonSound);
+        }
     }
 
     // C. 환생
@@ -136,8 +142,11 @@ public class GameplayUI : UIBase
     // E. 배속
     private void OnSpeedButtonClicked()
     {
-        SpeedManager.Instance.ToggleSpeed();
-        SoundManager.Instance.PlaySFX(onClickButtonSound);
+        if (!TutorialManager.Instance.IsPlayingTutorial)
+        {
+            SpeedManager.Instance.ToggleSpeed();
+            SoundManager.Instance.PlaySFX(onClickButtonSound);
+        }
 
     }
 

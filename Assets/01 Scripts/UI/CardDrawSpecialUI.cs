@@ -44,7 +44,7 @@ public class CardDrawSpecialUI : PopupUIBase
 
     [Header("설정")]
     public bool animationPlay;
-    public string cardGrade;
+    public string cardGrade { get; set; }
     public string cardDesciption;
 
     private Tween shakeTween;

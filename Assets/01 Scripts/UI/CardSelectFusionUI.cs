@@ -432,7 +432,6 @@ public class CardSelectFusionUI : PopupUIBase
         }
 
         cardFusionUI.uiLoad.cardGrade = grade;
-        cardFusionUI.uiLoad.cardGrade = grade;
         cardFusionUI.uiLoad.animationPlay = false;
         cardFusionUI.uiLoad.cardDesciption = cardDescriptionText;
         UniTask<CardDrawSpecialUI> uiOpenHandle = UIManager.Instance.OpenPopupUI<CardDrawSpecialUI>();
