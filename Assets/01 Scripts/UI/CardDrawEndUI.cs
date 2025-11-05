@@ -110,10 +110,19 @@ public class CardDrawEndUI : PopupUIBase
 
         CardMenuUI cardmenuui = null;
         bool isFinished = false;
-        _ = UniTask.RunOnThreadPool(async () =>
+
+        _ = UniTask.Create(async () =>
         {
+#if UNITY_WEBGL
             cardmenuui = await UIManager.Instance.GetUI<CardMenuUI>();
             isFinished = true;
+#else
+            await UniTask.RunOnThreadPool(async () =>
+            {
+                cardmenuui = await UIManager.Instance.GetUI<CardMenuUI>();
+                isFinished = true;
+            });
+#endif
         });
 
         while (!isFinished)
@@ -183,11 +192,20 @@ public class CardDrawEndUI : PopupUIBase
             GameObject cardObj = null;
             isFinished = false;
 
-            _ = UniTask.RunOnThreadPool(async () =>
+            _ = UniTask.Create(async () =>
             {
+#if UNITY_WEBGL
                 cardObj = await ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
                 isFinished = true;
+#else
+                await UniTask.RunOnThreadPool(async () =>
+                {
+                    cardObj = await ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardContentParent);
+                    isFinished = true;
+                });
+#endif
             });
+
 
             while (!isFinished)
             {
@@ -231,11 +249,21 @@ public class CardDrawEndUI : PopupUIBase
 
                 CardFusionUI cardFusionUI = null;
                 isFinished = false;
-                _ = UniTask.RunOnThreadPool(async () =>
+
+                _ = UniTask.Create(async () =>
                 {
+#if UNITY_WEBGL
                     cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
                     isFinished = true;
+#else
+                    await UniTask.RunOnThreadPool(async () =>
+                    {
+                        cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
+                        isFinished = true;
+                    });
+#endif
                 });
+
 
                 while (!isFinished)
                 {

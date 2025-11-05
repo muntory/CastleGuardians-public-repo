@@ -113,7 +113,7 @@ public class UIManager : Singleton<UIManager>
     {
         if(typeof(T).Name == "CardFusionUI")
         {
-            Debug.Log("CardFusionUI");
+//            Debug.Log("CardFusionUI");
         }
         if (_isCleaning) return null;
         
