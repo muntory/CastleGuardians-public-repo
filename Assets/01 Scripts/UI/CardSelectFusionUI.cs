@@ -398,7 +398,7 @@ public class CardSelectFusionUI : PopupUIBase
             _ = UniTask.Create(async () =>
             {
 #if UNITY_WEBGL
-                gameObj = await ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
+                gamObj = await ObjectPoolManager.Instance.GetPool($"{grade}_Card", cardSelect);
                 isFinished = true;
 #else
                 await UniTask.RunOnThreadPool(async () =>
