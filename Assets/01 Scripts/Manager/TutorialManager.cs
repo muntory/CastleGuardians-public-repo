@@ -38,7 +38,10 @@ public class TutorialManager : Singleton<TutorialManager>
 
     IEnumerator RunTutorialSequence()
     {
-        yield return new WaitUntil(() => isDone == true);
+        while (!isDone)
+        {
+            yield return null;
+        }
 
         for (int i = 0; i < tutorialDataList.Count - 1; i++)
         {

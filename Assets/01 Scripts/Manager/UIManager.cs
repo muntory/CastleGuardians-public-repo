@@ -51,13 +51,14 @@ public class UIManager : Singleton<UIManager>
 
     public async UniTask<T> OpenPopupUI<T>(bool deactivePrevUI = true) where T : PopupUIBase
     {
+        var ui = await GetUI<T>(true);
+
         if (popupStack.Count > 0)
         {
             var prevUI = popupStack.Peek(); // 스택에서 제거하지 않고 확인만 함
             prevUI.gameObject.SetActive(deactivePrevUI);
         }
 
-        var ui = await GetUI<T>();
 
         ui?.OpenUI();
 
@@ -108,8 +109,12 @@ public class UIManager : Singleton<UIManager>
         }
     }
 
-    public async UniTask<T> GetUI<T>() where T : UIBase
+    public async UniTask<T> GetUI<T>(bool isActive = true) where T : UIBase
     {
+        if(typeof(T).Name == "CardFusionUI")
+        {
+            Debug.Log("CardFusionUI");
+        }
         if (_isCleaning) return null;
         
         string uiName = GetUIName<T>();
@@ -118,13 +123,14 @@ public class UIManager : Singleton<UIManager>
         if (IsExistUI<T>())
             ui = _uiDictionary[uiName];
         else
-            ui = await CreateUI<T>();
+            ui = await CreateUI<T>(isActive);
 
         return ui as T;
     }
 
-    private async UniTask<T> CreateUI<T>() where T : UIBase
+    private async UniTask<T> CreateUI<T>(bool isActive = true) where T : UIBase
     {
+        await UniTask.SwitchToMainThread();
         if (_isCleaning) return null;
         
         string uiName = GetUIName<T>();
@@ -159,6 +165,7 @@ public class UIManager : Singleton<UIManager>
 
         // 3. Dictionary 등록
         _uiDictionary[uiName] = ui;
+        prefab.SetActive(isActive);
 
         return ui;
     }
@@ -215,8 +222,9 @@ public class UIManager : Singleton<UIManager>
         _uiRoot = new GameObject("@UIRoot").transform;
     }
 
-    private void CheckEventSystem()
+    private async void CheckEventSystem()
     {
+        await UniTask.SwitchToMainThread();
         _eventSystem = FindObjectOfType<EventSystem>();
 
         if (_eventSystem == null)
