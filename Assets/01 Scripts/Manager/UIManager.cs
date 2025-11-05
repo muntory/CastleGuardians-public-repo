@@ -288,6 +288,14 @@ public class UIManager : Singleton<UIManager>
         StartCoroutine(CoUnloadUnusedAssets());
     }
 
+
+    public void OnSceneUnloaded()
+    {
+
+        CleanAllUIs();
+        StartCoroutine(CoUnloadUnusedAssets());
+    }
+
     private void CleanAllUIs()
     {
         if (_isCleaning) return;

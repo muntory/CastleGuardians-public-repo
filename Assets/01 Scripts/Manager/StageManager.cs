@@ -38,16 +38,20 @@ public class StageManager : Singleton<StageManager>
 
     private void Awake()
     {
-        data = new GameData();
-        data.CurrentStage = 1;
-        state = StageState.Ready;
-        GetGold(1000);
-
+        NewData();
         OnStageClear += ClearCallback;
         OnStageClear += ShowGameClearUI;
         OnStageFail += FailCallback;
         OnStageFail += ShowGameFailUI;
         isPlayCanMove = true;
+    }
+
+    public void NewData()
+    {
+        data = new GameData();
+        data.CurrentStage = 1;
+        state = StageState.Ready;
+        GetGold(1000);
     }
 
     public void FailStage(bool isBaseDeath)

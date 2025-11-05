@@ -38,6 +38,16 @@ public class ResourceManager : Singleton<ResourceManager>
         }
     }
 
+    public void ReleaseAll()
+    {
+        foreach(var handle in handleDict.Values) 
+        {
+            Addressables.Release(handle);
+        }
+        handleDict.Clear();
+        isLoadDict.Clear();
+    }
+
 
     public async UniTask<T> Create<T>(string path, Transform parent = null) where T : Object
     {

@@ -134,7 +134,8 @@ public class GameplayUI : UIBase
     private void OnReincarnationButtonClicked()
     {
         // Todo : 환생에 대한 팝업 UI 열기 버튼
-        StageManager.Instance.PerformRebirth();
+        GameManager.Instance.ResetGame();
+//        StageManager.Instance.PerformRebirth();
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }

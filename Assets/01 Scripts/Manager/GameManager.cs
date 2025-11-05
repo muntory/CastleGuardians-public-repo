@@ -1,3 +1,5 @@
+using Cysharp.Threading.Tasks;
+using DG.Tweening.Plugins.Core.PathCore;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
@@ -50,21 +52,9 @@ public class GameManager : Singleton<GameManager>
     public List<ScriptableObject> cardDatas = new();
 
 
-    public void GameStart()
+    public async UniTask GameStart()
     {
-       
-    }
 
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            GameLoad();
-        }
-    }
-    private async void Start()
-    {
         UIManager.Instance.OpenUI<GameplayUI>();
         // 볼륨 설정값 반영위해서 열었다 닫기
         var ui = await UIManager.Instance.GetUI<SettingUI>();
@@ -74,8 +64,36 @@ public class GameManager : Singleton<GameManager>
         SoundManager.Instance.PlayBGM("MainBGM");
         TutorialManager test = TutorialManager.Instance;
         //so라벨화 로드
+        cardDatas.Clear();
         StartCoroutine(SODataLoad("cardSO", true));
 
+    }
+    public bool isReset = false;
+    public void ResetGame()
+    {
+        isReset = true;
+        SceneLoadManager.Instance.LoadScene(SceneType.Title, true);
+
+
+#if UNITY_WEBGL
+
+        if (PlayerPrefs.HasKey("SaveData"))
+        {
+            PlayerPrefs.DeleteKey("SaveData");
+        }
+#else
+        string path = string.Concat(Application.persistentDataPath, "/save.dat");
+        if (File.Exists(path))
+        {
+            //   Debug.Log("There is no save data");
+            File.Delete(path);
+            return;
+        }
+#endif
+    }
+
+    private async void Start()
+    {
         //처음 가지고 있는 카드 세팅 해야함
         //StartCoroutine(SODataLoad("startCardSO", true));
     }
