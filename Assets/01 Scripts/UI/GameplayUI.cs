@@ -271,4 +271,9 @@ public class GameplayUI : UIBase
         SoundManager.Instance.PlaySFX(onClickButtonSound);
 
     }
+
+    public void ActiveBarrack()
+    {
+        commandBtn.gameObject.SetActive(true);
+    }
 }
