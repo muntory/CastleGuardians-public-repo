@@ -433,7 +433,7 @@ public class CardSelectFusionUI : PopupUIBase
         _ = UniTask.Create(async () =>
         {
 #if UNITY_WEBGL
-            cardFusionUI = = await UIManager.Instance.GetUI<CardFusionUI>();
+            cardFusionUI = await UIManager.Instance.GetUI<CardFusionUI>();
             isFinished = true;
 #else
             await UniTask.RunOnThreadPool(async () =>
