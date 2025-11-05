@@ -14,6 +14,7 @@ public class TutorialManager : Singleton<TutorialManager>
 
     public bool doNextTutorial = false;
     bool isCompletePreviousTutorial = false;
+    public bool IsPlayingTutorial = false;
 
     public SO_TutorialData currentData;
 
@@ -57,6 +58,7 @@ public class TutorialManager : Singleton<TutorialManager>
 
     public void StartTutorialData(SO_TutorialData tutorialData, Action callback = null)
     {
+        IsPlayingTutorial = true;
         if (tutorialData == null || tutorialData.Data.Count < 1) return;
         StageManager.Instance.isPlayCanMove = false;
         StartCoroutine(RunTutorial(tutorialData, callback));
@@ -85,6 +87,7 @@ public class TutorialManager : Singleton<TutorialManager>
         isCompletePreviousTutorial = true;
         callback?.Invoke();
         StageManager.Instance.isPlayCanMove = true;
+        IsPlayingTutorial = false;
     }
 
     async void ProcessTutorialPageData(TutorialPageData tutorialData)
@@ -128,7 +131,6 @@ public class TutorialManager : Singleton<TutorialManager>
 
     public async void GenerateDestination(Vector3 pos)
     {
-        UIManager.Instance.BlockTouch();
         GameObject go = await ResourceManager.Instance.Create<GameObject>("Destination");
         Destination dest = go.GetComponent<Destination>();
         dest.transform.position = pos;
@@ -136,7 +138,6 @@ public class TutorialManager : Singleton<TutorialManager>
             doNextTutorial = true;
             GameManager.Instance.Player.GetComponent<PlayerInput>().enabled = true;
             GameManager.Instance.Player.GetComponent<NavMeshAgent>().ResetPath();
-            UIManager.Instance.EnableTouch();
 
 
         }, Vector3.one * 0.3f);
