@@ -371,6 +371,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e4c7b6a7187b814faa58345de40ed4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   titleText: {fileID: 1997462211097782844}
   cardFusionBtn: {fileID: 9131051251193898264}
   cardDismantleBtn: {fileID: 7677040682344396240}

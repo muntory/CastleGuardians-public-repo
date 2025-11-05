@@ -98,6 +98,8 @@ public class GameEndUI : PopupUIBase
 
     protected override void OnOpen()
     {
+        UIManager.Instance.CloseOtherPopupUIs(this); // 모든 팝업 UI 닫기
+
         base.OnOpen();
 
         if (resultPanelRect != null)

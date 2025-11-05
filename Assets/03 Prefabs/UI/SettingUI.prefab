@@ -809,6 +809,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9912f3cc55c1ac1459ed42e7c6081ab1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 1
   mainMixer: {fileID: 24100000, guid: 4838cc716ab06534b86abe6349dd34ab, type: 2}
   bgmOnIcon: {fileID: -1492531934, guid: 9647ce8cf65f5ff498b406128db94c11, type: 3}
   bgmOffIcon: {fileID: -1006038284, guid: 9647ce8cf65f5ff498b406128db94c11, type: 3}

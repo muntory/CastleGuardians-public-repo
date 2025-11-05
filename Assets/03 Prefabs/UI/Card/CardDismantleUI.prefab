@@ -116,6 +116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afe3a9dfe3145bb48a32d71f4519dde7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseGameWhenOpen: 0
   closeButton: {fileID: 846411120009864429}
   cardSelectDismantleButton: {fileID: 6251700422398130856}
   CardMenuPanelButton: {fileID: 2057133172997789459}
