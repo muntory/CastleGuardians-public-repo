@@ -44,10 +44,11 @@ public class UIManager : Singleton<UIManager>
     // ================================
     // UI 관리
     // ================================
-    public async void OpenUI<T>() where T : UIBase
+    public async UniTask<T> OpenUI<T>() where T : UIBase
     {
         var ui = await GetUI<T>();
         ui?.OpenUI();
+        return ui;
     }
 
     public async UniTask<T> OpenPopupUI<T>(bool deactivePrevUI = true) where T : PopupUIBase
