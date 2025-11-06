@@ -79,13 +79,13 @@ public class GameManager : Singleton<GameManager>
         StageManager.data.cardInventory[soNumber]++;
     }
 
-    private readonly CryptoManager crypt = new();
 
     public void GameSave()
     {
         var data = JsonConvert.SerializeObject(StageManager.data);
         Debug.Log(data);
 
+        CryptoManager crypt = new();
         var encrypted = crypt.EncryptString(data);
 
 #if UNITY_WEBGL
@@ -129,6 +129,7 @@ public class GameManager : Singleton<GameManager>
 
         string encryptedData = "";
         string json = "";
+        CryptoManager crypt = new();
 
 #if UNITY_WEBGL
 
@@ -152,8 +153,7 @@ public class GameManager : Singleton<GameManager>
 
         if (string.IsNullOrEmpty(encryptedData))
         {
-            // Debug.LogWarning("No valid encrypted data found.");
-            StageManager.Instance.NewData();
+           // Debug.LogWarning("No valid encrypted data found.");
             return;
         }
 
@@ -163,14 +163,17 @@ public class GameManager : Singleton<GameManager>
         try
         {
             var data = JsonConvert.DeserializeObject<GameData>(json);
-
+           // Debug.Log(data.structureCards.Count);
+            foreach (var d in data.structureCards.Keys)
+            {
+               // Debug.Log(d);
+            }
             StageManager.data = data;
             StageManager.Instance.Stage.seedController.LoadStructure();
         }
         catch (Exception e)
         {
-            //  Debug.LogError($"Load Game Data Fail. Error : {e.Message} exception!");
-            StageManager.Instance.NewData();
+          //  Debug.LogError($"Load Game Data Fail. Error : {e.Message} exception!");
         }
     }
 

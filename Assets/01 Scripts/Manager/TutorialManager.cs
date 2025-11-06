@@ -22,7 +22,8 @@ public class TutorialManager : Singleton<TutorialManager>
 
     bool isDone = false;
 
-    private async void Awake()
+
+    public async UniTask LoadData()
     {
         tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial01"));
         tutorialDataList.Add(await ResourceManager.Instance.Load<SO_TutorialData>("Tutorial02"));

@@ -19,6 +19,7 @@ public class InPlayScene : SceneBase
 #endif        
         if (StageManager.data.ShouldTutorial)
         {
+            await TutorialManager.Instance.LoadData();
             TutorialManager.Instance.StartTutorial();
         }
         return true;
