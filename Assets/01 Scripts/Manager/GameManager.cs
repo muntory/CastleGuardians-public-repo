@@ -83,7 +83,7 @@ public class GameManager : Singleton<GameManager>
     public void GameSave()
     {
         var data = JsonConvert.SerializeObject(StageManager.data);
-        Debug.Log(data);
+        //Debug.Log(data);
 
         CryptoManager crypt = new();
         var encrypted = crypt.EncryptString(data);
@@ -158,7 +158,7 @@ public class GameManager : Singleton<GameManager>
         }
 
         json = crypt.DecryptString(encryptedData);
-        Debug.Log(json);
+//        Debug.Log(json);
 
         try
         {

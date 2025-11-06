@@ -379,7 +379,7 @@ public class UIManager : Singleton<UIManager>
 
         if (target == null)
         {
-            Debug.Log("target find fail");
+//            Debug.Log("target find fail");
             return;
         }
 

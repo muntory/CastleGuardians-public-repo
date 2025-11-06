@@ -69,11 +69,11 @@ public class CryptoManager
         }
         catch (CryptographicException ex)
         {
-           // Debug.LogError($"[EncryptString] 암호화 실패: {ex.Message}");
+            Debug.LogError($"[EncryptString] 암호화 실패: {ex.Message}");
         }
         catch (Exception ex)
         {
-           // Debug.LogError($"[EncryptString] 일반 예외 발생: {ex.Message}");
+            Debug.LogError($"[EncryptString] 일반 예외 발생: {ex.Message}");
         }
 
         return null;

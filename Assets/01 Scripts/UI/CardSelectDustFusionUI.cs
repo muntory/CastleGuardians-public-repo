@@ -53,7 +53,6 @@ public class CardSelectDustFusionUI : PopupUIBase
     private void FusionDust()
     {
         if (StageManager.data.cardDust < 10 && !checkButton) return;
-        Debug.Log("asdsad");
         StageManager.data.cardDust -= 10;
         checkButton = true;
 
