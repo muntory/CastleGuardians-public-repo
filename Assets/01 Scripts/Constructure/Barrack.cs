@@ -13,7 +13,6 @@ public class Barrack : StructureBase
 
     [SerializeField] private BarrackData barrackData;
 
-//    private float lastSpawnTime;
     private float spawnWaitTime;
 
     private List<GameObject> spawnUnits = new();

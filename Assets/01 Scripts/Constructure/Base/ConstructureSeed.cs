@@ -123,10 +123,6 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
     {
         string keyName = "";
 
-        if (!isLoad)
-        {
-
-        }
         StructureSO so = null;
         switch (type)
         {
@@ -162,6 +158,7 @@ public class ConstructureSeed : MonoBehaviour, IInteractable
             if (structure != null)
             {
                 obj.GetComponent<StructureBase>().IndexNumber = indexNumber;
+                // 세이브 로드 중이면 기본 데이터 무시
                 if(!isLoad)
                     obj.GetComponent<StructureBase>().SetDataSO(so);
                 Destroy(gameObject);

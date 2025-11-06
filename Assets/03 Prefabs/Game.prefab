@@ -764,7 +764,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 8cf1d7737b01a1643be4d38b29db4239, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: f877f42d1a32c1f4d87c32ba05fe06c0, type: 2}
   m_BuildHeightMesh: 0
 --- !u!114 &5984587715852307753
 MonoBehaviour:
@@ -894,7 +894,6 @@ MonoBehaviour:
   actionButtons:
   - {fileID: 4186131811444307006}
   - {fileID: 8627206194795277145}
-  backgroundClosePanelButton: {fileID: 6852970852918622493}
 --- !u!1 &5677254252339686416
 GameObject:
   m_ObjectHideFlags: 0
@@ -5900,7 +5899,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 3ef235e2b3cd19f4989ddccd5aea8d30, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: ddd4fc74cdd3d0843a4a6d614cf1c2f0, type: 2}
   m_BuildHeightMesh: 0
 --- !u!114 &4148445011843042888
 MonoBehaviour:
@@ -8813,18 +8812,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 4486452403232876536}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6852970852918622493 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7014831539182984933, guid: 5a10864b26865bd478d4fb6062b73321,
-    type: 3}
-  m_PrefabInstance: {fileID: 4486452403232876536}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &8013977663445547002 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5869398168251305986, guid: 5a10864b26865bd478d4fb6062b73321,
