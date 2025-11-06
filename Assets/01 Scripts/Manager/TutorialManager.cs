@@ -44,6 +44,11 @@ public class TutorialManager : Singleton<TutorialManager>
             yield return null;
         }
 
+        if (GameManager.Instance.Player.GetComponent<PlayerController>().TargetVelocity != Vector2.zero)
+        {
+            GameManager.Instance.Player.GetComponent<PlayerController>().TargetVelocity = Vector2.zero;
+        }
+
         for (int i = 0; i < tutorialDataList.Count - 1; i++)
         {
             isCompletePreviousTutorial = false;

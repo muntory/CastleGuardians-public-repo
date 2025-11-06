@@ -12,7 +12,7 @@ public class PlayerController : MonoBehaviour
     public event Action OnMovementStarted;
     public event Action OnMovementStopped;
     
-    private Vector2 TargetVelocity;
+    public Vector2 TargetVelocity;
     [SerializeField] private float rotationSpeed = 10f; // 회전 속도 조절
     [SerializeField] private Transform horseTrans;
     [SerializeField] private Transform modelTrans;
